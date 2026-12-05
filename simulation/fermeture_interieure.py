@@ -110,11 +110,22 @@ def produire():
     mj.mj_forward(m,d)
     robot=Plateforme(m,d)
     neutre=robot.angles(0)
+    # Assembler les six biellettes à vide avant de charger la pose initiale.
+    # Les contacts et la pesanteur sont rétablis avant de sauvegarder le neutre.
+    gravite = m.opt.gravity.copy()
+    m.opt.gravity[:] = 0.
+    m.opt.disableflags |= mj.mjtDisableBit.mjDSBL_CONTACT.value
     for u in np.linspace(0,1,100):
         d.ctrl[robot.ctrl]=u*neutre
         d.ctrl[[m.actuator(s+'_antenna').id for s in SUPPORTS_VERTICAUX]]=np.radians(EVEIL_ANTENNES)*u
         mj.mj_step(m,d,nstep=10)
+    m.opt.disableflags &= ~mj.mjtDisableBit.mjDSBL_CONTACT.value
+    for u in np.linspace(0,1,50):
+        m.opt.gravity[:] = gravite * u
+        mj.mj_step(m,d,nstep=10)
     mj.mj_step(m,d,nstep=1500)
+    assert np.linalg.norm(d.site('head').xpos - NEUTRE/1000) < .008
+    assert not d.ncon and not np.any(d.warning.number)
     ET.SubElement(ET.SubElement(xml.getroot(),'keyframe'),'key',name='eveil',
                   qpos=' '.join(map(str,d.qpos)),ctrl=' '.join(map(str,d.ctrl)))
     ET.indent(xml)

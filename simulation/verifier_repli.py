@@ -39,7 +39,7 @@ class ControleAntennes:
         self.visserie = {}
         for g in range(modele.ngeom):
             nom = modele.geom(g).name or ''
-            if nom.startswith(('bride_', 'pollen_antenna_body_')):
+            if nom.startswith(('bride_', 'pollen_antenna_body_', 'moyeu_pollen_')):
                 mesh = modele.mesh(modele.geom_dataid[g])
                 debut = mesh.vertadr.item()
                 self.supports[g] = modele.mesh_vert[debut:debut + mesh.vertnum.item()]

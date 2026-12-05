@@ -2,6 +2,8 @@
 
 Atelier familial indépendant dérivé du Reachy Mini de Pollen Robotics et de l’adaptation de Varshil Gandhi. Simulateur MuJoCo d’un robot à biellettes de 105 mm, neuf servos, webcam et commandes vocales locales.
 
+[Montage des antennes sur les moyeux Pollen](docs/antennes-pollen.md) · [Rendu des yeux de Varshil](docs/yeux-varshil.md)
+
 ## Installer
 
 Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). La bêta 8 fournit l’installateur **Windows x64**. Pour Linux x86-64 et macOS (Apple Silicon ou Intel), choisir la [bêta 7](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.7). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.

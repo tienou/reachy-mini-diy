@@ -1,6 +1,6 @@
 # Dodo coque contre coque
 
-La tête de cette variante Varshil se loge dans la coque inférieure. Son propre rebord intérieur épouse le dessous des joues et porte le poids. Les contacts peuvent se répartir le long du bord. Le toit conserve la reSpeaker, la caméra reste dans l’œil et les deux tiges d’antenne sont entières.
+La tête de cette variante Varshil se loge dans la coque inférieure. Le chant de la paroi épouse le dessous des joues et porte le poids. Les contacts peuvent se répartir le long du bord. Le toit conserve la reSpeaker, la caméra reste dans l’œil et les deux tiges d’antenne sont entières.
 
 ![Descente, repos coque contre coque et réveil](fermeture-interieure.png)
 
@@ -8,19 +8,25 @@ La tête de cette variante Varshil se loge dans la coque inférieure. Son propre
 
 ![Même vue du corps éveillé avant et après suppression de la collerette](corps-sans-collerette.png)
 
-**Depuis la bêta 7, réimprimer quatre pièces** — la coque supérieure du corps, l’arrière de la tête et les deux porte-antennes. Les deux MG90S prennent place dans les logements moulés dans l’arrière de la tête. Asseoir les oreilles sur les plats et les fixer depuis l’intérieur par les deux avant-trous Ø1,64 mm de chaque logement. Vérifier la prise des vis sur les pièces imprimées avant de fermer le toit.
+Sur la coupe latérale à 90°, à 3 mm sous le sommet, Pollen mesure 2,85 mm d’épaisseur radiale. La version DIY à paroi simple mesure 2,68 mm au même endroit, contre 24,25 mm avec l’ancienne tablette. Le contrôle porte sur 120 azimuts et deux profondeurs sous le bord. [Coque originale de Pollen](https://github.com/pollen-robotics/reachy_mini/blob/77e6fbcb2c7e7486698359ff9f907721aee5cb08/src/reachy_mini/descriptions/reachy_mini/mjcf/assets/body_top_3dprint.stl)
+
+![Coupe de la paroi latérale à la même échelle](coupe-bord-pollen-diy.png)
+
+**Depuis la bêta 7, réimprimer la coque, les supports et les moyeux** — la coque supérieure du corps, l’arrière de la tête les deux adaptateurs de palonnier et deux exemplaires du moyeu de Pollen. Les deux MG90S prennent place dans les logements moulés dans l’arrière de la tête. Asseoir les oreilles sur les plats et les fixer depuis l’intérieur par les deux avant-trous Ø1,64 mm de chaque logement. Vérifier la prise des vis sur les pièces imprimées avant de fermer le toit.
 
 ## Pièces à imprimer ensemble
 
 | Ensemble | STL | Modification |
 |---|---|---|
-| Corps | [Coque supérieure](../corps-interieur/corps-fermeture.stl) | Paroi unique remontant localement au dos. Deux surfaces intérieures sous les joues portent la tête au repos. |
+| Corps | [Coque supérieure](../corps-interieur/corps-fermeture.stl) | La paroi unique se prolonge sous les joues. Sa tranche porte le poids de la tête au repos. |
 | Tête | [Arrière](../corps-interieur/tete-fermeture.stl) et [façade](../corps-interieur/facade-fermeture.stl) | Tablettes pour les attaches hautes, œillet de faisceau et passages arrondis sous la tête. Les ouvertures se voient par en dessous. |
 | Cou et œil | [Cou](../corps-interieur/cou-fermeture.stl) et [support caméra](../corps-interieur/camera-fermeture.stl) | Six logements de rotule conservés. Le passage du câble et les dégagements pour les chapes sont intégrés aux pièces. L’OV4689 reste dans l’œil. |
 | Électronique | [Selle Henge](../corps-interieur/selle-fermeture.stl) et [berceau du haut-parleur 5 W](../corps-interieur/berceau-fermeture.stl) | Le convertisseur se loge au-dessus de la Servo 2040. Une colonne du berceau reçoit le collier inférieur du faisceau. |
 | Servo 2040 | [Platine avec passage USB dégagé](../corps-interieur/platine-servo-fermeture.stl) | L’ancien œillet central est arasé au bord du cadre. Les trous de fixation et les deux œillets pour les fils des servos gardent leur position. |
 
-Monter les nouveaux [porte-antenne droit](../corps-interieur/porte-antenne-dos-droit.stl) et [gauche](../corps-interieur/porte-antenne-dos-gauche.stl). Réutiliser [leurs deux brides](../corps-interieur/bride-antenne.stl), le toit à quatre micros et la platine existante du Pi 4. Les STL sont en millimètres dans le repère d’assemblage. Dans le trancheur, poser chaque pièce sur le plateau après l’avoir orientée.
+Les deux tiges se logent directement dans deux exemplaires du [moyeu tournant de Pollen](../corps-interieur/moyeu-antenne-pollen-mm.stl). Chaque moyeu s’accouple au palonnier par un adaptateur propre au MG90S [droit](../corps-interieur/porte-antenne-dos-droit.stl) ou [gauche](../corps-interieur/porte-antenne-dos-gauche.stl). Le toit à quatre micros et la platine du Pi 4 sont réutilisés. [Mesures et détail de la fixation](antennes-pollen.md).
+
+Les STL sont en millimètres dans le repère d’assemblage. Dans le trancheur, poser chaque pièce sur le plateau après l’avoir orientée.
 
 ## Montage et câblage
 
@@ -57,9 +63,11 @@ python simulation/fermeture_interieure.py
 python simulation/verifier-fermeture.py --trace cycle-dodo.npz --image cycle-dodo.png
 python corps-interieur/verifier_fermeture.py cycle-dodo.npz
 python corps-interieur/verifier_joint.py cycle-dodo.npz
+python corps-interieur/verifier_bord.py
+python corps-interieur/verifier_butees_interieures.py
 python simulation/verifier-appui.py
 ```
 
-Au repos, l’enveloppe mesurée est de **155,0 × 155,0 × 239,6 mm**. Pendant deux minutes de simulation, les neuf servos sont coupés et la charge est répartie entre l’avant et l’arrière, à gauche et à droite. Ces secteurs servent à mesurer la répartition des efforts sur la coque. Pendant les 9 premiers millimètres de levée, l’écart latéral maximal mesuré est de 0,31 mm et la rotation de 0,43°. Le contrôle optique balaie 360 azimuts et sept inclinaisons entre −35° et +35°, avec les verres en place. La ligne entre les deux pièces reste visible.
+Au repos, l’enveloppe mesurée est de **155,0 × 155,0 × 237,2 mm**. Pendant deux minutes de simulation, les neuf servos sont coupés et la charge est répartie entre l’avant et l’arrière, à gauche et à droite. Ces secteurs servent à mesurer la répartition des efforts sur la coque. Pendant les 9 premiers millimètres de levée, l’écart latéral maximal mesuré est de 0,32 mm et la rotation de 0,40°. Le contrôle optique balaie 360 azimuts et sept inclinaisons entre −35° et +35°, avec les verres en place. La ligne entre les deux pièces reste visible.
 
 La CAO contrôle séparément le rebord qui porte la tête et les parois qui doivent rester libres. La tolérance de compression numérique du chant est de 0,10 mm sous charge et lors de la décharge initiale. La boucle USB modélisée mesure 147 mm. Les vérifications numériques doivent être complétées sur les pièces imprimées pour connaître le jeu et le frottement réels.

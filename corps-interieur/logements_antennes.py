@@ -3,7 +3,8 @@ import mujoco as mj
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from butees_antennes import ICI, md, lire, butee
+from butees_antennes import ICI, md, lire
+from butee_interieure import butee_interieure
 from repli_antennes import DECALAGE_LOGEMENT, LOGEMENTS, SUPPORTS_VERTICAUX
 
 M=md.Manifold
@@ -39,24 +40,19 @@ def logements(peau,facade):
         # Semelle ajourée, sous les deux oreilles. Le moteur s'insère de l'intérieur.
         brut=plaque(oreilles.offset(1.5),-10,13.3)
         alesage=M.cylinder(25,6.6,6.6,80).translate([0,0,-16.2])
+        alesage+=M.cylinder(26.65,11.4,11.4,128).translate([0,0,-20])
         alesage+=plaque(corps.offset(.35),8.65,46)+plaque(oreilles.offset(.35),13.3,46)
         signe=1 if cote=='right' else -1
         for x,y in [(-.518,-8.5844),(1.1566,19.1651)]:
             alesage+=M.cylinder(6, .82,.82,48).translate([signe*x,y,7.6])
         peau=(peau+((brut.transform(repere)^enveloppe)-reserve))-alesage.transform(repere)
-        # Dégagement balayé du talon à l'extérieur de la paroi. La butée de
-        # parking est ajoutée ensuite sur sa portée, indépendamment de ce passage.
-        support=SUPPORTS_VERTICAUX[cote]
-        talon=np.array(support.talon)
-        raccord=talon.copy()
-        raccord[:2]*=7.6/np.linalg.norm(raccord[:2])
-        raccord[2]=-12.5
-        volume=M.batch_hull([M.sphere(rad,24).translate(pt)
-                             for pt,rad in [(raccord,3.8),(talon,4.2)]])
-        poses=[volume.rotate([0,0,a]) for a in np.arange(-82,83,4)]
-        passage=M.batch_boolean([M.batch_hull([a,b]) for a,b in zip(poses,poses[1:])],md.OpType.Add)
-        peau-=passage.transform(repere)
-        talon_pose=lire(ICI/(support.fichier+'.stl')).rotate([0,0,support.butee]).transform(repere)
-        pion=butee(origine,-45.3135 if cote=='right' else 42.9286)
-        peau+=pion-talon_pose
-    return peau+(guide^origine)
+        # La face d’arrêt se trouve au fond du passage, sous le moyeu.
+        # Sa racine pénètre dans le fond de la gorge et dans la semelle.
+        butee=butee_interieure(SUPPORTS_VERTICAUX[cote].butee).transform(repere)
+        peau+=butee^enveloppe
+    parties=(peau+(guide^origine)).decompose()
+    # La découpe de l’ancien passage peut enfermer une bulle sous la peau.
+    # Reboucher uniquement ces cavités submillimétriques.
+    assert all(p.volume()>0 or abs(p.volume())<.01 for p in parties)
+    paroi,=[p for p in parties if p.volume()>1e-6]
+    return paroi

@@ -1,4 +1,4 @@
-"""Coques à portées internes, cou raccourci et selle à plat. Cotes en mm."""
+"""Coques à paroi unique, cou raccourci et selle à plat. Cotes en mm."""
 import sys
 import numpy as np
 from butees_antennes import ICI, lire, exporter, md, butee
@@ -52,47 +52,22 @@ def passages_biellettes():
 
 
 def retour_du_bord(corps, tete):
-    """Deux surfaces porteuses dans les flancs, sous le chant natif du corps."""
+    """Former le chant porteur à partir des deux faces de la coque native."""
     tete_posee=tete.hull().transform(np.c_[ROT,REPOS-ROT@ORIGINE])
     lunettes=monture_et_verres().hull().transform(np.c_[ROT,REPOS-ROT@ORIGINE])
-    portee=[]
     cretes=[]
     for angle in range(-180,180,2):
         direction=np.array([np.cos(np.radians(angle)),np.sin(np.radians(angle))])
-        def intersections(piece,z):
-            return piece.ray_cast([*(90*direction),z],[*(25*direction),z])
-        # Retrouver la crête et prendre racine dans les deux peaux existantes.
         bas,haut=120.,188.
         for _ in range(10):
-            milieu=(bas+haut)/2
-            if intersections(corps,milieu): bas=milieu
-            else: haut=milieu
-        z=bas
-        cretes.append(z)
-        paroi=intersections(corps,z-2.5)
-        racine=np.mean([np.linalg.norm(hit.position[:2]) for hit in paroi[:2]])
-        # Épaissir le bord vers l'intérieur sous les joues. La cavité
-        # est ensuite moulée sur la silhouette de la tête en position dodo.
-        extension=np.clip((abs(direction[1])-.35)/.42,0.,1.)*11.+10.*direction[1]**8
-        sommet=z-1.6+3.*direction[1]**8
-        portee.append([[*(r*direction),h] for r,h in
-                       [(racine-1.,z-12.),(racine+1.,z-12.),(racine+.8,sommet),
-                        (racine-2.-extension,sommet),(racine-2.-extension,sommet-2.4)]])
-    def anneau(sections):
-        faces=[]
-        largeur=len(sections[0])
-        total=largeur*len(sections)
-        for i in range(len(sections)):
-            for j in range(largeur):
-                a,b=largeur*i+j,largeur*i+(j+1)%largeur
-                faces.extend([[a,(a+largeur)%total,(b+largeur)%total],
-                              [a,(b+largeur)%total,b]])
-        piece=M(md.Mesh(np.float32(sections).reshape(-1,3),np.uint32(faces)))
-        assert piece.status()==md.Error.NoError and piece.volume()>0
-        return piece
+            z=(bas+haut)/2
+            if corps.ray_cast([*(90*direction),z],[*(25*direction),z]):
+                bas=z
+            else:
+                haut=z
+        cretes.append(bas)
     passage=M.batch_hull([tete_posee,tete_posee.translate([0.,0.,48.])])
     retrait=M.batch_hull([lunettes,lunettes.translate([0.,0.,48.])]).minkowski_sum(M.sphere(1.5,24))
-    flancs=boite([-90,32,115],[90,90,189])+boite([-90,-90,115],[90,-32,189])
     # Le dos de la coque masque les deux passages des chapes en position basse.
     # Prolonger la peau native en déplaçant ses sommets. Une coupe de la paroi
     # conserve ses faces intérieure et extérieure et un seul chant supérieur.
@@ -106,17 +81,31 @@ def retour_du_bord(corps, tete):
         crete=np.interp(azimut,np.arange(-180,180,2),cretes,period=360)
         zone=transition(1.+(sommets[:,2]-crete)/24.)
         dos=transition((abs(azimut)-125.)/39.)
-        joues=np.exp(-((abs(azimut)-86.)/6.)**2)
+        joues=np.sin(np.radians(azimut))**2
         raccord_dos=np.exp(-((abs(azimut)-135.)/7.)**2)
-        sommets[:,2]+=zone*(18.*dos+3.*joues+4.2*raccord_dos)
+        sommets[:,2]+=zone*(18.*dos+14.*joues+4.2*raccord_dos)
+        # Au dos, rentrer ensemble les deux faces de la paroi du corps,
+        # sous le chant, sur le passage des antennes repliées.
+        x,y,z = sommets.T
+        retrait_dos = (transition((-x-43.)/10.) * transition((35.-abs(y))/13.)
+                       * transition((z-122.)/18.) * transition((175.-z)/12.))
+        sommets[:,0] += 3.8 * retrait_dos
+        # Une légère ouverture des deux quarts arrière accompagne la tête
+        # lors de sa descente. Déplacer ensemble les deux faces de la paroi.
+        joues_arriere = np.exp(-((abs(azimut)-135.)/10.)**4)
+        amplitude = 1.15 * joues_arriere * transition((z-151.)/13.)
+        direction = sommets[:,:2] / np.maximum(np.linalg.norm(sommets[:,:2],axis=1)[:,None], 1.)
+        sommets[:,:2] += amplitude[:,None] * direction
         return sommets
 
-    paroi=corps.warp_batch(galber)-retrait
-    # Chanfreiner l’entrée des portées côté dos. À la descente, les
-    # biellettes amènent le menton légèrement en arrière avant son centrage.
-    arriere=boite([-50,-37,145],[-34,37,170])
-    entree=tete_posee.translate([-.65,0,.12])^arriere
-    return paroi,(anneau(portee)^flancs)-passage-retrait-entree
+    # Le chant est taillé dans la paroi d'origine prolongée en hauteur.
+    # Le rayon du galbe évolue de façon continue sur les deux faces.
+    brut = corps.warp_batch(galber) - retrait
+    paroi = brut - passage
+    # Séparer pour le contrôle la bande qui peut recevoir la charge, sans
+    # ajouter de matière à la coque ou créer une tablette sous la tête.
+    voisinage = tete_posee.minkowski_sum(M.sphere(.55, 24))
+    return paroi - voisinage, paroi ^ voisinage
 
 
 

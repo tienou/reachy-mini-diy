@@ -6,10 +6,11 @@ import mujoco as mj
 import numpy as np
 
 from butees_antennes import ICI, butee, exporter, lire
+from butee_interieure import ergot
 
 SIM = ICI.parent / 'simulation'
 sys.path.insert(0, str(SIM))
-from repli_antennes import BASE_TIGE, SUPPORTS, SUPPORTS_VERTICAUX, VIS_X, VIS_Y
+from repli_antennes import repere_moyeu, BASE_TIGE, SUPPORTS, SUPPORTS_VERTICAUX, VIS_X, VIS_Y
 
 M = md.Manifold
 
@@ -34,11 +35,36 @@ def bord_moyeu(point, rayon, z):
     return np.r_[rayon * point[:2] / np.linalg.norm(point[:2]), z]
 
 
+def adaptateur_pollen(moyeu,interface,support):
+    """Deux faces d'accouplement, entre le MG90S et le moyeu Pollen intact."""
+    u,k=repere_moyeu(support)
+    repere=np.c_[u,k]
+    # La face d'entrée reprend l'empreinte du palonnier existant de Varshil.
+    entree=moyeu ^ boite([-14,-14,-8.3],[14,14,0])
+    embase=tube_z(8.7,-7.8,-7.4)
+    appui=tube_z(7.7,.75,2.0).transform(repere)
+    liaison=M.batch_hull([embase,appui])
+    # La matière ajoutée reste derrière la face d'appui du moyeu original.
+    liaison-=boite([-45,-45,-55],[45,45,.75]).transform(repere)
+    liaison-=boite([-50,-50,-5.3],[50,50,45])
+    sortie=interface+tube_z(2.85,-5.30,3.8)+tube_z(7.7,.75,3.8)
+    piece=entree+ergot(support.butee)+liaison+sortie.transform(repere)
+    # Accès frontal à la vis d'origine du servo, avant de poser le moyeu.
+    piece-=tube_z(2.75,-55,-8.3)+tube_z(1.50,-8.3,12)
+    piece-=tube_z(1.03,-8.,3.2).transform(repere)
+    return piece
+
+
 def produire(supports=SUPPORTS):
     for i, support in enumerate(supports.values()):
         axes, base = support.axes(), np.array(support.origine)
         repere = np.column_stack([axes, base])
         moyeu = lire(SIM / 'maillages' / f'pollen_antenna_body_{i}.stl')
+        if supports is SUPPORTS_VERTICAUX:
+            cote=('right','left')[i]
+            interface=lire(SIM/'maillages'/f'antenna_interface_{cote}.stl')
+            exporter(adaptateur_pollen(moyeu,interface,support),ICI/(support.fichier+'.stl'))
+            continue
         tige = lire(SIM / 'maillages' / f'pollen_antenna_{i}.stl')
         demitour = np.diag([1., -1., -1.])
         tige = tige.transform(np.column_stack([demitour, -demitour @ BASE_TIGE]))

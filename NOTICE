@@ -6,6 +6,10 @@ Project software: Apache License 2.0, except third-party code and data.
 Hardware meshes, their derivatives and the hardware geometry represented in reachy_105.xml and reachy_fermeture.xml:
 CC BY-NC-SA 4.0. Preserve attribution, identify modifications, use non-commercially,
 and share adapted hardware under the same license. See licenses/Varshil.md.
+Antenna rotating body: Pollen Robotics, antenna_body_3dprint.stl, converted
+from metres to millimetres. Original triangles and socket geometry retained.
+https://github.com/pollen-robotics/reachy_mini/blob/77e6fbcb2c7e7486698359ff9f907721aee5cb08/src/reachy_mini/descriptions/reachy_mini/mjcf/assets/antenna_body_3dprint.stl
+The MG90S backing adapters and internal stops are DIY modifications.
 The original MuJoCo description code is derived from pollen-robotics/reachy_mini (Apache-2.0).
 See simulation/atelier/pico/ for the MIT detector by Nenad Markus and license.
 The seven small Vosk speech models are distributed by Alpha Cephei under Apache-2.0;

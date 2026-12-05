@@ -25,11 +25,12 @@ DUREE_CENTRAGE = .8
 POSE_DODO = (TANGAGE, 1.)
 
 
-def repli_antennes(progression, neutre=(0.,0.)):
+def repli_antennes(progression, neutre=(0.,0.), limites=None):
     # La gauche passe en premier. Au réveil, la droite libère le passage.
     # Approche en retrait de 0,2° du contact mécanique, puis dépose sans couple.
-    butee_g = SUPPORTS['left'].butee - .2
-    butee_d = SUPPORTS['right'].butee + .2
+    droite,gauche=limites if limites is not None else (SUPPORTS['right'].butee,SUPPORTS['left'].butee)
+    butee_g = gauche - .2
+    butee_d = droite + .2
     if any(neutre):
         cible = np.array([butee_d, butee_g])
         parts = np.clip((progression-np.array([0., .55]))/.45, 0., 1.)
@@ -106,6 +107,8 @@ class MouvementVocal:
             mj.mj_resetDataKeyframe(model, data, model.key("eveil").id)
             mj.mj_forward(model, data)
             self.neutre[self.antennes]=data.ctrl[self.antennes]
+        self.limites_antennes=np.degrees([model.joint("right_antenna").range[0],
+                                          model.joint("left_antenna").range[1]])
         self.antenne_deg=np.degrees(self.neutre[self.antennes])
         self.regard = np.zeros(2)  # Tangage et lacet du suivi visuel, en degrés.
 
@@ -148,9 +151,19 @@ class MouvementVocal:
                     limites = self.modele.actuator_ctrlrange[self.antennes]
                     marge = np.where(offsets > 0, limites[:,1]-centre, centre-limites[:,0])
                     angles = centre + offsets*np.minimum(1., marge/np.radians(82))
-                    # Les longues tiges passent près l'une de l'autre quand
-                    # les deux angles augmentent ensemble près de la verticale.
-                    angles -= np.maximum(angles.sum(axis=1,keepdims=True),0.)/2
+                    # Réserver les angles convergents au geste de croisement,
+                    # qui commande une avance contrôlée entre les antennes.
+                    angles[:,0]=np.maximum(angles[:,0],np.radians(40.))
+                    angles[:,1]=np.minimum(angles[:,1],np.radians(-40.))
+                    if commande == 'TIMIDITE':
+                        # Prendre de l'avance à gauche avant que les tiges ne
+                        # se croisent de face, puis revenir par le même chemin.
+                        temps=self.clips[commande][0]
+                        phase=np.interp(temps/temps[-1],[0.,.36,.63,1.],[0.,1.,1.,0.])
+                        phase=phase*phase*(3.-2.*phase)
+                        angles=np.radians(np.column_stack([
+                            np.interp(phase,[0.,.2,1.],[self.antenne_deg[0],60.,20.]),
+                            np.interp(phase,[0.,.2,1.],[self.antenne_deg[1],-48.,-10.])]))
                     positions[:, self.antennes] = angles
             self.etat, self.debut = commande, data.time
             self.depart_expression = data.ctrl.copy()
@@ -239,7 +252,7 @@ class MouvementVocal:
         else:
             data.ctrl[self.robot.ctrl] = self.robot.angles(tangage + pitch, levee-(DESCENTE + 1.) * appui,
                                                            -1.3 * appui, lacet=yaw)
-        data.ctrl[self.antennes] = repli_antennes(progression_dodo,self.antenne_deg)
+        data.ctrl[self.antennes] = repli_antennes(progression_dodo,self.antenne_deg,self.limites_antennes)
         if self.etat == "hochement":
             accent = math.radians(.75*tangage)
             data.ctrl[self.antennes] = self.neutre[self.antennes]+(accent,-accent)

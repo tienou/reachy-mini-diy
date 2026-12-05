@@ -45,6 +45,7 @@
     <equality solref="0.002 1" solimp="0.99 0.999 0.0005 0.5 2" />
   </default>
   <worldbody>
+    <light name="studio_glass_highlight" directional="true" dir="-.98 .12 -.18" ambient="0 0 0" diffuse="0 0 0" specular=".11 .12 .14" castshadow="false" />
     <camera name="studio_close" mode="targetbodycom" target="xl_330" pos="0.8 -0.2 0.4" resolution="640 640" fovy="35" />
     <body name="body_foot_3dprint" pos="0 0 0" quat="1 0 0 0" childclass="reachy_mini">
       <inertial pos="0.00290221 0.000112574 0.0132607" mass="0.0617881" fullinertia="6.91521e-05 6.07324e-05 0.000110345 -1.98794e-07 -4.91678e-08 -3.02441e-08" />
@@ -161,18 +162,18 @@
               <geom name="antenna_holder_right" mesh="antenna_holder_right" type="mesh" rgba="0.806952 0.775822 0.701102 1" group="2" contype="0" conaffinity="0" mass="0" />
               <geom name="mg90s_antenna_right" mesh="mg90s_antenna_right" type="mesh" rgba="0.024158 0.042311 0.262251 1" group="2" contype="0" conaffinity="0" mass="0" />
               <geom name="camera_holder" mesh="camera_holder" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" pos="0.1415935795 0.08979389229 0.04916913134" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" />
-              <geom name="ov4689_camera" mesh="ov4689_camera" type="mesh" rgba="0.01096 0.01096 0.013702 1" group="2" contype="0" conaffinity="0" mass="0" />
-              <geom name="eye_window_d40" mesh="eye_window_d40" type="mesh" rgba="0.396755 0.552011 0.672443 0.333333" group="2" contype="0" conaffinity="0" mass="0" />
-              <geom name="eye_window_d30" mesh="eye_window_d30" type="mesh" rgba="0.396755 0.552011 0.672443 0.333333" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="ov4689_camera" mesh="ov4689_camera" type="mesh" material="eye_objective" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="eye_window_d40" mesh="eye_window_d40" type="mesh" material="watch_glass" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="eye_window_d30" mesh="eye_window_d30" type="mesh" material="watch_glass" group="2" contype="0" conaffinity="0" mass="0" />
               <geom name="camera_plug" mesh="camera_plug" type="mesh" rgba="0.147027 0.158961 0.187821 1" group="2" contype="0" conaffinity="0" mass="0" />
               <geom name="pollen_neck_reference" mesh="pollen_neck_reference" type="mesh" rgba="0.887923 0.863157 0.806952 1" group="2" contype="0" conaffinity="0" mass="0" pos="0.1415935795 0.08979389229 0.04916913134" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" />
               <geom name="pollen_head_back" mesh="pollen_head_back" type="mesh" rgba="0.93 0.9 0.84 1" group="1" contype="0" conaffinity="0" mass="0" pos="0.1415935795 0.08979389229 0.04916913134" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" />
               <geom name="pollen_head_front" mesh="pollen_head_front" type="mesh" rgba="0.93 0.9 0.84 1" group="1" contype="0" conaffinity="0" mass="0" pos="0.1415935795 0.08979389229 0.04916913134" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" />
               <geom name="pollen_head_mic" mesh="pollen_head_mic" type="mesh" rgba="0.93 0.9 0.84 1" group="1" contype="0" conaffinity="0" mass="0" pos="0.1415935795 0.08979389229 0.04916913134" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" />
-              <geom name="pollen_glasses_dolder" mesh="pollen_glasses_dolder" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" />
-              <geom name="pollen_lens_cap_d40" mesh="pollen_lens_cap_d40" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" />
-              <geom name="pollen_lens_cap_d30" mesh="pollen_lens_cap_d30" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" />
-              <geom name="pollen_m12_fisheye_lens_1_8mm_1" mesh="pollen_m12_fisheye_lens_1_8mm_1" type="mesh" rgba="0.01096 0.01096 0.013702 1" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="pollen_glasses_dolder" mesh="pollen_glasses_dolder" type="mesh" material="eye_frame_black" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="pollen_lens_cap_d40" mesh="pollen_lens_cap_d40" type="mesh" material="eye_frame_black" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="pollen_lens_cap_d30" mesh="pollen_lens_cap_d30" type="mesh" material="eye_frame_black" group="2" contype="0" conaffinity="0" mass="0" />
+              <geom name="pollen_m12_fisheye_lens_1_8mm_1" mesh="pollen_m12_fisheye_lens_1_8mm_1" type="mesh" material="eye_frame_black" group="2" contype="0" conaffinity="0" mass="0" />
               <geom name="bossage_0" type="sphere" size="0.0025" pos="-0.023671850696430408 0.025827867942768243 -0.015493487004745086" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" contype="4" conaffinity="2" mass="0" group="3" rgba=".3 .3 .3 0" friction=".4 .002 .0001" solref=".004 1" />
               <geom name="bossage_1" type="sphere" size="0.0025" pos="-0.00530097790224951 -0.026204899553617406 0.07266036792768032" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" contype="4" conaffinity="2" mass="0" group="3" rgba=".3 .3 .3 0" friction=".4 .002 .0001" solref=".004 1" />
               <geom name="bossage_2" type="sphere" size="0.0025" pos="-0.0167774044099 0.017004702146548298 -0.022138128133847683" quat="-0.465150744 -0.7243709071 0.1829678915 0.4748097777" contype="4" conaffinity="2" mass="0" group="3" rgba=".3 .3 .3 0" friction=".4 .002 .0001" solref=".004 1" />
@@ -221,6 +222,10 @@
     <material name="contact_shadow" texture="contact_mask" rgba="1 1 1 .99" specular="0" shininess="0" />
     <texture type="skybox" builtin="gradient" width="128" height="768" rgb1=".40 .53 .60" rgb2=".16 .22 .28" />
     <texture name="floor_tiles" type="2d" builtin="checker" rgb1=".30 .37 .40" rgb2=".31 .38 .41" width="128" height="128" />
+    <!-- Varshil: clear flat watch glasses in black printed surrounds. -->
+    <material name="watch_glass" rgba=".58 .60 .63 .038" specular=".95" shininess=".84" />
+    <material name="eye_frame_black" rgba=".024 .025 .029 1" specular=".16" shininess=".30" />
+    <material name="eye_objective" rgba=".028 .029 .036 1" specular=".62" shininess=".36" />
     <material name="studio_floor" texture="floor_tiles" texuniform="true" texrepeat="8 8" reflectance="0" specular=".02" shininess=".10" />
     <mesh name="base_cap_a" file="maillages/base_cap_a.stl" scale=".001 .001 .001" />
     <mesh name="bearing_6012zz" file="maillages/bearing_6012zz.stl" scale=".001 .001 .001" />
