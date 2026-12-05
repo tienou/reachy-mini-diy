@@ -34,6 +34,20 @@ def verifier(trace=None,image=None):
     poses,tiges,joints,charges_trace=[],[],[],[]
     neutre=d.site('head').xpos.copy()
     photos=[]
+    def verifier_verticale():
+        angles=[]
+        for i in range(2):
+            g=m.geom(f'pollen_antenna_{i}').id
+            j=m.geom_dataid[g]
+            rotation=np.empty(9)
+            mj.mju_quat2Mat(rotation,m.mesh_quat[j])
+            # L’axe de la tige est -Y dans le STL d'origine. Annuler le
+            # changement de repère effectué par MuJoCo au chargement du mesh.
+            axe=-d.geom_xmat[g].reshape(3,3)@rotation.reshape(3,3).T[:,1]
+            angles.append(np.degrees(np.arccos(np.clip(axe[2],-1.,1.))))
+        print('Inclinaison des antennes au neutre (°)',np.round(angles,3))
+        assert max(angles)<1.,angles
+
     def photo():
         if image:
             cam=mj.MjvCamera()
@@ -60,6 +74,7 @@ def verifier(trace=None,image=None):
             if v.etat==cible:
                 return
         raise AssertionError((ordre,v.etat,v.charges_appuis(d)))
+    verifier_verticale()
     photo()
     transition('DODO','endormi')
     minima=np.full(4,np.inf)
@@ -90,6 +105,7 @@ def verifier(trace=None,image=None):
     for _ in range(30):
         v.avancer(m,d)
         relever()
+    verifier_verticale()
     photo()
     erreur=np.linalg.norm(d.site('head').xpos-neutre)*1000
     assert v.contacts_porteurs(d)==0 and not m.opt.disableactuator and erreur<1 and not np.any(d.warning.number)

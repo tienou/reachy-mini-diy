@@ -2,13 +2,15 @@
 
 Atelier familial indépendant dérivé du Reachy Mini de Pollen Robotics et de l’adaptation de Varshil Gandhi. Simulateur MuJoCo d’un robot à biellettes de 105 mm, neuf servos, webcam et commandes vocales locales.
 
+[Montage des antennes sur les moyeux Pollen](docs/antennes-pollen.md) · [Rendu des yeux de Varshil](docs/yeux-varshil.md)
+
 ## Installer
 
-Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). Choisir l’installateur **Windows x64** l’**AppImage Linux x86-64** ou le **DMG macOS** adapté à votre processeur (Apple Silicon ou Intel). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
+Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). La bêta 8 fournit l’installateur **Windows x64**. Pour Linux x86-64 et macOS (Apple Silicon ou Intel), choisir la [bêta 7](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.7). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
 
 Les éditions de bureau embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose directement sur le bord du corps et les neuf servos simulés sont relâchés.
 
-Pour actualiser une installation, utiliser le bouton de mise à jour avec Internet, ou transférer la nouvelle release par clé USB. Les commandes et la simulation fonctionnent hors ligne dès le premier lancement. Cette édition ne pilote aucun moteur physique.
+À partir de la bêta 8, un clic sur le bouton de mise à jour lance le téléchargement, l’installation silencieuse et le redémarrage lorsqu’une version est disponible. La bêta 7 Windows demande encore un deuxième clic pour installer la bêta 8. Hors ligne, transférer l’installateur par clé USB. Les commandes et la simulation fonctionnent hors ligne dès le premier lancement. Cette édition ne pilote aucun moteur physique.
 
 ## Dodo avec la silhouette de Pollen
 
@@ -34,7 +36,7 @@ Le panneau **Émotions** permet de choisir une famille puis un mouvement. Les vi
 
 Dans un environnement Python 3.11 ou ultérieur, installer `mcp/requirements.txt`. Enregistrer ensuite le serveur stdio avec `codex mcp add reachy-sim -- "<python absolu>" "<chemin absolu vers mcp/reachy_sim.py>" --engine "<chemin absolu vers reachy-engine.exe>"`. Lancer l’Atelier avant d’utiliser `lire_etat`, `faire_geste` ou `voir_simulation`. Pour une instance de développement, remplacer `--engine` et son chemin par `--port` et le port du simulateur. La caméra et le micro se commandent depuis l’interface de l’Atelier.
 
-Sur Mac, choisir le DMG **arm64** pour une puce Apple ou **x64** pour un processeur Intel. Ouvrir le DMG puis glisser **Atelier Reachy** dans **Applications**. Cette bêta est distribuée sans notarisation Apple. Le bouton de mise à jour ouvre la liste des versions pour télécharger le DMG suivant.
+Sur Mac, choisir le DMG **arm64** pour une puce Apple ou **x64** pour un processeur Intel. Ouvrir le DMG puis glisser **Atelier Reachy** dans **Applications**. La bêta 7 macOS est distribuée sans notarisation Apple. Son bouton de mise à jour ouvre la liste des versions pour télécharger le DMG suivant.
 
 Les étapes reproductibles et les versions utilisées se trouvent dans [le workflow de release](.github/workflows/release.yml). Python 3.11, Node.js, les fichiers de packaging et les sept modèles avec empreintes SHA-256 sont requis pour produire les binaires. Les modèles sont récupérés lors de la construction, jamais au premier lancement. Les sources Python du simulateur sont dans `simulation/`; la fenêtre et les mises à jour dans `desktop/`.
 

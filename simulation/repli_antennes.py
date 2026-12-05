@@ -39,8 +39,31 @@ SUPPORTS_DOS = {
                     (.7089126,-.503137,.4942632), SUPPORTS['left'].talon,
                     73., 'porte-antenne-dos-gauche'),
 }
+# Les pièces visibles et les axes sont en miroir. Les fins de course
+# diffèrent au parking pour que les deux tiges entières puissent se croiser.
+SUPPORTS_VERTICAUX = {
+    'right': Support((5.5095,-2.0696,-23.7786), (.31671655,-.92244114,-.22089130),
+                     (-.892384,-.368706,.260204), (0.,0.,0.),
+                     -78.2016, 'porte-antenne-dos-droit'),
+    'left': Support((-5.5095,-2.0696,-23.7786), (.31671655,.92244114,.22089130),
+                    (.892384,-.368706,.260204), (0.,0.,0.),
+                    67.6009, 'porte-antenne-dos-gauche'),
+}
+EVEIL_ANTENNES = (62.77,-62.77)
+# Pivot (mm) et rotation axe-angle (rad) dans le repère des STL.
+LOGEMENTS = {
+    'right': ((-36.75686,-52.19248,244.15092),(0.200178882, -0.335056518, -0.034124524)),
+    'left': ((-36.75687,52.19257,244.15090),(-0.200178882, -0.335056518, 0.034124524)),
+}
+DECALAGE_LOGEMENT = np.array([-5.5,0.,-6.])
 VIS_X = (-5.3, 5.3)
 VIS_Y = 9.7
+
+
+def repere_moyeu(support):
+    """Repère du palonnier Pollen reproduisant la pose de la tige entière."""
+    axes = support.axes() @ np.diag([1., -1., -1.])
+    return axes,np.array(support.origine)-axes@BASE_TIGE
 
 
 def texte(valeurs):
@@ -80,10 +103,20 @@ def configurer(racine, supports=SUPPORTS):
         corps.find(f"geom[@name='antenna_interface_{cote}']").set('mass', '.0018')
         # Éléments régénérables, y compris les enveloppes des vis M2 et des écrous.
         for g in list(corps.findall('geom')):
-            if g.get('name', '').startswith(('bride_', 'vis_bride_', 'ecrou_bride_')):
+            if g.get('name', '').startswith(('bride_', 'vis_bride_', 'ecrou_bride_', 'moyeu_pollen_')):
                 corps.remove(g)
         def ajouter(nom, **attributs):
             return ET.SubElement(corps, 'geom', name=nom, group='2', contype='0', conaffinity='0', **attributs)
+        if supports is SUPPORTS_VERTICAUX:
+            corps.find(f"geom[@name='{rotor}']").set('rgba','.86 .84 .79 1')
+            if assets.find("mesh[@name='moyeu_pollen']") is None:
+                ET.SubElement(assets,'mesh',name='moyeu_pollen',file='../corps-interieur/moyeu-antenne-pollen-mm.stl',scale='.001 .001 .001')
+            u,k=repere_moyeu(s)
+            # Transformée publiée de antenna_body_3dprint dans le repère du palonnier.
+            rotation_pollen=np.array([[-1.,0.,0.],[0.,0.,-1.],[0.,-1.,0.]])
+            cap=ajouter('moyeu_pollen_'+cote,type='mesh',mesh='moyeu_pollen',mass='.0025',rgba='.89 .88 .84 1')
+            placer(cap,u@rotation_pollen,k+u@[0.,0.,-2.8])
+            continue
         bride = ajouter('bride_' + cote, type='mesh', mesh='bride_antenne', mass='.0009', rgba='.12 .14 .16 1')
         placer(bride, axes, base + .12 * axes[:, 2])
         for k, x in enumerate(VIS_X):
