@@ -16,8 +16,9 @@ if sys.platform in ("win32", "darwin"):
     args.extend(["--collect-all", "_sounddevice_data"])
 elif sys.platform == "linux":
     args.extend(["--add-binary","/usr/lib/x86_64-linux-gnu/libportaudio.so.2:."])
-assets = {sim/"reachy_105.xml", sim/"atelier"}
-for asset in ET.parse(sim/"reachy_105.xml").findall("asset/*[@file]"):
+modele = sim/"reachy_fermeture.xml"
+assets = {modele, sim/"atelier"}
+for asset in ET.parse(modele).findall("asset/*[@file]"):
     assets.add((sim/asset.get("file")).resolve())
 for asset in sorted(assets):
     dest = (asset if asset.is_dir() else asset.parent).relative_to(root)

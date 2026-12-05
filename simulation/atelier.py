@@ -89,7 +89,7 @@ class Atelier:
             self.micro = Listening(self.lang, session)
 
     def animer(self, pret):
-        m = mj.MjModel.from_xml_path(str(HERE / "reachy_105.xml"))
+        m = mj.MjModel.from_xml_path(str(HERE / "reachy_fermeture.xml"))
         d = mj.MjData(m)
         mj.mj_forward(m, d)
         mouvement = MouvementVocal(m, d)
@@ -147,10 +147,13 @@ class Atelier:
                     Image.fromarray(rendu.render()).save(image, format="JPEG", quality=94, subsampling=0)
                     self.image = image.getvalue()
                     roll, pitch, yaw = mouvement.robot.pose(d)
+                    charges = mouvement.charges_appuis(d)
                     self.etat = json.dumps(dict(
                         mode=mouvement.etat, tempsEmotion=round(d.time-mouvement.debut, 2) if mouvement.etat in EMOTIONS else None,
                         pose=[round(v, 1) for v in (pitch, roll, yaw)],
-                        contacts=mouvement.contacts_porteurs(d), couple=round(float(max(abs(d.actuator_force))), 3),
+                        contacts=sum(charge > .02 for charge in charges),
+                        chargesAppuisN=[round(charge, 3) for charge in charges],
+                        couple=round(float(max(abs(d.actuator_force))), 3),
                         actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=self.vue,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
                         audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),
@@ -261,7 +264,7 @@ def main():
         import vosk
         import sounddevice
         from speech_languages import interpret
-        model = mj.MjModel.from_xml_path(str(HERE / "reachy_105.xml"))
+        model = mj.MjModel.from_xml_path(str(HERE / "reachy_fermeture.xml"))
         assert model.nu == 9
         for language, words in COMMANDS.items():
             assert [interpret(group[0], language) for group in words] == ["OUI", "DODO", "REVEIL"]
@@ -278,8 +281,9 @@ def main():
         threading.Thread(target=watch_parent, daemon=True).start()
     with ThreadingHTTPServer(("127.0.0.1", args.port), gestionnaire(atelier)) as serveur:
         url = f"http://127.0.0.1:{serveur.server_port}/"
+        fil_http = threading.Thread(target=serveur.serve_forever, daemon=True)
         def pret():
-            threading.Thread(target=serveur.serve_forever, daemon=True).start()
+            fil_http.start()
             print(url, flush=True)
             if not args.sans_navigateur:
                 webbrowser.open(url)
@@ -287,6 +291,10 @@ def main():
             atelier.animer(pret)
         except KeyboardInterrupt:
             pass
+        finally:
+            if fil_http.is_alive():
+                serveur.shutdown()
+                fil_http.join()
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@ import mujoco as mj
 import numpy as np
 
 from voix import HERE, EMOTIONS, MouvementVocal
+from verifier_repli import ControleAntennes
 
 
 def enveloppe(modele, data):
@@ -41,10 +42,10 @@ def verifier():
     assert mouvement.etat == "endormi" and mouvement.contacts_porteurs(d) == 4
     assert np.all(d.actuator_force == 0)
     dims = enveloppe(m,d)
-    assert max(dims[:2]) < 157, dims
-    ecart = mj.mj_geomDistance(m,d,m.geom("pollen_antenna_0").id,m.geom("pollen_antenna_1").id,.5,None)
-    assert ecart > .003, ecart
-    print("Enveloppe XYZ en mm", dims.round(1), "jeu entre antennes en mm", round(ecart*1000,1))
+    assert max(dims[:2]) < 155.01 and dims[2] < 324, dims
+    ecart, _, _ = ControleAntennes(m).mesurer(d)
+    assert ecart >= 3, ecart
+    print("Enveloppe XYZ en mm", dims.round(1), "jeu minimal garanti en mm", round(ecart,1))
     for i in range(200):
         mouvement.avancer(m,d,"REVEIL" if i == 0 else None)
     assert mouvement.etat == "éveillé" and not m.opt.disableactuator

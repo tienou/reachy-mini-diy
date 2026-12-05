@@ -1,5 +1,7 @@
 name: Build offline desktop releases
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       publish:
@@ -11,7 +13,24 @@ on:
 permissions:
   contents: read
 jobs:
+  verification:
+    name: Tests et lint
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r packaging/requirements.txt
+      - run: python -m compileall -q simulation corps-interieur packaging mcp
+      - run: node --check desktop/main.cjs
+      - run: python simulation/verifier-fermeture.py
+      - run: python simulation/verifier-appui.py
+      - run: python simulation/verifier-suivi.py
+      - run: python simulation/verifier-emotions.py
   build:
+    if: github.event_name != 'pull_request'
     strategy:
       fail-fast: false
       matrix:
@@ -49,6 +68,7 @@ jobs:
       - run: npm ci --no-audit --fund=false
       - run: python packaging/prepare.py
       - run: python simulation/verifier-appui.py
+      - run: python simulation/verifier-fermeture.py
       - run: python simulation/verifier-suivi.py
       - run: python simulation/verifier-emotions.py
       - run: python packaging/freeze.py
@@ -101,6 +121,10 @@ jobs:
         run: |
           version=v$(jq -r .version package.json)
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "$version" = "$GITHUB_REF_NAME"; fi
+          git archive --format=zip --output="assets/Reachy-dodo-STL-$version.zip" HEAD \
+            'corps-interieur/*-fermeture.stl' 'corps-interieur/porte-antenne-*.stl' \
+            corps-interieur/bride-antenne.stl docs/fermeture-interieure.md \
+            docs/fermeture-interieure.png NOTICE licenses/Varshil.md licenses/CC-BY-NC-SA-4.0.txt
           cd assets
           flags=()
           channel=latest
@@ -112,5 +136,5 @@ jobs:
           test -s "$channel-linux.yml"
           test -s Atelier-Reachy-*-mac-arm64.dmg
           test -s Atelier-Reachy-*-mac-x64.dmg
-          sha256sum *.AppImage *.exe *.dmg > SHA256SUMS.txt
+          sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
           gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64 (.exe), Linux x86-64 (.AppImage), macOS Apple Silicon (-arm64.dmg) et Intel (-x64.dmg). Sept langues hors ligne : FR, EN, DE, ES, IT, PT, NL. Sur Mac, glissez Atelier Reachy dans Applications. Bêta sans certificat Developer ID ni notarisation Apple."

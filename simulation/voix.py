@@ -14,13 +14,25 @@ import numpy as np
 
 from gestes import HERE, Plateforme, camera, consigne
 from appui_dodo import BOSSAGES, DESCENTE, TANGAGE
+from repli_antennes import SUPPORTS
 from emotions import EMOTIONS, charger
 
 
 HOCHEMENT = [(.24,-7), (.63,22), (.96,-6), (1.30,17), (1.67,0)]
-DUREE_TRANSITION = 2.
-# Les tiges restent dans l’empreinte du pied sans se croiser.
-POSE_DODO = (TANGAGE, -20.)
+DUREE_TRANSITION = 2.6
+DUREE_CENTRAGE = .8
+# Le second axe est la progression du repli (de 0 à 1).
+POSE_DODO = (TANGAGE, 1.)
+
+
+def repli_antennes(progression):
+    # La gauche passe en premier. Au réveil, la droite libère le passage.
+    # Approche en retrait de 0,2° du contact mécanique, puis dépose sans couple.
+    butee_g = SUPPORTS['left'].butee - .2
+    butee_d = SUPPORTS['right'].butee + .2
+    gauche = consigne(progression, [(.30, 0.), (.85, butee_g), (1., butee_g)])
+    droite = consigne(progression, [(.62, 0.), (1., butee_d)])
+    return np.radians([droite, gauche])
 
 
 @contextmanager
@@ -72,21 +84,29 @@ class MouvementVocal:
                         for i in range(len(BOSSAGES))}
         self.contact_depuis = None
         self.reprise = None
+        self.centrage = None
+        self.neutre = np.zeros(model.nu)
+        self.neutre[self.robot.ctrl] = self.robot.angles(0.)
+        if self.robot.fermeture:
+            mj.mj_resetDataKeyframe(model, data, model.key("eveil").id)
+            mj.mj_forward(model, data)
         self.regard = np.zeros(2)  # Tangage et lacet du suivi visuel, en degrés.
 
-    def contacts_porteurs(self, data):
-        en_charge = set()
+    def charges_appuis(self, data):
+        charges = dict.fromkeys(self.portees, 0.)
         effort = np.zeros(6)
         for i, contact in enumerate(data.contact):
             for a, b in ((contact.geom1, contact.geom2), (contact.geom2, contact.geom1)):
                 if self.portees.get(a) == b:
                     mj.mj_contactForce(self.modele, data, i, effort)
-                    if effort[0] > .02:
-                        en_charge.add(a)
-        return len(en_charge)
+                    charges[a] += max(0., float(effort[0]))
+        return list(charges.values())
+
+    def contacts_porteurs(self, data):
+        return sum(charge > .02 for charge in self.charges_appuis(data))
 
     def pose(self, temps):
-        t = temps - self.debut
+        t = max(0., temps - self.debut)
         if self.etat == "hochement":
             if t < HOCHEMENT[-1][0]:
                 return consigne(t, HOCHEMENT), 0.
@@ -110,8 +130,6 @@ class MouvementVocal:
             temps, positions = self.clips[self.etat]
             t = data.time - self.debut
             if commande == "DODO" or t >= temps[-1]:
-                if commande == "DODO":
-                    self.reprise = (data.time, data.ctrl.copy())
                 self.etat = "éveillé"
             else:
                 i = max(0, temps.searchsorted(t, side="right")-1)
@@ -121,17 +139,36 @@ class MouvementVocal:
                 gain = gain*gain*(3-2*gain)
                 data.ctrl[:] = self.depart_expression + gain*(cible-self.depart_expression)
                 return
-        tangage, ouverture = self.pose(data.time)
+        tangage, progression_dodo = self.pose(data.time)
+        progression_dodo = min(1., max(0., progression_dodo))
         if commande == "OUI" and self.etat == "éveillé":
             self.etat, self.debut = "hochement", data.time
         elif ((commande == "DODO" and self.etat in ("hochement", "éveillé", "réveil")) or
               (commande == "REVEIL" and self.etat in ("endormissement", "pose sur appui", "endormi"))):
+            recentrer = commande == "DODO" and self.etat != "réveil"
             if self.etat == "endormi":
                 self.reprise = (data.time, data.actuator_length.copy())
                 self.modele.opt.disableactuator &= ~1
+            elif self.centrage is not None or recentrer:
+                self.reprise = (data.time, data.ctrl.copy())
+            self.centrage = None
             self.etat = "endormissement" if commande == "DODO" else "réveil"
-            self.debut, self.pose_depart = data.time, (tangage, ouverture)
+            self.debut, self.pose_depart = data.time, (tangage, progression_dodo)
             self.contact_depuis = None
+            if recentrer:
+                self.regard[:] = 0.
+                if max(abs(data.ctrl-self.neutre)) > math.radians(10):
+                    self.centrage = data.ctrl.copy()
+                    self.debut += DUREE_CENTRAGE
+                    self.pose_depart = (0., 0.)
+                    self.reprise = None
+        if self.centrage is not None:
+            if data.time < self.debut:
+                t = max(0., data.time - (self.debut-DUREE_CENTRAGE))
+                gain = consigne(t, [(DUREE_CENTRAGE, 1.)])
+                data.ctrl[:] = self.centrage + gain*(self.neutre-self.centrage)
+                return
+            self.centrage = None
         if self.etat == "pose sur appui":
             if self.contacts_porteurs(data) != len(self.portees):
                 self.contact_depuis = None
@@ -140,7 +177,6 @@ class MouvementVocal:
             elif data.time - self.contact_depuis >= .15:
                 self.modele.opt.disableactuator |= 1  # Les neuf MG90S appartiennent au groupe 0.
                 self.etat = "endormi"
-        progression_dodo = ouverture / POSE_DODO[1]
         cible = np.zeros(2)
         if self.etat == "éveillé" and visage is not None:
             x, y = visage  # Image brute : droite caméra = droite du robot.
@@ -151,10 +187,15 @@ class MouvementVocal:
         pitch, yaw = self.regard
         levee = max(abs(pitch)/8., abs(yaw)/13.) * 2.5
         data.ctrl[self.corps] = math.radians(.8*yaw)
-        data.ctrl[self.robot.ctrl] = self.robot.angles(tangage + pitch, levee-(DESCENTE + 1.) * progression_dodo,
-                                                       -1.3 * progression_dodo, lacet=yaw)
-        angle = math.radians(ouverture)
-        data.ctrl[self.antennes] = (angle, -angle)
+        # Approcher les appuis avant le passage des antennes au-dessus du toit.
+        appui = consigne(progression_dodo, [(.52, 1.), (1., 1.)])
+        tangage += TANGAGE * (appui - progression_dodo)
+        if self.robot.fermeture and self.etat in ("endormissement", "pose sur appui", "endormi", "réveil"):
+            data.ctrl[self.robot.ctrl] = self.robot.fermer_coque(progression_dodo)
+        else:
+            data.ctrl[self.robot.ctrl] = self.robot.angles(tangage + pitch, levee-(DESCENTE + 1.) * appui,
+                                                           -1.3 * appui, lacet=yaw)
+        data.ctrl[self.antennes] = repli_antennes(progression_dodo)
         if self.etat == "hochement":
             accent = math.radians(.75*tangage)
             data.ctrl[self.antennes] = (accent, -accent)

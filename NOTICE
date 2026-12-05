@@ -3,7 +3,7 @@ Original Reachy Mini by Pollen Robotics and Hugging Face.
 DIY hardware adaptation by Varshil Gandhi (vjg28/diy-reachy-mini, e7bf22f).
 105 mm linkage, mounting parts, simulation and interface adaptations by tienou.
 Project software: Apache License 2.0, except third-party code and data.
-Hardware meshes, their derivatives and the hardware geometry represented in reachy_105.xml:
+Hardware meshes, their derivatives and the hardware geometry represented in reachy_105.xml and reachy_fermeture.xml:
 CC BY-NC-SA 4.0. Preserve attribution, identify modifications, use non-commercially,
 and share adapted hardware under the same license. See licenses/Varshil.md.
 The original MuJoCo description code is derived from pollen-robotics/reachy_mini (Apache-2.0).

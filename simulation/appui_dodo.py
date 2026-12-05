@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 import mujoco as mj
+from repli_antennes import configurer
 
 TANGAGE = 8.
 DESCENTE = .95  # Géométrie au repos, en mm.
@@ -23,6 +24,7 @@ def assise(point):
 
 def ajouter_contacts(racine):
     """Les petites sphères et tables représentent uniquement les surfaces portantes."""
+    configurer(racine)
     for fixe, parent in [(True, 'pollen_body_top'), (False, 'pollen_head_back')]:
         element = racine.find(".//body[@name='%s']" % ('body_down_3dprint' if fixe else 'xl_330'))
         for ancien in element.findall('geom'):
@@ -31,7 +33,7 @@ def ajouter_contacts(racine):
         repere = element.find("geom[@name='%s']" % ('berceau' if fixe else parent))
         geom = element.find(f"geom[@name='{parent}']")
         geom.attrib.update({k: repere.get(k) for k in ('pos', 'quat')})
-        fichier = 'corps-haut-reserves-dodo' if fixe else 'tete-arriere-dodo'
+        fichier = 'corps-haut-reserves-dodo' if fixe else 'tete-arriere-dodo-butees'
         racine.find(f"asset/mesh[@name='{parent}']").set('file', f'../corps-interieur/{fichier}.stl')
         origine = np.fromstring(repere.get('pos'), sep=' ')
         quat = np.fromstring(repere.get('quat'), sep=' ')
