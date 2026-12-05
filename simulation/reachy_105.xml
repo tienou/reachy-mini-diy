@@ -2,9 +2,9 @@
 <mujoco model="reachy_varshil_105">
   <compiler angle="radian" meshdir="." autolimits="true" />
   <visual>
-    <quality offsamples="4" shadowsize="2048"/>
-    <headlight ambient=".12 .14 .16" diffuse=".25 .25 .25" specular=".06 .06 .06"/>
-    <map shadowscale=".7" shadowclip="1.5"/>
+    <quality offsamples="4" shadowsize="2048" />
+    <headlight ambient=".12 .14 .16" diffuse=".25 .25 .25" specular=".06 .06 .06" />
+    <map shadowscale=".7" shadowclip="1.5" />
   </visual>
   <default>
     <default class="reachy_mini">
@@ -131,18 +131,30 @@
               </body>
               <site group="3" name="head" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
               <body name="dc15_a01_horn_dummy_7" pos="-0.0948524 0.0197779 -0.00445785" quat="0.652996 0.376401 0.603671 -0.259807">
-                <joint axis="0 0 1" name="right_antenna" type="hinge" class="chosen_actuator" range="-1.5708 1.5708" />
-                <inertial pos="2.09613e-05 -0.0378463 -0.00866471" mass="0.0105926" fullinertia="2.69314e-05 2.98203e-07 2.68876e-05 2.22219e-09 3.62599e-10 -6.63107e-07" />
-                <geom name="antenna_interface_right" mesh="antenna_interface_right" type="mesh" rgba="0.806952 0.775822 0.701102 1" group="2" contype="0" conaffinity="0" mass="0" />
-                <geom name="pollen_antenna_body_0" mesh="pollen_antenna_body_0" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" />
-                <geom name="pollen_antenna_0" mesh="pollen_antenna_0" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <joint axis="0 0 1" name="right_antenna" type="hinge" class="chosen_actuator" range="-1.326450232 1.570796327" />
+                <geom name="antenna_interface_right" mesh="antenna_interface_right" type="mesh" rgba="0.806952 0.775822 0.701102 1" group="2" contype="0" conaffinity="0" mass=".0018" />
+                <geom name="pollen_antenna_body_0" mesh="pollen_antenna_body_0" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass=".0049" />
+                <geom name="pollen_antenna_0" mesh="pollen_antenna_0" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass=".0053" quat="0.8312408792 -0.06263193342 -0.5436440093 0.09781120999" pos="-0.006417591333 0.01290935921 -0.02331493791" />
+                <geom name="bride_right" group="2" contype="0" conaffinity="0" type="mesh" mesh="bride_antenne" mass=".0009" rgba=".12 .14 .16 1" quat="0.06263193342 0.8312408792 0.09781120999 0.5436440093" pos="0.003505696055 0.009040456941 -0.02665205682" />
+                <geom name="vis_bride_tige_right_0" group="2" contype="0" conaffinity="0" type="cylinder" size="0.001" fromto="-0.004440419533 -0.001637100966 -0.02635981688 0.006552185974 -0.001610406848 -0.03117249925" mass="0.00029" rgba=".4 .43 .46 1" />
+                <geom name="vis_bride_tete_right_0" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00195" fromto="0.006552185974 -0.001610406848 -0.03117249925 0.008384286892 -0.001605957828 -0.03197461298" mass="0.00016" rgba=".4 .43 .46 1" />
+                <geom name="ecrou_bride_right_0" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00235" fromto="-0.00205868834 -0.001631317241 -0.02740256473 -0.0005930076059 -0.001627758025 -0.02804425571" mass="0.00012" rgba=".4 .43 .46 1" />
+                <geom name="vis_bride_tige_right_1" group="2" contype="0" conaffinity="0" type="cylinder" size="0.001" fromto="-0.0003088753763 0.0008084070471 -0.01690942888 0.01068373013 0.0008351011658 -0.02172211125" mass="0.00029" rgba=".4 .43 .46 1" />
+                <geom name="vis_bride_tete_right_1" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00195" fromto="0.01068373013 0.0008351011658 -0.02172211125 0.01251583105 0.0008395501856 -0.02252422497" mass="0.00016" rgba=".4 .43 .46 1" />
+                <geom name="ecrou_bride_right_1" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00235" fromto="0.002072855817 0.0008141907728 -0.01795217672 0.003538536551 0.0008177499886 -0.0185938677" mass="0.00012" rgba=".4 .43 .46 1" />
               </body>
               <body name="dc15_a01_horn_dummy_8" pos="-0.0764135 -0.0324475 0.0840224" quat="0.266359 0.455758 0.848455 -0.0382396">
-                <joint axis="0 0 1" name="left_antenna" type="hinge" class="chosen_actuator" range="-1.5708 1.5708" />
-                <inertial pos="2.09613e-05 -0.0378463 -0.00866471" mass="0.0105926" fullinertia="2.69314e-05 2.98203e-07 2.68876e-05 2.22219e-09 3.62599e-10 -6.63107e-07" />
-                <geom name="antenna_interface_left" mesh="antenna_interface_left" type="mesh" rgba="0.806952 0.775822 0.701102 1" group="2" contype="0" conaffinity="0" mass="0" />
-                <geom name="pollen_antenna_body_1" mesh="pollen_antenna_body_1" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" />
-                <geom name="pollen_antenna_1" mesh="pollen_antenna_1" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass="0" />
+                <joint axis="0 0 1" name="left_antenna" type="hinge" class="chosen_actuator" range="-1.570796327 1.274090354" />
+                <geom name="antenna_interface_left" mesh="antenna_interface_left" type="mesh" rgba="0.806952 0.775822 0.701102 1" group="2" contype="0" conaffinity="0" mass=".0018" />
+                <geom name="pollen_antenna_body_1" mesh="pollen_antenna_body_1" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass=".0051" />
+                <geom name="pollen_antenna_1" mesh="pollen_antenna_1" type="mesh" rgba="0.023153 0.023153 0.027321 1" group="2" contype="0" conaffinity="0" mass=".0053" quat="0.5349524628 -0.1120803793 -0.8339186105 0.07644345715" pos="0.006997931089 0.01708014219 -0.03396680694" />
+                <geom name="bride_left" group="2" contype="0" conaffinity="0" type="mesh" mesh="bride_antenne" mass=".0009" rgba=".12 .14 .16 1" quat="0.1120803793 0.5349524628 0.07644345715 0.8339186105" pos="0.01605277191 0.01330636959 -0.02864281426" />
+                <geom name="vis_bride_tige_left_0" group="2" contype="0" conaffinity="0" type="cylinder" size="0.001" fromto="0.01041889469 0.002482984666 -0.03396730168 0.02133108572 0.002573943385 -0.02897572743" mass="0.00029" rgba=".4 .43 .46 1" />
+                <geom name="vis_bride_tete_left_0" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00195" fromto="0.02133108572 0.002573943385 -0.02897572743 0.02314978422 0.002589103172 -0.02814379839" mass="0.00016" rgba=".4 .43 .46 1" />
+                <geom name="ecrou_bride_left_0" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00235" fromto="0.01278320274 0.002502692389 -0.03288579393 0.01423816155 0.002514820218 -0.03222025069" mass="0.00012" rgba=".4 .43 .46 1" />
+                <geom name="vis_bride_tige_left_1" group="2" contype="0" conaffinity="0" type="cylinder" size="0.001" fromto="0.006152101045 0.005331406699 -0.02469147482 0.01706429207 0.005422365418 -0.01969990057" mass="0.00029" rgba=".4 .43 .46 1" />
+                <geom name="vis_bride_tete_left_1" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00195" fromto="0.01706429207 0.005422365418 -0.01969990057 0.01888299058 0.005437525204 -0.01886797153" mass="0.00016" rgba=".4 .43 .46 1" />
+                <geom name="ecrou_bride_left_1" group="2" contype="0" conaffinity="0" type="cylinder" size="0.00235" fromto="0.008516409101 0.005351114421 -0.02360996707 0.009971367905 0.005363242251 -0.02294442383" mass="0.00012" rgba=".4 .43 .46 1" />
               </body>
               <geom name="antenna_holder_left" mesh="antenna_holder_left" type="mesh" rgba="0.806952 0.775822 0.701102 1" group="2" contype="0" conaffinity="0" mass="0" />
               <geom name="mg90s_antenna_left" mesh="mg90s_antenna_left" type="mesh" rgba="0.024158 0.042311 0.262251 1" group="2" contype="0" conaffinity="0" mass="0" />
@@ -198,18 +210,18 @@
       <geom name="mg90s_yaw" mesh="mg90s_yaw" type="mesh" rgba="0.024158 0.042311 0.262251 1" group="2" contype="0" conaffinity="0" mass="0" />
     </body>
     <geom name="pied-bas" mesh="pied-bas" type="mesh" rgba="0.22 0.24 0.26 1" group="1" contype="0" conaffinity="0" mass="0" pos="0 0 -.004" />
-    <light pos="-.45 -.4 .85" dir=".45 .4 -.7" directional="true" diffuse=".64 .60 .55" ambient=".14 .14 .15" specular=".35 .35 .35" castshadow="false"/>
-    <light pos="-.25 .55 .45" dir=".25 -.55 -.32" directional="true" diffuse=".27 .32 .38" specular=".12 .14 .18" castshadow="false"/>
-    <light pos=".45 .1 .65" dir="-.45 -.1 -.4" directional="true" diffuse=".36 .43 .48" specular=".18 .22 .24" castshadow="false"/>
+    <light pos="-.45 -.4 .85" dir=".45 .4 -.7" directional="true" diffuse=".64 .60 .55" ambient=".14 .14 .15" specular=".35 .35 .35" castshadow="false" />
+    <light pos="-.25 .55 .45" dir=".25 -.55 -.32" directional="true" diffuse=".27 .32 .38" specular=".12 .14 .18" castshadow="false" />
+    <light pos=".45 .1 .65" dir="-.45 -.1 -.4" directional="true" diffuse=".36 .43 .48" specular=".18 .22 .24" castshadow="false" />
     <geom type="plane" size="0 0 .025" pos="0 0 -.004" material="studio_floor" contype="0" conaffinity="0" />
-    <geom type="box" size=".19 .19 .0001" pos=".012 .008 -.0038" material="contact_shadow" contype="0" conaffinity="0"/>
+    <geom type="box" size=".19 .19 .0001" pos=".012 .008 -.0038" material="contact_shadow" contype="0" conaffinity="0" />
   </worldbody>
   <asset>
-    <texture name="contact_mask" type="2d" file="contact-shadow.png" nchannel="4"/>
-    <material name="contact_shadow" texture="contact_mask" rgba="1 1 1 .99" specular="0" shininess="0"/>
+    <texture name="contact_mask" type="2d" file="contact-shadow.png" nchannel="4" />
+    <material name="contact_shadow" texture="contact_mask" rgba="1 1 1 .99" specular="0" shininess="0" />
     <texture type="skybox" builtin="gradient" width="128" height="768" rgb1=".40 .53 .60" rgb2=".16 .22 .28" />
-    <texture name="floor_tiles" type="2d" builtin="checker" rgb1=".30 .37 .40" rgb2=".31 .38 .41" width="128" height="128"/>
-    <material name="studio_floor" texture="floor_tiles" texuniform="true" texrepeat="8 8" reflectance="0" specular=".02" shininess=".10"/>
+    <texture name="floor_tiles" type="2d" builtin="checker" rgb1=".30 .37 .40" rgb2=".31 .38 .41" width="128" height="128" />
+    <material name="studio_floor" texture="floor_tiles" texuniform="true" texrepeat="8 8" reflectance="0" specular=".02" shininess=".10" />
     <mesh name="base_cap_a" file="maillages/base_cap_a.stl" scale=".001 .001 .001" />
     <mesh name="bearing_6012zz" file="maillages/bearing_6012zz.stl" scale=".001 .001 .001" />
     <mesh name="bearing_adapter" file="maillages/bearing_adapter.stl" scale=".001 .001 .001" />
@@ -246,19 +258,20 @@
     <mesh name="pollen_body_down" file="maillages/pollen_body_down.stl" scale=".001 .001 .001" />
     <mesh name="pollen_body_top" file="../corps-interieur/corps-haut-reserves-dodo.stl" scale=".001 .001 .001" />
     <mesh name="pollen_neck_reference" file="../corps-interieur/cou-passage-deporte.stl" scale=".001 .001 .001" />
-    <mesh name="pollen_head_back" file="../corps-interieur/tete-arriere-dodo.stl" scale=".001 .001 .001" />
+    <mesh name="pollen_head_back" file="../corps-interieur/tete-arriere-dodo-butees.stl" scale=".001 .001 .001" />
     <mesh name="pollen_head_front" file="../toit-flex/pollen_head_front.stl" scale=".001 .001 .001" />
     <mesh name="pollen_head_mic" file="../toit-flex/pollen_head_mic.stl" scale=".001 .001 .001" />
     <mesh name="pollen_glasses_dolder" file="maillages/pollen_glasses_dolder.stl" scale=".001 .001 .001" />
     <mesh name="pollen_lens_cap_d40" file="maillages/pollen_lens_cap_d40.stl" scale=".001 .001 .001" />
     <mesh name="pollen_lens_cap_d30" file="maillages/pollen_lens_cap_d30.stl" scale=".001 .001 .001" />
     <mesh name="pollen_m12_fisheye_lens_1_8mm_1" file="maillages/pollen_m12_fisheye_lens_1_8mm_1.stl" scale=".001 .001 .001" />
-    <mesh name="pollen_antenna_body_0" file="maillages/pollen_antenna_body_0.stl" scale=".001 .001 .001" />
-    <mesh name="pollen_antenna_body_1" file="maillages/pollen_antenna_body_1.stl" scale=".001 .001 .001" />
+    <mesh name="pollen_antenna_body_0" file="../corps-interieur/porte-antenne-droit.stl" scale=".001 .001 .001" />
+    <mesh name="pollen_antenna_body_1" file="../corps-interieur/porte-antenne-gauche.stl" scale=".001 .001 .001" />
     <mesh name="pollen_antenna_0" file="maillages/pollen_antenna_0.stl" scale=".001 .001 .001" />
     <mesh name="pollen_antenna_1" file="maillages/pollen_antenna_1.stl" scale=".001 .001 .001" />
     <mesh name="pied-bas" file="../pied-bascule-makermind.stl" scale=".001 .001 .001" />
     <mesh name="berceau" file="../berceau-haut-parleur-makermind.stl" scale=".001 .001 .001" />
+    <mesh name="bride_antenne" file="../corps-interieur/bride-antenne.stl" scale=".001 .001 .001" />
   </asset>
   <actuator>
     <position class="chosen_actuator" name="yaw_body" joint="yaw_body" inheritrange="1" />

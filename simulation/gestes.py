@@ -39,6 +39,11 @@ class Plateforme:
         self.rotation = d.site_xmat[self.head].reshape(3, 3).copy()
         low = d.site_xpos[self.bas]
         self.points = self.attaches(d) - self.origine
+        self.fermeture = mj.mj_name2id(m, mj.mjtObj.mjOBJ_NUMERIC, "neutre_coque_mm") >= 0
+        if self.fermeture:
+            self.origine = m.numeric("neutre_coque_mm").data.copy()/1000
+            self.repos = m.numeric("repos_coque_mm").data.copy()/1000
+            self.tangage_repos = float(m.numeric("tangage_coque_deg").data[0])
         offset = low - pivot
         self.centres = pivot + np.sum(offset * axis, axis=1)[:, None] * axis
         self.bras = low - self.centres
@@ -56,9 +61,11 @@ class Plateforme:
         if lacet:
             cz, sz = np.cos(np.radians(lacet)), np.sin(np.radians(lacet))
             rotation = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ rotation
-        v = self.origine + self.points @ rotation.T - self.centres
-        v[:, 2] += hauteur_mm / 1000
-        v[:, 1] += lateral_mm / 1000
+        return self.angles_plateau(rotation, np.array([0., lateral_mm, hauteur_mm]) / 1000)
+
+    def angles_plateau(self, rotation, translation):
+        """Rotation et translation (m) autour du centre neutre du plateau."""
+        v = self.origine + translation + self.points @ rotation.T - self.centres
         a = 2 * np.sum(v * self.bras, axis=1)
         b = 2 * np.sum(v * self.tangentes, axis=1)
         cosine = (np.sum(v*v + self.bras*self.bras, axis=1) - .105**2) / np.hypot(a, b)
@@ -71,6 +78,14 @@ class Plateforme:
         if np.any((q < self.bounds[:, 0]) | (q > self.bounds[:, 1])):
             raise ValueError("La pose dépasse une butée de servo")
         return q
+
+    def fermer_coque(self, u):
+        pitch = np.radians(self.tangage_repos*u - 2*u**4)
+        c, s = np.cos(pitch), np.sin(pitch)
+        rotation = np.array([[c,0,s],[0,1,0],[-s,0,c]])
+        translation = u*(self.repos-self.origine)
+        translation[2] -= .0015*u**4
+        return self.angles_plateau(rotation, translation)
 
     def pose(self, d):
         r = d.site_xmat[self.head].reshape(3, 3) @ self.rotation.T

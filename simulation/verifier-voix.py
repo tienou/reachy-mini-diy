@@ -58,14 +58,14 @@ def verifier():
             antennes = [np.degrees(d.joint(c + "_antenna").qpos[0]) for c in ("right", "left")]
             if dort:
                 # Antennes passives après la coupure du groupe des neuf servos.
-                assert 50 < antennes[0] < 91 and -91 < antennes[1] < -50
+                assert np.allclose(antennes, [-76., 73.], atol=2), antennes
                 assert geste.contacts_porteurs(d) == 4 and np.all(d.actuator_force == 0)
             else:
                 assert np.allclose(antennes, 0, atol=2)
             if dormait and dort:
                 assert np.max(np.abs(np.array(courbe) - 8)) < 1.5
             elif attendu == "OUI":
-                assert 8 < max(courbe) < 12
+                assert max(courbe) > 15 and min(courbe) < -3
             elif not attendu:
                 assert max(abs(p) for p in courbe) < 1.5
             assert not np.any(d.warning.number)

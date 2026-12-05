@@ -4,11 +4,23 @@ Atelier familial indépendant dérivé du Reachy Mini de Pollen Robotics et de l
 
 ## Installer
 
-Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). Choisir l’installateur **Windows x64** ou l’**AppImage Linux x86-64**. Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
+Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). Choisir l’installateur **Windows x64** l’**AppImage Linux x86-64** ou le **DMG macOS** adapté à votre processeur (Apple Silicon ou Intel). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
 
-Les deux éditions embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose sur quatre appuis et les neuf servos simulés sont relâchés.
+Les éditions de bureau embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose sur quatre appuis et les neuf servos simulés sont relâchés.
 
 Pour actualiser une installation, utiliser le bouton de mise à jour avec Internet, ou transférer la nouvelle release par clé USB. Les commandes et la simulation fonctionnent hors ligne dès le premier lancement. Cette édition ne pilote aucun moteur physique.
+
+## Dodo avec la silhouette de Pollen
+
+À partir de la bêta 0.1.0-beta.5, l’Atelier utilise la fermeture à attaches hautes. Les antennes et la tête tiennent sur le pied de **155 × 155 mm** pendant le dodo. Le Henge se monte à plat et les quatre appuis sont à l’intérieur de la coque. La [fiche de montage et de mesures](docs/fermeture-interieure.md) regroupe les STL compatibles et le cheminement des câbles. Le [rapport sur le modèle de Pollen](docs/rapport-pollen.md) explique l’origine de cette géométrie.
+
+## Ancienne version à quatre bossages
+
+Conserver la [coque arrière à quatre bossages et deux butées](corps-interieur/tete-arriere-dodo-butees.stl). Imprimer un [porte-antenne droit](corps-interieur/porte-antenne-droit.stl), un [porte-antenne gauche](corps-interieur/porte-antenne-gauche.stl) et deux [brides identiques](corps-interieur/bride-antenne.stl). Prévoir quatre vis M2 × 12 à tête cylindrique et quatre écrous M2. La bride s’imprime face plane sur le plateau. Les côtés sont ceux du robot.
+
+1. Monter chaque porte-antenne sur l’interface de palonnier existante. Poser l’embout épais de la tige entière dans la mâchoire, contre la petite lèvre en bout. Poser la bride et serrer ses deux vis avec les écrous dans les logements hexagonaux.
+2. À la main, présenter la gauche puis la droite derrière la tête. Vérifier que les petits talons touchent les pions de la coque et que les tiges passent à deux profondeurs différentes. Au réveil la droite se relève en premier.
+3. Le simulateur mesure **155 × 155 × 322,4 mm** après deux minutes sur les quatre appuis, couple des neuf servos coupé. Les tiges sont à 22,8° et 25,3° de l’horizontale. Les butées correspondent à −76° côté droit et +73° côté gauche. Les masses des pièces et de la visserie sont estimées. Contrôler le calage des palonniers, le serrage et les jeux sur les impressions avant le premier mouvement motorisé.
 
 ## Construire
 

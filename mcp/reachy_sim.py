@@ -43,7 +43,10 @@ async def state(client):
     response.raise_for_status()
     data = response.json()
     # La session audio interne et les données de capture restent dans l’Atelier.
-    return {key: data[key] for key in ("mode", "pose", "contacts", "actifs", "couple", "vue", "micro")}
+    etat = {key: data[key] for key in ("mode", "pose", "contacts", "actifs", "couple", "vue", "micro")}
+    if "chargesAppuisN" in data:
+        etat["chargesAppuisN"] = data["chargesAppuisN"]
+    return etat
 
 
 def create_server(engine=None, port=None):
@@ -65,7 +68,7 @@ def create_server(engine=None, port=None):
 
     @server.tool(annotations=read_only)
     async def lire_etat() -> dict:
-        """Lire le mode, la pose [tangage, roulis, lacet] en degrés, les appuis, les servos actifs, le couple maximal en N·m, la vue et le statut du micro."""
+        """Lire le mode, la pose [tangage, roulis, lacet] en degrés, les quatre charges d'appui en N si disponibles, les servos actifs, le couple maximal en N·m, la vue et le statut du micro."""
         async with connection() as client:
             return await state(client)
 
