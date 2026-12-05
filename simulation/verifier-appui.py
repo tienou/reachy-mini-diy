@@ -9,8 +9,11 @@ from verifier_repli import ControleAntennes
 def verifier(portee_manquante=False, fichier='reachy_105.xml'):
     modele = mj.MjModel.from_xml_path(str(HERE/fichier))
     if portee_manquante:
-        modele.geom('assise_0').conaffinity = 0
-        modele.geom('assise_0').contype = 0
+        for g in range(modele.ngeom):
+            nom=modele.geom(g).name or ''
+            if nom=='assise_0' or (nom.startswith('chant_') and int(nom[6:])<90):
+                modele.geom_conaffinity[g]=0
+                modele.geom_contype[g]=0
     data = mj.MjData(modele)
     mj.mj_forward(modele, data)
     mouvement = MouvementVocal(modele, data)

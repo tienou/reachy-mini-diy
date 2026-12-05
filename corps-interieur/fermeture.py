@@ -2,9 +2,10 @@
 import sys
 import numpy as np
 from butees_antennes import ICI, lire, exporter, md, butee
+from optique import monture_et_verres
 
 sys.path.insert(0,str(ICI.parent/'simulation'))
-from fermeture_interieure import ATTACHES, BOSSES, SIEGES, HENGE
+from fermeture_interieure import ATTACHES, HENGE, ROT, REPOS, ORIGINE
 M=md.Manifold
 VIS_COU=[(x,y) for x in (-8.,2.) for y in (-41.,41.)]
 PLAN_OREILLE=180.
@@ -50,33 +51,79 @@ def passages_biellettes():
     return M.batch_boolean(volumes,md.OpType.Add)
 
 
+def retour_du_bord(corps, tete):
+    """Replier le chant vers le menton, en suivant le bord tout autour du corps."""
+    tete_posee=tete.hull().transform(np.c_[ROT,REPOS-ROT@ORIGINE])
+    lunettes=monture_et_verres().hull().transform(np.c_[ROT,REPOS-ROT@ORIGINE])
+    silhouette=M.batch_hull([tete_posee,lunettes])
+    sections=[]
+    portee=[]
+    for angle in range(-180,180,2):
+        direction=np.array([np.cos(np.radians(angle)),np.sin(np.radians(angle))])
+        def intersections(piece,z):
+            return piece.ray_cast([*(90*direction),z],[*(25*direction),z])
+        # Retrouver la crête et prendre racine dans les deux peaux existantes.
+        bas,haut=120.,188.
+        for _ in range(10):
+            milieu=(bas+haut)/2
+            if intersections(corps,milieu): bas=milieu
+            else: haut=milieu
+        z=bas
+        paroi=intersections(corps,z-2.5)
+        racine=np.mean([np.linalg.norm(hit.position[:2]) for hit in paroi[:2]])
+        jeu_radial=1.6+max(0.,-direction[0])*.65
+        # À l'arrière les passages des deux chapes restent ouverts côté tête.
+        # La paroi fixe les recouvre de l'extérieur, sans traverser leur course.
+        arriere=np.clip((abs(angle)-147.)/18.,0.,1.)
+        hauteur_bord=z+2.8+5.*direction[1]**8+14.*arriere**2*(3.-2.*arriere)
+        profil=[]
+        for hauteur in (z-9.,z-5.,z-1.,z+2.,(z+2.+hauteur_bord)/2,hauteur_bord):
+            hits=intersections(corps,hauteur)
+            interieur=np.linalg.norm(hits[0].position[:2])-2. if hits else racine-7.
+            joue=intersections(silhouette,hauteur)
+            if joue:
+                interieur=max(interieur,np.linalg.norm(joue[0].position[:2])+jeu_radial)
+            profil.append((interieur,hauteur))
+        # Épaissir le bord vers l'intérieur sous les joues. La cavité
+        # est ensuite moulée sur la silhouette de la tête en position dodo.
+        extension=np.clip((abs(direction[1])-.35)/.42,0.,1.)*11.+10.*direction[1]**8
+        sommet=z-1.6+3.*direction[1]**8
+        portee.append([[*(r*direction),h] for r,h in
+                       [(racine-1.,z-12.),(racine+1.,z-12.),(racine+.8,sommet),
+                        (racine-2.-extension,sommet),(racine-2.-extension,sommet-2.4)]])
+        contours=[(r+1.8,h) for r,h in profil]+[(r,h) for r,h in reversed(profil)]
+        sections.append([[*(r*direction),h] for r,h in contours])
+    def anneau(sections):
+        faces=[]
+        largeur=len(sections[0])
+        total=largeur*len(sections)
+        for i in range(len(sections)):
+            for j in range(largeur):
+                a,b=largeur*i+j,largeur*i+(j+1)%largeur
+                faces.extend([[a,(a+largeur)%total,(b+largeur)%total],
+                              [a,(b+largeur)%total,b]])
+        piece=M(md.Mesh(np.float32(sections).reshape(-1,3),np.uint32(faces)))
+        assert piece.status()==md.Error.NoError and piece.volume()>0
+        return piece
+    passage=M.batch_hull([tete_posee,tete_posee.translate([0.,0.,48.])])
+    retrait=M.batch_hull([lunettes,lunettes.translate([0.,0.,48.])]).minkowski_sum(M.sphere(1.5,24))
+    return anneau(sections),anneau(portee)-passage-retrait,retrait
+
+
+
 def coques():
     corps=lire(ICI/'corps-haut-reserves.stl')
     peau=lire(ICI.parent/'toit-flex/pollen_head_back.stl')
     facade=lire(ICI.parent/'toit-flex/pollen_head_front.stl')
+    paroi=corps
     tete=peau+butee(peau,-45.3135)+butee(peau,42.9286)
     # Élargir la bouche existante sous la tête jusqu'au passage du Henge.
     # La découpe finit sous le nez, en amont du bord avant et des fixations de l'œil.
     bouche=M.batch_hull([pastille([x,y,168],4,21) for x in (4,30) for y in (-20,20)])
     tete-=bouche
     facade-=bouche
-    for i,(bosse,siege) in enumerate(zip(BOSSES,SIEGES)):
-        sphere=M.sphere(2.5,64).translate(bosse)
-        if i<2: tete+=sphere
-        else: facade+=sphere
-        x,y,z=siege
-        sommet=pastille([x,y,z-2],3.7,2)
-        racines=[]
-        for dx in (-3.5,3.5):
-            for h in (z-20,z-15):
-                a=[x+dx,y,h]
-                b=[x+dx,np.sign(y)*90,h]
-                dedans,dehors=corps.ray_cast(a,b)[:2]
-                paroi=(np.array(dedans.position)+dehors.position)/2
-                racines.extend((paroi,paroi-[0,np.sign(y)*2.5,0]))
-        racine=M.hull_points(np.array(racines))
-        bras=M.batch_hull([sommet,racine])
-        corps+=bras
+    levre,portee,retrait=retour_du_bord(paroi,tete+facade)
+    corps=(corps-retrait)+levre+portee
     # Quatre vis M2,5 traversent le cou par le dessous, puis mordent dans
     # ces deux tablettes solidaires de la paroi. Le toit et la caméra sont libres.
     z=PLAN_OREILLE+ATTACHES[2]
@@ -96,6 +143,34 @@ def coques():
     tete+=console
     entailles=passages_biellettes()
     return corps,tete-entailles,facade-entailles
+
+
+def contact_chant():
+    """Échantillonner le contact des deux STL pour les collisions MuJoCo."""
+    b=lire(ICI/'corps-fermeture.stl')
+    h=lire(ICI/'tete-fermeture.stl')+lire(ICI/'facade-fermeture.stl')
+    T=np.c_[ROT,REPOS-ROT@ORIGINE]
+    sol=h.transform(T)
+    cv=sol.hull()
+    patches=[]
+    for angle in range(0,360,5):
+        d=np.array([np.cos(np.radians(angle)),np.sin(np.radians(angle))])
+        candidats=[]
+        for rad in np.arange(48,75,.25):
+            x,y=d*rad
+            hs=sol.ray_cast([x,y,115],[x,y,210]); ch=cv.ray_cast([x,y,115],[x,y,210])
+            if not hs or not ch:continue
+            z=hs[0].position[2]
+            if abs(z-ch[0].position[2])>.06:continue
+            pt=np.array(ch[0].position);n=np.array(ch[0].normal)
+            if n[2]>-.26:continue
+            # Le bord inférieur remplit le volume juste sous le point de contact.
+            hits=b.ray_cast(pt-.25*n,pt+1.6*n)
+            if hits and np.linalg.norm(np.array(hits[0].position)-pt)<.06:
+                candidats.append((pt,n))
+        if len(candidats)>=3:
+            patches.append((angle,*candidats[len(candidats)//2]))
+    return h.hull(),patches
 
 
 def cou_et_camera():

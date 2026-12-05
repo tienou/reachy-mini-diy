@@ -31,6 +31,14 @@ SUPPORTS = {
                     73., 'porte-antenne-gauche'),
 }
 BASE_TIGE = np.array([0., -4., -10.3])
+SUPPORTS_DOS = {
+    'right': Support((-14.90,-7.53,-41.92), (.53262085,.32967575,.77950557),
+                     (-.7117409,-.3629029,.6014369), SUPPORTS['right'].talon,
+                     -76., 'porte-antenne-dos-droit'),
+    'left': Support((-6.0952,-3.1607,-27.3659), (-.548299,.2986298,.7811456),
+                    (.7089126,-.503137,.4942632), SUPPORTS['left'].talon,
+                    73., 'porte-antenne-dos-gauche'),
+}
 VIS_X = (-5.3, 5.3)
 VIS_Y = 9.7
 
@@ -46,12 +54,12 @@ def placer(geom, axes, origine):
     geom.set('pos', texte(origine / 1000))
 
 
-def configurer(racine):
+def configurer(racine, supports=SUPPORTS):
     assets = racine.find('asset')
     if assets.find("mesh[@name='bride_antenne']") is None:
         ET.SubElement(assets, 'mesh', name='bride_antenne', file='../corps-interieur/bride-antenne.stl',
                       scale='.001 .001 .001')
-    for i, (cote, s) in enumerate(SUPPORTS.items()):
+    for i, (cote, s) in enumerate(supports.items()):
         nom = cote + '_antenna'
         corps = next(b for b in racine.iter('body') if b.find(f"joint[@name='{nom}']") is not None)
         joint = corps.find(f"joint[@name='{nom}']")

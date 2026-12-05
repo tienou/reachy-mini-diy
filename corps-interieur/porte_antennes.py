@@ -9,7 +9,7 @@ from butees_antennes import ICI, butee, exporter, lire
 
 SIM = ICI.parent / 'simulation'
 sys.path.insert(0, str(SIM))
-from repli_antennes import BASE_TIGE, SUPPORTS, VIS_X, VIS_Y
+from repli_antennes import BASE_TIGE, SUPPORTS, SUPPORTS_DOS, VIS_X, VIS_Y
 
 M = md.Manifold
 
@@ -34,8 +34,8 @@ def bord_moyeu(point, rayon, z):
     return np.r_[rayon * point[:2] / np.linalg.norm(point[:2]), z]
 
 
-def produire():
-    for i, support in enumerate(SUPPORTS.values()):
+def produire(supports=SUPPORTS):
+    for i, support in enumerate(supports.values()):
         axes, base = support.axes(), np.array(support.origine)
         repere = np.column_stack([axes, base])
         moyeu = lire(SIM / 'maillages' / f'pollen_antenna_body_{i}.stl')
@@ -61,7 +61,7 @@ def produire():
             usinage += ecrou
         rotor = (moyeu + bras + patin + machoire.transform(repere)) - usinage.transform(repere)
         exporter(rotor, ICI / (support.fichier + '.stl'))
-        if i == 0:
+        if i == 0 and supports is SUPPORTS:
             exporter(bride.translate([0., 0., -.12]), ICI / 'bride-antenne.stl')
 
 
@@ -107,4 +107,5 @@ def verifier():
 
 if __name__ == '__main__':
     produire()
+    produire(SUPPORTS_DOS)
     verifier()

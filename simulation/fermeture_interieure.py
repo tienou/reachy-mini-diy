@@ -1,4 +1,4 @@
-"""Fermeture sur quatre portées intérieures. Cotes CAO en mm, repère Pollen."""
+"""Fermeture directe de la tête sur le chant du corps. Cotes CAO en mm, repère Pollen."""
 import xml.etree.ElementTree as ET
 
 import mujoco as mj
@@ -6,21 +6,20 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from gestes import HERE, Plateforme
+from repli_antennes import SUPPORTS_DOS, configurer
 
 ORIGINE = np.array([0., 0., 172.1316])
 ATTACHES = np.array([-12., 0., 34.])
-REPOS = np.array([-12., 0., 137.])
+REPOS = np.array([-12., 0., 135.])
 NEUTRE = ORIGINE - [0,0,5.]
 HENGE = np.array([-18.,0.,131.5])
 PITCH = 19.
-RAYON = 2.5
-BOSSES = np.array([(x, y, z) for x,z in [(-15,182.9),(28,184.3)] for y in (-52,52)])
 ROT = Rotation.from_euler('y', PITCH, degrees=True).as_matrix()
-SIEGES = (BOSSES-ORIGINE)@ROT.T+REPOS-[0,0,RAYON]
 
 
 def produire():
     xml = ET.parse(HERE/'reachy_105.xml')
+    configurer(xml.getroot(),SUPPORTS_DOS)
     m = mj.MjModel.from_xml_path(str(HERE/'reachy_105.xml'))
     d = mj.MjData(m)
     mj.mj_forward(m, d)
@@ -38,10 +37,30 @@ def produire():
         if el.tag in ('body','geom','site','inertial'):
             p = np.fromstring(el.get('pos','0 0 0'), sep=' ') + (0.9*t if el.tag == 'inertial' else t)
             el.set('pos',' '.join(map(str,p)))
-    for i, (bosse, siege) in enumerate(zip(BOSSES,SIEGES)):
-        for parent,nom,p in [(tete,'bossage_',coord(tete,bosse)+t),
-                             (corps,'assise_',coord(corps,siege-[0,0,1]))]:
-            parent.find(f"geom[@name='{nom}{i}']").set('pos',' '.join(map(str,p)))
+    # Les deux maillages portent directement l'un sur l'autre. Les petites
+    # primitives invisibles échantillonnent la normale du chant imprimable.
+    import sys
+    sys.path.insert(0,str(HERE.parent/'corps-interieur'))
+    from fermeture import contact_chant
+    enveloppe, contacts=contact_chant()
+    for parent,prefixe in [(tete,'bossage_'),(corps,'assise_')]:
+        for g in list(parent.findall('geom')):
+            if g.get('name','').startswith(prefixe):
+                parent.remove(g)
+    sommets=enveloppe.to_mesh().vert_properties[:,:3]
+    coords=np.array([coord(tete,p)+t for p in sommets])
+    ET.SubElement(xml.find('asset'),'mesh',name='peau_portante',
+                  vertex=' '.join(f'{v:.9g}' for v in coords.flat))
+    xml.find('option').set('impratio','10')
+    commun=dict(group='3',mass='0',condim='6',friction='.55 .002 .001',
+                solref='.004 1',solimp='.99 .999 .0001')
+    ET.SubElement(tete,'geom',name='peau_portante',type='mesh',mesh='peau_portante',
+                  contype='4',conaffinity='2',**commun)
+    for angle,point,normale in contacts:
+        rayon=1.2
+        pos=coord(corps,point+rayon*normale)
+        ET.SubElement(corps,'geom',name=f'chant_{angle}',type='sphere',size=str(rayon/1000),
+                      pos=' '.join(map(str,pos)),contype='2',conaffinity='4',**commun)
     noms = {'pollen_body_top': '../corps-interieur/corps-fermeture.stl',
             'pollen_head_back': '../corps-interieur/tete-fermeture.stl',
             'pollen_head_front': '../corps-interieur/facade-fermeture.stl',
@@ -73,6 +92,7 @@ def produire():
     neutre=robot.angles(0)
     for u in np.linspace(0,1,100):
         d.ctrl[robot.ctrl]=u*neutre
+        d.ctrl[[m.actuator(s+'_antenna').id for s in SUPPORTS_DOS]]=np.radians([45,-45])*u
         mj.mj_step(m,d,nstep=10)
     mj.mj_step(m,d,nstep=1500)
     ET.SubElement(ET.SubElement(xml.getroot(),'keyframe'),'key',name='eveil',
