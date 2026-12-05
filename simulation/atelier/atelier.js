@@ -16,11 +16,68 @@ async function commander(action) {
     }
     const r = await fetch("/commander", {method:"POST", body:action});
     if (!r.ok) throw Error();
-  } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); }
+    return true;
+  } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); return false; }
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
 vues.forEach(b => b.onclick = () => commander(b.dataset.vue));
-element("micro").onclick = () => commander(etat.micro ? "MICRO_OFF" : "MICRO_ON");
+let capture = null, audioError = "";
+function releaseAudio() {
+  if (!capture) return;
+  const {stream, context, node} = capture;
+  capture = null;
+  if (node) node.port.onmessage = null;
+  stream?.getTracks().forEach(track=>track.stop());
+  context?.close().catch(()=>{});
+  element("audio-level").value = 0;
+}
+async function startAudio() {
+  audioError = "";
+  if (!etat.browserAudio) return commander("MICRO_ON");
+  const id = crypto.randomUUID().replaceAll("-","").slice(0,16);
+  const request = capture = {id};
+  try {
+    const device = element("audio-input").value;
+    const stream = await navigator.mediaDevices.getUserMedia({video:false,audio:{
+      ...(device ? {deviceId:{exact:device}} : {}), channelCount:{ideal:1}, echoCancellation:true, noiseSuppression:true}});
+    if (capture !== request) {stream.getTracks().forEach(track=>track.stop()); return;}
+    request.stream = stream;
+    const context = request.context = new AudioContext({sampleRate:16000});
+    await context.resume();
+    await context.audioWorklet.addModule("/pcm.js");
+    if (capture !== request) return;
+    request.source = context.createMediaStreamSource(stream);
+    const node = request.node = new AudioWorkletNode(context,"pcm-capture",{channelCount:1,channelCountMode:"explicit"});
+    request.source.connect(node);
+    node.connect(context.destination); // The worklet leaves its output silent.
+    if (!await commander("MICRO_ON_" + id)) throw Error(t("Micro indisponible"));
+    let tail = Promise.resolve(), pending = 0;
+    node.port.onmessage = ({data}) => {
+      if (capture !== request) return;
+      const pcm = new Int16Array(data);
+      let sum = 0;
+      for (const n of pcm) sum += n*n;
+      element("audio-level").value = Math.max(0, (60 + 20*Math.log10(Math.max(1,Math.sqrt(sum/pcm.length))/32768))*100/60);
+      if (pending >= 5 || etat?.audioSession !== id) return;
+      pending++;
+      tail = tail.then(async () => {
+        if (capture !== request) return;
+        const r = await fetch("/audio/"+id,{method:"POST",headers:{"Content-Type":"application/octet-stream"},body:data});
+        if (!r.ok && r.status !== 409 && r.status !== 429) throw Error(r.status);
+      }).catch(()=>{if (capture === request) { audioError=t("Micro indisponible"); stopAudio(); }}).finally(()=>pending--);
+    };
+    stream.getAudioTracks()[0].addEventListener("ended",()=>{if(capture===request){audioError=t("Micro indisponible");stopAudio();}},{once:true});
+    listerCameras();
+  } catch (e) {
+    if (capture !== request) return;
+    audioError = e.name === "NotAllowedError" ? t("Autorise le microphone dans les réglages système.") : t("Micro indisponible") + " · " + e.message;
+    stopAudio();
+  }
+}
+function stopAudio() { releaseAudio(); return commander("MICRO_OFF"); }
+element("micro").onclick = () => capture || etat.micro || etat.microStarting ? stopAudio() : startAudio();
+element("audio-input").onchange = async () => {if(capture){await stopAudio();await startAudio();}};
+window.addEventListener("pagehide",releaseAudio);
 window.addEventListener("keydown", e => {
   if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || !["1","2","3"].includes(e.key)) return;
   const b = actions[Number(e.key)-1];
@@ -39,8 +96,10 @@ function afficher(s) {
   const micro = element("micro");
   micro.disabled = !s.microPossible;
   micro.setAttribute("aria-pressed", String(s.micro));
-  micro.textContent = s.micro ? t("Couper le micro") : s.microPossible ? t("Activer le micro") : t("Micro indisponible");
-  const aide = (s.erreurMicro && t("Vérifie le micro et ses autorisations.")) || (s.micro ? t("Dis « dis oui », « fais dodo » ou « réveille-toi ».") :
+  if (s.erreurMicro && capture) releaseAudio();
+  micro.textContent = s.micro ? t("Couper le micro") : (capture || s.microStarting) ? t("Annuler la demande") : s.microPossible ? t("Activer le micro") : t("Micro indisponible");
+  element("audio-level").hidden = !capture?.stream;
+  const aide = audioError || (s.erreurMicro && (t("Vérifie le micro et ses autorisations.") + " " + s.erreurMicro)) || (s.micro ? t("Dis « dis oui », « fais dodo » ou « réveille-toi ».") :
     s.microPossible ? "" : t("Sur ce système, utilise les boutons ou les touches 1, 2 et 3."));
   element("aide-micro").textContent = aide;
   element("aide-micro").hidden = !aide;
@@ -95,10 +154,41 @@ if (window.reachyDesktop) {
   window.reachyDesktop.onStatus(key => {if (updateLabels[key]) updateState = key;});
 }
 element("language").onchange = e => commander("LANG_" + e.target.value);
+let resizeTimer, lastSize;
+const scenePanel = document.querySelector(".scene");
+new ResizeObserver(() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(async () => {
+    const {width:w, height:h} = scenePanel.getBoundingClientRect();
+    if (w < 1 || h < 1) return;
+    const scale = Math.min(Math.max(1.3,devicePixelRatio),2048/w,1440/h,Math.sqrt(2350000/(w*h)));
+    const dim = n => Math.max(128, Math.floor(n*scale/8)*8);
+    const size = dim(w)+"x"+dim(h);
+    if (size !== lastSize && await commander("VIEW_"+size)) lastSize = size;
+  }, 350);
+}).observe(scenePanel);
 actualiser(); scene();
 
 const webcam = element("webcam"), video = element("video"), messageCamera = element("aide-camera");
+const cameraInput = element("camera-input");
 let fluxCamera = null, demandeCamera = 0, enAttente = false;
+let cameraListRequest = 0;
+async function listerCameras() {
+  const version = ++cameraListRequest;
+  if (!navigator.mediaDevices?.enumerateDevices) return;
+  try {
+    const all = await navigator.mediaDevices.enumerateDevices();
+    if (version !== cameraListRequest) return;
+    for (const [select,kind,title] of [[cameraInput,"videoinput","Caméra"],[element("audio-input"),"audioinput","Microphone"]]) {
+      const devices = all.filter(d=>d.kind===kind && d.deviceId && d.deviceId!=="default" && d.deviceId!=="communications");
+      const selected = select.value;
+      select.replaceChildren(new Option(t("Par défaut"), ""), ...devices.map((d,i)=>new Option(d.label || t(title)+" "+(i+1),d.deviceId)));
+      if (devices.some(d=>d.deviceId===selected)) select.value = selected;
+    }
+  } catch { /* The system default remains usable before device permission. */ }
+}
+navigator.mediaDevices?.addEventListener("devicechange", listerCameras);
+listerCameras();
 function arreterCamera() {
   demandeCamera++;
   oublierVisage();
@@ -110,34 +200,41 @@ function arreterCamera() {
   webcam.textContent = t("Activer la caméra");
   messageCamera.hidden = true;
 }
-webcam.onclick = async () => {
-  if (fluxCamera || enAttente) { arreterCamera(); return; }
+async function demarrerCamera() {
   const demande = ++demandeCamera;
   enAttente = true;
   webcam.textContent = t("Annuler la demande");
   messageCamera.hidden = true;
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("indisponible");
-    const flux = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640}, height:{ideal:480}}, audio:false});
+    const constraints = {width:{ideal:640}, height:{ideal:480}};
+    if (cameraInput.value) constraints.deviceId = {exact:cameraInput.value};
+    const flux = await navigator.mediaDevices.getUserMedia({video:constraints, audio:false});
     if (demande !== demandeCamera) { flux.getTracks().forEach(p => p.stop()); return; }
     fluxCamera = flux;
     video.srcObject = flux;
     await video.play();
     if (demande !== demandeCamera) return;
-    flux.getVideoTracks()[0].addEventListener("ended", arreterCamera, {once:true});
+    flux.getVideoTracks()[0].addEventListener("ended", () => {if (demande === demandeCamera) arreterCamera();}, {once:true});
     enAttente = false;
     element("retour-camera").hidden = false;
     webcam.setAttribute("aria-pressed", "true");
     webcam.textContent = t("Couper la caméra");
+    listerCameras();
     analyserCamera(demande);
   } catch (e) {
     if (demande !== demandeCamera) return;
     arreterCamera();
     messageCamera.textContent = e.name === "NotAllowedError" ? t("Caméra refusée. Tu peux autoriser la caméra dans les réglages du site.") :
       e.name === "NotFoundError" ? t("Aucune webcam détectée sur cet ordinateur.") :
+      e.name === "NotReadableError" ? t("Caméra occupée ou inaccessible. Choisis une autre caméra.") :
       t("Caméra indisponible. Vérifie le branchement et les autorisations du navigateur.");
     messageCamera.hidden = false;
   }
+}
+webcam.onclick = () => fluxCamera || enAttente ? arreterCamera() : demarrerCamera();
+cameraInput.onchange = () => {
+  if (fluxCamera || enAttente || !messageCamera.hidden) { arreterCamera(); demarrerCamera(); }
 };
 window.addEventListener("pagehide", arreterCamera);
 

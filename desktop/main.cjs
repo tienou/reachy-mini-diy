@@ -32,8 +32,11 @@ async function launch() {
   const allowed = (wc, permission) => wc === window3d.webContents && wc.getURL().startsWith(origin+"/") && permission === "media";
   session.defaultSession.setPermissionCheckHandler((wc,p) => allowed(wc,p));
   session.defaultSession.setPermissionRequestHandler(async (wc,p,cb,details) => {
-    if (!allowed(wc,p) || !details.mediaTypes?.every(type=>type==="video")) return cb(false);
-    cb(process.platform !== "darwin" || await systemPreferences.askForMediaAccess("camera").catch(()=>false));
+    const types = details.mediaTypes || [];
+    if (!allowed(wc,p) || !types.length || !types.every(type=>type==="video" || type==="audio")) return cb(false);
+    if (process.platform !== "darwin") return cb(true);
+    const access = await Promise.all(types.map(type=>systemPreferences.askForMediaAccess(type==="audio"?"microphone":"camera").catch(()=>false)));
+    cb(access.every(Boolean));
   });
   window3d.webContents.setWindowOpenHandler(()=>({action:"deny"}));
   window3d.webContents.on("will-navigate",(e,u)=>{if(new URL(u).origin!==origin)e.preventDefault();});

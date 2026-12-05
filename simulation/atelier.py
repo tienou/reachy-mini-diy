@@ -6,6 +6,7 @@ import math
 import os
 import sys
 import queue
+import re
 import threading
 from pathlib import Path
 import time
@@ -18,8 +19,9 @@ import numpy as np
 from PIL import Image
 
 from gestes import HERE, camera
-from voix import MouvementVocal, microphone
+from voix import MouvementVocal
 from speech_languages import COMMANDS, model_path
+from atelier_audio import Listening
 
 
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
@@ -29,7 +31,8 @@ FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
             "/pico.js": ("pico/pico.js", "text/javascript"),
             "/facefinder": ("pico/facefinder", "application/octet-stream"),
-            "/i18n.js": ("i18n.js", "text/javascript")}
+            "/i18n.js": ("i18n.js", "text/javascript"),
+            "/pcm.js": ("pcm.js", "text/javascript")}
 
 
 class Atelier:
@@ -71,16 +74,13 @@ class Atelier:
                 self.generation += 1
                 self.visage = None
 
-    def ecoute(self, active, pile):
+    def ecoute(self, session):
         if self.micro:
+            self.micro.stop.set()
             self.micro = None
-            pile.close()
-        if active:
-            try:
-                self.micro = pile.enter_context(microphone(self.lang))
-                self.erreur_micro = ""
-            except (OSError, RuntimeError) as exc:
-                self.erreur_micro = str(exc)[:240]
+        self.erreur_micro = ""
+        if session:
+            self.micro = Listening(self.lang, session)
 
     def animer(self, pret):
         m = mj.MjModel.from_xml_path(str(HERE / "reachy_105.xml"))
@@ -89,10 +89,13 @@ class Atelier:
         mouvement = MouvementVocal(m, d)
         cam = mj.MjvCamera()
         camera(cam)
-        cam.lookat[:] = [0, 0, .184]
-        cam.distance, cam.elevation = .72, -6
-        m.vis.global_.offwidth, m.vis.global_.offheight = 900, 500
-        with mj.Renderer(m, height=500, width=900) as rendu, ExitStack() as audio:
+        cam.lookat[:] = [0, 0, .20]
+        cam.distance, cam.elevation = .64, -12
+        width, height = 1728, 1152
+        m.vis.global_.offwidth, m.vis.global_.offheight = width, height
+        with ExitStack() as cleanup, ExitStack() as graphics:
+            rendu = graphics.enter_context(mj.Renderer(m, height=height, width=width))
+            cleanup.callback(self.ecoute, False)
             echeance = time.monotonic()
             prochain_rendu = echeance
             while not self.stop.is_set():
@@ -102,21 +105,30 @@ class Atelier:
                     demande = None
                 if demande in VUES:
                     self.vue = demande
+                elif demande and demande.startswith("VIEW_"):
+                    w, h = map(int, demande[5:].split("x"))
+                    if (w, h) != (width, height):
+                        graphics.close()
+                        width, height = w, h
+                        m.vis.global_.offwidth, m.vis.global_.offheight = w, h
+                        rendu = graphics.enter_context(mj.Renderer(m, height=h, width=w))
                 elif demande and demande.startswith("LANG_") and demande[5:] != self.lang:
                     self.lang = demande[5:]
                     if self.preferences:
                         self.preferences.parent.mkdir(parents=True, exist_ok=True)
                         self.preferences.write_text(self.lang, encoding="utf-8")
                     if self.micro:
-                        self.ecoute(True, audio)
+                        self.ecoute(self.micro.session)
+                elif demande and demande.startswith("MICRO_ON_"):
+                    self.ecoute(demande[9:])
                 elif demande in ("MICRO_ON", "MICRO_OFF"):
-                    self.ecoute(demande == "MICRO_ON", audio)
-                if self.micro and self.micro[1].poll() is not None:
-                    self.ecoute(False, audio)
-                    self.erreur_micro = "Le microphone s’est déconnecté."
+                    self.ecoute("native" if demande == "MICRO_ON" else None)
+                if self.micro and self.micro.error:
+                    self.erreur_micro = self.micro.error
+                    self.micro = None
                 if self.micro and demande is None:
                     try:
-                        demande = self.micro[0].get_nowait()
+                        demande = self.micro.commands.get_nowait()
                     except queue.Empty:
                         pass
                 mouvement.avancer(m, d, demande, self.cible_fraiche())
@@ -124,15 +136,18 @@ class Atelier:
                 if time.monotonic() >= prochain_rendu:
                     cam.azimuth = VUES[self.vue]
                     rendu.update_scene(d, camera=cam)
+                    rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
-                    Image.fromarray(rendu.render()).save(image, format="JPEG", quality=83)
+                    Image.fromarray(rendu.render()).save(image, format="JPEG", quality=94, subsampling=0)
                     self.image = image.getvalue()
                     roll, pitch, yaw = mouvement.robot.pose(d)
                     self.etat = json.dumps(dict(
                         mode=mouvement.etat, pose=[round(v, 1) for v in (pitch, roll, yaw)],
                         contacts=mouvement.contacts_porteurs(d), couple=round(float(max(abs(d.actuator_force))), 3),
                         actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=self.vue,
-                        lang=self.lang, micro=bool(self.micro), microPossible=model_path(self.lang).is_dir() or (self.lang=="fr" and sys.platform=="win32"),
+                        lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
+                        audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),
+                        microPossible=model_path(self.lang).is_dir() or (self.lang=="fr" and sys.platform=="win32"),
                         erreurMicro=self.erreur_micro, version=mj.__version__, suiviGeneration=self.generation
                     )).encode()
                     if pret:
@@ -172,6 +187,18 @@ def gestionnaire(atelier):
             origine = f"http://127.0.0.1:{self.server.server_port}"
             if self.headers.get("Origin") != origine:
                 return self.repondre(403)
+            if self.path.startswith("/audio/") and self.headers.get_content_type() == "application/octet-stream":
+                mic = atelier.micro
+                if not mic or self.path != "/audio/" + mic.session:
+                    return self.repondre(409)
+                length = self.headers.get("Content-Length", "")
+                if not length.isdecimal() or not 2 <= int(length) <= 8192 or int(length) % 2:
+                    return self.repondre(400)
+                try:
+                    mic.audio.put_nowait(self.rfile.read(int(length)))
+                except queue.Full:
+                    return self.repondre(429)
+                return self.repondre(204)
             if self.path == "/visage" and self.headers.get("Content-Type") == "application/json":
                 longueur = self.headers.get("Content-Length", "")
                 if not longueur.isdecimal() or not 1 <= int(longueur) <= 160:
@@ -187,13 +214,15 @@ def gestionnaire(atelier):
                     return self.repondre(400)
                 atelier.recevoir_visage(generation, position)
                 return self.repondre(204)
-            if self.path != "/commander" or self.headers.get("Content-Type") != "text/plain;charset=UTF-8":
+            if self.path != "/commander" or self.headers.get_content_type() != "text/plain":
                 return self.repondre(403)
             longueur = self.headers.get("Content-Length", "")
             if not longueur.isdecimal() or not 1 <= int(longueur) <= 32:
                 return self.repondre(400)
             action = self.rfile.read(int(longueur)).decode("ascii", "replace")
-            if action not in ACTIONS:
+            size = re.fullmatch(r"VIEW_(\d{2,4})x(\d{2,4})", action)
+            viewport = size and 128 <= int(size[1]) <= 2048 and 128 <= int(size[2]) <= 1440 and int(size[1])*int(size[2]) <= 2400000
+            if action not in ACTIONS and not viewport and not re.fullmatch("MICRO_ON_[0-9a-f]{16}", action):
                 return self.repondre(400)
             try:
                 atelier.commandes.put_nowait(action)

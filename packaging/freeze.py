@@ -17,8 +17,8 @@ if sys.platform in ("win32", "darwin"):
 elif sys.platform == "linux":
     args.extend(["--add-binary","/usr/lib/x86_64-linux-gnu/libportaudio.so.2:."])
 assets = {sim/"reachy_105.xml", sim/"atelier"}
-for mesh in ET.parse(sim/"reachy_105.xml").findall("asset/mesh"):
-    assets.add((sim/mesh.get("file")).resolve())
+for asset in ET.parse(sim/"reachy_105.xml").findall("asset/*[@file]"):
+    assets.add((sim/asset.get("file")).resolve())
 for asset in sorted(assets):
     dest = (asset if asset.is_dir() else asset.parent).relative_to(root)
     args.extend(["--add-data", f"{asset}:{dest.as_posix()}"])

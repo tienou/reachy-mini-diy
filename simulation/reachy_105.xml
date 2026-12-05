@@ -1,6 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="reachy_varshil_105">
   <compiler angle="radian" meshdir="." autolimits="true" />
+  <visual>
+    <quality offsamples="4" shadowsize="2048"/>
+    <headlight ambient=".12 .14 .16" diffuse=".25 .25 .25" specular=".06 .06 .06"/>
+    <map shadowscale=".7" shadowclip="1.5"/>
+  </visual>
   <default>
     <default class="reachy_mini">
       <joint frictionloss="0.1" armature="0.005" />
@@ -193,12 +198,18 @@
       <geom name="mg90s_yaw" mesh="mg90s_yaw" type="mesh" rgba="0.024158 0.042311 0.262251 1" group="2" contype="0" conaffinity="0" mass="0" />
     </body>
     <geom name="pied-bas" mesh="pied-bas" type="mesh" rgba="0.22 0.24 0.26 1" group="1" contype="0" conaffinity="0" mass="0" pos="0 0 -.004" />
-    <light pos=".4 -.45 .8" dir="-.4 .45 -.8" directional="true" diffuse=".75 .75 .75" ambient=".25 .25 .25" />
-    <light pos="-.3 .4 .5" dir=".3 -.4 -.5" directional="true" diffuse=".45 .45 .45" castshadow="false" />
-    <geom type="plane" size="2 2 .01" pos="0 0 -.004" rgba=".17 .23 .27 1" contype="0" conaffinity="0" />
+    <light pos="-.45 -.4 .85" dir=".45 .4 -.7" directional="true" diffuse=".64 .60 .55" ambient=".14 .14 .15" specular=".35 .35 .35" castshadow="false"/>
+    <light pos="-.25 .55 .45" dir=".25 -.55 -.32" directional="true" diffuse=".27 .32 .38" specular=".12 .14 .18" castshadow="false"/>
+    <light pos=".45 .1 .65" dir="-.45 -.1 -.4" directional="true" diffuse=".36 .43 .48" specular=".18 .22 .24" castshadow="false"/>
+    <geom type="plane" size="0 0 .025" pos="0 0 -.004" material="studio_floor" contype="0" conaffinity="0" />
+    <geom type="box" size=".19 .19 .0001" pos=".012 .008 -.0038" material="contact_shadow" contype="0" conaffinity="0"/>
   </worldbody>
   <asset>
+    <texture name="contact_mask" type="2d" file="contact-shadow.png" nchannel="4"/>
+    <material name="contact_shadow" texture="contact_mask" rgba="1 1 1 .99" specular="0" shininess="0"/>
     <texture type="skybox" builtin="gradient" width="128" height="768" rgb1=".40 .53 .60" rgb2=".16 .22 .28" />
+    <texture name="floor_tiles" type="2d" builtin="checker" rgb1=".30 .37 .40" rgb2=".31 .38 .41" width="128" height="128"/>
+    <material name="studio_floor" texture="floor_tiles" texuniform="true" texrepeat="8 8" reflectance="0" specular=".02" shininess=".10"/>
     <mesh name="base_cap_a" file="maillages/base_cap_a.stl" scale=".001 .001 .001" />
     <mesh name="bearing_6012zz" file="maillages/bearing_6012zz.stl" scale=".001 .001 .001" />
     <mesh name="bearing_adapter" file="maillages/bearing_adapter.stl" scale=".001 .001 .001" />

@@ -15,6 +15,11 @@
 </section>
 <div class="peripheriques"><button id="webcam" class="micro" aria-controls="retour-camera" aria-pressed="false">Activer la caméra</button>
 <button id="micro" class="micro" disabled>Activer le micro</button></div>
+<div class="sources">
+<label for="camera-input">Caméra</label><select id="camera-input"><option value="">Par défaut</option></select>
+<label for="audio-input">Microphone</label><select id="audio-input"><option value="">Par défaut</option></select>
+</div>
+<meter id="audio-level" aria-label="Niveau du micro" min="0" max="100" value="0" hidden></meter>
 <p id="aide-camera" role="status" hidden></p>
 <p id="aide-micro" role="status" hidden></p>
 <details id="tech"><summary><span class="scope" aria-hidden="true">∿</span><span>Tableau technique</span><span id="moteur">MuJoCo</span></summary>

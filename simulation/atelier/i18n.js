@@ -1,6 +1,11 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {"Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller Reachy","Laboratorio Reachy","Oficina Reachy","Reachy-werkplaats"],
+"Caméra":["Camera","Kamera","Cámara","Fotocamera","Câmara","Camera"],
+"Caméra occupée ou inaccessible. Choisis une autre caméra.":["Camera busy or unavailable. Choose another camera.","Kamera belegt oder nicht erreichbar. Wähle eine andere Kamera.","Cámara ocupada o inaccesible. Elige otra cámara.","Videocamera occupata o inaccessibile. Scegline un’altra.","Câmara ocupada ou inacessível. Escolhe outra câmara.","Camera bezet of niet bereikbaar. Kies een andere camera."],
+"Microphone":["Microphone","Mikrofon","Micrófono","Microfono","Microfone","Microfoon"],
+"Niveau du micro":["Microphone level","Mikrofonpegel","Nivel del micrófono","Livello del microfono","Nível do microfone","Microfoonniveau"],
+"Par défaut":["System default","Systemstandard","Predeterminado","Predefinito","Predefinido","Systeemstandaard"],
 "Autorise le microphone dans les réglages système.":["Allow microphone access in system settings.","Erlaube den Mikrofonzugriff in den Systemeinstellungen.","Permite el acceso al micrófono en los ajustes del sistema.","Consenti l’accesso al microfono nelle impostazioni di sistema.","Permite o acesso ao microfone nas definições do sistema.","Geef toegang tot de microfoon in de systeeminstellingen."],
 "Connexion…":["Connecting…","Verbinden…","Conectando…","Connessione…","A ligar…","Verbinden…"],
 "Simulation 3D":["3D simulation","3D-Simulation","Simulación 3D","Simulazione 3D","Simulação 3D","3D-simulatie"],

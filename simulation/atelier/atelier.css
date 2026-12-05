@@ -25,7 +25,10 @@ header { flex: none; justify-content: space-between; gap: 12px; padding: 10px 20
 
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) clamp(250px,20vw,320px) }
 .scene { position: relative; overflow: hidden; min-width: 0; min-height: 0; isolation: isolate; background: #354d5c }
-.scene img { position: absolute; top: 50%; left: 50%; height: 114%; width: auto; max-width: none; transform: translate(-50%,-50%) }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+.sources { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 6px 8px; font-size: 13px }
+.sources select { width: 100%; padding: 6px; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 6px }
+#audio-level { width: 100%; height: 12px; margin-top: 6px }
 .scene-top { position: absolute; inset: 14px 14px auto; justify-content: space-between; pointer-events: none }
 .vis, .scene-top strong, .views { background: #192d3e; color: white; border: 1px solid #79909e; border-radius: 22px }
 .vis, .scene-top strong { padding: 6px 12px }
