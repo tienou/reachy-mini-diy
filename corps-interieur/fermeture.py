@@ -105,9 +105,10 @@ def retour_du_bord(corps, tete):
         azimut=np.degrees(np.arctan2(sommets[:,1],sommets[:,0]))
         crete=np.interp(azimut,np.arange(-180,180,2),cretes,period=360)
         zone=transition(1.+(sommets[:,2]-crete)/24.)
-        dos=transition((abs(azimut)-131.)/33.)
+        dos=transition((abs(azimut)-125.)/39.)
         joues=np.exp(-((abs(azimut)-86.)/6.)**2)
-        sommets[:,2]+=zone*(18.*dos+3.*joues)
+        raccord_dos=np.exp(-((abs(azimut)-135.)/7.)**2)
+        sommets[:,2]+=zone*(18.*dos+3.*joues+4.2*raccord_dos)
         return sommets
 
     paroi=corps.warp_batch(galber)-retrait
