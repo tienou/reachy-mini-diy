@@ -14,11 +14,13 @@ import numpy as np
 
 from gestes import HERE, Plateforme, camera, consigne
 from appui_dodo import BOSSAGES, DESCENTE, TANGAGE
+from emotions import EMOTIONS, charger
 
 
-HOCHEMENT = [(0.48, 10), (0.62, 10), (1.10, 0)]
+HOCHEMENT = [(.24,-7), (.63,22), (.96,-6), (1.30,17), (1.67,0)]
 DUREE_TRANSITION = 2.
-POSE_DODO = (TANGAGE, 55.)
+# Les tiges restent dans l’empreinte du pied sans se croiser.
+POSE_DODO = (TANGAGE, -20.)
 
 
 @contextmanager
@@ -61,6 +63,8 @@ class MouvementVocal:
         self.modele = model
         self.robot = Plateforme(model, data)
         self.antennes = [model.actuator(cote + "_antenna").id for cote in ("right", "left")]
+        self.corps = model.actuator("yaw_body").id
+        self.clips = {}
         self.etat = "éveillé"
         self.debut = 0.
         self.pose_depart = (0., 0.)
@@ -97,6 +101,26 @@ class MouvementVocal:
         return POSE_DODO if self.etat in ("endormi", "pose sur appui") else (0., 0.)
 
     def appliquer(self, data, commande=None, visage=None):
+        if commande in EMOTIONS and self.etat == "éveillé":
+            if commande not in self.clips:
+                self.clips[commande] = charger(commande, self.robot, self.corps, self.antennes, self.modele.nu)
+            self.etat, self.debut = commande, data.time
+            self.depart_expression = data.ctrl.copy()
+        if self.etat in EMOTIONS:
+            temps, positions = self.clips[self.etat]
+            t = data.time - self.debut
+            if commande == "DODO" or t >= temps[-1]:
+                if commande == "DODO":
+                    self.reprise = (data.time, data.ctrl.copy())
+                self.etat = "éveillé"
+            else:
+                i = max(0, temps.searchsorted(t, side="right")-1)
+                u = (t-temps[i]) / (temps[i+1]-temps[i])
+                cible = positions[i] + u*(positions[i+1]-positions[i])
+                gain = min(t/.32, 1.)
+                gain = gain*gain*(3-2*gain)
+                data.ctrl[:] = self.depart_expression + gain*(cible-self.depart_expression)
+                return
         tangage, ouverture = self.pose(data.time)
         if commande == "OUI" and self.etat == "éveillé":
             self.etat, self.debut = "hochement", data.time
@@ -121,15 +145,19 @@ class MouvementVocal:
         if self.etat == "éveillé" and visage is not None:
             x, y = visage  # Image brute : droite caméra = droite du robot.
             axes = np.array([y, -x])
-            cible = np.sign(axes) * np.maximum(abs(axes)-.07, 0) / .93 * [5., 10.]
+            cible = np.sign(axes) * np.maximum(abs(axes)-.07, 0) / .93 * [8., 13.]
         self.regard += np.clip(.17 * (cible-self.regard), -.4, .4)
         self.regard[abs(self.regard) < .015] = 0.
         pitch, yaw = self.regard
-        levee = max(abs(pitch)/5., abs(yaw)/10.) * 2.5
+        levee = max(abs(pitch)/8., abs(yaw)/13.) * 2.5
+        data.ctrl[self.corps] = math.radians(.8*yaw)
         data.ctrl[self.robot.ctrl] = self.robot.angles(tangage + pitch, levee-(DESCENTE + 1.) * progression_dodo,
                                                        -1.3 * progression_dodo, lacet=yaw)
         angle = math.radians(ouverture)
         data.ctrl[self.antennes] = (angle, -angle)
+        if self.etat == "hochement":
+            accent = math.radians(.75*tangage)
+            data.ctrl[self.antennes] = (accent, -accent)
         if self.reprise is not None:
             debut, angles = self.reprise
             t = data.time - debut

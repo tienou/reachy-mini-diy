@@ -4,6 +4,37 @@ let etat, enLigne = false;
 const modes = {"éveillé":"Éveillé", hochement:"Il dit oui", endormissement:"Il s’endort", "pose sur appui":"Il se pose", endormi:"Il dort", réveil:"Il se réveille"};
 const actions = [...document.querySelectorAll("[data-act]")];
 const vues = [...document.querySelectorAll("[data-vue]")];
+let emotions = [], emotionLang, activeSound, soundMode;
+function emotionPanel() {
+  const family = element("famille"), selected = family.value;
+  const families = [...new Set(emotions.map(e=>e.family))];
+  family.replaceChildren(...families.map(name=>new Option(t(name),name)));
+  if (families.includes(selected)) family.value=selected;
+  element("gestes-emotion").replaceChildren(...emotions.filter(e=>e.family===family.value).map(e=>{
+    const b=document.createElement("button"); b.textContent=t(e.label);
+    b.disabled=etat?.mode!=="éveillé"; b.onclick=()=>commander(e.command); return b;
+  }));
+  emotionLang=activeLanguage;
+}
+element("famille").onchange=emotionPanel;
+fetch("/emotions.json").then(r=>r.json()).then(list=>{emotions=list;emotionPanel();}).catch(()=>{});
+function emotionSound(emotion,s) {
+  if (soundMode!==s.mode) {
+    activeSound?.pause(); activeSound=null; soundMode=s.mode;
+    if (emotion?.audio) {
+      const sound=activeSound=new Audio("/emotions/"+emotion.file+".ogg");
+      (async()=>{
+        const sink=element("audio-output").value;
+        if(sink) await sound.setSinkId(sink);
+        if(activeSound!==sound) return;
+        sound.currentTime=s.tempsEmotion||0;
+        await sound.play();
+      })().catch(e=>{if(activeSound===sound && e.name!=="NotAllowedError") incident(t("Sortie son")+" · "+e.message);});
+    }
+  } else if(activeSound && !activeSound.paused && Math.abs(activeSound.currentTime-s.tempsEmotion)>.35) {
+    activeSound.currentTime=s.tempsEmotion;
+  }
+}
 function incident(message) {
   element("incident").textContent = message;
   element("incident").hidden = !message;
@@ -76,7 +107,10 @@ async function startAudio() {
 }
 function stopAudio() { releaseAudio(); return commander("MICRO_OFF"); }
 element("micro").onclick = () => capture || etat.micro || etat.microStarting ? stopAudio() : startAudio();
-element("audio-input").onchange = async () => {if(capture){await stopAudio();await startAudio();}};
+element("audio-input").onchange = async () => {
+  await saveChoice("audioinput");
+  if(capture){await stopAudio();await startAudio();}
+};
 window.addEventListener("pagehide",releaseAudio);
 window.addEventListener("keydown", e => {
   if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || !["1","2","3"].includes(e.key)) return;
@@ -88,7 +122,11 @@ function afficher(s) {
   if (s.lang !== activeLanguage) setLanguage(s.lang);
   if (window.reachyDesktop) element("update").textContent = t(updateLabels[updateState]);
   const dort = ["endormissement","pose sur appui","endormi"].includes(s.mode);
-  element("mode").textContent = t(modes[s.mode]);
+  const emotion=emotions.find(e=>e.command===s.mode);
+  element("mode").textContent = t(emotion?.label || modes[s.mode] || s.mode);
+  if(emotionLang!==activeLanguage) emotionPanel();
+  for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
+  emotionSound(emotion,s);
   actions[0].disabled = s.mode !== "éveillé";
   actions[1].disabled = dort;
   actions[2].disabled = !dort;
@@ -171,19 +209,75 @@ actualiser(); scene();
 
 const webcam = element("webcam"), video = element("video"), messageCamera = element("aide-camera");
 const cameraInput = element("camera-input");
+const cameraChoices = element("camera-choices"), useCamera = element("use-camera");
+const selectors = {videoinput:cameraInput, audioinput:element("audio-input"), audiooutput:element("audio-output")};
+const deviceTitles = {videoinput:"Caméra", audioinput:"Microphone", audiooutput:"Sortie son"};
+const storageKey = "reachy-device-preferences";
+let preferences = {};
+const preferencesReady = (async () => {
+  try {
+    preferences = (window.reachyDesktop?.devices ? await window.reachyDesktop.devices() :
+      JSON.parse(localStorage.getItem(storageKey) || "{}")) || {};
+  } catch { incident(t("Choix non enregistré")); }
+})();
+async function saveChoice(kind) {
+  const select = selectors[kind], option = select.selectedOptions[0];
+  if (!option || option.disabled) return;
+  const device = {id:option.value, label:option.dataset.label || ""};
+  preferences[kind] = device;
+  try {
+    if (window.reachyDesktop?.saveDevice) await window.reachyDesktop.saveDevice(kind,device);
+    else localStorage.setItem(storageKey,JSON.stringify(preferences));
+  } catch { incident(t("Choix non enregistré")); }
+}
+element("audio-output").onchange = async () => {
+  await saveChoice("audiooutput");
+  if(activeSound && !activeSound.paused) {
+    try {await activeSound.setSinkId(selectors.audiooutput.value);}
+    catch(e){activeSound.pause();incident(t("Sortie son")+" · "+e.message);}
+  }
+};
+element("test-output").onclick = async () => {
+  const button = element("test-output"), context = new AudioContext();
+  button.disabled = true;
+  try {
+    const sink = selectors.audiooutput.value;
+    if (sink) await context.setSinkId(sink);
+    await context.resume();
+    const tone = context.createOscillator(), gain = context.createGain();
+    const now = context.currentTime;
+    tone.frequency.value = 523.25;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(.09, now+.025);
+    gain.gain.linearRampToValueAtTime(0, now+.4);
+    tone.connect(gain).connect(context.destination);
+    await new Promise(resolve => {tone.onended=resolve; tone.start(now); tone.stop(now+.42);});
+  } catch(e) { incident(t("Sortie son")+" · "+e.message); }
+  finally {await context.close(); button.disabled=false;}
+};
 let fluxCamera = null, demandeCamera = 0, enAttente = false;
 let cameraListRequest = 0;
 async function listerCameras() {
   const version = ++cameraListRequest;
   if (!navigator.mediaDevices?.enumerateDevices) return;
   try {
+    await preferencesReady;
     const all = await navigator.mediaDevices.enumerateDevices();
     if (version !== cameraListRequest) return;
-    for (const [select,kind,title] of [[cameraInput,"videoinput","Caméra"],[element("audio-input"),"audioinput","Microphone"]]) {
+    for (const [kind,select] of Object.entries(selectors)) {
       const devices = all.filter(d=>d.kind===kind && d.deviceId && d.deviceId!=="default" && d.deviceId!=="communications");
-      const selected = select.value;
-      select.replaceChildren(new Option(t("Par défaut"), ""), ...devices.map((d,i)=>new Option(d.label || t(title)+" "+(i+1),d.deviceId)));
-      if (devices.some(d=>d.deviceId===selected)) select.value = selected;
+      const saved = preferences[kind], sameName = devices.filter(d=>saved?.label && d.label===saved.label);
+      const selected = devices.find(d=>d.deviceId===saved?.id) || (sameName.length===1 && sameName[0]);
+      select.replaceChildren(new Option(t("Par défaut"), ""), ...devices.map((d,i)=>{
+        const o=new Option(d.label || t(deviceTitles[kind])+" "+(i+1),d.deviceId);
+        o.dataset.label=d.label;
+        return o;
+      }));
+      if (selected) select.value=selected.deviceId;
+      else if(saved?.id){
+        const missing=new Option((saved.label || t(deviceTitles[kind]))+" · "+t("Indisponible"),saved.id);
+        missing.disabled=true; select.add(missing); select.value=missing.value;
+      }
     }
   } catch { /* The system default remains usable before device permission. */ }
 }
@@ -198,11 +292,17 @@ function arreterCamera() {
   element("retour-camera").hidden = true;
   webcam.setAttribute("aria-pressed", "false");
   webcam.textContent = t("Activer la caméra");
+  cameraChoices.hidden = true;
+  webcam.setAttribute("aria-expanded","false");
+  useCamera.hidden = false;
   messageCamera.hidden = true;
 }
 async function demarrerCamera() {
   const demande = ++demandeCamera;
   enAttente = true;
+  cameraChoices.hidden = false;
+  webcam.setAttribute("aria-expanded","true");
+  useCamera.hidden = true;
   webcam.textContent = t("Annuler la demande");
   messageCamera.hidden = true;
   try {
@@ -225,6 +325,9 @@ async function demarrerCamera() {
   } catch (e) {
     if (demande !== demandeCamera) return;
     arreterCamera();
+    cameraChoices.hidden = false;
+    webcam.setAttribute("aria-expanded","true");
+    webcam.textContent = t("Annuler la demande");
     messageCamera.textContent = e.name === "NotAllowedError" ? t("Caméra refusée. Tu peux autoriser la caméra dans les réglages du site.") :
       e.name === "NotFoundError" ? t("Aucune webcam détectée sur cet ordinateur.") :
       e.name === "NotReadableError" ? t("Caméra occupée ou inaccessible. Choisis une autre caméra.") :
@@ -232,9 +335,20 @@ async function demarrerCamera() {
     messageCamera.hidden = false;
   }
 }
-webcam.onclick = () => fluxCamera || enAttente ? arreterCamera() : demarrerCamera();
-cameraInput.onchange = () => {
-  if (fluxCamera || enAttente || !messageCamera.hidden) { arreterCamera(); demarrerCamera(); }
+webcam.onclick = async () => {
+  if (!cameraChoices.hidden) { arreterCamera(); return; }
+  cameraChoices.hidden = false;
+  webcam.setAttribute("aria-expanded","true");
+  webcam.textContent = t("Annuler la demande");
+  await listerCameras();
+  if (!cameraChoices.hidden) cameraInput.focus();
+};
+useCamera.onclick = demarrerCamera;
+cameraInput.onchange = async () => {
+  const switchLive = Boolean(fluxCamera || enAttente);
+  if (switchLive) arreterCamera();
+  await saveChoice("videoinput");
+  if (switchLive) demarrerCamera();
 };
 window.addEventListener("pagehide", arreterCamera);
 

@@ -47,9 +47,12 @@ class Plateforme:
     def attaches(self, d):
         return np.vstack((d.site_xpos[self.ancrages], d.joint("passive_7").xanchor))
 
-    def angles(self, pitch, hauteur_mm=0., lateral_mm=0., lacet=0.):
+    def angles(self, pitch, hauteur_mm=0., lateral_mm=0., lacet=0., roulis=0.):
         c, s = np.cos(np.radians(pitch)), np.sin(np.radians(pitch))
         rotation = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+        if roulis:
+            cr, sr = np.cos(np.radians(roulis)), np.sin(np.radians(roulis))
+            rotation = rotation @ np.array([[1, 0, 0], [0, cr, -sr], [0, sr, cr]])
         if lacet:
             cz, sz = np.cos(np.radians(lacet)), np.sin(np.radians(lacet))
             rotation = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ rotation

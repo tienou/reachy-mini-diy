@@ -50,6 +50,7 @@ jobs:
       - run: python packaging/prepare.py
       - run: python simulation/verifier-appui.py
       - run: python simulation/verifier-suivi.py
+      - run: python simulation/verifier-emotions.py
       - run: python packaging/freeze.py
       - name: Load all seven bundled models from the standalone engine
         shell: bash

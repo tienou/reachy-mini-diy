@@ -11,3 +11,11 @@ See simulation/atelier/pico/ for the MIT detector by Nenad Markus and license.
 The seven small Vosk speech models are distributed by Alpha Cephei under Apache-2.0;
 model IDs and hashes are in packaging/models.json. https://alphacephei.com/vosk/models
 Third-party runtime notices accompany the distributed application.
+Bundled movement recordings and companion Ogg/Opus files (Apache-2.0):
+Pollen Robotics, reachy-mini-emotions-library, revision 1e0cb80386adcd85b79bebe2e1c4fa7959a1a3f6.
+https://huggingface.co/datasets/pollen-robotics/reachy-mini-emotions-library
+Anne-Charlotte, new-emotions, pick-a-boo, revision f4ff49c51da612b1680816725dc0a181a11a5693.
+https://huggingface.co/datasets/Anne-Charlotte/new-emotions
+stellaaaa, thinking-animations, head-down-antennae-think, revision a7fb5f0b7de631a68b1a982edcb54b9795cc5555.
+https://huggingface.co/datasets/stellaaaa/thinking-animations
+Motion playback is adapted to the Varshil mechanism. Localized labels and grouping are by this project.

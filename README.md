@@ -12,6 +12,14 @@ Pour actualiser une installation, utiliser le bouton de mise à jour avec Intern
 
 ## Construire
 
+### Émotions et périphériques
+
+Le panneau **Émotions** permet de choisir une famille puis un mouvement. Les vingt trajectoires sont embarquées et dix-huit ont un son associé. **Activer la caméra** ouvre le choix de source avant le démarrage de la capture. L’édition de bureau mémorise séparément la caméra, le micro et la sortie son. **Par défaut** suit le réglage du système.
+
+### Connecteur MCP local
+
+Dans un environnement Python 3.11 ou ultérieur, installer `mcp/requirements.txt`. Enregistrer ensuite le serveur stdio avec `codex mcp add reachy-sim -- "<python absolu>" "<chemin absolu vers mcp/reachy_sim.py>" --engine "<chemin absolu vers reachy-engine.exe>"`. Lancer l’Atelier avant d’utiliser `lire_etat`, `faire_geste` ou `voir_simulation`. Pour une instance de développement, remplacer `--engine` et son chemin par `--port` et le port du simulateur. La caméra et le micro se commandent depuis l’interface de l’Atelier.
+
 Sur Mac, choisir le DMG **arm64** pour une puce Apple ou **x64** pour un processeur Intel. Ouvrir le DMG puis glisser **Atelier Reachy** dans **Applications**. Cette bêta est distribuée sans notarisation Apple. Le bouton de mise à jour ouvre la liste des versions pour télécharger le DMG suivant.
 
 Les étapes reproductibles et les versions utilisées se trouvent dans [le workflow de release](.github/workflows/release.yml). Python 3.11, Node.js, les fichiers de packaging et les sept modèles avec empreintes SHA-256 sont requis pour produire les binaires. Les modèles sont récupérés lors de la construction, jamais au premier lancement. Les sources Python du simulateur sont dans `simulation/`; la fenêtre et les mises à jour dans `desktop/`.

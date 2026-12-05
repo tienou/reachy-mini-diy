@@ -1,0 +1,54 @@
+"""Faire jouer tout le catalogue dans MuJoCo, puis mesurer l'encombrement au repos."""
+import mujoco as mj
+import numpy as np
+
+from voix import HERE, EMOTIONS, MouvementVocal
+
+
+def enveloppe(modele, data):
+    bornes = []
+    for geom in range(modele.ngeom):
+        if modele.geom_type[geom] != mj.mjtGeom.mjGEOM_MESH:
+            continue
+        mesh = modele.geom_dataid[geom]
+        debut = modele.mesh_vertadr[mesh]
+        sommets = modele.mesh_vert[debut:debut + modele.mesh_vertnum[mesh]]
+        monde = sommets @ data.geom_xmat[geom].reshape(3,3).T + data.geom_xpos[geom]
+        bornes.extend([monde.min(axis=0), monde.max(axis=0)])
+    return np.ptp(bornes, axis=0)*1000
+
+
+def verifier():
+    m = mj.MjModel.from_xml_path(str(HERE / "reachy_105.xml"))
+    d = mj.MjData(m)
+    mj.mj_forward(m, d)
+    mouvement = MouvementVocal(m, d)
+    for commande in ["OUI", *EMOTIONS]:
+        poses = []
+        for i in range(1500):
+            mouvement.avancer(m,d,commande if i == 0 else None)
+            poses.append(mouvement.robot.pose(d))
+            assert np.isfinite(d.qpos).all() and not d.warning.number.any(), commande
+            if mouvement.etat == "éveillé":
+                break
+        assert 1 < i < 1499, commande
+        if commande == "OUI":
+            assert np.ptp(poses, axis=0)[1] > 22
+        print(commande, np.ptp(poses, axis=0).round(1))
+    for i in range(350):
+        cmd = "CURIOSITE" if i == 0 else "DODO" if i == 30 else None
+        mouvement.avancer(m,d,cmd)
+    assert mouvement.etat == "endormi" and mouvement.contacts_porteurs(d) == 4
+    assert np.all(d.actuator_force == 0)
+    dims = enveloppe(m,d)
+    assert max(dims[:2]) < 157, dims
+    ecart = mj.mj_geomDistance(m,d,m.geom("pollen_antenna_0").id,m.geom("pollen_antenna_1").id,.5,None)
+    assert ecart > .003, ecart
+    print("Enveloppe XYZ en mm", dims.round(1), "jeu entre antennes en mm", round(ecart*1000,1))
+    for i in range(200):
+        mouvement.avancer(m,d,"REVEIL" if i == 0 else None)
+    assert mouvement.etat == "éveillé" and not m.opt.disableactuator
+
+
+if __name__ == "__main__":
+    verifier()

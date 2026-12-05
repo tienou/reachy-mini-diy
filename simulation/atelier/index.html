@@ -13,11 +13,17 @@
 <button class="action sleep" data-act="DODO" disabled><span class="icon" aria-hidden="true">☾</span><span><b>Fais dodo</b><small>Pose la tête</small></span><kbd>2</kbd></button>
 <button class="action wake" data-act="REVEIL" disabled><span class="icon" aria-hidden="true">☀</span><span><b>Réveille-toi</b><small>Relève la tête</small></span><kbd>3</kbd></button>
 </section>
-<div class="peripheriques"><button id="webcam" class="micro" aria-controls="retour-camera" aria-pressed="false">Activer la caméra</button>
+<section class="emotions"><label for="famille">Émotions</label><select id="famille"></select><div id="gestes-emotion"></div></section>
+<div class="peripheriques"><button id="webcam" class="micro" aria-controls="camera-choices retour-camera" aria-expanded="false" aria-pressed="false">Activer la caméra</button>
 <button id="micro" class="micro" disabled>Activer le micro</button></div>
-<div class="sources">
+<div class="sources" id="camera-choices" hidden>
 <label for="camera-input">Caméra</label><select id="camera-input"><option value="">Par défaut</option></select>
+<button id="use-camera" class="micro" type="button">Utiliser cette caméra</button>
+</div>
+<div class="sources">
 <label for="audio-input">Microphone</label><select id="audio-input"><option value="">Par défaut</option></select>
+<label for="audio-output">Sortie son</label><select id="audio-output"><option value="">Par défaut</option></select>
+<button id="test-output" class="micro" type="button">Tester le son</button>
 </div>
 <meter id="audio-level" aria-label="Niveau du micro" min="0" max="100" value="0" hidden></meter>
 <p id="aide-camera" role="status" hidden></p>

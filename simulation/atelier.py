@@ -22,10 +22,11 @@ from gestes import HERE, camera
 from voix import MouvementVocal
 from speech_languages import COMMANDS, model_path
 from atelier_audio import Listening
+from emotions import EMOTIONS, CATALOGUE
 
 
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
-ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES}
+ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
@@ -33,6 +34,11 @@ FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/facefinder": ("pico/facefinder", "application/octet-stream"),
             "/i18n.js": ("i18n.js", "text/javascript"),
             "/pcm.js": ("pcm.js", "text/javascript")}
+FICHIERS["/emotions.json"] = ("emotions/catalogue.json", "application/json")
+for row in CATALOGUE:
+    if row["audio"]:
+        path = "emotions/" + row["file"] + ".ogg"
+        FICHIERS["/" + path] = (path, "audio/ogg")
 
 
 class Atelier:
@@ -142,7 +148,8 @@ class Atelier:
                     self.image = image.getvalue()
                     roll, pitch, yaw = mouvement.robot.pose(d)
                     self.etat = json.dumps(dict(
-                        mode=mouvement.etat, pose=[round(v, 1) for v in (pitch, roll, yaw)],
+                        mode=mouvement.etat, tempsEmotion=round(d.time-mouvement.debut, 2) if mouvement.etat in EMOTIONS else None,
+                        pose=[round(v, 1) for v in (pitch, roll, yaw)],
                         contacts=mouvement.contacts_porteurs(d), couple=round(float(max(abs(d.actuator_force))), 3),
                         actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=self.vue,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
