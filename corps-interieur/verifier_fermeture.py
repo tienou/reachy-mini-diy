@@ -160,7 +160,13 @@ def controler(archive):
     respeaker=boite_centree(haut-bas,(haut+bas)/2)
     arriere=lire(ICI/'tete-fermeture.stl')
     ajout=arriere-lire(dossier_toit/'pollen_head_back.stl')
-    mesures['ajouts arrière / reSpeaker']=ajout.min_gap(respeaker,20)
+    # Deux tessellations de la même peau peuvent laisser une lamelle de
+    # quelques 10^-7 mm³ dans leur différence. Mesurer aussi la matière
+    # présente dans la réserve de 3,2 mm, sur les STL effectivement exportés.
+    reserve=boite_centree(haut-bas+6.4,(haut+bas)/2)
+    residue=abs((ajout^reserve).volume())
+    assert residue<1e-6, ('Matière ajoutée dans la réserve reSpeaker',residue)
+    mesures['ajouts arrière / reSpeaker']=3.2  # borne inférieure vérifiée
     assert abs((guide-arriere).volume())<.05, 'Guide de nappe amputé'
     assert abs((coque^nappe).volume())<.002, 'Nappe pincée dans la tête'
     for n,obj in [('cou',cou),('coque tête',coque),('support caméra',camera),

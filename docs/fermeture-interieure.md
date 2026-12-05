@@ -60,6 +60,6 @@ python corps-interieur/verifier_joint.py cycle-dodo.npz
 python simulation/verifier-appui.py
 ```
 
-Au repos, l’enveloppe mesurée est de **155,0 × 155,0 × 239,6 mm**. Pendant deux minutes de simulation, les neuf servos sont coupés et la charge est répartie entre l’avant et l’arrière, à gauche et à droite. Ces secteurs servent à mesurer la répartition des efforts sur la coque. Pendant les 9 premiers millimètres de levée, l’écart latéral maximal mesuré est de 0,31 mm et la rotation de 0,42°. Le contrôle optique balaie 360 azimuts et sept inclinaisons entre −35° et +35°, avec les verres en place. La ligne entre les deux pièces reste visible.
+Au repos, l’enveloppe mesurée est de **155,0 × 155,0 × 239,6 mm**. Pendant deux minutes de simulation, les neuf servos sont coupés et la charge est répartie entre l’avant et l’arrière, à gauche et à droite. Ces secteurs servent à mesurer la répartition des efforts sur la coque. Pendant les 9 premiers millimètres de levée, l’écart latéral maximal mesuré est de 0,31 mm et la rotation de 0,43°. Le contrôle optique balaie 360 azimuts et sept inclinaisons entre −35° et +35°, avec les verres en place. La ligne entre les deux pièces reste visible.
 
 La CAO contrôle séparément le rebord qui porte la tête et les parois qui doivent rester libres. La tolérance de compression numérique du chant est de 0,10 mm sous charge et lors de la décharge initiale. La boucle USB modélisée mesure 147 mm. Les vérifications numériques doivent être complétées sur les pièces imprimées pour connaître le jeu et le frottement réels.

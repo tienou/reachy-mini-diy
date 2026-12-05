@@ -111,7 +111,11 @@ def retour_du_bord(corps, tete):
         return sommets
 
     paroi=corps.warp_batch(galber)-retrait
-    return paroi,(anneau(portee)^flancs)-passage-retrait
+    # Chanfreiner l’entrée des portées côté dos. À la descente, les
+    # biellettes amènent le menton légèrement en arrière avant son centrage.
+    arriere=boite([-50,-37,145],[-34,37,170])
+    entree=tete_posee.translate([-.65,0,.12])^arriere
+    return paroi,(anneau(portee)^flancs)-passage-retrait-entree
 
 
 
