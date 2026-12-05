@@ -10,7 +10,7 @@ from speech_languages import interpret, model_path
 
 def main(language="fr"):
     dossier = model_path(language)
-    if not (dossier / "am").is_dir():
+    if not any((dossier / file).is_file() for file in ("am/final.mdl", "final.mdl")):
         raise ValueError(f"Missing offline model: {language}")
     try:
         import sounddevice as sd

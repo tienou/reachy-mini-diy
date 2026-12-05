@@ -23,8 +23,14 @@ def prepare(item):
                 raise RuntimeError(f"Invalid model digest: {language}")
         with zipfile.ZipFile(archive) as z:
             z.extractall(work)
-        directory = Path(work) / name
-        assert (directory / "am/final.mdl").is_file()
+        acoustic_models = list(Path(work).rglob("final.mdl"))
+        if len(acoustic_models) != 1:
+            raise RuntimeError(f"Expected one acoustic model for {language}, found {acoustic_models}")
+        directory = acoustic_models[0].parent
+        if directory.name == "am":
+            directory = directory.parent
+        if directory == Path(work):
+            archive.unlink()
         shutil.copytree(directory, root / language, dirs_exist_ok=True)
         print(language, name, flush=True)
 

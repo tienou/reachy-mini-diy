@@ -1,6 +1,6 @@
 {
   "name": "reachy-mini-diy",
-  "version": "0.1.0",
+  "version": "0.1.0-beta.1",
   "description": "Offline Reachy Mini DIY simulator and voice workshop",
   "author": "tienou",
   "license": "Apache-2.0",
@@ -48,6 +48,7 @@
     "publish": [
       {
         "provider": "github",
+        "channel": "beta",
         "owner": "tienou",
         "repo": "reachy-mini-diy"
       }
@@ -61,6 +62,7 @@
       "artifactName": "Atelier-Reachy-${version}-linux-${arch}.${ext}"
     },
     "win": {
+      "icon": "packaging/icon.ico",
       "target": [
         "nsis"
       ],
