@@ -26,7 +26,9 @@ jobs:
       - run: python -m compileall -q simulation corps-interieur packaging mcp
       - run: node --check desktop/main.cjs
       - run: node --check simulation/atelier/atelier.js
-      - run: python simulation/verifier-fermeture.py
+      - run: python -m pip install "scipy>=1.13,<1.17" manifold3d==3.5.5
+      - run: python simulation/verifier-fermeture.py --trace "$RUNNER_TEMP/cycle.npz"
+      - run: python corps-interieur/verifier_fermeture.py "$RUNNER_TEMP/cycle.npz"
       - run: python simulation/verifier-appui.py
       - run: python simulation/verifier-suivi.py
       - run: python simulation/verifier-emotions.py
@@ -138,4 +140,4 @@ jobs:
           test -s Atelier-Reachy-*-mac-arm64.dmg
           test -s Atelier-Reachy-*-mac-x64.dmg
           sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "La tête repose directement sur le corps en dodo. La vue 3D tourne à la souris sur trois axes (Maj + glisser pour le roulis). STL et mesures de simulation dans l’archive de montage. Windows x64 (.exe), Linux x86-64 (.AppImage), macOS Apple Silicon (-arm64.dmg) et Intel (-x64.dmg). Sept langues hors ligne : FR, EN, DE, ES, IT, PT, NL. Sur Mac, glissez Atelier Reachy dans Applications. Bêta sans certificat Developer ID ni notarisation Apple."
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Patte USB déplacée sous la reSpeaker, gorge intérieure du cou adaptée et guide de nappe conservé. Pour passer de la bêta 6 à la 7, réimprimer l’arrière de la tête et le cou et imprimer la nouvelle cale USB. Zoom 3D de 50 à 300 % à la molette ou avec les boutons − et +. STL et mesures de simulation dans l’archive de montage. Windows x64 (.exe), Linux x86-64 (.AppImage), macOS Apple Silicon (-arm64.dmg) et Intel (-x64.dmg). Sept langues hors ligne : FR, EN, DE, ES, IT, PT, NL. Sur Mac, glissez Atelier Reachy dans Applications. Bêta sans certificat Developer ID ni notarisation Apple."

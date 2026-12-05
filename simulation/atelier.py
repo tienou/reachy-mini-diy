@@ -65,6 +65,7 @@ class Atelier:
         self.micro = None
         self.erreur_micro = ""
         self.point_de_vue = ("trois-quarts", (145., -12., 0.))
+        self.zoom = 100
         self.stop = threading.Event()
         self.lang = "fr"
         self.preferences = Path(os.environ["REACHY_PREFERENCES"]) if os.getenv("REACHY_PREFERENCES") else None
@@ -155,6 +156,8 @@ class Atelier:
                 self.autoriser_suivi(mouvement.etat == "éveillé")
                 if time.monotonic() >= prochain_rendu:
                     vue, angles = self.point_de_vue
+                    zoom = self.zoom
+                    cam.distance = .64 * 100 / zoom
                     cam.azimuth = VUES["trois-quarts"]
                     rendu.update_scene(d, camera=cam)
                     orienter_scene(rendu.scene, cam.lookat, angles)
@@ -170,7 +173,7 @@ class Atelier:
                         contacts=sum(charge > .02 for charge in charges),
                         chargesAppuisN=[round(charge, 3) for charge in charges],
                         couple=round(float(max(abs(d.actuator_force))), 3),
-                        actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=vue, anglesVue=angles,
+                        actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
                         audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),
                         microPossible=model_path(self.lang).is_dir() or (self.lang=="fr" and sys.platform=="win32"),
@@ -246,6 +249,10 @@ def gestionnaire(atelier):
             if not longueur.isdecimal() or not 1 <= int(longueur) <= 32:
                 return self.repondre(400)
             action = self.rfile.read(int(longueur)).decode("ascii", "replace")
+            zoom = re.fullmatch(r"ZOOM_(\d{2,3})", action)
+            if zoom and 50 <= int(zoom[1]) <= 300:
+                atelier.zoom = int(zoom[1])
+                return self.repondre(204)
             if action in VUES:
                 atelier.point_de_vue = (action, (VUES[action], -12., 0.))
                 return self.repondre(204)

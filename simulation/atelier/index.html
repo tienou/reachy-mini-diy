@@ -6,6 +6,7 @@
 <main><section class="scene" aria-label="Simulation 3D">
 <img id="robot" alt="Reachy dans le simulateur 3D" aria-describedby="aide-orbite" draggable="false" tabindex="0" hidden><div class="scene-top"><span class="vis"><i></i> VUE 3D</span><strong id="mode" role="status">Chargement…</strong></div>
 <small id="aide-orbite">Glisse pour tourner · Maj + glisser pour le roulis</small>
+<div class="zoom" role="group" aria-label="Zoom"><button id="zoom-moins" aria-label="Dézoomer">−</button><button id="zoom-reset" aria-label="Rétablir le zoom à 100 %">100 %</button><button id="zoom-plus" aria-label="Zoomer">+</button></div>
 <figure id="retour-camera" hidden><video id="video" muted autoplay playsinline aria-label="Retour en direct de ta webcam"></video><figcaption><label><input id="suivre" type="checkbox" checked> Suivre mon visage</label><span id="etat-suivi" role="status"></span></figcaption></figure>
 <div class="views" role="group" aria-label="Point de vue"><button data-vue="face">Face</button><button data-vue="trois-quarts" aria-pressed="true">Trois-quarts</button><button data-vue="profil">Profil</button></div></section>
 <aside class="pupitre" aria-label="Commandes de Reachy">
