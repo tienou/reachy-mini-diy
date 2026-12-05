@@ -26,6 +26,22 @@ from emotions import EMOTIONS, CATALOGUE
 
 
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
+
+
+def orienter_scene(scene, centre, angles):
+    """Orbite autour de la cible, y compris au-delà des pôles et en roulis."""
+    az, el, roulis = np.radians(angles)
+    avant = np.array([np.cos(az)*np.cos(el), np.sin(az)*np.cos(el), np.sin(el)])
+    droite = np.array([np.sin(az), -np.cos(az), 0.])
+    haut = np.cross(droite, avant)*np.cos(roulis) + droite*np.sin(roulis)
+    droite = np.cross(avant, haut)
+    for oeil in scene.camera:
+        # Conserver la distance et l'écart interoculaire calculés par MuJoCo.
+        original = np.cross(oeil.forward, oeil.up)
+        delta = oeil.pos - centre
+        oeil.pos[:] = centre + avant*np.dot(delta, oeil.forward) + droite*np.dot(delta, original)
+        oeil.forward[:] = avant
+        oeil.up[:] = haut
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
@@ -48,7 +64,7 @@ class Atelier:
         self.etat = b"{}"
         self.micro = None
         self.erreur_micro = ""
-        self.vue = "trois-quarts"
+        self.point_de_vue = ("trois-quarts", (145., -12., 0.))
         self.stop = threading.Event()
         self.lang = "fr"
         self.preferences = Path(os.environ["REACHY_PREFERENCES"]) if os.getenv("REACHY_PREFERENCES") else None
@@ -109,9 +125,7 @@ class Atelier:
                     demande = self.commandes.get_nowait()
                 except queue.Empty:
                     demande = None
-                if demande in VUES:
-                    self.vue = demande
-                elif demande and demande.startswith("VIEW_"):
+                if demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
                     if (w, h) != (width, height):
                         graphics.close()
@@ -140,8 +154,10 @@ class Atelier:
                 mouvement.avancer(m, d, demande, self.cible_fraiche())
                 self.autoriser_suivi(mouvement.etat == "éveillé")
                 if time.monotonic() >= prochain_rendu:
-                    cam.azimuth = VUES[self.vue]
+                    vue, angles = self.point_de_vue
+                    cam.azimuth = VUES["trois-quarts"]
                     rendu.update_scene(d, camera=cam)
+                    orienter_scene(rendu.scene, cam.lookat, angles)
                     rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
                     Image.fromarray(rendu.render()).save(image, format="JPEG", quality=94, subsampling=0)
@@ -154,7 +170,7 @@ class Atelier:
                         contacts=sum(charge > .02 for charge in charges),
                         chargesAppuisN=[round(charge, 3) for charge in charges],
                         couple=round(float(max(abs(d.actuator_force))), 3),
-                        actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=self.vue,
+                        actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=vue, anglesVue=angles,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
                         audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),
                         microPossible=model_path(self.lang).is_dir() or (self.lang=="fr" and sys.platform=="win32"),
@@ -230,6 +246,13 @@ def gestionnaire(atelier):
             if not longueur.isdecimal() or not 1 <= int(longueur) <= 32:
                 return self.repondre(400)
             action = self.rfile.read(int(longueur)).decode("ascii", "replace")
+            if action in VUES:
+                atelier.point_de_vue = (action, (VUES[action], -12., 0.))
+                return self.repondre(204)
+            orbite = re.fullmatch(r"ORB_(-?\d{1,3}),(-?\d{1,3}),(-?\d{1,3})", action)
+            if orbite and all(abs(int(n)) <= 360 for n in orbite.groups()):
+                atelier.point_de_vue = ("libre", tuple(map(int, orbite.groups())))
+                return self.repondre(204)
             size = re.fullmatch(r"VIEW_(\d{2,4})x(\d{2,4})", action)
             viewport = size and 128 <= int(size[1]) <= 2048 and 128 <= int(size[2]) <= 1440 and int(size[1])*int(size[2]) <= 2400000
             if action not in ACTIONS and not viewport and not re.fullmatch("MICRO_ON_[0-9a-f]{16}", action):

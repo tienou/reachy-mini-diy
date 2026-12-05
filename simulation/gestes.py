@@ -79,12 +79,19 @@ class Plateforme:
             raise ValueError("La pose dépasse une butée de servo")
         return q
 
-    def fermer_coque(self, u):
-        pitch = np.radians(self.tangage_repos*u - 2*u**4)
+    def fermer_coque(self, u, correction=None):
+        # Terminer l'orientation au-dessus du bord. Le dernier tronçon
+        # descend verticalement, et se parcourt en sens inverse au réveil.
+        entree=.68
+        approche=min(1.,u/entree)
+        plongee=max(0.,(u-entree)/(1.-entree))
+        dx,dy,dp = correction if correction is not None else (0.,0.,0.)
+        pitch = np.radians((self.tangage_repos-2)*approche + dp)
         c, s = np.cos(pitch), np.sin(pitch)
         rotation = np.array([[c,0,s],[0,1,0],[-s,0,c]])
-        translation = u*(self.repos-self.origine)
-        translation[2] -= .0015*u**4
+        translation = approche*(self.repos-self.origine+[.0025,0,.010])
+        translation[2] -= .0115*plongee
+        translation[:2] += [dx,dy]
         return self.angles_plateau(rotation, translation)
 
     def pose(self, d):

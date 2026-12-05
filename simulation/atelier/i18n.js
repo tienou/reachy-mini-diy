@@ -2,6 +2,7 @@
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {"Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller Reachy","Laboratorio Reachy","Oficina Reachy","Reachy-werkplaats"],
 "Émotions":["Emotions","Gefühle","Emociones","Emozioni","Emoções","Emoties"],
+"Glisse pour tourner · Maj + glisser pour le roulis":["Drag to rotate · Shift + drag to roll","Ziehen zum Drehen · Umschalt + Ziehen zum Rollen","Arrastra para girar · Mayús + arrastrar para inclinar","Trascina per ruotare · Maiusc + trascina per il rollio","Arrasta para rodar · Shift + arrastar para inclinar","Sleep om te draaien · Shift + slepen om te kantelen"],
 "Joie":["Joy","Freude","Alegría","Gioia","Alegria","Vreugde"],
 "Fou rire":["Giggles","Lachanfall","Carcajada","Risata","Gargalhada","Slappe lach"],
 "Fierté":["Pride","Stolz","Orgullo","Orgoglio","Orgulho","Trots"],
@@ -60,7 +61,7 @@ const messages = {"Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller
 "Tableau technique":["Telemetry","Messwerte","Telemetría","Telemetria","Telemetria","Meetwaarden"],
 "Tangage":["Pitch","Nicken","Cabeceo","Beccheggio","Inclinação","Knikhoek"],
 "Roulis / lacet":["Roll / yaw","Rollen / Gieren","Alabeo / guiñada","Rollio / imbardata","Rolagem / guinada","Rol / gierhoek"],
-"Appuis en charge":["Loaded supports","Belastete Auflagen","Apoyos con carga","Appoggi sotto carico","Apoios em carga","Belaste steunen"],
+"Charge sur le bord du corps":["Body rim load","Last am Gehäuserand","Carga sobre el borde del cuerpo","Carico sul bordo del corpo","Carga no bordo do corpo","Belasting op de romprand"],
 "Servos actifs":["Active servos","Aktive Servos","Servos activos","Servi attivi","Servos ativos","Actieve servo’s"],
 "Couple maximal instantané":["Peak torque now","Aktuelles Spitzendrehmoment","Par máximo actual","Coppia massima istantanea","Binário máximo atual","Huidig piekkoppel"],
 "Éveillé":["Awake","Wach","Despierto","Sveglio","Acordado","Wakker"],

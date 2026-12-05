@@ -25,13 +25,17 @@ DUREE_CENTRAGE = .8
 POSE_DODO = (TANGAGE, 1.)
 
 
-def repli_antennes(progression):
+def repli_antennes(progression, neutre=(0.,0.)):
     # La gauche passe en premier. Au réveil, la droite libère le passage.
     # Approche en retrait de 0,2° du contact mécanique, puis dépose sans couple.
     butee_g = SUPPORTS['left'].butee - .2
     butee_d = SUPPORTS['right'].butee + .2
-    gauche = consigne(progression, [(.30, 0.), (.85, butee_g), (1., butee_g)])
-    droite = consigne(progression, [(.62, 0.), (1., butee_d)])
+    if any(neutre):
+        cible = np.array([butee_d, butee_g])
+        parts = np.clip((progression-np.array([0., .55]))/.45, 0., 1.)
+        return np.radians(neutre + parts*(cible-neutre))
+    gauche = neutre[1]+consigne(progression, [(.30, 0.), (.85, butee_g-neutre[1]), (1., butee_g-neutre[1])])
+    droite = neutre[0]+consigne(progression, [(.62, 0.), (1., butee_d-neutre[0])])
     return np.radians([droite, gauche])
 
 
@@ -80,27 +84,40 @@ class MouvementVocal:
         self.etat = "éveillé"
         self.debut = 0.
         self.pose_depart = (0., 0.)
-        self.portees = {model.geom(f'assise_{i}').id: model.geom(f'bossage_{i}').id
-                        for i in range(len(BOSSAGES))}
+        self.portees = {}
+        self.secteurs = {}
+        for g in range(model.ngeom):
+            nom = model.geom(g).name or ""
+            if nom.startswith("chant_"):
+                self.portees[g] = model.geom("peau_portante").id
+                self.secteurs[g] = int(nom[6:]) // 90
+        if not self.portees:
+            for i in range(len(BOSSAGES)):
+                g = model.geom(f'assise_{i}').id
+                self.portees[g] = model.geom(f'bossage_{i}').id
+                self.secteurs[g] = i
         self.contact_depuis = None
         self.reprise = None
+        self.axe_reveil = None
         self.centrage = None
         self.neutre = np.zeros(model.nu)
         self.neutre[self.robot.ctrl] = self.robot.angles(0.)
         if self.robot.fermeture:
             mj.mj_resetDataKeyframe(model, data, model.key("eveil").id)
             mj.mj_forward(model, data)
+            self.neutre[self.antennes]=data.ctrl[self.antennes]
+        self.antenne_deg=np.degrees(self.neutre[self.antennes])
         self.regard = np.zeros(2)  # Tangage et lacet du suivi visuel, en degrés.
 
     def charges_appuis(self, data):
-        charges = dict.fromkeys(self.portees, 0.)
+        charges = [0.]*4
         effort = np.zeros(6)
         for i, contact in enumerate(data.contact):
             for a, b in ((contact.geom1, contact.geom2), (contact.geom2, contact.geom1)):
                 if self.portees.get(a) == b:
                     mj.mj_contactForce(self.modele, data, i, effort)
-                    charges[a] += max(0., float(effort[0]))
-        return list(charges.values())
+                    charges[self.secteurs[a]] += max(0., float(effort[0]))
+        return charges
 
     def contacts_porteurs(self, data):
         return sum(charge > .02 for charge in self.charges_appuis(data))
@@ -124,6 +141,17 @@ class MouvementVocal:
         if commande in EMOTIONS and self.etat == "éveillé":
             if commande not in self.clips:
                 self.clips[commande] = charger(commande, self.robot, self.corps, self.antennes, self.modele.nu)
+                if self.robot.fermeture:
+                    _, positions = self.clips[commande]
+                    offsets = positions[:, self.antennes]
+                    centre = self.neutre[self.antennes]
+                    limites = self.modele.actuator_ctrlrange[self.antennes]
+                    marge = np.where(offsets > 0, limites[:,1]-centre, centre-limites[:,0])
+                    angles = centre + offsets*np.minimum(1., marge/np.radians(82))
+                    # Les longues tiges passent près l'une de l'autre quand
+                    # les deux angles augmentent ensemble près de la verticale.
+                    angles -= np.maximum(angles.sum(axis=1,keepdims=True),0.)/2
+                    positions[:, self.antennes] = angles
             self.etat, self.debut = commande, data.time
             self.depart_expression = data.ctrl.copy()
         if self.etat in EMOTIONS:
@@ -148,11 +176,15 @@ class MouvementVocal:
             recentrer = commande == "DODO" and self.etat != "réveil"
             if self.etat == "endormi":
                 self.reprise = (data.time, data.actuator_length.copy())
+                if self.robot.fermeture:
+                    self.axe_reveil = self.mesure_axe(data), np.zeros(3)
                 self.modele.opt.disableactuator &= ~1
             elif self.centrage is not None or recentrer:
                 self.reprise = (data.time, data.ctrl.copy())
             self.centrage = None
             self.etat = "endormissement" if commande == "DODO" else "réveil"
+            if commande == "DODO":
+                self.axe_reveil = None
             self.debut, self.pose_depart = data.time, (tangage, progression_dodo)
             self.contact_depuis = None
             if recentrer:
@@ -170,7 +202,7 @@ class MouvementVocal:
                 return
             self.centrage = None
         if self.etat == "pose sur appui":
-            if self.contacts_porteurs(data) != len(self.portees):
+            if self.contacts_porteurs(data) != 4:
                 self.contact_depuis = None
             elif self.contact_depuis is None:
                 self.contact_depuis = data.time
@@ -191,14 +223,26 @@ class MouvementVocal:
         appui = consigne(progression_dodo, [(.52, 1.), (1., 1.)])
         tangage += TANGAGE * (appui - progression_dodo)
         if self.robot.fermeture and self.etat in ("endormissement", "pose sur appui", "endormi", "réveil"):
-            data.ctrl[self.robot.ctrl] = self.robot.fermer_coque(progression_dodo)
+            correction = None
+            if self.etat == "réveil" and self.axe_reveil is not None:
+                # Pendant le dégagement, suivre la position effectivement prise sur
+                # les quatre appuis, y compris après un long repos sous son poids.
+                axe, integrale = self.axe_reveil
+                if progression_dodo >= .68:
+                    erreur = axe - self.mesure_axe(data)
+                    integrale += .12*erreur
+                    integrale[:] = np.clip(integrale, [-.004,-.004,-2.], [.004,.004,2.])
+                    correction = integrale + .6*erreur
+                else:
+                    correction = integrale*np.clip((progression_dodo-.38)/.3,0.,1.)
+            data.ctrl[self.robot.ctrl] = self.robot.fermer_coque(progression_dodo, correction)
         else:
             data.ctrl[self.robot.ctrl] = self.robot.angles(tangage + pitch, levee-(DESCENTE + 1.) * appui,
                                                            -1.3 * appui, lacet=yaw)
-        data.ctrl[self.antennes] = repli_antennes(progression_dodo)
+        data.ctrl[self.antennes] = repli_antennes(progression_dodo,self.antenne_deg)
         if self.etat == "hochement":
             accent = math.radians(.75*tangage)
-            data.ctrl[self.antennes] = (accent, -accent)
+            data.ctrl[self.antennes] = self.neutre[self.antennes]+(accent,-accent)
         if self.reprise is not None:
             debut, angles = self.reprise
             t = data.time - debut
@@ -207,6 +251,10 @@ class MouvementVocal:
                 data.ctrl[:] = angles + gain * (data.ctrl - angles)
             else:
                 self.reprise = None
+
+    def mesure_axe(self, data):
+        x,y = data.site_xpos[self.robot.head,:2]
+        return np.array([x,y,self.robot.pose(data)[1]])
 
     def avancer(self, model, data, commande=None, visage=None):
         self.appliquer(data, commande, visage)

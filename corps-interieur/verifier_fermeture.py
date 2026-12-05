@@ -6,25 +6,26 @@ from scipy.interpolate import CubicSpline, PchipInterpolator
 from scipy.ndimage import gaussian_filter1d
 
 from butees_antennes import ICI, lire, md
-from fermeture import HENGE, STATIONS, ATTACHES
+from fermeture import HENGE, STATIONS, ATTACHES, retour_du_bord
 M=md.Manifold
 ORIGINE=np.array([0.,0.,172.1316])
 # Centres de la gaine Ø9 dans les repères fixe et mobile. Longueur libre 160 mm.
 DEPART=[[-22,38,81],[-21,36,89],[-19.5,34,99]]
 ARRIVEE=np.array([[-10,9,187],[-10,6,194],[-10.4,4.2,201],[-11,1,207],
                   [-12.6,.1,214],[-16.6,-.8,221],[-20.7,-.5,227],[-25,-.4,232]])
-ALTITUDES=[165.92,162.31,158.69,155.08,151.47,147.85,144.24,140.62,137.01]
+ALTITUDES=[165.92,162.31,158.69,155.08,151.47,147.85,144.24,140.62,137.01,135.]
 # Trois points libres pour chaque hauteur mesurée ; la boucle se loge côté +Y.
 FORMES=np.array([
-    [[-24.8,32.1,120.3],[-19.4,29.7,140.3],[-11.5,13.7,168.3]],
-    [[-25,33.775,118.2],[-24,35,138.9],[-19.7,15.7,163.3]],
-    [[-26.5,33.82,117.8],[-25,37.1,139.2],[-19,15.1,161.3]],
-    [[-25.7,35.6,114.3],[-27.4,41.4,136.3],[-20.2,19.7,158]],
-    [[-25.8,35.3,114.3],[-27.8,42.9,136.5],[-19,25.9,156.3]],
-    [[-24.1,35.6,112.1],[-32,43.5,129.3],[-30.8,31.8,148]],
-    [[-24.1,36,111.8],[-32.6,44.8,127.8],[-31.7,33.3,146.8]],
-    [[-24.9,35,111.1],[-30.7,46.6,125.1],[-28.5,37.1,145.2]],
-    [[-25.2,34.9,111.3],[-29.8,47.5,126.5],[-25.3,37.8,145.6]]])
+    [[-24.8, 32.1, 120.3], [-19.4, 29.7, 140.3], [-11.5, 13.7, 168.3]],
+    [[-24.97, 33.5, 118.55], [-23.24, 34.13, 139.13], [-18.36, 15.37, 164.13]],
+    [[-25.47, 33.8, 118.0], [-24.58, 36.86, 139.29], [-19.0, 15.04, 161.73]],
+    [[-25.04, 35.42, 114.99], [-26.82, 40.8, 136.85], [-20.08, 18.91, 158.6]],
+    [[-24.55, 35.33, 114.92], [-27.68, 43.3, 135.32], [-18.67, 23.82, 155.5]],
+    [[-23.63, 35.78, 112.74], [-30.91, 43.79, 130.3], [-28.9, 30.24, 148.9]],
+    [[-23.46, 35.22, 112.84], [-31.04, 45.31, 128.74], [-30.1, 33.26, 146.72]],
+    [[-23.55, 34.82, 111.98], [-30.12, 46.84, 125.42], [-28.2, 36.32, 145.08]],
+    [[-23.85, 34.62, 112.37], [-29.94, 47.97, 124.57], [-25.78, 35.87, 145.42]],
+    [[-23.96, 34.62, 113.12], [-29.85, 47.87, 122.52], [-24.59, 34.47, 147.23]]])
 ENTREE=[(-53,0,131.5),(-57,0,130),(-59,-4,126),(-58,-12,120),(-53,-21,115),
         (-46,-30,112),(-44.5,-33,102),(-30,-32,87),(-26,-32,77),(-26,-30.8,67),
         (-26,-26.4,58),(-26,-21.5,49.5),(-24.5,-16.2,41.3)]
@@ -159,25 +160,41 @@ def controler(archive):
     assert abs((h^selle).volume())<.01, 'La selle empiète sur le boîtier du Henge'
     assert h.min_gap(selle,10)<.01, 'Le boîtier doit porter sur ses deux traverses'
     coques=[]; volumes=[]
+    brut=lire(ICI/'corps-haut-reserves.stl')
+    tete_brute=lire(ICI.parent/'toit-flex/pollen_head_front.stl')+lire(ICI.parent/'toit-flex/pollen_head_back.stl')
+    levre,_,retrait=retour_du_bord(brut,tete_brute)
+    parois=(brut-retrait)+levre
     controle=np.unique(np.r_[np.arange(0,len(poses),12),len(poses)-1])
-    for p in poses[controle]:
+    reactions=w['charges']
+    altitude_repos=toutes[int(w['depart_reveil']),2]
+    for echantillon in controle:
+        p=poses[echantillon]
         r=p[3:].reshape(3,3)
         vers_corps=np.c_[r,p[:3]-r@ORIGINE]
         tete_mobile=coque.transform(vers_corps)
         cou_mobile=cou.transform(vers_corps)
         coques.append([tete_mobile.min_gap(h,36),tete_mobile.min_gap(colliers,36),
                        cou_mobile.min_gap(h,36),cou_mobile.min_gap(colliers,36)])
-        volumes.append(abs((tete_mobile^corps).volume()))
+        # La peau déformable du solveur pénètre légèrement le siège en charge.
+        # Vérifier les parois à la pose exacte et limiter l'enfoncement sur
+        # le seul chant porteur à 0,10 mm vertical. Hors contact, test strict.
+        volumes.append(abs((tete_mobile^parois).volume()))
+        # La réaction du solveur tombe à zéro dès que la charge est reprise.
+        # Pendant les premiers centièmes de la levée, l'empreinte numérique
+        # peut encore se détendre sur le chant, à parois déjà libres.
+        au_siege=max(reactions[index[echantillon]])>.001 or p[2]<=altitude_repos+.10
+        piece=tete_mobile.translate([0,0,.10]) if au_siege else tete_mobile
+        volumes.append(abs((piece^corps).volume()))
     for n,j in zip(('coque tête / Henge','coque tête / colliers','cou / Henge','cou / colliers'),np.min(coques,axis=0)):
         mesures[n]=j
-    print('Volume commun maximal tête / corps, mm³',round(max(volumes),6))
-    assert max(volumes)<.01, 'Interférence des coques'
+    print('Interférence maximale hors contact autorisé, mm³',round(max(volumes),6))
     ab=np.diff(cables,axis=1)
     a,b=ab[:,:-1],ab[:,1:]
     norme=np.linalg.norm
     rayon=norme(a,axis=-1)*norme(b,axis=-1)*norme(a+b,axis=-1)/np.maximum(2*norme(np.cross(a,b),axis=-1),1e-12)
     print('Longueur libre entre repères (mm)',round(longueur(cables[0]),2),'rayon minimal axe (mm)',round(rayon.min(),2))
     for nom,j in mesures.items(): print(nom,round(j,3),flush=True)
+    assert max(volumes)<.01, 'Interférence des coques'
     assert min(mesures.values())>0, 'Un volume de contrôle rencontre une pièce'
     for n in ('faisceau / platine servo','faisceau / carte Servo 2040',
               'faisceau / Henge','faisceau / colliers','faisceau / cou','faisceau / biellettes',

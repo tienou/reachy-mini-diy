@@ -6,13 +6,15 @@ Atelier familial indépendant dérivé du Reachy Mini de Pollen Robotics et de l
 
 Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). Choisir l’installateur **Windows x64** l’**AppImage Linux x86-64** ou le **DMG macOS** adapté à votre processeur (Apple Silicon ou Intel). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
 
-Les éditions de bureau embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose sur quatre appuis et les neuf servos simulés sont relâchés.
+Les éditions de bureau embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose directement sur le bord du corps et les neuf servos simulés sont relâchés.
 
 Pour actualiser une installation, utiliser le bouton de mise à jour avec Internet, ou transférer la nouvelle release par clé USB. Les commandes et la simulation fonctionnent hors ligne dès le premier lancement. Cette édition ne pilote aucun moteur physique.
 
 ## Dodo avec la silhouette de Pollen
 
-À partir de la bêta 0.1.0-beta.5, l’Atelier utilise la fermeture à attaches hautes. Les antennes et la tête tiennent sur le pied de **155 × 155 mm** pendant le dodo. Le Henge se monte à plat et les quatre appuis sont à l’intérieur de la coque. La [fiche de montage et de mesures](docs/fermeture-interieure.md) regroupe les STL compatibles et le cheminement des câbles. Le [rapport sur le modèle de Pollen](docs/rapport-pollen.md) explique l’origine de cette géométrie.
+La coque inférieure porte directement la tête en dodo. Le pied mesure **155 × 155 mm** et la hauteur simulée est de **24 cm** avec les tiges entières. Au réveil, la tête commence par monter verticalement. Dans la vue 3D, faire glisser la souris pour tourner, et maintenir **Maj** ou utiliser le bouton droit en glissant pour le roulis. Face, Profil et Trois-quarts rétablissent une vue droite.
+
+La [fiche de montage et de mesures](docs/fermeture-interieure.md) décrit les pièces compatibles et les contrôles numériques. Le [rapport sur le modèle de Pollen](docs/rapport-pollen.md) retrace les études précédentes.
 
 ## Ancienne version à quatre bossages
 

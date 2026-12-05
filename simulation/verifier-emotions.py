@@ -19,16 +19,19 @@ def enveloppe(modele, data):
     return np.ptp(bornes, axis=0)*1000
 
 
-def verifier():
-    m = mj.MjModel.from_xml_path(str(HERE / "reachy_105.xml"))
+def verifier(fichier):
+    m = mj.MjModel.from_xml_path(str(HERE / fichier))
     d = mj.MjData(m)
     mj.mj_forward(m, d)
     mouvement = MouvementVocal(m, d)
+    antennes=ControleAntennes(m)
     for commande in ["OUI", *EMOTIONS]:
         poses = []
         for i in range(1500):
             mouvement.avancer(m,d,commande if i == 0 else None)
             poses.append(mouvement.robot.pose(d))
+            if mouvement.robot.fermeture and i%2==0:
+                assert antennes.mesurer(d)[0]>3, commande
             assert np.isfinite(d.qpos).all() and not d.warning.number.any(), commande
             if mouvement.etat == "éveillé":
                 break
@@ -42,7 +45,8 @@ def verifier():
     assert mouvement.etat == "endormi" and mouvement.contacts_porteurs(d) == 4
     assert np.all(d.actuator_force == 0)
     dims = enveloppe(m,d)
-    assert max(dims[:2]) < 155.01 and dims[2] < 324, dims
+    hauteur_max=240 if mouvement.robot.fermeture else 324
+    assert max(dims[:2]) < 155.01 and dims[2] < hauteur_max, dims
     ecart, _, _ = ControleAntennes(m).mesurer(d)
     assert ecart >= 3, ecart
     print("Enveloppe XYZ en mm", dims.round(1), "jeu minimal garanti en mm", round(ecart,1))
@@ -52,4 +56,5 @@ def verifier():
 
 
 if __name__ == "__main__":
-    verifier()
+    for fichier in ('reachy_105.xml','reachy_fermeture.xml'):
+        verifier(fichier)

@@ -51,7 +51,45 @@ async function commander(action) {
   } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); return false; }
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
-vues.forEach(b => b.onclick = () => commander(b.dataset.vue));
+const cibleVue = element("robot");
+let anglesVue = [145,-12,0], gesteVue, envoiVue, attenteVue;
+async function envoyerVue(action) {
+  attenteVue = action;
+  if (envoiVue) return;
+  envoiVue = true;
+  try {
+    while (attenteVue) {
+      const prochaine = attenteVue;
+      attenteVue = null;
+      await commander(prochaine);
+    }
+  } finally { envoiVue = false; }
+}
+vues.forEach(b => b.onclick = () => {
+  anglesVue = [{face:180, "trois-quarts":145, profil:95}[b.dataset.vue], -12, 0];
+  envoyerVue(b.dataset.vue);
+});
+function tournerVue(dx, dy, roulis) {
+  const delta = roulis ? [0,0,dx] : [-dx,dy,0];
+  anglesVue = anglesVue.map((angle,i) => (angle + delta[i]) % 360);
+  envoyerVue("ORB_" + anglesVue.map(Math.round).join(","));
+}
+cibleVue.onpointerdown = e => {
+  if (!e.isPrimary || (e.button !== 0 && e.button !== 2)) return;
+  gesteVue = {id:e.pointerId,x:e.clientX,y:e.clientY,roulis:e.button===2};
+  cibleVue.setPointerCapture(e.pointerId);
+};
+cibleVue.onpointermove = e => {
+  if (e.pointerId !== gesteVue?.id) return;
+  tournerVue((e.clientX-gesteVue.x)*.5, (e.clientY-gesteVue.y)*.5, gesteVue.roulis || e.shiftKey);
+  gesteVue.x = e.clientX; gesteVue.y = e.clientY;
+};
+cibleVue.onlostpointercapture = () => { gesteVue = null; };
+cibleVue.oncontextmenu = e => e.preventDefault();
+cibleVue.onkeydown = e => {
+  const delta = {ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];
+  if (delta) { e.preventDefault(); tournerVue(...delta,e.shiftKey); }
+};
 let capture = null, audioError = "";
 function releaseAudio() {
   if (!capture) return;
@@ -143,7 +181,7 @@ function afficher(s) {
   element("aide-micro").hidden = !aide;
   element("pitch").textContent = decimal(s.pose[0])+"°";
   element("axes").textContent = s.pose.slice(1).map(n=>decimal(n)+"°").join(" / ");
-  element("appuis").textContent = s.contacts+" / 4";
+  element("appuis").textContent = decimal(s.chargesAppuisN.reduce((a,b)=>a+b,0))+" N";
   element("servos").textContent = s.actifs+" / 9";
   element("couple").textContent = decimal(s.couple)+" N·m";
   element("moteur").textContent = "MuJoCo "+s.version;
@@ -152,7 +190,9 @@ async function actualiser() {
   try {
     const r = await fetch("/etat");
     if (!r.ok) throw Error();
-    etat = await r.json();
+    const prochain = await r.json();
+    if (!etat && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
+    etat = prochain;
     afficher(etat);
     if (!enLigne) incident("");
     element("connexion").textContent = t("Simulation locale");
