@@ -63,6 +63,7 @@ python simulation/fermeture_interieure.py
 python simulation/verifier-fermeture.py --trace cycle-dodo.npz --image cycle-dodo.png
 python corps-interieur/verifier_fermeture.py cycle-dodo.npz
 python corps-interieur/verifier_joint.py cycle-dodo.npz
+python corps-interieur/verifier_trajet_antennes.py cycle-dodo.npz
 python corps-interieur/verifier_bord.py
 python corps-interieur/verifier_butees_interieures.py
 python simulation/verifier-appui.py
