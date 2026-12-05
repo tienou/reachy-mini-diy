@@ -96,6 +96,7 @@ const messages = {"Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller
 "Recherche…":["Checking…","Suche…","Buscando…","Ricerca…","A procurar…","Zoeken…"],
 "À jour":["Up to date","Aktuell","Actualizado","Aggiornato","Atualizado","Bijgewerkt"],
 "Téléchargement…":["Downloading…","Wird heruntergeladen…","Descargando…","Download…","A transferir…","Downloaden…"],
+"Redémarrage…":["Restarting…","Neustart…","Reiniciando…","Riavvio…","A reiniciar…","Opnieuw starten…"],
 "Installer la mise à jour":["Install update","Update installieren","Instalar actualización","Installa aggiornamento","Instalar atualização","Update installeren"],
 "Mise à jour indisponible":["Update unavailable","Update nicht verfügbar","Actualización no disponible","Aggiornamento non disponibile","Atualização indisponível","Update niet beschikbaar"],
 "Vérifie le micro et ses autorisations.":["Check your microphone and permissions.","Prüfe Mikrofon und Berechtigungen.","Comprueba el micrófono y sus permisos.","Controlla microfono e permessi.","Verifica o microfone e as permissões.","Controleer je microfoon en machtigingen."]};

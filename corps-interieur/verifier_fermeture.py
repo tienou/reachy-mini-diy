@@ -226,8 +226,7 @@ def controler(archive):
     coques=[]; volumes=[]
     brut=lire(ICI/'corps-haut-reserves.stl')
     tete_brute=lire(ICI.parent/'toit-flex/pollen_head_front.stl')+lire(ICI.parent/'toit-flex/pollen_head_back.stl')
-    levre,_,retrait=retour_du_bord(brut,tete_brute)
-    parois=(brut-retrait)+levre
+    parois,_=retour_du_bord(brut,tete_brute)
     controle=np.unique(np.r_[np.arange(0,len(poses),12),len(poses)-1])
     reactions=w['charges']
     altitude_repos=toutes[int(w['depart_reveil']),2]

@@ -6,7 +6,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from gestes import HERE, Plateforme
-from repli_antennes import SUPPORTS_DOS, configurer
+from repli_antennes import SUPPORTS_VERTICAUX, LOGEMENTS, DECALAGE_LOGEMENT, EVEIL_ANTENNES, configurer
 
 ORIGINE = np.array([0., 0., 172.1316])
 ATTACHES = np.array([-12., 0., 34.])
@@ -19,12 +19,27 @@ ROT = Rotation.from_euler('y', PITCH, degrees=True).as_matrix()
 
 def produire():
     xml = ET.parse(HERE/'reachy_105.xml')
-    configurer(xml.getroot(),SUPPORTS_DOS)
+    configurer(xml.getroot(),SUPPORTS_VERTICAUX)
     m = mj.MjModel.from_xml_path(str(HERE/'reachy_105.xml'))
     d = mj.MjData(m)
     mj.mj_forward(m, d)
     tete = xml.find(".//body[@name='xl_330']")
     corps = xml.find(".//body[@name='body_down_3dprint']")
+    # Les STL au neutre sont dans le repère monde du modèle de référence.
+    parent=d.body('xl_330')
+    parent_rot=parent.xmat.reshape(3,3)
+    for cote,(pivot,rotvec) in LOGEMENTS.items():
+        tete.remove(tete.find(f"geom[@name='antenna_holder_{cote}']"))
+        pivot_local=parent_rot.T@(np.array(pivot)/1000-parent.xpos)
+        rotation=parent_rot.T@Rotation.from_rotvec(rotvec).as_matrix()@parent_rot
+        rotor=tete.find(f"body/joint[@name='{cote}_antenna']/..")
+        for el in (rotor,tete.find(f"geom[@name='mg90s_antenna_{cote}']")):
+            p=np.fromstring(el.get('pos','0 0 0'),sep=' ')
+            q=np.fromstring(el.get('quat','1 0 0 0'),sep=' ')
+            p=pivot_local+rotation@(p-pivot_local)+parent_rot.T@DECALAGE_LOGEMENT/1000
+            q=Rotation.from_matrix(rotation@Rotation.from_quat(np.roll(q,-1)).as_matrix()).as_quat()
+            el.set('pos',' '.join(map(str,p)))
+            el.set('quat',' '.join(map(str,np.roll(q,1))))
     def coord(parent, monde):
         b = d.body(parent.attrib['name'])
         return b.xmat.reshape(3,3).T@(monde/1000-b.xpos)
@@ -97,7 +112,7 @@ def produire():
     neutre=robot.angles(0)
     for u in np.linspace(0,1,100):
         d.ctrl[robot.ctrl]=u*neutre
-        d.ctrl[[m.actuator(s+'_antenna').id for s in SUPPORTS_DOS]]=np.radians([45,-45])*u
+        d.ctrl[[m.actuator(s+'_antenna').id for s in SUPPORTS_VERTICAUX]]=np.radians(EVEIL_ANTENNES)*u
         mj.mj_step(m,d,nstep=10)
     mj.mj_step(m,d,nstep=1500)
     ET.SubElement(ET.SubElement(xml.getroot(),'keyframe'),'key',name='eveil',

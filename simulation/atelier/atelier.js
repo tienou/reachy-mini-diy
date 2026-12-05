@@ -246,7 +246,7 @@ async function scene() {
   } finally { setTimeout(scene, !enLigne || document.hidden ? 800 : 75); }
 }
 const updateLabels = {update:"Mises à jour", checking:"Recherche…", upToDate:"À jour", downloading:"Téléchargement…",
-  installUpdate:"Installer la mise à jour", updateError:"Mise à jour indisponible"};
+  installing:"Redémarrage…", updateError:"Mise à jour indisponible"};
 let updateState = "update";
 if (window.reachyDesktop) {
   element("update").hidden = false;

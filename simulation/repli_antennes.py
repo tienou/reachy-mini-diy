@@ -39,6 +39,23 @@ SUPPORTS_DOS = {
                     (.7089126,-.503137,.4942632), SUPPORTS['left'].talon,
                     73., 'porte-antenne-dos-gauche'),
 }
+# Cotes dans le repère du palonnier. La base et la direction des tiges
+# au parking sont les mêmes que dans la bêta 7, avec les nouveaux axes.
+SUPPORTS_VERTICAUX = {
+    'right': Support((7.765908,-5.677348,-36.553482), (.173809,.318149,.931972),
+                     (-.892384,-.368706,.260204), (16.709835,-10.486256,1.219854),
+                     -76., 'porte-antenne-dos-droit'),
+    'left': Support((-20.384025,-1.571915,-15.860333), (-.236422,.270757,.933164),
+                    (.834654,-.514375,.196905), (-15.829889,-14.764518,-.300234),
+                    73., 'porte-antenne-dos-gauche'),
+}
+EVEIL_ANTENNES = (62.77,-53.92)
+# Pivot (mm) et rotation axe-angle (rad) dans le repère des STL.
+LOGEMENTS = {
+    'right': ((-36.75686,-52.19248,244.15092),(.18280071,-.34516850,-.13580469)),
+    'left': ((-36.75687,52.19257,244.15090),(-.14888154,-.29045223,.15499390)),
+}
+DECALAGE_LOGEMENT = np.array([-7.,0.,-6.])
 VIS_X = (-5.3, 5.3)
 VIS_Y = 9.7
 

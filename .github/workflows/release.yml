@@ -24,11 +24,13 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r packaging/requirements.txt
       - run: python -m compileall -q simulation corps-interieur packaging mcp
+      - run: node --test desktop/update.test.cjs
       - run: node --check desktop/main.cjs
       - run: node --check simulation/atelier/atelier.js
       - run: python -m pip install "scipy>=1.13,<1.17" manifold3d==3.5.5
       - run: python simulation/verifier-fermeture.py --trace "$RUNNER_TEMP/cycle.npz"
       - run: python corps-interieur/verifier_fermeture.py "$RUNNER_TEMP/cycle.npz"
+      - run: python corps-interieur/verifier_joint.py "$RUNNER_TEMP/cycle.npz"
       - run: python simulation/verifier-appui.py
       - run: python simulation/verifier-suivi.py
       - run: python simulation/verifier-emotions.py
@@ -38,22 +40,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-22.04
-            platform: linux
-            arch: x64
-            engine: ./runtime/reachy-engine
           - os: windows-2022
             platform: win
             arch: x64
             engine: ./runtime/reachy-engine.exe
-          - os: macos-15
-            platform: mac
-            arch: arm64
-            engine: ./runtime/reachy-engine
-          - os: macos-15-intel
-            platform: mac
-            arch: x64
-            engine: ./runtime/reachy-engine
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -64,9 +54,6 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Linux runtime and headless test libraries
-        if: runner.os == 'Linux'
-        run: sudo apt-get update -qq && sudo apt-get install -y libportaudio2 libglfw3 libglu1-mesa libegl1 libgl1-mesa-dri xvfb xauth libfuse2
       - run: python -m pip install -r packaging/requirements.txt
       - run: npm ci --no-audit --fund=false
       - run: python packaging/prepare.py
@@ -82,17 +69,6 @@ jobs:
         run: npx --no-install electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - name: Test the macOS disk image and its embedded engine
-        if: runner.os == 'macOS'
-        run: |
-          set -eu
-          mount="$RUNNER_TEMP/reachy-dmg"
-          mkdir "$mount"
-          hdiutil attach -readonly -nobrowse -mountpoint "$mount" dist/*.dmg
-          trap 'hdiutil detach "$mount"' EXIT
-          app="$mount/Atelier Reachy.app"
-          test -x "$app/Contents/MacOS/Atelier Reachy"
-          REACHY_MODELS="$app/Contents/Resources/models" "$app/Contents/Resources/runtime/reachy-engine" --self-test
       - uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.platform }}-${{ matrix.arch }}
@@ -127,7 +103,7 @@ jobs:
           git archive --format=zip --output="assets/Reachy-dodo-STL-$version.zip" HEAD \
             'corps-interieur/*-fermeture.stl' 'corps-interieur/porte-antenne-dos-*.stl' \
             corps-interieur/bride-antenne.stl docs/fermeture-interieure.md \
-            docs/fermeture-interieure.png docs/joint-coque-dodo.png NOTICE licenses/Varshil.md licenses/CC-BY-NC-SA-4.0.txt
+            docs/fermeture-interieure.png docs/joint-coque-dodo.png docs/corps-sans-collerette.png NOTICE licenses/Varshil.md licenses/CC-BY-NC-SA-4.0.txt
           cd assets
           flags=()
           channel=latest
@@ -136,8 +112,12 @@ jobs:
             channel=beta
           fi
           test -s "$channel.yml"
-          test -s "$channel-linux.yml"
-          test -s Atelier-Reachy-*-mac-arm64.dmg
-          test -s Atelier-Reachy-*-mac-x64.dmg
-          sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Patte USB déplacée sous la reSpeaker, gorge intérieure du cou adaptée et guide de nappe conservé. Pour passer de la bêta 6 à la 7, réimprimer l’arrière de la tête et le cou et imprimer la nouvelle cale USB. Zoom 3D de 50 à 300 % à la molette ou avec les boutons − et +. STL et mesures de simulation dans l’archive de montage. Windows x64 (.exe), Linux x86-64 (.AppImage), macOS Apple Silicon (-arm64.dmg) et Intel (-x64.dmg). Sept langues hors ligne : FR, EN, DE, ES, IT, PT, NL. Sur Mac, glissez Atelier Reachy dans Applications. Bêta sans certificat Developer ID ni notarisation Apple."
+          # Le client Linux cherche son manifeste dans la dernière bêta GitHub.
+          # Relayer le dernier binaire Linux publié sans le reconstruire.
+          linux=v0.1.0-beta.7
+          gh release download "$linux" --repo "$GITHUB_REPOSITORY" --pattern "$channel-linux.yml"
+          sed -i -E "s@^( *- url: *|path: *)(Atelier-Reachy-.*AppImage)\$@\1../$linux/\2@" "$channel-linux.yml"
+          grep -Fq "../$linux/" "$channel-linux.yml"
+          test -s Atelier-Reachy-*-windows-x64.exe
+          sha256sum *.exe *.zip > SHA256SUMS.txt
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64 et sept langues hors ligne. Corps à paroi unique, antennes verticales au réveil, logements des MG90S intégrés. Les STL et la notice sont dans l’archive de montage. Le bouton de mise à jour de cette version téléchargera et installera la suivante en un clic."

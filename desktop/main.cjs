@@ -1,14 +1,14 @@
-const {app, BrowserWindow, session, ipcMain, dialog, shell, systemPreferences} = require("electron");
+const {app, BrowserWindow, session, ipcMain, dialog, systemPreferences} = require("electron");
 const {autoUpdater} = require("electron-updater");
 const {spawn} = require("node:child_process");
 const readline = require("node:readline");
 const path = require("node:path");
 const fs = require("node:fs");
-let backend, window3d, origin, quitting = false, updateState = "update";
+const {onUpdateClick} = require("./update.cjs");
+let backend, window3d, origin, quitting = false;
 const executable = path.join(process.resourcesPath, "runtime", process.platform === "win32" ? "reachy-engine.exe" : "reachy-engine");
 
 function status(key) {
-  updateState = key;
   if (window3d && !window3d.isDestroyed()) window3d.webContents.send("update-status", key);
 }
 async function launch() {
@@ -42,7 +42,6 @@ async function launch() {
   });
   window3d.webContents.setWindowOpenHandler(()=>({action:"deny"}));
   window3d.webContents.on("will-navigate",(e,u)=>{if(new URL(u).origin!==origin)e.preventDefault();});
-  autoUpdater.autoDownload = false;
   const file = path.join(app.getPath("userData"), "peripheriques.json");
   function preferences() {
     try { return JSON.parse(fs.readFileSync(file, "utf8")); }
@@ -65,23 +64,9 @@ async function launch() {
     if (e.sender !== window3d.webContents) return false;
     return process.platform !== "darwin" || await systemPreferences.askForMediaAccess("microphone");
   });
-  autoUpdater.on("error",()=>status("updateError"));
-  autoUpdater.on("update-not-available",()=>status("upToDate"));
-  autoUpdater.on("update-downloaded",()=>status("installUpdate"));
-  ipcMain.handle("update",async e=>{
-    if(e.sender!==window3d.webContents)return;
-    try {
-      if(process.platform==="darwin"){
-        await shell.openExternal("https://github.com/tienou/reachy-mini-diy/releases");
-        return;
-      }
-      if(updateState==="installUpdate"){quitting=true;autoUpdater.quitAndInstall();return;}
-      if(updateState==="checking" || updateState==="downloading")return;
-      status("checking");
-      const result=await autoUpdater.checkForUpdates();
-      if(result?.isUpdateAvailable){status("downloading");await autoUpdater.downloadUpdate();}
-      else status("upToDate");
-    } catch {status("updateError");}
+  const update = onUpdateClick(autoUpdater, status);
+  ipcMain.handle("update", e => {
+    if (e.senderFrame === window3d.webContents.mainFrame) return update();
   });
   await window3d.loadURL(url);
 }

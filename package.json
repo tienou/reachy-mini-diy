@@ -1,6 +1,6 @@
 {
   "name": "reachy-mini-diy",
-  "version": "0.1.0-beta.7",
+  "version": "0.1.0-beta.8",
   "description": "Offline Reachy Mini DIY simulator and voice workshop",
   "author": "tienou",
   "license": "Apache-2.0",
@@ -62,12 +62,12 @@
       "artifactName": "Atelier-Reachy-${version}-linux-${arch}.${ext}"
     },
     "mac": {
-      "target": ["dmg"],
+      "target": ["dmg", "zip"],
       "category": "public.app-category.education",
       "artifactName": "Atelier-Reachy-${version}-mac-${arch}.${ext}",
       "extendInfo": {
         "NSCameraUsageDescription": "Suivre votre visage dans le simulateur Reachy.",
-        "NSMicrophoneUsageDescription": "Reconnaître les commandes vocales de Reachy hors ligne."
+        "NSMicrophoneUsageDescription": "ReconnaÃ®tre les commandes vocales de Reachy hors ligne."
       }
     },
     "win": {

@@ -9,7 +9,7 @@ from butees_antennes import ICI, butee, exporter, lire
 
 SIM = ICI.parent / 'simulation'
 sys.path.insert(0, str(SIM))
-from repli_antennes import BASE_TIGE, SUPPORTS, SUPPORTS_DOS, VIS_X, VIS_Y
+from repli_antennes import BASE_TIGE, SUPPORTS, SUPPORTS_VERTICAUX, VIS_X, VIS_Y
 
 M = md.Manifold
 
@@ -107,5 +107,5 @@ def verifier():
 
 if __name__ == '__main__':
     produire()
-    produire(SUPPORTS_DOS)
+    produire(SUPPORTS_VERTICAUX)
     verifier()

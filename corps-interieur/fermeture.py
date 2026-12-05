@@ -52,12 +52,11 @@ def passages_biellettes():
 
 
 def retour_du_bord(corps, tete):
-    """Replier le chant vers le menton, en suivant le bord tout autour du corps."""
+    """Deux surfaces porteuses dans les flancs, sous le chant natif du corps."""
     tete_posee=tete.hull().transform(np.c_[ROT,REPOS-ROT@ORIGINE])
     lunettes=monture_et_verres().hull().transform(np.c_[ROT,REPOS-ROT@ORIGINE])
-    silhouette=M.batch_hull([tete_posee,lunettes])
-    sections=[]
     portee=[]
+    cretes=[]
     for angle in range(-180,180,2):
         direction=np.array([np.cos(np.radians(angle)),np.sin(np.radians(angle))])
         def intersections(piece,z):
@@ -69,21 +68,9 @@ def retour_du_bord(corps, tete):
             if intersections(corps,milieu): bas=milieu
             else: haut=milieu
         z=bas
+        cretes.append(z)
         paroi=intersections(corps,z-2.5)
         racine=np.mean([np.linalg.norm(hit.position[:2]) for hit in paroi[:2]])
-        jeu_radial=1.6+max(0.,-direction[0])*.65
-        # À l'arrière les passages des deux chapes restent ouverts côté tête.
-        # La paroi fixe les recouvre de l'extérieur, sans traverser leur course.
-        arriere=np.clip((abs(angle)-147.)/18.,0.,1.)
-        hauteur_bord=z+2.8+5.*direction[1]**8+14.*arriere**2*(3.-2.*arriere)
-        profil=[]
-        for hauteur in (z-9.,z-5.,z-1.,z+2.,(z+2.+hauteur_bord)/2,hauteur_bord):
-            hits=intersections(corps,hauteur)
-            interieur=np.linalg.norm(hits[0].position[:2])-2. if hits else racine-7.
-            joue=intersections(silhouette,hauteur)
-            if joue:
-                interieur=max(interieur,np.linalg.norm(joue[0].position[:2])+jeu_radial)
-            profil.append((interieur,hauteur))
         # Épaissir le bord vers l'intérieur sous les joues. La cavité
         # est ensuite moulée sur la silhouette de la tête en position dodo.
         extension=np.clip((abs(direction[1])-.35)/.42,0.,1.)*11.+10.*direction[1]**8
@@ -91,8 +78,6 @@ def retour_du_bord(corps, tete):
         portee.append([[*(r*direction),h] for r,h in
                        [(racine-1.,z-12.),(racine+1.,z-12.),(racine+.8,sommet),
                         (racine-2.-extension,sommet),(racine-2.-extension,sommet-2.4)]])
-        contours=[(r+1.8,h) for r,h in profil]+[(r,h) for r,h in reversed(profil)]
-        sections.append([[*(r*direction),h] for r,h in contours])
     def anneau(sections):
         faces=[]
         largeur=len(sections[0])
@@ -107,7 +92,26 @@ def retour_du_bord(corps, tete):
         return piece
     passage=M.batch_hull([tete_posee,tete_posee.translate([0.,0.,48.])])
     retrait=M.batch_hull([lunettes,lunettes.translate([0.,0.,48.])]).minkowski_sum(M.sphere(1.5,24))
-    return anneau(sections),anneau(portee)-passage-retrait,retrait
+    flancs=boite([-90,32,115],[90,90,189])+boite([-90,-90,115],[90,-32,189])
+    # Le dos de la coque masque les deux passages des chapes en position basse.
+    # Prolonger la peau native en déplaçant ses sommets. Une coupe de la paroi
+    # conserve ses faces intérieure et extérieure et un seul chant supérieur.
+    def transition(t):
+        t=np.clip(t,0.,1.)
+        return t*t*(3.-2.*t)
+
+    def galber(sommets):
+        sommets=sommets.copy()
+        azimut=np.degrees(np.arctan2(sommets[:,1],sommets[:,0]))
+        crete=np.interp(azimut,np.arange(-180,180,2),cretes,period=360)
+        zone=transition(1.+(sommets[:,2]-crete)/24.)
+        dos=transition((abs(azimut)-131.)/33.)
+        joues=np.exp(-((abs(azimut)-86.)/6.)**2)
+        sommets[:,2]+=zone*(18.*dos+3.*joues)
+        return sommets
+
+    paroi=corps.warp_batch(galber)-retrait
+    return paroi,(anneau(portee)^flancs)-passage-retrait
 
 
 
@@ -116,14 +120,15 @@ def coques():
     peau=lire(ICI.parent/'toit-flex/pollen_head_back.stl')
     facade=lire(ICI.parent/'toit-flex/pollen_head_front.stl')
     paroi=corps
-    tete=peau+butee(peau,-45.3135)+butee(peau,42.9286)
+    from logements_antennes import logements
+    tete=logements(peau,facade)
     # Élargir la bouche existante sous la tête jusqu'au passage du Henge.
     # La découpe finit sous le nez, en amont du bord avant et des fixations de l'œil.
     bouche=M.batch_hull([pastille([x,y,168],4,21) for x in (4,30) for y in (-20,20)])
     tete-=bouche
     facade-=bouche
-    levre,portee,retrait=retour_du_bord(paroi,tete+facade)
-    corps=(corps-retrait)+levre+portee
+    paroi,portee=retour_du_bord(paroi,tete+facade)
+    corps=paroi+portee
     # Quatre vis M2,5 traversent le cou par le dessous, puis mordent dans
     # ces deux tablettes solidaires de la paroi. Le toit et la caméra sont libres.
     z=PLAN_OREILLE+ATTACHES[2]

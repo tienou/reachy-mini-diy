@@ -6,13 +6,15 @@ La tête de cette variante Varshil se loge dans la coque inférieure. Son propre
 
 ![Joint de la coque en dodo vu de profil, de trois quarts, de face et de dos.](joint-coque-dodo.png)
 
-**Depuis la bêta 6, deux pièces sont à réimprimer** : l’arrière de la tête (`tete-fermeture.stl`) et le cou (`cou-fermeture.stl`). Imprimer aussi la [petite cale pour le collier USB](../corps-interieur/cale-usb-fermeture.stl). Le guide de la nappe et la position des micros sont conservés.
+![Même vue du corps éveillé avant et après suppression de la collerette](corps-sans-collerette.png)
+
+**Depuis la bêta 7, réimprimer quatre pièces** — la coque supérieure du corps, l’arrière de la tête et les deux porte-antennes. Les deux MG90S prennent place dans les logements moulés dans l’arrière de la tête. Asseoir les oreilles sur les plats et les fixer depuis l’intérieur par les deux avant-trous Ø1,64 mm de chaque logement. Vérifier la prise des vis sur les pièces imprimées avant de fermer le toit.
 
 ## Pièces à imprimer ensemble
 
 | Ensemble | STL | Modification |
 |---|---|---|
-| Corps | [Coque supérieure](../corps-interieur/corps-fermeture.stl) | Rebord porteur continu et lèvre extérieure recouvrant le joint. |
+| Corps | [Coque supérieure](../corps-interieur/corps-fermeture.stl) | Paroi unique remontant localement au dos. Deux surfaces intérieures sous les joues portent la tête au repos. |
 | Tête | [Arrière](../corps-interieur/tete-fermeture.stl) et [façade](../corps-interieur/facade-fermeture.stl) | Tablettes pour les attaches hautes, œillet de faisceau et passages arrondis sous la tête. Les ouvertures se voient par en dessous. |
 | Cou et œil | [Cou](../corps-interieur/cou-fermeture.stl) et [support caméra](../corps-interieur/camera-fermeture.stl) | Six logements de rotule conservés. Le passage du câble et les dégagements pour les chapes sont intégrés aux pièces. L’OV4689 reste dans l’œil. |
 | Électronique | [Selle Henge](../corps-interieur/selle-fermeture.stl) et [berceau du haut-parleur 5 W](../corps-interieur/berceau-fermeture.stl) | Le convertisseur se loge au-dessus de la Servo 2040. Une colonne du berceau reçoit le collier inférieur du faisceau. |
@@ -58,6 +60,6 @@ python corps-interieur/verifier_joint.py cycle-dodo.npz
 python simulation/verifier-appui.py
 ```
 
-Au repos, l’enveloppe mesurée est de **155,0 × 155,0 × 239,6 mm**. Pendant deux minutes de simulation, les neuf servos sont coupés et la charge est répartie entre l’avant et l’arrière, à gauche et à droite. Ces secteurs servent à mesurer la répartition des efforts sur la coque. Pendant les 9 premiers millimètres de levée, l’écart latéral maximal mesuré est de 0,33 mm et la rotation de 0,46°. Le contrôle optique balaie 360 azimuts et sept inclinaisons entre −35° et +35°, avec les verres en place. La ligne entre les deux pièces reste visible.
+Au repos, l’enveloppe mesurée est de **155,0 × 155,0 × 239,6 mm**. Pendant deux minutes de simulation, les neuf servos sont coupés et la charge est répartie entre l’avant et l’arrière, à gauche et à droite. Ces secteurs servent à mesurer la répartition des efforts sur la coque. Pendant les 9 premiers millimètres de levée, l’écart latéral maximal mesuré est de 0,31 mm et la rotation de 0,42°. Le contrôle optique balaie 360 azimuts et sept inclinaisons entre −35° et +35°, avec les verres en place. La ligne entre les deux pièces reste visible.
 
 La CAO contrôle séparément le rebord qui porte la tête et les parois qui doivent rester libres. La tolérance de compression numérique du chant est de 0,10 mm sous charge et lors de la décharge initiale. La boucle USB modélisée mesure 147 mm. Les vérifications numériques doivent être complétées sur les pièces imprimées pour connaître le jeu et le frottement réels.
