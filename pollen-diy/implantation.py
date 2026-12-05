@@ -1,0 +1,63 @@
+"""Contrôles géométriques sur les STL utilisés par MuJoCo, en millimètres."""
+import numpy as np
+from verifier import mj, geometrie, solide
+
+
+def controler(m, poses):
+    d=mj.MjData(m)
+    d.qpos[:]=poses[0]
+    mj.mj_forward(m,d)
+    mesh_ids={}
+    for i in range(m.ngeom):
+        if not m.geom_bodyid[i] or m.geom_group[i]==3:
+            continue
+        nom=m.geom(i).name or m.mesh(m.geom_dataid[i]).name
+        mesh_ids.setdefault(nom,[]).append(i)
+    cache={}
+    def place(g):
+        if g not in cache:
+            cache[g]=solide(*geometrie(m,g))
+        return cache[g].transform(np.c_[d.geom_xmat[g].reshape(3,3),1000*d.geom_xpos[g]])
+    def paire(nom,autre):
+        return [(g,h) for g in mesh_ids[nom] for h in mesh_ids[autre]]
+    # Les pièces de tête sont sur un même corps rigide. Mesurer une fois.
+    fixes=[('nappe_flex',nom) for nom in ('ov4689_camera','mg90s_antenna_left',
+            'mg90s_antenna_right','head_back_3dprint','head_front_3dprint','head_mic_3dprint')]
+    for nom in ('flex_circular4','flex_xiao','ov4689_camera'):
+        fixes.extend((nom,panneau) for panneau in ('head_back_3dprint','head_front_3dprint','head_mic_3dprint'))
+    for option in ('coaxial_nfc','lecteur_pn532','antenne_nfc','cassette_nfc','gy521','prise_gy521'):
+        if option in mesh_ids:
+            fixes.extend((option,n) for n in ('nappe_flex','ov4689_camera','flex_circular4','flex_xiao',
+                         'head_back_3dprint','head_front_3dprint','head_mic_3dprint'))
+    def mesurer(g,h):
+        a,b=place(g),place(h)
+        gap=a.min_gap(b,50.)
+        return round(gap,3),round(abs((a^b).volume()),3) if gap<.005 else 0.
+    stat={}
+    for a,b in fixes:
+        for g,h in paire(a,b):
+            stat[a+'/'+b]=mesurer(g,h)
+    obstacles=['henge','henge_connectique','servo2040_cablee','hp_5w_gabarit',
+               *(n for n in mesh_ids if n.startswith('pi4_')),
+               *(n for n in ('LD2450','prise_radar','DHT22','couvercle_DHT','LTR-303','prise_LTR') if n in mesh_ids)]
+    mobiles=['neck_reference_3dprint','antenna_body_3dprint','stewart_link_rod']
+    for carte in ('pi4_pcb','pi4_ports','pi4_fiches','servo2040_cablee','henge','hp_5w_gabarit'):
+        for piece in ('stewart_tricap_3dprint','stewart_main_plate_3dprint','body_top_3dprint','body_down_3dprint'):
+            for g,h in paire(carte,piece):
+                stat[carte+'/'+piece]=mesurer(g,h)
+    couples=[(a,b,g,h) for a in mobiles for b in obstacles for g,h in paire(a,b)]
+    dyn={(g,h):[50.,0.] for a,b,g,h in couples}
+    for q in poses:
+        d.qpos[:]=q
+        mj.mj_kinematics(m,d)
+        mondes={g:place(g) for g in {i for _,_,g,h in couples for i in (g,h)}}
+        for a,b,g,h in couples:
+            r=dyn[g,h]
+            if r[0]>0: r[0]=min(r[0],mondes[g].min_gap(mondes[h],r[0]))
+            if r[0]<.005:
+                r[1]=max(r[1],abs((mondes[g]^mondes[h]).volume()))
+    mouv={}
+    for a,b,g,h in couples:
+        cle=f'{a}({m.body(m.geom_bodyid[g]).name})/{b}'
+        mouv[cle]=[round(v,3) for v in dyn[g,h]]
+    return {'statiques_jeu_mm_intersection_mm3':stat,'mobiles_jeu_mm_intersection_mm3':mouv}

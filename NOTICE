@@ -23,3 +23,7 @@ https://huggingface.co/datasets/Anne-Charlotte/new-emotions
 stellaaaa, thinking-animations, head-down-antennae-think, revision a7fb5f0b7de631a68b1a982edcb54b9795cc5555.
 https://huggingface.co/datasets/stellaaaa/thinking-animations
 Motion playback is adapted to the Varshil mechanism. Localized labels and grouping are by this project.
+
+pollen-diy/maillages-pollen contains original Reachy Mini hardware meshes from Pollen Robotics, revision 77e6fbcb2c7e7486698359ff9f907721aee5cb08.
+pollen-diy/pieces contains modified head and body shells, sensor mounts and mechanical clearance models. Hardware and its derivatives: CC BY-NC-SA 4.0.
+pollen-diy/reachy_pollen*.xml and scene*.xml adapt the corresponding upstream MuJoCo descriptions. See pollen-diy/README.md for the source and modifications.
