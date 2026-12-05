@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+  --ink: #172943;
+  --line: #cbd2d3;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f5f4ed;
+}
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; height: 100dvh; display: flex; flex-direction: column }
+button, summary { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible, summary:focus-visible { outline: 3px solid #006cb4; outline-offset: 3px }
+button:disabled { cursor: default }
+header, .brand, .connection, .scene-top, .views, .action, summary, .peripheriques {
+  display: flex; align-items: center;
+}
+header { flex: none; justify-content: space-between; gap: 12px; padding: 10px 20px; background: var(--ink); color: white }
+.brand { gap: 10px; font-size: 21px; font-weight: 750; letter-spacing: -.04em }
+.logo { display: flex; align-items: center; justify-content: center; gap: 4px; width: 36px; height: 26px; border-radius: 9px; background: #ffbc83 }
+.logo i { width: 6px; height: 8px; border-radius: 4px; background: var(--ink) }
+.connection, .vis { gap: 7px; font: 12px var(--mono) }
+.connection i, .vis i { display: inline-block; width: 7px; height: 7px; border-radius: 100%; background: #a5afb8 }
+.connection .ok, .vis i { background: #91dfaf }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) clamp(250px,20vw,320px) }
+.scene { position: relative; overflow: hidden; min-width: 0; min-height: 0; isolation: isolate; background: #354d5c }
+.scene img { position: absolute; top: 50%; left: 50%; height: 114%; width: auto; max-width: none; transform: translate(-50%,-50%) }
+.scene-top { position: absolute; inset: 14px 14px auto; justify-content: space-between; pointer-events: none }
+.vis, .scene-top strong, .views { background: #192d3e; color: white; border: 1px solid #79909e; border-radius: 22px }
+.vis, .scene-top strong { padding: 6px 12px }
+.scene-top strong { font-size: 13px }
+.views { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 3px; white-space: nowrap }
+.views button { border: 0; border-radius: 22px; background: transparent; color: white; padding: 8px 13px; font-size: 13px; font-weight: 600 }
+.views button[aria-pressed=true] { color: var(--ink); background: white }
+#retour-camera { position: absolute; top: 59px; right: 12px; width: clamp(94px,20%,185px); margin: 0; overflow: hidden; border: 2px solid white; border-radius: 12px; background: var(--ink); color: white }
+#video { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; transform: scaleX(-1) }
+figcaption { font: 11px var(--mono); padding: 4px 8px }
+figcaption label { display: flex; align-items: center; min-height: 30px; cursor: pointer }
+#etat-suivi { display: block; margin-bottom: 4px }
+
+.pupitre { overflow-y: auto; min-width: 0; padding: clamp(14px,1.4vw,24px); background: #fffefa; border-left: 1px solid var(--line) }
+.controls { display: grid; gap: 10px }
+h1 { margin: 4px 0 10px; font-size: clamp(23px,2.1vw,32px); line-height: 1.1; letter-spacing: -.05em }
+.action { border: 1px solid transparent; border-radius: 14px; padding: 12px; gap: 10px; min-height: 66px; text-align: left }
+.action b, .action small { display: block }
+.action b { font-size: 18px }
+.action small { font-size: 13px; margin-top: 2px }
+.action:disabled { background: #f2f2ef; color: #58626a; border: 1px dashed #c9cfd0 }
+.icon { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border: 1px solid #17294340; border-radius: 11px; font-size: 25px; line-height: 1 }
+.yes { background: #a6e5cb }.sleep { background: #d3d9fc }.wake { background: #ffd6a2 }
+kbd { margin-left: auto; border: 1px solid #17294340; border-radius: 5px; padding: 2px 5px; font: 12px var(--mono) }
+.peripheriques { flex-wrap: wrap; gap: 6px; margin: 18px 0 10px }
+.micro { flex: 1; min-height: 44px; padding: 6px 9px; border: 1px solid #aeb8b7; border-radius: 12px; background: white; font-size: 14px; font-weight: 600 }
+.micro[aria-pressed=true] { background: #d6f1db; border-color: #428468 }
+button:enabled:hover { filter: brightness(.95) }
+#aide-micro, #aide-camera, #incident { padding: 9px; margin: 8px 0; background: #fff1cf; border-radius: 9px; font-size: 14px }
+details { border-top: 1px solid var(--line); margin-top: 16px }
+summary { gap: 6px; list-style: none; padding: 12px 0; font-size: 14px; font-weight: 700 }
+summary::-webkit-details-marker { display: none }
+summary:after { content: "+"; margin-left: auto; font: 20px var(--mono) }
+details[open] summary:after { content: "−" }
+.scope { font-size: 20px }
+#moteur { color: #476064; font: 10px var(--mono) }
+dl { margin: 0 }
+dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 9px 0; border-top: 1px solid var(--line) }
+dt { color: #4f6269; font-size: 13px }
+dd { margin: 0; white-space: nowrap; font: 600 14px var(--mono) }
+
+@media (max-width: 720px) and (orientation: portrait) {
+  body { min-height: 100dvh; height: auto }
+  header { padding: 9px 12px }
+  main { display: flex; flex-direction: column }
+  .scene { height: max(320px, calc(100dvh - 232px)); flex: none }
+  .pupitre { overflow: visible; border: 0; padding: 10px 12px }
+  .controls { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .action { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; text-align: center }
+  .action b { font-size: 15px }.action small, kbd { display: none }
+  .icon { width: 28px; height: 24px; font-size: 21px; border: 0 }
+  .peripheriques, details { margin-top: 8px }
+  #retour-camera { top: 52px; width: min(24%,115px) }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  header { padding-block: 4px }
+  main { grid-template-columns: minmax(0,1fr) 215px }
+  .pupitre { padding: 8px 12px }
+  .controls { gap: 5px }.action { min-height: 45px; padding: 5px 8px }
+}

@@ -1,0 +1,83 @@
+"use strict";
+const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
+const messages = {"Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller Reachy","Laboratorio Reachy","Oficina Reachy","Reachy-werkplaats"],
+"Connexion…":["Connecting…","Verbinden…","Conectando…","Connessione…","A ligar…","Verbinden…"],
+"Simulation 3D":["3D simulation","3D-Simulation","Simulación 3D","Simulazione 3D","Simulação 3D","3D-simulatie"],
+"Reachy dans le simulateur 3D":["Reachy in the 3D simulator","Reachy im 3D-Simulator","Reachy en el simulador 3D","Reachy nel simulatore 3D","Reachy no simulador 3D","Reachy in de 3D-simulator"],
+"VUE 3D":["3D VIEW","3D-ANSICHT","VISTA 3D","VISTA 3D","VISTA 3D","3D-BEELD"],
+"Chargement…":["Loading…","Wird geladen…","Cargando…","Caricamento…","A carregar…","Laden…"],
+"Retour en direct de ta webcam":["Live webcam preview","Livebild deiner Webcam","Vista en directo de tu cámara","Anteprima della webcam","Pré-visualização da câmara","Livebeeld van je webcam"],
+"Suivre mon visage":["Follow my face","Meinem Gesicht folgen","Sigue mi cara","Segui il mio viso","Seguir o meu rosto","Volg mijn gezicht"],
+"Point de vue":["Viewpoint","Blickwinkel","Punto de vista","Punto di vista","Ponto de vista","Standpunt"],
+"Face":["Front","Vorne","Frente","Davanti","Frente","Voorkant"],
+"Trois-quarts":["Three-quarter","Schräg","Tres cuartos","Tre quarti","Três quartos","Schuin"],
+"Profil":["Side","Seite","Perfil","Profilo","Perfil","Zijkant"],
+"Commandes de Reachy":["Reachy controls","Reachys Steuerung","Controles de Reachy","Comandi di Reachy","Controlos do Reachy","Bediening van Reachy"],
+"À toi de jouer":["Your turn","Du bist dran","Te toca","Tocca a te","É a tua vez","Jij bent aan de beurt"],
+"Dis oui":["Say yes","Sag ja","Di que sí","Di sì","Diz sim","Zeg ja"],
+"Hoche la tête":["Nod","Mit dem Kopf nicken","Asiente","Annuisci","Acenar com a cabeça","Knikken"],
+"Fais dodo":["Go to sleep","Geh schlafen","A dormir","Fai la nanna","Vai dormir","Ga slapen"],
+"Pose la tête":["Rest your head","Kopf ablegen","Apoya la cabeza","Appoggia la testa","Pousar a cabeça","Laat je hoofd rusten"],
+"Réveille-toi":["Wake up","Wach auf","Despierta","Svegliati","Acorda","Word wakker"],
+"Relève la tête":["Lift your head","Kopf heben","Levanta la cabeza","Alza la testa","Levantar a cabeça","Til je hoofd op"],
+"Activer la caméra":["Turn camera on","Kamera einschalten","Activar cámara","Attiva fotocamera","Ligar câmara","Camera aan"],
+"Activer le micro":["Turn mic on","Mikrofon einschalten","Activar micrófono","Attiva microfono","Ligar microfone","Microfoon aan"],
+"Tableau technique":["Telemetry","Messwerte","Telemetría","Telemetria","Telemetria","Meetwaarden"],
+"Tangage":["Pitch","Nicken","Cabeceo","Beccheggio","Inclinação","Knikhoek"],
+"Roulis / lacet":["Roll / yaw","Rollen / Gieren","Alabeo / guiñada","Rollio / imbardata","Rolagem / guinada","Rol / gierhoek"],
+"Appuis en charge":["Loaded supports","Belastete Auflagen","Apoyos con carga","Appoggi sotto carico","Apoios em carga","Belaste steunen"],
+"Servos actifs":["Active servos","Aktive Servos","Servos activos","Servi attivi","Servos ativos","Actieve servo’s"],
+"Couple maximal instantané":["Peak torque now","Aktuelles Spitzendrehmoment","Par máximo actual","Coppia massima istantanea","Binário máximo atual","Huidig piekkoppel"],
+"Éveillé":["Awake","Wach","Despierto","Sveglio","Acordado","Wakker"],
+"Il dit oui":["Nodding","Nickt","Asintiendo","Annuisce","A acenar","Knikt"],
+"Il s’endort":["Falling asleep","Schläft ein","Se está durmiendo","Si addormenta","A adormecer","Valt in slaap"],
+"Il se pose":["Settling down","Legt den Kopf ab","Se acomoda","Si appoggia","A pousar a cabeça","Laat zijn hoofd rusten"],
+"Il dort":["Asleep","Schläft","Dormido","Dorme","A dormir","Slaapt"],
+"Il se réveille":["Waking up","Wacht auf","Se está despertando","Si sveglia","A acordar","Wordt wakker"],
+"Couper le micro":["Turn mic off","Mikrofon ausschalten","Desactivar micrófono","Disattiva microfono","Desligar microfone","Microfoon uit"],
+"Micro indisponible":["Mic unavailable","Kein Mikrofon verfügbar","Micrófono no disponible","Microfono non disponibile","Microfone indisponível","Microfoon niet beschikbaar"],
+"Dis « dis oui », « fais dodo » ou « réveille-toi ».":["Say “say yes”, “go to sleep” or “wake up”.","Sag „sag ja“, „geh schlafen“ oder „wach auf“.","Di «di que sí», «a dormir» o «despierta».","Di’ «di sì», «fai la nanna» o «svegliati».","Diz «diz sim», «vai dormir» ou «acorda».","Zeg ‘zeg ja’, ‘ga slapen’ of ‘word wakker’."],
+"Sur ce système, utilise les boutons ou les touches 1, 2 et 3.":["Use the buttons or keys 1, 2 and 3.","Benutze die Tasten 1, 2 und 3 oder die Schaltflächen.","Usa los botones o las teclas 1, 2 y 3.","Usa i pulsanti o i tasti 1, 2 e 3.","Usa os botões ou as teclas 1, 2 e 3.","Gebruik de knoppen of toetsen 1, 2 en 3."],
+"Simulation locale":["Local simulation","Lokale Simulation","Simulación local","Simulazione locale","Simulação local","Lokale simulatie"],
+"Déconnecté":["Disconnected","Getrennt","Desconectado","Disconnesso","Desligado","Verbinding verbroken"],
+"Commande non reçue. Vérifie que le simulateur est ouvert.":["Command failed. Check that the simulator is open.","Befehl fehlgeschlagen. Prüfe, ob der Simulator geöffnet ist.","No se recibió la orden. Comprueba el simulador.","Comando non ricevuto. Controlla il simulatore.","Comando não recebido. Verifica o simulador.","Opdracht mislukt. Controleer of de simulator open is."],
+"Connexion perdue. Relance l’Atelier Reachy pour reprendre.":["Connection lost. Restart Reachy Workshop.","Verbindung verloren. Starte die Werkstatt neu.","Conexión perdida. Reinicia el taller.","Connessione persa. Riavvia il laboratorio.","Ligação perdida. Reinicia a oficina.","Verbinding verbroken. Start de werkplaats opnieuw."],
+"Annuler la demande":["Cancel request","Anfrage abbrechen","Cancelar solicitud","Annulla richiesta","Cancelar pedido","Aanvraag annuleren"],
+"Couper la caméra":["Turn camera off","Kamera ausschalten","Desactivar cámara","Disattiva fotocamera","Desligar câmara","Camera uit"],
+"Caméra refusée. Tu peux autoriser la caméra dans les réglages du site.":["Camera access denied. Check your camera permissions.","Kamerazugriff verweigert. Prüfe die Berechtigungen.","Acceso denegado. Revisa los permisos de cámara.","Accesso negato. Controlla i permessi della fotocamera.","Acesso negado. Verifica as permissões da câmara.","Geen cameratoegang. Controleer de machtigingen."],
+"Aucune webcam détectée sur cet ordinateur.":["No webcam detected.","Keine Webcam gefunden.","No se ha detectado ninguna cámara.","Nessuna webcam rilevata.","Nenhuma câmara detetada.","Geen webcam gevonden."],
+"Caméra indisponible. Vérifie le branchement et les autorisations du navigateur.":["Camera unavailable. Check the connection and permissions.","Kamera nicht verfügbar. Prüfe Anschluss und Berechtigungen.","Cámara no disponible. Revisa la conexión y los permisos.","Fotocamera non disponibile. Controlla collegamento e permessi.","Câmara indisponível. Verifica a ligação e as permissões.","Camera niet beschikbaar. Controleer de aansluiting en machtigingen."],
+"Je te vois !":["I see you!","Ich sehe dich!","¡Te veo!","Ti vedo!","Estou a ver-te!","Ik zie je!"],
+"Je cherche ton visage":["Looking for your face","Ich suche dein Gesicht","Buscando tu cara","Cerco il tuo viso","À procura do teu rosto","Ik zoek je gezicht"],
+"Suivi désactivé":["Tracking off","Verfolgung aus","Seguimiento desactivado","Inseguimento disattivato","Seguimento desligado","Volgen uit"],
+"Suivi en pause":["Tracking paused","Verfolgung pausiert","Seguimiento en pausa","Inseguimento in pausa","Seguimento em pausa","Volgen gepauzeerd"],
+"Suivi indisponible":["Tracking unavailable","Verfolgung nicht verfügbar","Seguimiento no disponible","Inseguimento non disponibile","Seguimento indisponível","Volgen niet beschikbaar"],
+"Langue":["Language","Sprache","Idioma","Lingua","Idioma","Taal"],
+"Mises à jour":["Check for updates","Updates suchen","Buscar actualizaciones","Cerca aggiornamenti","Procurar atualizações","Zoek updates"],
+"Recherche…":["Checking…","Suche…","Buscando…","Ricerca…","A procurar…","Zoeken…"],
+"À jour":["Up to date","Aktuell","Actualizado","Aggiornato","Atualizado","Bijgewerkt"],
+"Téléchargement…":["Downloading…","Wird heruntergeladen…","Descargando…","Download…","A transferir…","Downloaden…"],
+"Installer la mise à jour":["Install update","Update installieren","Instalar actualización","Installa aggiornamento","Instalar atualização","Update installeren"],
+"Mise à jour indisponible":["Update unavailable","Update nicht verfügbar","Actualización no disponible","Aggiornamento non disponibile","Atualização indisponível","Update niet beschikbaar"],
+"Vérifie le micro et ses autorisations.":["Check your microphone and permissions.","Prüfe Mikrofon und Berechtigungen.","Comprueba el micrófono y sus permisos.","Controlla microfono e permessi.","Verifica o microfone e as permissões.","Controleer je microfoon en machtigingen."]};
+let activeLanguage = "fr";
+const t = key => messages[key]?.[languageCodes.indexOf(activeLanguage)-1] || key;
+const staticText = [];
+const tree = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (tree.nextNode()) {
+  const node = tree.currentNode, key = node.nodeValue.trim();
+  if (messages[key]) staticText.push([node, key]);
+}
+const attributes = [];
+for (const el of document.querySelectorAll("[aria-label],[alt]"))
+  for (const attr of ["aria-label","alt"])
+    if(el.hasAttribute(attr)) attributes.push([el,attr,el.getAttribute(attr)]);
+function setLanguage(lang) {
+  if (!languageCodes.includes(lang)) return;
+  activeLanguage = lang;
+  document.documentElement.lang = lang;
+  document.title = t("Atelier Reachy");
+  for (const [node,key] of staticText) node.nodeValue = t(key);
+  for (const [el,attr,key] of attributes) el.setAttribute(attr,t(key));
+  document.querySelector("#language").value = lang;
+}

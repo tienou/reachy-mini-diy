@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172943"><title>Atelier Reachy</title><link rel="stylesheet" href="/atelier.css"><script src="/pico.js" defer></script><script src="/i18n.js" defer></script><script src="/atelier.js" defer></script></head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i></span>Atelier Reachy</div><span class="connection"><i id="led"></i><span id="connexion">Connexion…</span></span></header>
+<main><section class="scene" aria-label="Simulation 3D">
+<img id="robot" alt="Reachy dans le simulateur 3D" hidden><div class="scene-top"><span class="vis"><i></i> VUE 3D</span><strong id="mode" role="status">Chargement…</strong></div>
+<figure id="retour-camera" hidden><video id="video" muted autoplay playsinline aria-label="Retour en direct de ta webcam"></video><figcaption><label><input id="suivre" type="checkbox" checked> Suivre mon visage</label><span id="etat-suivi" role="status"></span></figcaption></figure>
+<div class="views" role="group" aria-label="Point de vue"><button data-vue="face">Face</button><button data-vue="trois-quarts" aria-pressed="true">Trois-quarts</button><button data-vue="profil">Profil</button></div></section>
+<aside class="pupitre" aria-label="Commandes de Reachy">
+<section class="controls"><h1>À toi de jouer</h1>
+<button class="action yes" data-act="OUI" disabled><span class="icon" aria-hidden="true">✓</span><span><b>Dis oui</b><small>Hoche la tête</small></span><kbd>1</kbd></button>
+<button class="action sleep" data-act="DODO" disabled><span class="icon" aria-hidden="true">☾</span><span><b>Fais dodo</b><small>Pose la tête</small></span><kbd>2</kbd></button>
+<button class="action wake" data-act="REVEIL" disabled><span class="icon" aria-hidden="true">☀</span><span><b>Réveille-toi</b><small>Relève la tête</small></span><kbd>3</kbd></button>
+</section>
+<div class="peripheriques"><button id="webcam" class="micro" aria-controls="retour-camera" aria-pressed="false">Activer la caméra</button>
+<button id="micro" class="micro" disabled>Activer le micro</button></div>
+<p id="aide-camera" role="status" hidden></p>
+<p id="aide-micro" role="status" hidden></p>
+<details id="tech"><summary><span class="scope" aria-hidden="true">∿</span><span>Tableau technique</span><span id="moteur">MuJoCo</span></summary>
+<dl><div><dt>Tangage</dt><dd id="pitch">—</dd></div><div><dt>Roulis / lacet</dt><dd id="axes">—</dd></div><div><dt>Appuis en charge</dt><dd id="appuis">—</dd></div><div><dt>Servos actifs</dt><dd id="servos">—</dd></div><div><dt>Couple maximal instantané</dt><dd id="couple">—</dd></div></dl></details>
+<label for="language">Langue</label> <select id="language"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option></select> <button id="update" hidden>Mises à jour</button>
+<p id="incident" role="alert" hidden></p></aside></main>
+</body></html>

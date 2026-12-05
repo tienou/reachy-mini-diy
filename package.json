@@ -1,0 +1,77 @@
+{
+  "name": "reachy-mini-diy",
+  "version": "0.1.0",
+  "description": "Offline Reachy Mini DIY simulator and voice workshop",
+  "author": "tienou",
+  "license": "Apache-2.0",
+  "main": "desktop/main.cjs",
+  "homepage": "https://github.com/tienou/reachy-mini-diy",
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.tienou.reachyminidiy",
+    "productName": "Atelier Reachy",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "models",
+        "to": "models"
+      },
+      {
+        "from": "licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "NOTICE",
+        "to": "NOTICE"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "tienou",
+        "repo": "reachy-mini-diy"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "packaging/icon.png",
+      "artifactName": "Atelier-Reachy-${version}-linux-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Atelier-Reachy-${version}-windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

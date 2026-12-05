@@ -1,0 +1,13 @@
+Reachy Mini DIY / Atelier Reachy is an independent community simulator.
+Original Reachy Mini by Pollen Robotics and Hugging Face.
+DIY hardware adaptation by Varshil Gandhi (vjg28/diy-reachy-mini, e7bf22f).
+105 mm linkage, mounting parts, simulation and interface adaptations by tienou.
+Project software: Apache License 2.0, except third-party code and data.
+Hardware meshes, their derivatives and the hardware geometry represented in reachy_105.xml:
+CC BY-NC-SA 4.0. Preserve attribution, identify modifications, use non-commercially,
+and share adapted hardware under the same license. See licenses/Varshil.md.
+The original MuJoCo description code is derived from pollen-robotics/reachy_mini (Apache-2.0).
+See simulation/atelier/pico/ for the MIT detector by Nenad Markus and license.
+The seven small Vosk speech models are distributed by Alpha Cephei under Apache-2.0;
+model IDs and hashes are in packaging/models.json. https://alphacephei.com/vosk/models
+Third-party runtime notices accompany the distributed application.

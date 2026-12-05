@@ -1,0 +1,6 @@
+mujoco==3.4.0
+numpy==2.2.6
+Pillow==11.3.0
+vosk==0.3.45
+sounddevice==0.5.3
+pyinstaller==6.22.0

@@ -1,0 +1,32 @@
+"""Freeze the local physics, webcam tracking service and Vosk worker."""
+import importlib.metadata as md
+import shutil
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+import PyInstaller.__main__
+
+root = Path.cwd()
+sim = root / "simulation"
+args = ["--noconfirm", "--clean", "--onedir", "--name", "reachy-engine", "--distpath", "build/engines",
+        "--workpath", "build/pyi", "--specpath", "build", "--paths", str(sim)]
+for module in ("mujoco","glfw","vosk","sounddevice"):
+    args.extend(["--collect-all", module])
+if sys.platform == "win32":
+    args.extend(["--collect-all", "_sounddevice_data"])
+elif sys.platform == "linux":
+    args.extend(["--add-binary","/usr/lib/x86_64-linux-gnu/libportaudio.so.2:."])
+assets = {sim/"reachy_105.xml", sim/"atelier"}
+for mesh in ET.parse(sim/"reachy_105.xml").findall("asset/mesh"):
+    assets.add((sim/mesh.get("file")).resolve())
+for asset in sorted(assets):
+    dest = (asset if asset.is_dir() else asset.parent).relative_to(root)
+    args.extend(["--add-data", f"{asset}:{dest.as_posix()}"])
+PyInstaller.__main__.run([*args,str(sim/"atelier.py")])
+shutil.copytree("build/engines/reachy-engine","runtime",dirs_exist_ok=True)
+for dist in md.distributions():
+    for item in dist.files or []:
+        if item.name.upper().startswith(("LICENSE","COPYING","NOTICE")) and dist.locate_file(item).is_file():
+            dest=Path("licenses/runtime") / dist.metadata["Name"] / str(item).replace("..","_")
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(dist.locate_file(item),dest)
