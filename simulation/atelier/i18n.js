@@ -1,6 +1,7 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {"Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller Reachy","Laboratorio Reachy","Oficina Reachy","Reachy-werkplaats"],
+"Autorise le microphone dans les réglages système.":["Allow microphone access in system settings.","Erlaube den Mikrofonzugriff in den Systemeinstellungen.","Permite el acceso al micrófono en los ajustes del sistema.","Consenti l’accesso al microfono nelle impostazioni di sistema.","Permite o acesso ao microfone nas definições do sistema.","Geef toegang tot de microfoon in de systeeminstellingen."],
 "Connexion…":["Connecting…","Verbinden…","Conectando…","Connessione…","A ligar…","Verbinden…"],
 "Simulation 3D":["3D simulation","3D-Simulation","Simulación 3D","Simulazione 3D","Simulação 3D","3D-simulatie"],
 "Reachy dans le simulateur 3D":["Reachy in the 3D simulator","Reachy im 3D-Simulator","Reachy en el simulador 3D","Reachy nel simulatore 3D","Reachy no simulador 3D","Reachy in de 3D-simulator"],

@@ -12,6 +12,8 @@ Pour actualiser une installation, utiliser le bouton de mise à jour avec Intern
 
 ## Construire
 
+Sur Mac, choisir le DMG **arm64** pour une puce Apple ou **x64** pour un processeur Intel. Ouvrir le DMG puis glisser **Atelier Reachy** dans **Applications**. Cette bêta est distribuée sans notarisation Apple. Le bouton de mise à jour ouvre la liste des versions pour télécharger le DMG suivant.
+
 Les étapes reproductibles et les versions utilisées se trouvent dans [le workflow de release](.github/workflows/release.yml). Python 3.11, Node.js, les fichiers de packaging et les sept modèles avec empreintes SHA-256 sont requis pour produire les binaires. Les modèles sont récupérés lors de la construction, jamais au premier lancement. Les sources Python du simulateur sont dans `simulation/`; la fenêtre et les mises à jour dans `desktop/`.
 
 ## Licences

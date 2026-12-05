@@ -1,6 +1,7 @@
 mujoco==3.4.0
 numpy==2.2.6
 Pillow==11.3.0
-vosk==0.3.45
+vosk==0.3.45; sys_platform != "darwin"
+vosk==0.3.44; sys_platform == "darwin"
 sounddevice==0.5.3
 pyinstaller==6.22.0

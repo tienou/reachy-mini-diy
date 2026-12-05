@@ -1,4 +1,4 @@
-const {app, BrowserWindow, session, ipcMain, dialog} = require("electron");
+const {app, BrowserWindow, session, ipcMain, dialog, shell, systemPreferences} = require("electron");
 const {autoUpdater} = require("electron-updater");
 const {spawn} = require("node:child_process");
 const readline = require("node:readline");
@@ -31,16 +31,27 @@ async function launch() {
     preload:path.join(__dirname,"preload.cjs"),contextIsolation:true,nodeIntegration:false,sandbox:true}});
   const allowed = (wc, permission) => wc === window3d.webContents && wc.getURL().startsWith(origin+"/") && permission === "media";
   session.defaultSession.setPermissionCheckHandler((wc,p) => allowed(wc,p));
-  session.defaultSession.setPermissionRequestHandler((wc,p,cb,details) => cb(allowed(wc,p) && details.mediaTypes?.every(type=>type==="video")));
+  session.defaultSession.setPermissionRequestHandler(async (wc,p,cb,details) => {
+    if (!allowed(wc,p) || !details.mediaTypes?.every(type=>type==="video")) return cb(false);
+    cb(process.platform !== "darwin" || await systemPreferences.askForMediaAccess("camera").catch(()=>false));
+  });
   window3d.webContents.setWindowOpenHandler(()=>({action:"deny"}));
   window3d.webContents.on("will-navigate",(e,u)=>{if(new URL(u).origin!==origin)e.preventDefault();});
   autoUpdater.autoDownload = false;
+  ipcMain.handle("allow-microphone", async e => {
+    if (e.sender !== window3d.webContents) return false;
+    return process.platform !== "darwin" || await systemPreferences.askForMediaAccess("microphone");
+  });
   autoUpdater.on("error",()=>status("updateError"));
   autoUpdater.on("update-not-available",()=>status("upToDate"));
   autoUpdater.on("update-downloaded",()=>status("installUpdate"));
   ipcMain.handle("update",async e=>{
     if(e.sender!==window3d.webContents)return;
     try {
+      if(process.platform==="darwin"){
+        await shell.openExternal("https://github.com/tienou/reachy-mini-diy/releases");
+        return;
+      }
       if(updateState==="installUpdate"){quitting=true;autoUpdater.quitAndInstall();return;}
       if(updateState==="checking" || updateState==="downloading")return;
       status("checking");

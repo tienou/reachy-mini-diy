@@ -18,10 +18,20 @@ jobs:
         include:
           - os: ubuntu-22.04
             platform: linux
+            arch: x64
             engine: ./runtime/reachy-engine
           - os: windows-2022
             platform: win
+            arch: x64
             engine: ./runtime/reachy-engine.exe
+          - os: macos-15
+            platform: mac
+            arch: arm64
+            engine: ./runtime/reachy-engine
+          - os: macos-15-intel
+            platform: mac
+            arch: x64
+            engine: ./runtime/reachy-engine
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -45,19 +55,32 @@ jobs:
         shell: bash
         run: REACHY_MODELS="$PWD/models" ${{ matrix.engine }} --self-test
       - name: Build installer
-        run: npx --no-install electron-builder --${{ matrix.platform }} --x64 --publish never
+        run: npx --no-install electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Test the macOS disk image and its embedded engine
+        if: runner.os == 'macOS'
+        run: |
+          set -eu
+          mount="$RUNNER_TEMP/reachy-dmg"
+          mkdir "$mount"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" dist/*.dmg
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/Atelier Reachy.app"
+          test -x "$app/Contents/MacOS/Atelier Reachy"
+          REACHY_MODELS="$app/Contents/Resources/models" "$app/Contents/Resources/runtime/reachy-engine" --self-test
       - uses: actions/upload-artifact@v4
         with:
-          name: release-${{ matrix.platform }}
+          name: release-${{ matrix.platform }}-${{ matrix.arch }}
           if-no-files-found: error
           path: |
             dist/*.exe
             dist/*.AppImage
+            dist/*.dmg
             dist/*.blockmap
             dist/*.yml
             !dist/builder-*.yml
+            !dist/*-mac.yml
   publish:
     needs: build
     if: startsWith(github.ref, 'refs/tags/v') || (inputs.publish && github.ref == 'refs/heads/main')
@@ -71,7 +94,7 @@ jobs:
           pattern: release-*
           merge-multiple: true
           path: assets
-      - name: Publish both installers together
+      - name: Publish the tested installers together
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -86,5 +109,7 @@ jobs:
           fi
           test -s "$channel.yml"
           test -s "$channel-linux.yml"
-          sha256sum *.AppImage *.exe > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64 et Linux x86-64. Sept langues hors ligne / Seven offline languages: FR, EN, DE, ES, IT, PT, NL. Choisissez le fichier .exe ou .AppImage. Les fichiers .yml et .blockmap servent aux mises à jour."
+          test -s Atelier-Reachy-*-mac-arm64.dmg
+          test -s Atelier-Reachy-*-mac-x64.dmg
+          sha256sum *.AppImage *.exe *.dmg > SHA256SUMS.txt
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64 (.exe), Linux x86-64 (.AppImage), macOS Apple Silicon (-arm64.dmg) et Intel (-x64.dmg). Sept langues hors ligne : FR, EN, DE, ES, IT, PT, NL. Sur Mac, glissez Atelier Reachy dans Applications. Bêta sans certificat Developer ID ni notarisation Apple."

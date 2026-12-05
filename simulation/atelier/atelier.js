@@ -10,6 +10,10 @@ function incident(message) {
 }
 async function commander(action) {
   try {
+    if (action === "MICRO_ON" && window.reachyDesktop && !await window.reachyDesktop.allowMicrophone()) {
+      incident(t("Autorise le microphone dans les réglages système."));
+      return;
+    }
     const r = await fetch("/commander", {method:"POST", body:action});
     if (!r.ok) throw Error();
   } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); }

@@ -12,7 +12,7 @@ args = ["--noconfirm", "--clean", "--onedir", "--name", "reachy-engine", "--dist
         "--workpath", "build/pyi", "--specpath", "build", "--paths", str(sim)]
 for module in ("mujoco","glfw","vosk","sounddevice"):
     args.extend(["--collect-all", module])
-if sys.platform == "win32":
+if sys.platform in ("win32", "darwin"):
     args.extend(["--collect-all", "_sounddevice_data"])
 elif sys.platform == "linux":
     args.extend(["--add-binary","/usr/lib/x86_64-linux-gnu/libportaudio.so.2:."])
