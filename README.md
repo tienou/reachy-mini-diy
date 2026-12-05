@@ -4,7 +4,7 @@ Atelier familial indépendant dérivé du Reachy Mini de Pollen Robotics et de l
 
 ## Installer
 
-Télécharger la [dernière release](https://github.com/tienou/reachy-mini-diy/releases/latest). Choisir l’installateur **Windows x64** ou l’**AppImage Linux x86-64**. Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
+Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). Choisir l’installateur **Windows x64** ou l’**AppImage Linux x86-64**. Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
 
 Les deux éditions embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose sur quatre appuis et les neuf servos simulés sont relâchés.
 
