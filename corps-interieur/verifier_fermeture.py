@@ -9,23 +9,24 @@ from butees_antennes import ICI, lire, md
 from fermeture import HENGE, STATIONS, ATTACHES, retour_du_bord
 M=md.Manifold
 ORIGINE=np.array([0.,0.,172.1316])
-# Centres de la gaine Ø9 dans les repères fixe et mobile. Longueur libre 160 mm.
+# Centres de la gaine Ø9 dans les repères fixe et mobile (mm).
+LONGUEUR_LIBRE=147.
 DEPART=[[-22,38,81],[-21,36,89],[-19.5,34,99]]
 ARRIVEE=np.array([[-10,9,187],[-10,6,194],[-10.4,4.2,201],[-11,1,207],
-                  [-12.6,.1,214],[-16.6,-.8,221],[-20.7,-.5,227],[-25,-.4,232]])
+                  [-14.6,.1,214],[-20.,-.8,221]])
 ALTITUDES=[165.92,162.31,158.69,155.08,151.47,147.85,144.24,140.62,137.01,135.]
 # Trois points libres pour chaque hauteur mesurée ; la boucle se loge côté +Y.
 FORMES=np.array([
-    [[-24.8, 32.1, 120.3], [-19.4, 29.7, 140.3], [-11.5, 13.7, 168.3]],
-    [[-24.97, 33.5, 118.55], [-23.24, 34.13, 139.13], [-18.36, 15.37, 164.13]],
-    [[-25.47, 33.8, 118.0], [-24.58, 36.86, 139.29], [-19.0, 15.04, 161.73]],
-    [[-25.04, 35.42, 114.99], [-26.82, 40.8, 136.85], [-20.08, 18.91, 158.6]],
-    [[-24.55, 35.33, 114.92], [-27.68, 43.3, 135.32], [-18.67, 23.82, 155.5]],
-    [[-23.63, 35.78, 112.74], [-30.91, 43.79, 130.3], [-28.9, 30.24, 148.9]],
-    [[-23.46, 35.22, 112.84], [-31.04, 45.31, 128.74], [-30.1, 33.26, 146.72]],
-    [[-23.55, 34.82, 111.98], [-30.12, 46.84, 125.42], [-28.2, 36.32, 145.08]],
-    [[-23.85, 34.62, 112.37], [-29.94, 47.97, 124.57], [-25.78, 35.87, 145.42]],
-    [[-23.96, 34.62, 113.12], [-29.85, 47.87, 122.52], [-24.59, 34.47, 147.23]]])
+    [[-24.81, 32.103, 120.301], [-19.399, 29.7, 140.3], [-11.511, 13.717, 168.301]],
+    [[-24.599, 32.813, 119.355], [-21.485, 32.31, 139.703], [-15.283, 14.592, 165.99]],
+    [[-24.904, 33.483, 118.795], [-23.21, 34.675, 138.798], [-17.379, 13.878, 162.569]],
+    [[-24.688, 34.977, 116.971], [-26.24, 37.655, 135.897], [-19.016, 14.833, 159.026]],
+    [[-24.333, 37.18, 114.659], [-28.45, 39.504, 134.091], [-18.886, 17.497, 155.329]],
+    [[-23.785, 35.929, 110.525], [-28.88, 42.885, 124.778], [-27.254, 30.164, 145.606]],
+    [[-24.286, 36.762, 110.372], [-29.017, 44.531, 122.863], [-28.036, 32.524, 143.838]],
+    [[-24.696, 37.693, 109.607], [-28.536, 47.028, 119.802], [-26.788, 38.271, 140.044]],
+    [[-24.927, 38.675, 109.325], [-27.813, 47.205, 116.548], [-26.256, 40.471, 138.587]],
+    [[-25.582, 38.962, 108.75], [-23.427, 48.857, 122.26], [-22.673, 26.462, 147.39]]])
 ENTREE=[(-53,0,131.5),(-57,0,130),(-59,-4,126),(-58,-12,120),(-53,-21,115),
         (-46,-30,112),(-44.5,-33,102),(-30,-32,87),(-26,-32,77),(-26,-30.8,67),
         (-26,-26.4,58),(-26,-21.5,49.5),(-24.5,-16.2,41.3)]
@@ -47,7 +48,7 @@ def boucle(poses):
     rot=poses[:,3:].reshape(-1,3,3)
     haut=(ARRIVEE-ORIGINE)@rot.transpose(0,2,1)+poses[:,None,:3]
     noeuds=np.concatenate([np.broadcast_to(DEPART,(len(poses),3,3)),libres,haut],axis=1)
-    t=[0,8.5,19,37,57,79,99,106,113,120,127,134,141,148]
+    t=[0,8.5,19,37,57,79,99,106,113,120,127,134]
     base=CubicSpline(t,np.eye(len(t)),bc_type='natural')(np.linspace(0,t[-1],210))
     base=gaussian_filter1d(np.pad(base,((36,36),(0,0)),mode='reflect',reflect_type='odd'),
                            8.,axis=0)[36:-36]
@@ -57,31 +58,49 @@ def boucle(poses):
         tangentes=np.diff(base@noeuds,axis=1)
         longueurs=np.linalg.norm(tangentes,axis=-1)
         gradient=np.einsum('pi,npv->niv',np.diff(base[:,3:6],axis=0),tangentes/longueurs[:,:,None])
-        ecart=160-longueurs.sum(1)
+        ecart=LONGUEUR_LIBRE-longueurs.sum(1)
         noeuds[:,3:6]+=gradient*(ecart/(gradient**2).sum((1,2)))[:,None,None]
     cables=base@noeuds
-    assert np.max(abs(np.linalg.norm(np.diff(cables,axis=1),axis=-1).sum(1)-160))<.01
+    assert np.max(abs(np.linalg.norm(np.diff(cables,axis=1),axis=-1).sum(1)-LONGUEUR_LIBRE))<.01
     return cables
 
 
+def troncon_balaye(points,sphere,sommets):
+    # La marge de 0,12 mm couvre l'arrondi sur la grille de 0,1 mm.
+    xyz=np.unique(np.rint(points.reshape(-1,3)*10),axis=0)*.1
+    hull=M.hull_points(xyz)
+    if hull.volume()>1e-8:
+        return hull.minkowski_sum(sphere)
+    return M.hull_points((xyz[:,None,:]+sommets).reshape(-1,3))
+
+
 def tube_balaye(lignes,rayon):
-    # Polygonisation inscrite corrigée. Réunir les sections d'un tronçon
-    # court évite d'obturer le centre d'une boucle courbe.
-    sph=M.sphere((rayon+.12)*1.025,24).to_mesh().vert_properties[:,:3]
+    sphere=M.sphere((rayon+.12)*1.025,24)
+    sommets=sphere.to_mesh().vert_properties[:,:3]
     for i in range(0,lignes.shape[1]-1,4):
-        pts=lignes[:,i:i+5,:]
-        xyz=pts.reshape(-1,3)
-        # Grille de 0,1 mm ; le terme de 0,12 mm couvre son demi-diagonal.
-        xyz=np.unique(np.rint(xyz/.1),axis=0)*.1
-        hull=M.hull_points(xyz)
-        if hull.volume()>1e-8:
-            yield hull.minkowski_sum(M.hull_points(sph))
-        else:
-            yield M.hull_points((xyz[:,None,:]+sph).reshape(-1,3))
+        yield troncon_balaye(lignes[:,i:i+5,:],sphere,sommets)
 
 
 def min_jeu(volumes,obstacle,plafond=20):
     return min(v.min_gap(obstacle,plafond) for v in volumes)
+
+
+def jeu_sur_cycle(lignes, obstacle, seuil=3.25):
+    """Affiner les enveloppes convexes trop larges près d'un obstacle.
+
+    Garder chaque pose calculée et la pose commune entre deux intervalles.
+    Une enveloppe contient le tronçon de gaine entier et son interpolation
+    entre poses. La subdiviser évite de remplir l'intérieur d'une boucle.
+    """
+    sphere=M.sphere((4.5+.12)*1.025,24)
+    sommets=sphere.to_mesh().vert_properties[:,:3]
+    def intervalle(courbes):
+        jeu=troncon_balaye(courbes,sphere,sommets).min_gap(obstacle,20)
+        if jeu>=seuil or len(courbes)<=16 or np.ptp(courbes,axis=0).max()<.1:
+            return jeu
+        milieu=len(courbes)//2
+        return min(intervalle(courbes[:milieu+1]),intervalle(courbes[milieu:]))
+    return min(intervalle(lignes[:,i:i+5,:]) for i in range(0,lignes.shape[1]-1,4))
 
 
 def boite_centree(dims,c):
@@ -129,8 +148,52 @@ def controler(archive):
                   ('berceau HP avec guide',berceau),('platine servo',lire(ICI/'platine-servo-fermeture.stl')),
                   ('carte Servo 2040',carte_servo)]:
         mesures['faisceau / '+n]=min_jeu(mobiles,obj)
-    for n,obj in [('cou',cou),('coque tête',coque),('support caméra',camera)]:
+    dossier_toit=ICI.parent/'toit-flex'
+    with np.load(dossier_toit/'gabarits-nappe.npz') as data:
+        nappe=M(md.Mesh(data['nappe_xyz'],data['nappe_tri']))
+        guide=M(md.Mesh(data['guide_xyz'],data['guide_tri']))
+    # Boîte englobante du circuit, des composants et de la réserve XIAO.
+    # Les fixations natives touchent la carte. Tester seulement la matière
+    # ajoutée à la coque arrière contre ce gabarit volontairement majoré.
+    bas=np.array([-38.347,-23.101,230.3])
+    haut=np.array([32.154,31.094,253.405])
+    respeaker=boite_centree(haut-bas,(haut+bas)/2)
+    arriere=lire(ICI/'tete-fermeture.stl')
+    ajout=arriere-lire(dossier_toit/'pollen_head_back.stl')
+    mesures['ajouts arrière / reSpeaker']=ajout.min_gap(respeaker,20)
+    assert abs((guide-arriere).volume())<.05, 'Guide de nappe amputé'
+    assert abs((coque^nappe).volume())<.002, 'Nappe pincée dans la tête'
+    for n,obj in [('cou',cou),('coque tête',coque),('support caméra',camera),
+                  ('reSpeaker',respeaker),('nappe',nappe),('guide de nappe',guide)]:
         mesures['faisceau / '+n]=min_jeu(dans_tete,obj)
+    cycle=w['pose']
+    cables_cycle=boucle(cycle)
+    dans_tete_cycle=(cables_cycle-cycle[:,None,:3])@cycle[:,3:].reshape(-1,3,3)+ORIGINE
+    cale=lire(ICI/'cale-usb-fermeture.stl')
+    assert abs((cale^arriere).volume())<.01 and cale.min_gap(arriere,1)<.01
+    mesures['cale USB / reSpeaker']=cale.min_gap(respeaker,20)
+    mesures['cale USB / nappe']=cale.min_gap(nappe,20)
+    mesures['cale USB / guide de nappe']=cale.min_gap(guide,20)
+    mesures['cale USB / cou']=cale.min_gap(cou,20)
+    # Vérifier le passage du collier de 2,5 mm et la gorge Ø9 de la cale.
+    passage=boite_centree([2.5,15,1.2],[-20.4,-9,220.7])
+    assert abs((passage^(cale+arriere)).volume())<.002
+    z_bas=cale.bounding_box()[2]
+    for i in range(dans_tete_cycle.shape[1]-1):
+        axes=dans_tete_cycle[:,i:i+2]
+        if axes[:,:,2].max()+4.5<z_bas:
+            continue
+        derive=np.linalg.norm(axes-axes[0],axis=-1).max()
+        enveloppe=M.sphere((4.5+derive)*1.004,64)
+        gaine=M.batch_hull([enveloppe.translate(q) for q in axes[0]])
+        assert abs((cale^gaine).volume())<.001, 'Gaine comprimée dans la cale'
+    for nom,obstacle,trajet in [('corps',corps,cables_cycle),('coque tête',coque,dans_tete_cycle),
+            ('cou',cou,dans_tete_cycle),('Henge',h,cables_cycle),('colliers',colliers,cables_cycle),
+            ('nappe',nappe,dans_tete_cycle),('guide de nappe',guide,dans_tete_cycle),
+            ('reSpeaker',respeaker,dans_tete_cycle)]:
+        cle='faisceau / '+nom
+        if mesures[cle]<3.25:
+            mesures[cle]=jeu_sur_cycle(trajet,obstacle)
     t=w['tiges']
     parcours=balayage_biellettes(t)
     toutes=w['pose']
@@ -148,14 +211,15 @@ def controler(archive):
         mesures['fils '+n+' / coque corps']=min_jeu(segments,corps)
     # Distance synchrone entre le faisceau et chacune des six tiges (chapes Ø8).
     valeurs=[]
-    for f,stations in zip(cables,t[index]):
+    for f,stations in zip(cables_cycle,t):
         a,b=stations[:6],stations[6:]
         v=b-a
         delta=f[:,None,:]-a
         u=np.clip((delta*v).sum(-1)/(v*v).sum(-1),0.,1.)
         distance=np.linalg.norm(delta-u[:,:,None]*v,axis=-1)
         valeurs.append(np.min(distance-np.where((u<.1)|(u>.9),4.,1.5)))
-    mesures['faisceau / biellettes']=min(valeurs)-4.5-entre_poses-np.linalg.norm(np.diff(cables,axis=1),axis=-1).max()/2
+    deplacement=np.linalg.norm(np.diff(cables_cycle,axis=0),axis=-1).max()+np.linalg.norm(np.diff(t,axis=0),axis=-1).max()
+    mesures['faisceau / biellettes']=min(valeurs)-4.5-deplacement-np.linalg.norm(np.diff(cables_cycle,axis=1),axis=-1).max()/2
     mesures['support caméra / cou']=camera.min_gap(cou,10)
     assert abs((h^selle).volume())<.01, 'La selle empiète sur le boîtier du Henge'
     assert h.min_gap(selle,10)<.01, 'Le boîtier doit porter sur ses deux traverses'
@@ -197,6 +261,8 @@ def controler(archive):
     assert max(volumes)<.01, 'Interférence des coques'
     assert min(mesures.values())>0, 'Un volume de contrôle rencontre une pièce'
     for n in ('faisceau / platine servo','faisceau / carte Servo 2040',
+              'faisceau / corps','faisceau / coque tête','faisceau / reSpeaker','ajouts arrière / reSpeaker',
+              'faisceau / nappe','faisceau / guide de nappe','cale USB / reSpeaker','cale USB / nappe',
               'faisceau / Henge','faisceau / colliers','faisceau / cou','faisceau / biellettes',
               'biellettes et chapes / Henge','biellettes et chapes / colliers','support caméra / cou'):
         assert mesures[n]>=3,(n,mesures[n])

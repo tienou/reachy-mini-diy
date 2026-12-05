@@ -136,10 +136,10 @@ def coques():
             tablette-=pastille([x,y,z-.1],1.05,4.2)
         tete+=tablette
     # Reprise d'effort du double USB sur la paroi arrière, à côté du repère
-    # (-25, -0.4, 232). La lumière de 3.2 × 1.8 reçoit un collier de 2.5.
-    bout=boite([-31,-9.6,228],[-23.2,-7.9,235])
-    console=M.batch_hull([bout,boite([-61,-11.1,226],[-55,-6.9,236])])
-    console=ancrer(console,peau,bout)-boite([-28.5,-12,230],[-25.3,1,231.8])
+    # (-20, -0.8, 221), sous la reSpeaker. Lumière de 3.2 × 1.8 mm.
+    bout=boite([-24,-12.5,217.5],[-17,-10.7,224.5])
+    console=M.batch_hull([bout,boite([-61,-13.1,216],[-55,-10.2,225])])
+    console=ancrer(console,peau,bout)-boite([-22,-14,219.8],[-18.8,-9,221.6])
     tete+=console
     entailles=passages_biellettes()
     return corps,tete-entailles,facade-entailles
@@ -191,7 +191,7 @@ def cou_et_camera():
     # Évasement tangent au faisceau réel dans le repère de la tête. Une
     # section arrondie évite une arête de frottement à l'entrée de la gorge.
     axe=[(-10.2,6.4,194),(-10.4,4.2,200),(-11.2,2,206),
-         (-12.6,.5,212),(-15.1,-.3,218),(-19,-.4,224)]
+         (-13.6,.5,212),(-17.7,-.3,218),(-21,-.8,224)]
     gabarit=M.sphere(8.7,40)
     for a,b in zip(axe,axe[1:]):
         cou-=M.batch_hull([gabarit.translate(a),gabarit.translate(b)])-gardes
@@ -252,7 +252,22 @@ def platine_servo():
     return origine-boite([-23.2,21.6,91.8],[-16.8,29,102])
 
 
+def cale_usb(arriere):
+    """Cale captive dans le collier, pour la gaine Ø9 au repère haut."""
+    appui=boite([-23.7,-10.7,218],[-17.3,-2.8,224.1])
+    centre=np.array([-20.,-.8,221.])
+    tangente=np.array([-.596,-.102,.796])
+    arrondi=M.sphere(4.65,64)
+    gorge=M.batch_hull([arrondi.translate(centre+i*tangente) for i in (-10,10)])
+    passage=boite([-22,-12,219.8],[-18.8,0,221.6])
+    # La cale porte uniquement sur la patte neuve. Dégager l'extrémité
+    # voisine du guide de nappe moulé dans la coque d'origine.
+    voisin=lire(ICI.parent/'toit-flex/pollen_head_back.stl')^boite([-26,-13,215],[-15,0,227])
+    return appui-gorge-passage-arriere-voisin.minkowski_sum(M.sphere(1.2,32))
+
+
 if __name__=='__main__':
-    for piece,nom in zip((*coques(),*cou_et_camera(),selle(),berceau_avec_guide(),platine_servo()),
-                         ('corps','tete','facade','cou','camera','selle','berceau','platine-servo')):
+    corps,arriere,facade=coques()
+    for piece,nom in zip((corps,arriere,facade,*cou_et_camera(),selle(),berceau_avec_guide(),platine_servo(),cale_usb(arriere)),
+                         ('corps','tete','facade','cou','camera','selle','berceau','platine-servo','cale-usb')):
         exporter(piece,ICI/(nom+'-fermeture.stl'))

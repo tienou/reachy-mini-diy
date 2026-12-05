@@ -68,6 +68,11 @@ def produire():
             'berceau': '../corps-interieur/berceau-fermeture.stl',
             'pollen_neck_reference': '../corps-interieur/cou-fermeture.stl'}
     assets=xml.find('asset')
+    # La gorge et la patte de la tête sont dans le même repère d'assemblage.
+    ET.SubElement(assets,'mesh',name='cale_usb',file='../corps-interieur/cale-usb-fermeture.stl',scale='.001 .001 .001')
+    fixation=dict(tete.find("geom[@name='pollen_head_back']").attrib)
+    fixation.update(name='cale_usb',mesh='cale_usb',mass='0')
+    ET.SubElement(tete,'geom',**fixation)
     repere=corps.find("geom[@name='berceau']")
     commun=dict(group='2',contype='0',conaffinity='0',mass='0',quat=repere.get('quat'))
     for nom,fichier in [('selle_henge','selle-fermeture'),('platine_servo','platine-servo-fermeture')]:

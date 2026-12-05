@@ -52,19 +52,40 @@ async function commander(action) {
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
 const cibleVue = element("robot");
-let anglesVue = [145,-12,0], gesteVue, envoiVue, attenteVue;
-async function envoyerVue(action) {
-  attenteVue = action;
+let anglesVue = [145,-12,0], gesteVue, envoiVue;
+const attentesVue = new Map();
+async function envoyerVue(action, type = "orientation") {
+  attentesVue.set(type, action);
   if (envoiVue) return;
   envoiVue = true;
   try {
-    while (attenteVue) {
-      const prochaine = attenteVue;
-      attenteVue = null;
+    while (attentesVue.size) {
+      const [type, prochaine] = attentesVue.entries().next().value;
+      attentesVue.delete(type);
       await commander(prochaine);
     }
   } finally { envoiVue = false; }
 }
+let zoomVue = 100;
+function afficherZoom(valeur) {
+  zoomVue = valeur;
+  element("zoom-reset").textContent = Math.round(valeur) + " %";
+  element("zoom-moins").disabled = valeur <= 50;
+  element("zoom-plus").disabled = valeur >= 300;
+}
+function reglerZoom(valeur) {
+  const precedent = Math.round(zoomVue);
+  afficherZoom(Math.min(300, Math.max(50, valeur)));
+  if (Math.round(zoomVue) !== precedent) envoyerVue("ZOOM_" + Math.round(zoomVue), "zoom");
+}
+element("zoom-plus").onclick = () => reglerZoom(zoomVue * 1.25);
+element("zoom-moins").onclick = () => reglerZoom(zoomVue / 1.25);
+element("zoom-reset").onclick = () => reglerZoom(100);
+cibleVue.addEventListener("wheel", e => {
+  e.preventDefault();
+  const unite = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? cibleVue.clientHeight : 1;
+  reglerZoom(zoomVue * Math.exp(-e.deltaY * unite * .002));
+}, {passive:false});
 vues.forEach(b => b.onclick = () => {
   anglesVue = [{face:180, "trois-quarts":145, profil:95}[b.dataset.vue], -12, 0];
   envoyerVue(b.dataset.vue);
@@ -192,6 +213,7 @@ async function actualiser() {
     if (!r.ok) throw Error();
     const prochain = await r.json();
     if (!etat && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
+    if (!etat && Number.isFinite(prochain.zoom)) afficherZoom(prochain.zoom);
     etat = prochain;
     afficher(etat);
     if (!enLigne) incident("");

@@ -6,6 +6,8 @@ La tête de cette variante Varshil se loge dans la coque inférieure. Son propre
 
 ![Joint de la coque en dodo vu de profil, de trois quarts, de face et de dos.](joint-coque-dodo.png)
 
+**Depuis la bêta 6, deux pièces sont à réimprimer** : l’arrière de la tête (`tete-fermeture.stl`) et le cou (`cou-fermeture.stl`). Imprimer aussi la [petite cale pour le collier USB](../corps-interieur/cale-usb-fermeture.stl). Le guide de la nappe et la position des micros sont conservés.
+
 ## Pièces à imprimer ensemble
 
 | Ensemble | STL | Modification |
@@ -22,9 +24,25 @@ Monter les nouveaux [porte-antenne droit](../corps-interieur/porte-antenne-dos-d
 
 1. Poser le Henge à plat sur ses deux traverses. Ses extrémités suivent l’axe avant–arrière et sa nervure inférieure se loge dans la rainure. Fixer la selle sur les deux plots existants. Passer deux colliers de 2,5 mm dans les gorges sous la selle. Placer les verrous du côté **Y négatif**, opposé à la boucle USB. L’entrée d’alimentation part vers l’arrière, la sortie vers l’avant. Le gabarit vérifié mesure 64 × 38 × 19 mm, avec une enveloppe de 70 × 16 × 20 mm pour les extrémités.
 2. Visser le cou par le dessous sur les deux tablettes intérieures avec quatre vis adaptées au plastique de Ø2,5 mm. Les trous de passage mesurent 2,8 mm, les avant-trous 2,1 mm et les tablettes 3,8 mm d’épaisseur. Vérifier la longueur utile sur l’impression. Les six attaches remontent de 34 mm et reculent de 12 mm dans la tête.
-3. Marquer **160 mm de longueur libre** sur le faisceau USB souple, de diamètre extérieur maximal **9 mm**. Le premier repère arrive à l’œillet du berceau du haut-parleur, le second à l’œillet de la paroi arrière de la tête. Dans le repère des STL, les centres du câble à ces points sont respectivement **(−22, 38, 81)** et **(−25, −0,4, 232) mm**. Laisser la boucle se former du côté Y positif, libre entre les deux colliers. Tête éveillée, à 120 mm de hauteur dans le repère des STL, viser le passage du centre du câble à X = −25,4 et Y = +32,6 mm. Prévoir en plus les longueurs jusqu’aux connecteurs.
-4. La nappe de la reSpeaker reste fixée dans la tête avec son guide existant. Le faisceau USB assure le passage mobile entre la tête et le corps. Dans le trajet calculé, son axe atteint un rayon minimal de **8,0 mm**. Utiliser un câble dont le rayon de courbure dynamique autorisé est compatible. Pour un câble plus raide, revoir le trajet avant motorisation.
+3. Marquer **147 mm de longueur libre** sur le faisceau USB souple, de diamètre extérieur maximal **9 mm**. Le premier repère arrive à l’œillet du berceau du haut-parleur, le second à l’œillet de la paroi arrière de la tête. Dans le repère des STL, les centres du câble à ces points sont respectivement **(−22, 38, 81)** et **(−20, −0,8, 221) mm**. Laisser la boucle se former du côté Y positif, libre entre les deux colliers. Tête éveillée, à 120 mm de hauteur dans le repère des STL, viser le passage du centre du câble à X ≈ −25 et Y ≈ +32 mm. Placer le verrou du collier de tête du côté Y négatif. Au repère haut, poser la face arrière de la cale imprimée contre la patte et la gorge arrondie contre la gaine Ø9 mm. Aligner les deux fentes, passer le collier de 2,5 mm et le serrer juste assez pour retenir la gaine. La cale donne le déport sans écraser les câbles. Pour une gaine plus fine, adapter la cale à son diamètre. Prévoir en plus les deux queues fixes jusqu’aux prises de la caméra et de la reSpeaker. Leur longueur et le surmoulage des fiches se vérifient avec les câbles reçus.
+4. La nappe de la reSpeaker reste fixée dans la tête avec son guide existant. Le faisceau USB assure le passage mobile entre la tête et le corps. Dans le trajet calculé, son axe atteint un rayon minimal de **8,25 mm**. Utiliser un câble dont le rayon de courbure dynamique autorisé est compatible. Pour un câble plus raide, revoir le trajet avant motorisation.
 5. Présenter le montage à la main avant la mise sous tension. Descendre et relever la tête en observant la boucle, les chapes, les têtes de colliers et le bord porteur. Les écarts simulés dépendent du serrage et de la souplesse réelle des câbles.
+
+## Jeux du faisceau mobile
+
+Bornes inférieures mesurées pendant la descente, le repos et la remontée. Le contrôle utilise une gaine de 9 mm et le volume réservé à la carte reSpeaker avec XIAO. Les fixations de gaine sont des contacts de montage prévus.
+
+| Du faisceau à la pièce | Jeu minimal garanti par le modèle |
+|---|---:|
+| Coque inférieure | 3,33 mm |
+| Coque de tête | 3,93 mm |
+| Carte reSpeaker avec XIAO | 3,33 mm |
+| Nappe des micros | 3,57 mm |
+| Guide de nappe | 3,26 mm |
+| Henge | 3,16 mm |
+| Servo 2040 | 3,43 mm |
+
+Le bras imprimé est à plus de 6,8 mm du volume de la carte. Le passage à côté du berceau du haut-parleur, près de la fixation basse, conserve 1,02 mm. Les queues fixes et les dimensions des fiches USB restent à vérifier au montage.
 
 ## Vérification reproductible
 
@@ -42,4 +60,4 @@ python simulation/verifier-appui.py
 
 Au repos, l’enveloppe mesurée est de **155,0 × 155,0 × 239,6 mm**. Pendant deux minutes de simulation, les neuf servos sont coupés et la charge est répartie entre l’avant et l’arrière, à gauche et à droite. Ces secteurs servent à mesurer la répartition des efforts sur la coque. Pendant les 9 premiers millimètres de levée, l’écart latéral maximal mesuré est de 0,33 mm et la rotation de 0,46°. Le contrôle optique balaie 360 azimuts et sept inclinaisons entre −35° et +35°, avec les verres en place. La ligne entre les deux pièces reste visible.
 
-La CAO contrôle séparément le rebord qui porte la tête et les parois qui doivent rester libres. La tolérance de compression numérique du chant est de 0,10 mm sous charge et lors de la décharge initiale. La boucle USB modélisée mesure 160 mm. Les vérifications numériques doivent être complétées sur les pièces imprimées pour connaître le jeu et le frottement réels.
+La CAO contrôle séparément le rebord qui porte la tête et les parois qui doivent rester libres. La tolérance de compression numérique du chant est de 0,10 mm sous charge et lors de la décharge initiale. La boucle USB modélisée mesure 147 mm. Les vérifications numériques doivent être complétées sur les pièces imprimées pour connaître le jeu et le frottement réels.

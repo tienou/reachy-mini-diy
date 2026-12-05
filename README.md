@@ -12,7 +12,7 @@ Pour actualiser une installation, utiliser le bouton de mise à jour avec Intern
 
 ## Dodo avec la silhouette de Pollen
 
-La coque inférieure porte directement la tête en dodo. Le pied mesure **155 × 155 mm** et la hauteur simulée est de **24 cm** avec les tiges entières. Au réveil, la tête commence par monter verticalement. Dans la vue 3D, faire glisser la souris pour tourner, et maintenir **Maj** ou utiliser le bouton droit en glissant pour le roulis. Face, Profil et Trois-quarts rétablissent une vue droite.
+La coque inférieure porte directement la tête en dodo. Le pied mesure **155 × 155 mm** et la hauteur simulée est de **24 cm** avec les tiges entières. Au réveil, la tête commence par monter verticalement. Dans la vue 3D, faire glisser la souris pour tourner, et maintenir **Maj** ou utiliser le bouton droit en glissant pour le roulis. La molette et les boutons − et + règlent le zoom de 50 à 300 %. Cliquer sur le pourcentage rétablit 100 %. Face, Profil et Trois-quarts rétablissent une vue droite en conservant le zoom.
 
 La [fiche de montage et de mesures](docs/fermeture-interieure.md) décrit les pièces compatibles et les contrôles numériques. Le [rapport sur le modèle de Pollen](docs/rapport-pollen.md) retrace les études précédentes.
 
