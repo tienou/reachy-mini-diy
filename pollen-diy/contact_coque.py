@@ -9,7 +9,28 @@ from cao import boite, exporter
 from verifier import geometrie, mj, monde, solide
 
 
-def exporter_monture(local, triangles):
+def combler_retrait_pont(monture, facade):
+    """Prolonger le pont noir jusqu'au nu de la façade, entre les deux cerclages."""
+    # Travailler en YZ pour extruder vers l'avant (+X). Le dos de la monture
+    # conserve ses portées d'origine et traverse l'ouverture par l'intérieur.
+    vers_yz = [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]]
+    vers_xyz = [[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0]]
+    zone = boite([39.3, -13.1, 45.1], [41.48, 18.1, 59.9])
+    projection = lambda s: s.transform(vers_yz).project()
+    contour = projection(zone) ^ monture.transform(vers_yz).slice(39.35)
+    parois = projection(facade ^ boite([39.3, -14., 44.], [41.55, 19., 61.]))
+    # Jeu latéral pour l'impression FDM. La monture recouvre ce joint par derrière.
+    contour = contour - parois.offset(.18)
+    pont = contour.extrude(41.48 - 39.3).translate([0, 0, 39.3]).transform(vers_xyz)
+    resultat = monture + pont
+    if len(resultat.decompose()) != 1 or resultat.genus() != monture.genus():
+        raise ValueError("Le pont affleurant doit rester solidaire et les deux yeux ouverts.")
+    if (pont ^ facade).volume() > 0.001:
+        raise ValueError("Le pont noir touche la coque.")
+    return resultat
+
+
+def exporter_monture(local, triangles, facade):
     """Conserver les portées des verres et fermer l’ancien passage caméra Pollen."""
     monture = solide(local, triangles)
     # x + dépassement latéral <= 39,5 au voisinage du flanc y = -52.
@@ -23,7 +44,7 @@ def exporter_monture(local, triangles):
     if len(resultat.decompose()) != 1 or resultat.genus() != monture.genus() - 1:
         raise ValueError('Le pont doit fermer un seul perçage et rester solidaire des lunettes.')
     fichier = ICI/'pieces'/'platine'/'monture_lunettes_chanfreinee.stl'
-    exporter(fichier, resultat)
+    exporter(fichier, combler_retrait_pont(resultat, facade))
     return fichier
 
 
@@ -76,7 +97,7 @@ def generer(scene):
         appui = secteur & (points[:, 2] > haut-16.) & (rayon > 38.)
         ajouter(f'body_top_3dprint_collider_secteur_{k}', corps, points[appui])
 
-    tete, avant, _ = surface('head_front_3dprint')
+    tete, avant, faces_avant = surface('head_front_3dprint')
     _, arriere, _ = surface('head_back_3dprint')
     # Chanfrein sur le bord extérieur du grand cercle. Les portées centrales
     # des verres et les fixations côté caméra conservent leurs cotes.
@@ -84,7 +105,8 @@ def generer(scene):
     _, points, triangles = surface(nom_monture)
     head = d.site('head')
     local = (points - 1000*head.xpos) @ head.xmat.reshape(3,3)
-    fichier = exporter_monture(local, triangles)
+    facade = solide((avant - 1000*head.xpos) @ head.xmat.reshape(3,3), faces_avant)
+    fichier = exporter_monture(local, triangles, facade)
     mesh = asset.find(f"mesh[@name='{nom_monture}']")
     mesh.set('file', fichier.relative_to(ICI).as_posix())
     mesh.set('scale', '.001 .001 .001')
