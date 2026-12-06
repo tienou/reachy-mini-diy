@@ -8,6 +8,7 @@ from implantation import controler
 from levee import essayer
 from palonniers import jeux_deplacement, mesurer_palonniers
 from verifier import verifier
+from cablage_nfc import mesurer as mesurer_nfc
 
 
 def recette(avec_options, platine=False):
@@ -32,6 +33,8 @@ def recette(avec_options, platine=False):
         if platine and mg90s:
             bilan['palonniers_jeu_mm_intersection_mm3']=mesurer_palonniers(m,poses)
             bilan['deplacement_electronique']=jeux_deplacement(m,[*trajet,eveil,dodo,*vertical])
+            if avec_options:
+                bilan['cablage_nfc']=mesurer_nfc(m)
         resultats['MG90S' if mg90s else 'reference']=bilan
     return resultats
 
@@ -57,11 +60,20 @@ if __name__=='__main__':
     if args.platine:
         lev=b['essai_levee_verticale']
         valide=(valide and b['deplacement_electronique']['trois_criteres_atteints']
+                and b['deplacement_electronique']['jeux_avant_passage_conserves']
                 and min(v[0] for v in b['palonniers_jeu_mm_intersection_mm3'].values())>=3.
                 and min(b['faisceau']['jeux_cartes_mm'].values(),default=0.)>=3.
-                and min(b['faisceau']['jeux_parois_borne_superieure_mm'].values(),default=0.)>=3.
+                and min(b['faisceau']['jeux_parois_borne_inferieure_mm'].values(),default=0.)>=3.
+                and min(b['faisceau']['jeux_liaisons_borne_inferieure_mm'].values(),default=0.)>=3.
+                and min(b['faisceau']['jeux_tete_borne_inferieure_mm'].values(),default=0.)>=3.
                 and lev['trajet_accessible'] and abs(lev['levee_mm']-lev['consigne_mm'])<=.5
                 and lev['ecart_horizontal_5mm'] is not None and lev['ecart_horizontal_5mm']<=.5)
+        if args.options:
+            nfc=b['cablage_nfc']
+            valide=(valide and all(min(nfc[n]['jeux_mm'].values())>=3.
+                                   for n in ('coaxial_nfc','liaison_grove_nfc'))
+                    and nfc['entre_cables_mm']>=3.
+                    and min(nfc['bornes_jeux_antennes_mobile_mm'].values())>=3.)
     res['controles_numeriques_reussis']=valide
     args.rapport.write_text(json.dumps(res,ensure_ascii=False,indent=2)+'\n','utf8')
     raise SystemExit(0 if valide else 1)

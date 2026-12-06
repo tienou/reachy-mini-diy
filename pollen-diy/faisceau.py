@@ -2,14 +2,14 @@
 import numpy as np
 from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
-from scipy.spatial import cKDTree
+from jeu_faisceau import ControlePassage, PAROIS, EQUIPEMENTS_TETE
 
 from verifier import geometrie, mj, monde, solide
+from passage_cou import REPRISE_CORPS, REPRISE_TETE, LONGUEUR_LIBRE, DIRECTION_BOUCLE
+from cablage_nfc import INDEX_JONCTION, angle_jonction
 
 # Centres des deux extrémités et des guides droits (gabarit de faisceau Ø9).
 CORPS = np.array([[-22.,38.,81.],[-21.,36.,89.],[-19.5,34.,99.]])
-# Points de reprise côté corps, après déplacement de la Servo 2040.
-CORPS_PLATINE = np.array([[37.74,55.27,98.34],[34.11,54.53,108.09],[30.38,53.94,120.06]])
 TETE = np.array([[-10.,9.,187.],[-10.,6.,194.],[-10.4,4.2,201.],[-11.,1.,207.],
                  [-14.6,.1,214.],[-20.,-.8,221.]]) - [0.,0.,172.1316]
 
@@ -36,20 +36,6 @@ def volumes_cartes(m, d):
     return volumes
 
 
-def surfaces_passage(m):
-    noms={'head_front_3dprint','head_back_3dprint','neck_reference_3dprint',
-          'body_top_3dprint','body_down_3dprint','platine_henge_servo','contreplaque_henge_servo'}
-    surfaces=[]
-    for i in range(m.ngeom):
-        if m.geom_dataid[i]<0:
-            continue
-        nom=m.geom(i).name or m.mesh(m.geom_dataid[i]).name
-        if nom in noms:
-            mesh=solide(*geometrie(m,i)).refine_to_length(1.3).to_mesh()
-            surfaces.append((nom,i,cKDTree(mesh.vert_properties[:,:3])))
-    return surfaces
-
-
 def mesurer(m, poses, libre=None, cartes=False):
     """La flèche d'un arc latéral règle la longueur entre deux reprises fixes."""
     d=mj.MjData(m)
@@ -57,22 +43,28 @@ def mesurer(m, poses, libre=None, cartes=False):
     corps=d.body('body_down_3dprint')
     R0=corps.xmat.reshape(3,3).copy()
     P0=1000*corps.xpos.copy()
-    guides=CORPS_PLATINE if cartes else CORPS
+    guides=REPRISE_CORPS if cartes else CORPS
+    guides_tete=REPRISE_TETE if cartes else TETE
     if libre is None:
-        libre=160.73 if cartes else 180.
-    direction=np.array([np.cos(np.deg2rad(135.72)),np.sin(np.deg2rad(135.72)),0.]) if cartes else np.array([-.57,.82,0.])
+        libre=LONGUEUR_LIBRE if cartes else 180.
+    direction=DIRECTION_BOUCLE if cartes else np.array([-.57,.82,0.])
     borne=0.
     rayon_min=np.inf
     jeu_biellettes=np.inf
     impossibles=0
     volumes=volumes_cartes(m,d) if cartes else []
     jeux={nom:np.inf for nom,*_ in volumes}
-    surfaces=surfaces_passage(m) if cartes else []
-    jeux_parois={nom:np.inf for nom,_,_ in surfaces}
+    passage=ControlePassage(m) if cartes else None
     nb_parois=0
     # Une base de splines fixe fait varier la course sans déplacer les guides.
     noeuds=np.array([0,8.5,19,51,83,104,111,118,125,132,139])
-    base=CubicSpline(noeuds,np.eye(len(noeuds)),bc_type='natural')(np.linspace(0,139,220))
+    spline=CubicSpline(noeuds,np.eye(len(noeuds)),bc_type='natural')
+    temps=np.linspace(0,139,220)
+    base=spline(temps)
+    derivee_seconde=spline(noeuds,2)
+    avec_grove=cartes and mj.mj_name2id(m,mj.mjtObj.mjOBJ_GEOM,'liaison_grove_nfc')>=0
+    pente_jonction=spline(noeuds[5+INDEX_JONCTION],1)
+    angle_grove=0.
     for index,q in enumerate(poses):
         d.qpos[:]=q
         mj.mj_kinematics(m,d)
@@ -80,26 +72,29 @@ def mesurer(m, poses, libre=None, cartes=False):
         def vers_corps(points):
             return 1000*(points-corps.xpos)@R.T+P0
         tete=d.site('head')
-        haut=TETE@(R@tete.xmat.reshape(3,3)).T+vers_corps(tete.xpos)
+        haut=guides_tete@(R@tete.xmat.reshape(3,3)).T+vers_corps(tete.xpos)
         delta=haut[0]-guides[-1]
         borne=max(borne,longueur(guides)+np.linalg.norm(delta)+longueur(haut))
-        def courbe(fleche):
+        def points_controle(fleche):
             milieu=guides[-1]+np.array([.32,.68])[:,None]*delta
             milieu+=direction*fleche
-            return base@np.vstack([guides,milieu,haut])
+            return np.vstack([guides,milieu,haut])
+        def courbe(fleche):
+            return base@points_controle(fleche)
         if longueur(courbe(0.))>libre or longueur(courbe(95.))<libre:
             impossibles+=1
             continue
         fleche=brentq(lambda f:longueur(courbe(f))-libre,0,95)
         cable=courbe(fleche)
-        if surfaces and (index%16==0 or index==len(poses)-1):
+        if avec_grove:
+            vers_cou=-(pente_jonction@points_controle(fleche))@(R@tete.xmat.reshape(3,3))
+            angle_grove=max(angle_grove,angle_jonction(vers_cou))
+        if passage is not None:
             nb_parois+=1
-            monde_cable=(cable-P0)@R/1000+corps.xpos
-            for nom,i,arbre in surfaces:
-                local=(monde_cable-d.geom_xpos[i])@d.geom_xmat[i].reshape(3,3)*1000
-                # Un sommet du maillage dans l'enveloppe Ø9 prouve le contact.
-                # Une distance positive aux sommets est une borne supérieure.
-                jeux_parois[nom]=min(jeux_parois[nom],float(arbre.query(local)[0].min())-4.5)
+            monde_cable=(cable-P0)@R+1000*corps.xpos
+            # La dérivée seconde est linéaire par intervalle entre les nœuds.
+            acceleration=np.linalg.norm(derivee_seconde@points_controle(fleche),axis=1).max()
+            passage.relever(d,monde_cable,acceleration*(temps[1]-temps[0])**2/8)
         for nom,centre,rotation,taille,cylindrique in volumes:
             local=(cable-centre)@rotation
             if cylindrique:
@@ -126,5 +121,10 @@ def mesurer(m, poses, libre=None, cartes=False):
     if cartes:
         bilan['jeux_cartes_mm']={k:round(v,2) for k,v in jeux.items()} if impossibles<len(poses) else {}
         bilan['poses_parois']=nb_parois
-        bilan['jeux_parois_borne_superieure_mm']={k:round(v,2) for k,v in jeux_parois.items()} if nb_parois else {}
+        bornes=passage.resultat() if nb_parois else {}
+        bilan['jeux_parois_borne_inferieure_mm']={k:v for k,v in bornes.items() if k in PAROIS}
+        bilan['jeux_liaisons_borne_inferieure_mm']={k:v for k,v in bornes.items() if k not in PAROIS|EQUIPEMENTS_TETE}
+        bilan['jeux_tete_borne_inferieure_mm']={k:v for k,v in bornes.items() if k in EQUIPEMENTS_TETE}
+        if avec_grove:
+            bilan['angle_jonction_grove_max_deg']=float(np.ceil(angle_grove*1000)/1000)
     return bilan

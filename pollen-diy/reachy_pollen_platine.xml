@@ -138,7 +138,7 @@
               <inertial pos="-0.0487051 -0.0237648 0.020658" mass="0.259259" fullinertia="0.000634651 0.000587786 0.000460283 3.65691e-05 -2.18087e-05 9.29467e-05" />
               <geom type="mesh" class="visual" pos="0.0175286 0.0420772 0.0551172" quat="0.176467 -0.199534 0.847949 -0.458289" mesh="stewart_link_ball__2" material="stewart_link_ball__2_material" />
               <geom type="mesh" class="visual" pos="-0.0262968 -0.0511554 -0.0373805" quat="0.182968 0.474809 0.465151 0.724371" mesh="big_lens_d40" material="big_lens_d40_material" />
-              <geom type="mesh" class="visual" pos="-0.0535717 -0.0190178 0.0256147" quat="0.664652 0.38283 -0.641585 -0.00682952" mesh="neck_reference_3dprint" material="neck_reference_3dprint_material" />
+              <geom type="mesh" class="visual" pos="-0.00611127 0.00370522 0.0291364" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" mesh="neck_reference_3dprint" material="neck_reference_3dprint_material" />
               <geom type="mesh" class="visual" pos="0.1415933957 0.08979412813 0.04916935676" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" mesh="head_back_3dprint" material="head_back_3dprint_material" />
               <geom type="mesh" class="visual" pos="-0.0536682 -0.0188765 0.0257182" quat="0.664652 0.38283 -0.641585 -0.00682952" mesh="antenna_holder_l_3dprint" material="antenna_holder_l_3dprint_material" />
               <geom type="mesh" class="visual" pos="-0.00630385 -0.00639493 0.0739606" quat="0.297432 -0.759048 0.40183 0.417029" mesh="stewart_link_ball__2" material="stewart_link_ball__2_material" />
@@ -240,7 +240,7 @@
     <mesh file="maillages-pollen/antenna_body_3dprint.stl" name="antenna_body_3dprint" />
     <mesh file="maillages-pollen/body_top_3dprint.stl" name="body_top_3dprint" />
     <mesh file="maillages-pollen/stewart_link_ball.stl" name="stewart_link_ball" />
-    <mesh file="maillages-pollen/neck_reference_3dprint.stl" name="neck_reference_3dprint" />
+    <mesh file="pieces/platine/cou_passage_faisceau.stl" name="neck_reference_3dprint" scale=".001 .001 .001" />
     <mesh file="maillages-pollen/lens_cap_d30_3dprint.stl" name="lens_cap_d30_3dprint" />
     <mesh file="pieces/diy/head_back_3dprint.stl" name="head_back_3dprint" scale=".001 .001 .001" />
     <mesh file="maillages-pollen/collision/coarse/head_one_3dprint_collider_0.stl" name="head_one_3dprint_collider_0" />

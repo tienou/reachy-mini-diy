@@ -4,6 +4,8 @@
 
 **Révision du 6 décembre 2026.** Sur 1 341 poses MG90S, la nouvelle implantation laisse 3,90 mm entre le Pi 4 et les moyeux, 3,92 mm entre le haut-parleur et la biellette nº 3 et 3,53 mm entre le Henge câblé et les palonniers. [Vue 3D, STL et essais de la platine](platine-montage.md).
 
+**Passage du cou avec ou sans NFC.** Le nouveau passage réserve au moins 3,86 mm aux parois et 3,62 mm aux biellettes sur le cycle MG90S. La liaison Grove rejoint le toron mobile. Le coaxial reste dans la tête avec le lecteur. [Vue en coupe, pièces et vérification](platine-montage.md#faisceau-du-cou-et-câblage-nfc).
+
 ![Dodo et coupe de la maquette avec le modèle MG90S](implantation-dodo.png)
 
 ## Ce qui a changé
@@ -28,7 +30,7 @@ La limite d’effort de l’essai MG90S est de 0,184 N·m par servo, avec les pa
 
 La pointe des antennes dépasse vers l’arrière. Un balayage des seuls angles, par pas de 1° dans la pose de dodo MG90S mesurée, ne donne aucune position satisfaisant à la fois 155 × 155 mm et 240 mm de haut avec les axes Pollen actuels. Il faudra changer l’orientation des axes ou la pose de la tête sur le chant. L’empreinte du pied lui-même reste de 155 mm.
 
-## Faisceau et nappe
+## Faisceau et nappe de la première implantation
 
 La nappe de la reSpeaker, son guide et les deux connecteurs sont dans la tête. Les quatre conduits acoustiques ont chacun une longueur nominale de **15,075 mm** et un diamètre de 2,5 mm. Le calcul trouve **9,60 mm** de jeu entre la nappe et la caméra, **3,05 mm** et **3,06 mm** avec les boîtiers MG90S gauche et droit. Le jeu minimal avec la pièce arrière incluant le guide est de 0,15 mm, sans intersection de matière sur les maillages. Le rayon du guide nominal est de 12 mm. La réponse acoustique et l’assemblage de la nappe restent à essayer sur pièces.
 

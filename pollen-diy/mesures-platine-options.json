@@ -16,38 +16,84 @@
       "zones_au_dernier_releve": 4
     },
     "faisceau": {
-      "longueur_testee_mm": 160.73,
-      "minimum_geometrique_mm": 151.42,
+      "longueur_testee_mm": 183.77,
+      "minimum_geometrique_mm": 169.76,
       "poses_impossibles": 0,
       "poses": 1047,
-      "rayon_mini_mm": 7.85,
-      "jeu_tiges_mm": 4.12,
+      "rayon_mini_mm": 8.61,
+      "jeu_tiges_mm": 6.11,
       "jeux_cartes_mm": {
-        "pi4_pcb": 48.91,
-        "pi4_ports": 49.51,
-        "pi4_fiches": 63.2,
-        "pi4_usbc": 73.04,
-        "pi4_gpio": 90.19,
-        "pi4_composants": 60.5,
-        "henge": 33.16,
-        "henge_connectique": 39.01,
-        "hp_5w_gabarit": 12.52,
-        "servo2040_cablee": 39.09,
-        "fiches_jr": 41.31,
-        "sortie_fils_jr": 45.21,
-        "fiche_usb_servo": 70.34,
-        "sortie_bornier_servo": 43.44
+        "pi4_pcb": 44.34,
+        "pi4_ports": 44.59,
+        "pi4_fiches": 56.29,
+        "pi4_usbc": 62.23,
+        "pi4_gpio": 86.14,
+        "pi4_composants": 60.81,
+        "henge": 37.77,
+        "henge_connectique": 40.56,
+        "hp_5w_gabarit": 11.16,
+        "servo2040_cablee": 25.68,
+        "fiches_jr": 31.88,
+        "sortie_fils_jr": 36.08,
+        "fiche_usb_servo": 70.77,
+        "sortie_bornier_servo": 28.71
       },
-      "poses_parois": 67,
-      "jeux_parois_borne_superieure_mm": {
-        "body_down_3dprint": 29.93,
-        "body_top_3dprint": 1.47,
-        "platine_henge_servo": 33.86,
-        "contreplaque_henge_servo": 5.46,
-        "neck_reference_3dprint": -4.36,
-        "head_back_3dprint": -2.71,
-        "head_front_3dprint": -4.23
-      }
+      "poses_parois": 1047,
+      "jeux_parois_borne_inferieure_mm": {
+        "body_down_3dprint": 10.0,
+        "body_top_3dprint": 4.94,
+        "platine_henge_servo": 10.0,
+        "contreplaque_henge_servo": 4.78,
+        "neck_reference_3dprint": 3.89,
+        "head_back_3dprint": 4.5,
+        "head_front_3dprint": 2.07,
+        "head_mic_3dprint": 10.0
+      },
+      "jeux_liaisons_borne_inferieure_mm": {
+        "dc15_a01_horn_dummy/body_foot_3dprint": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy": 10.0,
+        "stewart_link_rod/stewart_link_rod": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_2": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_2": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_2": 10.0,
+        "stewart_link_rod/stewart_link_rod_2": 4.92,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_3": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_rod/stewart_link_rod_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_4": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_4": 10.0,
+        "stewart_link_rod/stewart_link_rod_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_rod/stewart_link_rod_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_6": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_rod/stewart_link_rod_6": 10.0,
+        "stewart_link_ball__2/xl_330": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_7": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_8": 10.0
+      },
+      "jeux_tete_borne_inferieure_mm": {
+        "mg90s_antenna_right": 10.0,
+        "mg90s_antenna_left": 10.0,
+        "ov4689_camera": 10.0,
+        "flex_circular4": 10.0,
+        "flex_xiao": 4.55,
+        "nappe_flex": 3.53,
+        "antenne_nfc": 10.0,
+        "cassette_nfc": 10.0,
+        "lecteur_pn532": 10.0,
+        "coaxial_nfc": 10.0,
+        "gy521": 7.76,
+        "prise_gy521": 6.59
+      },
+      "angle_jonction_grove_max_deg": 0.203
     },
     "implantation": {
       "statiques_jeu_mm_intersection_mm3": {
@@ -112,31 +158,31 @@
           0.0
         ],
         "coaxial_nfc/nappe_flex": [
-          11.1,
+          11.033,
           0.0
         ],
         "coaxial_nfc/ov4689_camera": [
-          1.816,
+          4.134,
           0.0
         ],
         "coaxial_nfc/flex_circular4": [
-          3.637,
+          3.578,
           0.0
         ],
         "coaxial_nfc/flex_xiao": [
-          9.61,
+          8.138,
           0.0
         ],
         "coaxial_nfc/head_back_3dprint": [
-          12.9,
+          12.837,
           0.0
         ],
         "coaxial_nfc/head_front_3dprint": [
-          4.041,
+          3.5,
           0.0
         ],
         "coaxial_nfc/head_mic_3dprint": [
-          0.547,
+          3.523,
           0.0
         ],
         "lecteur_pn532/nappe_flex": [
@@ -168,19 +214,19 @@
           0.0
         ],
         "antenne_nfc/nappe_flex": [
-          14.317,
+          13.12,
           0.0
         ],
         "antenne_nfc/ov4689_camera": [
-          26.42,
+          25.221,
           0.0
         ],
         "antenne_nfc/flex_circular4": [
-          6.536,
+          5.36,
           0.0
         ],
         "antenne_nfc/flex_xiao": [
-          10.747,
+          9.547,
           0.0
         ],
         "antenne_nfc/head_back_3dprint": [
@@ -188,11 +234,11 @@
           0.0
         ],
         "antenne_nfc/head_front_3dprint": [
-          5.004,
+          5.119,
           0.0
         ],
         "antenne_nfc/head_mic_3dprint": [
-          0.467,
+          1.113,
           0.0
         ],
         "cassette_nfc/nappe_flex": [
@@ -200,7 +246,7 @@
           0.0
         ],
         "cassette_nfc/ov4689_camera": [
-          25.201,
+          25.633,
           0.0
         ],
         "cassette_nfc/flex_circular4": [
@@ -208,15 +254,15 @@
           0.0
         ],
         "cassette_nfc/flex_xiao": [
-          8.704,
+          8.347,
           0.0
         ],
         "cassette_nfc/head_back_3dprint": [
-          1.8,
+          3.3,
           0.0
         ],
         "cassette_nfc/head_front_3dprint": [
-          3.859,
+          7.987,
           0.0
         ],
         "cassette_nfc/head_mic_3dprint": [
@@ -991,6 +1037,14 @@
           29.487,
           0.0
         ],
+        "henge/body_foot_3dprint": [
+          30.063,
+          0.0
+        ],
+        "henge/mg90s_yaw": [
+          24.162,
+          0.0
+        ],
         "henge/body_turning_3dprint": [
           17.584,
           0.0
@@ -1033,6 +1087,14 @@
         ],
         "henge_connectique/body_down_3dprint": [
           33.407,
+          0.0
+        ],
+        "henge_connectique/body_foot_3dprint": [
+          30.78,
+          0.0
+        ],
+        "henge_connectique/mg90s_yaw": [
+          23.662,
           0.0
         ],
         "henge_connectique/body_turning_3dprint": [
@@ -1079,6 +1141,14 @@
           10.481,
           0.0
         ],
+        "servo2040_cablee/body_foot_3dprint": [
+          28.832,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_yaw": [
+          32.616,
+          0.0
+        ],
         "servo2040_cablee/body_turning_3dprint": [
           18.188,
           0.0
@@ -1121,6 +1191,14 @@
         ],
         "fiches_jr/body_down_3dprint": [
           33.559,
+          0.0
+        ],
+        "fiches_jr/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "fiches_jr/mg90s_yaw": [
+          50.0,
           0.0
         ],
         "fiches_jr/body_turning_3dprint": [
@@ -1167,6 +1245,14 @@
           42.631,
           0.0
         ],
+        "sortie_fils_jr/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_yaw": [
+          46.912,
+          0.0
+        ],
         "sortie_fils_jr/body_turning_3dprint": [
           40.961,
           0.0
@@ -1209,6 +1295,14 @@
         ],
         "fiche_usb_servo/body_down_3dprint": [
           17.26,
+          0.0
+        ],
+        "fiche_usb_servo/body_foot_3dprint": [
+          42.818,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_yaw": [
+          48.851,
           0.0
         ],
         "fiche_usb_servo/body_turning_3dprint": [
@@ -1255,6 +1349,14 @@
           22.353,
           0.0
         ],
+        "sortie_bornier_servo/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_yaw": [
+          50.0,
+          0.0
+        ],
         "sortie_bornier_servo/body_turning_3dprint": [
           39.627,
           0.0
@@ -1297,6 +1399,14 @@
         ],
         "pi4_pcb/body_down_3dprint": [
           3.373,
+          0.0
+        ],
+        "pi4_pcb/body_foot_3dprint": [
+          23.796,
+          0.0
+        ],
+        "pi4_pcb/mg90s_yaw": [
+          18.136,
           0.0
         ],
         "pi4_pcb/body_turning_3dprint": [
@@ -1343,6 +1453,14 @@
           11.341,
           0.0
         ],
+        "pi4_ports/body_foot_3dprint": [
+          14.79,
+          0.0
+        ],
+        "pi4_ports/mg90s_yaw": [
+          10.737,
+          0.0
+        ],
         "pi4_ports/body_turning_3dprint": [
           2.86,
           0.0
@@ -1385,6 +1503,14 @@
         ],
         "pi4_fiches/body_down_3dprint": [
           8.029,
+          0.0
+        ],
+        "pi4_fiches/body_foot_3dprint": [
+          16.547,
+          0.0
+        ],
+        "pi4_fiches/mg90s_yaw": [
+          22.162,
           0.0
         ],
         "pi4_fiches/body_turning_3dprint": [
@@ -1431,6 +1557,14 @@
           10.167,
           0.0
         ],
+        "pi4_usbc/body_foot_3dprint": [
+          19.517,
+          0.0
+        ],
+        "pi4_usbc/mg90s_yaw": [
+          42.314,
+          0.0
+        ],
         "pi4_usbc/body_turning_3dprint": [
           8.717,
           0.0
@@ -1473,6 +1607,14 @@
         ],
         "pi4_gpio/body_down_3dprint": [
           14.057,
+          0.0
+        ],
+        "pi4_gpio/body_foot_3dprint": [
+          20.89,
+          0.0
+        ],
+        "pi4_gpio/mg90s_yaw": [
+          17.132,
           0.0
         ],
         "pi4_gpio/body_turning_3dprint": [
@@ -1519,6 +1661,14 @@
           24.086,
           0.0
         ],
+        "pi4_composants/body_foot_3dprint": [
+          20.671,
+          0.0
+        ],
+        "pi4_composants/mg90s_yaw": [
+          14.136,
+          0.0
+        ],
         "pi4_composants/body_turning_3dprint": [
           7.692,
           0.0
@@ -1561,6 +1711,14 @@
         ],
         "hp_5w_gabarit/body_down_3dprint": [
           44.094,
+          0.0
+        ],
+        "hp_5w_gabarit/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_yaw": [
+          50.0,
           0.0
         ],
         "hp_5w_gabarit/body_turning_3dprint": [
@@ -1607,6 +1765,14 @@
           0.0,
           0.0
         ],
+        "platine_henge_servo/body_foot_3dprint": [
+          10.681,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_yaw": [
+          13.583,
+          0.0
+        ],
         "platine_henge_servo/body_turning_3dprint": [
           0.981,
           0.0
@@ -1637,126 +1803,6 @@
         ],
         "platine_henge_servo/mg90s_stewart_6": [
           0.376,
-          0.0
-        ],
-        "henge/body_foot_3dprint": [
-          30.063,
-          0.0
-        ],
-        "henge/mg90s_yaw": [
-          24.162,
-          0.0
-        ],
-        "henge_connectique/body_foot_3dprint": [
-          30.78,
-          0.0
-        ],
-        "henge_connectique/mg90s_yaw": [
-          23.662,
-          0.0
-        ],
-        "servo2040_cablee/body_foot_3dprint": [
-          28.832,
-          0.0
-        ],
-        "servo2040_cablee/mg90s_yaw": [
-          32.616,
-          0.0
-        ],
-        "fiches_jr/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "fiches_jr/mg90s_yaw": [
-          50.0,
-          0.0
-        ],
-        "sortie_fils_jr/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "sortie_fils_jr/mg90s_yaw": [
-          46.912,
-          0.0
-        ],
-        "fiche_usb_servo/body_foot_3dprint": [
-          42.818,
-          0.0
-        ],
-        "fiche_usb_servo/mg90s_yaw": [
-          48.851,
-          0.0
-        ],
-        "sortie_bornier_servo/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "sortie_bornier_servo/mg90s_yaw": [
-          50.0,
-          0.0
-        ],
-        "pi4_pcb/body_foot_3dprint": [
-          23.796,
-          0.0
-        ],
-        "pi4_pcb/mg90s_yaw": [
-          18.136,
-          0.0
-        ],
-        "pi4_ports/body_foot_3dprint": [
-          14.79,
-          0.0
-        ],
-        "pi4_ports/mg90s_yaw": [
-          10.737,
-          0.0
-        ],
-        "pi4_fiches/body_foot_3dprint": [
-          16.547,
-          0.0
-        ],
-        "pi4_fiches/mg90s_yaw": [
-          22.162,
-          0.0
-        ],
-        "pi4_usbc/body_foot_3dprint": [
-          19.517,
-          0.0
-        ],
-        "pi4_usbc/mg90s_yaw": [
-          42.314,
-          0.0
-        ],
-        "pi4_gpio/body_foot_3dprint": [
-          20.89,
-          0.0
-        ],
-        "pi4_gpio/mg90s_yaw": [
-          17.132,
-          0.0
-        ],
-        "pi4_composants/body_foot_3dprint": [
-          20.671,
-          0.0
-        ],
-        "pi4_composants/mg90s_yaw": [
-          14.136,
-          0.0
-        ],
-        "hp_5w_gabarit/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "hp_5w_gabarit/mg90s_yaw": [
-          50.0,
-          0.0
-        ],
-        "platine_henge_servo/body_foot_3dprint": [
-          10.681,
-          0.0
-        ],
-        "platine_henge_servo/mg90s_yaw": [
-          13.583,
           0.0
         ]
       },
@@ -2616,38 +2662,84 @@
       "ecart_horizontal_5mm": 0.37
     },
     "faisceau": {
-      "longueur_testee_mm": 160.73,
-      "minimum_geometrique_mm": 152.41,
+      "longueur_testee_mm": 183.77,
+      "minimum_geometrique_mm": 175.74,
       "poses_impossibles": 0,
       "poses": 1341,
-      "rayon_mini_mm": 7.82,
-      "jeu_tiges_mm": 3.26,
+      "rayon_mini_mm": 8.75,
+      "jeu_tiges_mm": 4.83,
       "jeux_cartes_mm": {
-        "pi4_pcb": 48.91,
-        "pi4_ports": 49.51,
-        "pi4_fiches": 63.2,
-        "pi4_usbc": 73.04,
-        "pi4_gpio": 90.19,
-        "pi4_composants": 60.5,
-        "henge": 33.16,
-        "henge_connectique": 39.01,
-        "hp_5w_gabarit": 13.11,
-        "servo2040_cablee": 39.79,
-        "fiches_jr": 41.61,
-        "sortie_fils_jr": 45.22,
-        "fiche_usb_servo": 70.51,
-        "sortie_bornier_servo": 43.99
+        "pi4_pcb": 44.34,
+        "pi4_ports": 44.59,
+        "pi4_fiches": 56.29,
+        "pi4_usbc": 59.41,
+        "pi4_gpio": 81.94,
+        "pi4_composants": 60.81,
+        "henge": 37.77,
+        "henge_connectique": 39.06,
+        "hp_5w_gabarit": 7.45,
+        "servo2040_cablee": 21.25,
+        "fiches_jr": 26.31,
+        "sortie_fils_jr": 32.78,
+        "fiche_usb_servo": 69.43,
+        "sortie_bornier_servo": 25.24
       },
-      "poses_parois": 85,
-      "jeux_parois_borne_superieure_mm": {
-        "body_down_3dprint": 29.93,
-        "body_top_3dprint": 4.6,
-        "platine_henge_servo": 33.86,
-        "contreplaque_henge_servo": 5.46,
-        "neck_reference_3dprint": -4.44,
-        "head_back_3dprint": -2.16,
-        "head_front_3dprint": -3.02
-      }
+      "poses_parois": 1341,
+      "jeux_parois_borne_inferieure_mm": {
+        "body_down_3dprint": 10.0,
+        "body_top_3dprint": 4.25,
+        "platine_henge_servo": 10.0,
+        "contreplaque_henge_servo": 4.78,
+        "neck_reference_3dprint": 3.86,
+        "head_back_3dprint": 4.5,
+        "head_front_3dprint": 4.27,
+        "head_mic_3dprint": 10.0
+      },
+      "jeux_liaisons_borne_inferieure_mm": {
+        "dc15_a01_horn_dummy/body_foot_3dprint": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy": 10.0,
+        "stewart_link_rod/stewart_link_rod": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_2": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_2": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_2": 10.0,
+        "stewart_link_rod/stewart_link_rod_2": 3.62,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_3": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_rod/stewart_link_rod_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_4": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_4": 10.0,
+        "stewart_link_rod/stewart_link_rod_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_rod/stewart_link_rod_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_6": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_rod/stewart_link_rod_6": 10.0,
+        "stewart_link_ball__2/xl_330": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_7": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_8": 10.0
+      },
+      "jeux_tete_borne_inferieure_mm": {
+        "mg90s_antenna_right": 10.0,
+        "mg90s_antenna_left": 10.0,
+        "ov4689_camera": 10.0,
+        "flex_circular4": 10.0,
+        "flex_xiao": 4.55,
+        "nappe_flex": 3.53,
+        "antenne_nfc": 10.0,
+        "cassette_nfc": 10.0,
+        "lecteur_pn532": 10.0,
+        "coaxial_nfc": 10.0,
+        "gy521": 7.76,
+        "prise_gy521": 6.59
+      },
+      "angle_jonction_grove_max_deg": 0.249
     },
     "implantation": {
       "statiques_jeu_mm_intersection_mm3": {
@@ -2712,31 +2804,31 @@
           0.0
         ],
         "coaxial_nfc/nappe_flex": [
-          11.1,
+          11.033,
           0.0
         ],
         "coaxial_nfc/ov4689_camera": [
-          1.816,
+          4.134,
           0.0
         ],
         "coaxial_nfc/flex_circular4": [
-          3.637,
+          3.578,
           0.0
         ],
         "coaxial_nfc/flex_xiao": [
-          9.61,
+          8.138,
           0.0
         ],
         "coaxial_nfc/head_back_3dprint": [
-          12.9,
+          12.837,
           0.0
         ],
         "coaxial_nfc/head_front_3dprint": [
-          4.041,
+          3.5,
           0.0
         ],
         "coaxial_nfc/head_mic_3dprint": [
-          0.547,
+          3.523,
           0.0
         ],
         "lecteur_pn532/nappe_flex": [
@@ -2768,19 +2860,19 @@
           0.0
         ],
         "antenne_nfc/nappe_flex": [
-          14.317,
+          13.12,
           0.0
         ],
         "antenne_nfc/ov4689_camera": [
-          26.42,
+          25.221,
           0.0
         ],
         "antenne_nfc/flex_circular4": [
-          6.536,
+          5.36,
           0.0
         ],
         "antenne_nfc/flex_xiao": [
-          10.747,
+          9.547,
           0.0
         ],
         "antenne_nfc/head_back_3dprint": [
@@ -2788,11 +2880,11 @@
           0.0
         ],
         "antenne_nfc/head_front_3dprint": [
-          5.004,
+          5.119,
           0.0
         ],
         "antenne_nfc/head_mic_3dprint": [
-          0.467,
+          1.113,
           0.0
         ],
         "cassette_nfc/nappe_flex": [
@@ -2800,7 +2892,7 @@
           0.0
         ],
         "cassette_nfc/ov4689_camera": [
-          25.201,
+          25.633,
           0.0
         ],
         "cassette_nfc/flex_circular4": [
@@ -2808,15 +2900,15 @@
           0.0
         ],
         "cassette_nfc/flex_xiao": [
-          8.704,
+          8.347,
           0.0
         ],
         "cassette_nfc/head_back_3dprint": [
-          1.8,
+          3.3,
           0.0
         ],
         "cassette_nfc/head_front_3dprint": [
-          3.859,
+          7.987,
           0.0
         ],
         "cassette_nfc/head_mic_3dprint": [
@@ -3591,6 +3683,14 @@
           29.487,
           0.0
         ],
+        "henge/body_foot_3dprint": [
+          30.063,
+          0.0
+        ],
+        "henge/mg90s_yaw": [
+          24.162,
+          0.0
+        ],
         "henge/body_turning_3dprint": [
           17.584,
           0.0
@@ -3633,6 +3733,14 @@
         ],
         "henge_connectique/body_down_3dprint": [
           33.407,
+          0.0
+        ],
+        "henge_connectique/body_foot_3dprint": [
+          30.78,
+          0.0
+        ],
+        "henge_connectique/mg90s_yaw": [
+          23.662,
           0.0
         ],
         "henge_connectique/body_turning_3dprint": [
@@ -3679,6 +3787,14 @@
           10.481,
           0.0
         ],
+        "servo2040_cablee/body_foot_3dprint": [
+          28.832,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_yaw": [
+          32.616,
+          0.0
+        ],
         "servo2040_cablee/body_turning_3dprint": [
           18.188,
           0.0
@@ -3721,6 +3837,14 @@
         ],
         "fiches_jr/body_down_3dprint": [
           33.559,
+          0.0
+        ],
+        "fiches_jr/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "fiches_jr/mg90s_yaw": [
+          50.0,
           0.0
         ],
         "fiches_jr/body_turning_3dprint": [
@@ -3767,6 +3891,14 @@
           42.631,
           0.0
         ],
+        "sortie_fils_jr/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_yaw": [
+          46.912,
+          0.0
+        ],
         "sortie_fils_jr/body_turning_3dprint": [
           40.961,
           0.0
@@ -3809,6 +3941,14 @@
         ],
         "fiche_usb_servo/body_down_3dprint": [
           17.26,
+          0.0
+        ],
+        "fiche_usb_servo/body_foot_3dprint": [
+          42.818,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_yaw": [
+          48.851,
           0.0
         ],
         "fiche_usb_servo/body_turning_3dprint": [
@@ -3855,6 +3995,14 @@
           22.353,
           0.0
         ],
+        "sortie_bornier_servo/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_yaw": [
+          50.0,
+          0.0
+        ],
         "sortie_bornier_servo/body_turning_3dprint": [
           39.627,
           0.0
@@ -3897,6 +4045,14 @@
         ],
         "pi4_pcb/body_down_3dprint": [
           3.373,
+          0.0
+        ],
+        "pi4_pcb/body_foot_3dprint": [
+          23.796,
+          0.0
+        ],
+        "pi4_pcb/mg90s_yaw": [
+          18.136,
           0.0
         ],
         "pi4_pcb/body_turning_3dprint": [
@@ -3943,6 +4099,14 @@
           11.341,
           0.0
         ],
+        "pi4_ports/body_foot_3dprint": [
+          14.79,
+          0.0
+        ],
+        "pi4_ports/mg90s_yaw": [
+          10.737,
+          0.0
+        ],
         "pi4_ports/body_turning_3dprint": [
           2.86,
           0.0
@@ -3985,6 +4149,14 @@
         ],
         "pi4_fiches/body_down_3dprint": [
           8.029,
+          0.0
+        ],
+        "pi4_fiches/body_foot_3dprint": [
+          16.547,
+          0.0
+        ],
+        "pi4_fiches/mg90s_yaw": [
+          22.162,
           0.0
         ],
         "pi4_fiches/body_turning_3dprint": [
@@ -4031,6 +4203,14 @@
           10.167,
           0.0
         ],
+        "pi4_usbc/body_foot_3dprint": [
+          19.517,
+          0.0
+        ],
+        "pi4_usbc/mg90s_yaw": [
+          42.314,
+          0.0
+        ],
         "pi4_usbc/body_turning_3dprint": [
           8.717,
           0.0
@@ -4073,6 +4253,14 @@
         ],
         "pi4_gpio/body_down_3dprint": [
           14.057,
+          0.0
+        ],
+        "pi4_gpio/body_foot_3dprint": [
+          20.89,
+          0.0
+        ],
+        "pi4_gpio/mg90s_yaw": [
+          17.132,
           0.0
         ],
         "pi4_gpio/body_turning_3dprint": [
@@ -4119,6 +4307,14 @@
           24.086,
           0.0
         ],
+        "pi4_composants/body_foot_3dprint": [
+          20.671,
+          0.0
+        ],
+        "pi4_composants/mg90s_yaw": [
+          14.136,
+          0.0
+        ],
         "pi4_composants/body_turning_3dprint": [
           7.692,
           0.0
@@ -4161,6 +4357,14 @@
         ],
         "hp_5w_gabarit/body_down_3dprint": [
           44.094,
+          0.0
+        ],
+        "hp_5w_gabarit/body_foot_3dprint": [
+          50.0,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_yaw": [
+          50.0,
           0.0
         ],
         "hp_5w_gabarit/body_turning_3dprint": [
@@ -4207,6 +4411,14 @@
           0.0,
           0.0
         ],
+        "platine_henge_servo/body_foot_3dprint": [
+          10.681,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_yaw": [
+          13.583,
+          0.0
+        ],
         "platine_henge_servo/body_turning_3dprint": [
           0.981,
           0.0
@@ -4237,126 +4449,6 @@
         ],
         "platine_henge_servo/mg90s_stewart_6": [
           0.376,
-          0.0
-        ],
-        "henge/body_foot_3dprint": [
-          30.063,
-          0.0
-        ],
-        "henge/mg90s_yaw": [
-          24.162,
-          0.0
-        ],
-        "henge_connectique/body_foot_3dprint": [
-          30.78,
-          0.0
-        ],
-        "henge_connectique/mg90s_yaw": [
-          23.662,
-          0.0
-        ],
-        "servo2040_cablee/body_foot_3dprint": [
-          28.832,
-          0.0
-        ],
-        "servo2040_cablee/mg90s_yaw": [
-          32.616,
-          0.0
-        ],
-        "fiches_jr/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "fiches_jr/mg90s_yaw": [
-          50.0,
-          0.0
-        ],
-        "sortie_fils_jr/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "sortie_fils_jr/mg90s_yaw": [
-          46.912,
-          0.0
-        ],
-        "fiche_usb_servo/body_foot_3dprint": [
-          42.818,
-          0.0
-        ],
-        "fiche_usb_servo/mg90s_yaw": [
-          48.851,
-          0.0
-        ],
-        "sortie_bornier_servo/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "sortie_bornier_servo/mg90s_yaw": [
-          50.0,
-          0.0
-        ],
-        "pi4_pcb/body_foot_3dprint": [
-          23.796,
-          0.0
-        ],
-        "pi4_pcb/mg90s_yaw": [
-          18.136,
-          0.0
-        ],
-        "pi4_ports/body_foot_3dprint": [
-          14.79,
-          0.0
-        ],
-        "pi4_ports/mg90s_yaw": [
-          10.737,
-          0.0
-        ],
-        "pi4_fiches/body_foot_3dprint": [
-          16.547,
-          0.0
-        ],
-        "pi4_fiches/mg90s_yaw": [
-          22.162,
-          0.0
-        ],
-        "pi4_usbc/body_foot_3dprint": [
-          19.517,
-          0.0
-        ],
-        "pi4_usbc/mg90s_yaw": [
-          42.314,
-          0.0
-        ],
-        "pi4_gpio/body_foot_3dprint": [
-          20.89,
-          0.0
-        ],
-        "pi4_gpio/mg90s_yaw": [
-          17.132,
-          0.0
-        ],
-        "pi4_composants/body_foot_3dprint": [
-          20.671,
-          0.0
-        ],
-        "pi4_composants/mg90s_yaw": [
-          14.136,
-          0.0
-        ],
-        "hp_5w_gabarit/body_foot_3dprint": [
-          50.0,
-          0.0
-        ],
-        "hp_5w_gabarit/mg90s_yaw": [
-          50.0,
-          0.0
-        ],
-        "platine_henge_servo/body_foot_3dprint": [
-          10.681,
-          0.0
-        ],
-        "platine_henge_servo/mg90s_yaw": [
-          13.583,
           0.0
         ]
       },
@@ -4442,7 +4534,7 @@
           0.0
         ],
         "neck_reference_3dprint(xl_330)/platine_henge_servo": [
-          33.178,
+          33.181,
           0.0
         ],
         "neck_reference_3dprint(xl_330)/contreplaque_henge_servo": [
@@ -5425,7 +5517,86 @@
         "henge_palonnier": 3.53,
         "hp_biellette_3": 3.92
       },
-      "trois_criteres_atteints": true
+      "trois_criteres_atteints": true,
+      "jeux_avant_passage_conserves": true
+    },
+    "cablage_nfc": {
+      "seuil_recherche_mm": 25.0,
+      "coaxial_nfc": {
+        "diametre_mm": 2.0,
+        "longueur_axe_mm": 87.03,
+        "rayon_courbure_mini_mm": 5.26,
+        "jeux_mm": {
+          "stewart_link_ball__2": 25.0,
+          "big_lens_d40": 18.48,
+          "neck_reference_3dprint": 6.6,
+          "head_back_3dprint": 12.837,
+          "antenna_holder_l_3dprint": 25.0,
+          "lens_cap_d30_3dprint": 25.0,
+          "lens_cap_d40_3dprint": 14.539,
+          "antenna_holder_r_3dprint": 21.601,
+          "small_lens_d30": 25.0,
+          "glasses_dolder_3dprint": 12.058,
+          "head_front_3dprint": 3.5,
+          "head_mic_3dprint": 3.523,
+          "mg90s_antenna_right": 21.493,
+          "mg90s_antenna_left": 25.0,
+          "ov4689_camera": 4.134,
+          "flex_circular4": 3.578,
+          "flex_xiao": 8.138,
+          "nappe_flex": 11.033,
+          "antenne_nfc": 5.5,
+          "cassette_nfc": 3.6,
+          "lecteur_pn532": 4.42,
+          "gy521": 25.0,
+          "prise_gy521": 24.424
+        }
+      },
+      "liaison_grove_nfc": {
+        "diametre_mm": 4.0,
+        "longueur_axe_mm": 44.22,
+        "rayon_courbure_mini_mm": 7.9,
+        "jeux_mm": {
+          "stewart_link_ball__2": 25.0,
+          "big_lens_d40": 17.207,
+          "neck_reference_3dprint": 17.198,
+          "head_back_3dprint": 5.406,
+          "antenna_holder_l_3dprint": 25.0,
+          "lens_cap_d30_3dprint": 25.0,
+          "lens_cap_d40_3dprint": 13.705,
+          "antenna_holder_r_3dprint": 25.0,
+          "small_lens_d30": 25.0,
+          "glasses_dolder_3dprint": 10.394,
+          "head_front_3dprint": 4.1,
+          "head_mic_3dprint": 25.0,
+          "mg90s_antenna_right": 25.0,
+          "mg90s_antenna_left": 25.0,
+          "ov4689_camera": 9.85,
+          "flex_circular4": 25.0,
+          "flex_xiao": 16.347,
+          "nappe_flex": 4.956,
+          "antenne_nfc": 25.0,
+          "cassette_nfc": 25.0,
+          "lecteur_pn532": 3.7,
+          "gy521": 11.355,
+          "prise_gy521": 9.834
+        }
+      },
+      "jonction_site_head_mm": [
+        -9.74,
+        1.57,
+        28.0
+      ],
+      "angle_jonction_branche_fixe_deg": 0.0,
+      "entre_cables_mm": 25.0,
+      "bornes_jeux_antennes_mobile_mm": {
+        "coaxial_nfc/right_antenna": 38.53,
+        "liaison_grove_nfc/right_antenna": 46.095,
+        "coaxial_nfc/left_antenna": 64.142,
+        "liaison_grove_nfc/left_antenna": 45.396
+      },
+      "plaque_antenne_vers_toit_mm": 1.113,
+      "cassette_vers_flex_mm": 3.432
     }
   },
   "controles_numeriques_reussis": false

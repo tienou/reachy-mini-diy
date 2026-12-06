@@ -8,6 +8,9 @@ import numpy as np
 from levee import essayer
 from verifier import geometrie, mj, solide, verifier
 
+# Minima relevés avant la modification du passage du cou, au micron du rapport.
+JEUX_AVANT_PASSAGE_MM = {"pi4_moyeux": 3.901, "hp_biellette_3": 3.920, "henge_palonnier": 3.530}
+
 
 def jeux_deplacement(modele, poses):
     """Jeux de surface sur toutes les poses enregistrées, prises du Pi incluses."""
@@ -59,8 +62,9 @@ def jeux_deplacement(modele, poses):
         raise ValueError("Une des trois paires mécaniques manque dans la scène")
     conforme = (minimum["pi4_moyeux"] > 0 and minimum["hp_biellette_3"] > 0
                 and minimum["henge_palonnier"] >= 3.)
-    return {"poses":len(poses), "jeu_minimum_mm":{k:round(v, 3) for k,v in minimum.items()},
-            "trois_criteres_atteints":bool(conforme)}
+    jeux = {k: round(v, 3) for k, v in minimum.items()}
+    return {"poses":len(poses), "jeu_minimum_mm":jeux, "trois_criteres_atteints":bool(conforme),
+            "jeux_avant_passage_conserves":all(jeux[k] >= seuil for k, seuil in JEUX_AVANT_PASSAGE_MM.items())}
 
 
 def mesurer_palonniers(modele, poses):

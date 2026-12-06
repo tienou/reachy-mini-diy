@@ -4,6 +4,8 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from cao import M, boite, cyl, tube, union, exporter
 from construire import ICI, quaternion, texte
+from passage_cou import degager_cou
+from cablage_nfc import installer as installer_nfc
 from verifier import mj, geometrie, monde, solide
 
 # Repère de fabrication commun, Z mesuré depuis le dessous du pied.
@@ -99,6 +101,9 @@ def produire(options):
     scene=ET.parse(ICI/('scene-options.xml' if options else 'scene.xml'))
     modele=mj.MjModel.from_xml_path(str(ICI/origine));d=mj.MjData(modele);mj.mj_forward(modele,d)
     xml=ET.parse(ICI/origine)
+    degager_cou(xml,modele,d)
+    if options:
+        installer_nfc(xml,modele,d)
     corps=xml.find(".//body[@name='body_down_3dprint']")
     b=d.body('body_down_3dprint');inv=b.xmat.reshape(3,3).T
     def pose(el,p,r):
