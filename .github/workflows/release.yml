@@ -58,6 +58,8 @@ jobs:
           cache: npm
       - run: python -m pip install -r packaging/requirements.txt
       - run: npm ci --no-audit --fund=false
+      - name: Install geometry test dependencies
+        run: python -m pip install manifold3d==3.5.5 "scipy>=1.13,<1.17"
       - run: python packaging/prepare.py
       - run: python corps-interieur/verifier_bord.py
       - run: python corps-interieur/verifier_butees_interieures.py
@@ -121,4 +123,4 @@ jobs:
           grep -Fq "../$linux/" "$channel-linux.yml"
           test -s Atelier-Reachy-*-windows-x64.exe
           sha256sum *.exe *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64. Dans l’Atelier, choisir Modèle 3D → Dodo Pollen · prototype, puis Réveil et Dodo. Le modèle rejoue les trajectoires mesurées avec les MG90S. Tête centrée, yeux masqués au repos, monture chanfreinée. Les antennes entières portent encore la profondeur à 201,16 mm pour 155 mm de largeur. Les STL joints sont des pièces d’étude."
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64. Dans l’Atelier, choisir Modèle 3D → Dodo Pollen · prototype, puis Réveil et Dodo. Le modèle rejoue les trajectoires mesurées avec les MG90S. Tête centrée, yeux masqués au repos, monture chanfreinée. Les antennes entières portent encore la profondeur à 201,16 mm pour 155 mm de largeur. Le faisceau garde 3,53 mm ou plus sur le dodo et le réveil. Sa marge reste insuffisante sur les grands gestes « non » et « curiosité ». Les STL joints sont des pièces d’étude."

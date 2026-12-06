@@ -1,6 +1,6 @@
 # Dodo Pollen, repli des antennes et gestes du Reachy DIY
 
-La fermeture qui ressemble au robot filmé s’obtient en inclinant la tête vers l’avant pendant la descente. Dans la dernière scène, le milieu de la tête reste à **moins de 0,15 mm** du milieu du corps en vue de face pendant le dodo. Les deux yeux sont masqués au repos. Cette scène reste une étude mécanique. La bêta Windows 0.1.0-beta.9 permet de choisir **Modèle 3D → Dodo Pollen · prototype** et de rejouer le réveil puis le dodo en tournant autour du robot.
+La fermeture qui ressemble au robot filmé s’obtient en inclinant la tête vers l’avant pendant la descente. Dans la dernière scène, le milieu de la tête reste à **moins de 0,15 mm** du milieu du corps en vue de face pendant le dodo. Les deux yeux sont masqués au repos. Cette scène reste une étude mécanique. La bêta Windows 0.1.0-beta.10 permet de choisir **Modèle 3D → Dodo Pollen · prototype** et de rejouer le réveil puis le dodo en tournant autour du robot.
 
 ![Trois robots à la même échelle, de face puis de profil](comparaison-fermeture.png)
 
@@ -17,6 +17,10 @@ L’image centrale montre le premier essai incliné. La tête y dérivait de **7
 La nouvelle scène calcule l’appui sur 32 secteurs du chant, dérivés des STL. Les contacts de la tête utilisent l’enveloppe convexe de ses deux demi-coques. Les consignes des six moteurs du cou sont symétriques pendant la descente, puis une dernière consigne assied la tête avant la coupure. L’écart mesuré vaut **0,139 mm à la coupure**, **0,147 mm au maximum** sur 121 poses et **0,134 mm après 120 secondes**. Les quatre quadrants du corps restent chargés aux 120 relevés. La tête garde environ **20,4° d’inclinaison vers l’avant** et **0,22° de roulis**. L’intersection mesurée des deux coques de tête et du corps au dernier relevé est de **0,00 mm³** à la précision du rapport.
 
 Au réveil, la levée atteint **12,13 mm** et la tête finit à **0,058 mm** du neutre simulé. La largeur totale en dodo est **155,00 mm**. En profondeur, les antennes portent l’encombrement à **201,16 mm** sur toute la phase passive et à **200,84 mm** au dernier relevé. Sur les 3 009 poses de ce cycle, la gaine Ø9 mm garde au moins **3,90 mm avec le cou**, **5,21 mm avec les liaisons** et **3,53 mm avec la nappe**. La longueur libre jusqu’à la bride est de **163,68 mm**. Le rayon minimal de la ligne centrale vaut seulement **4,25 mm** et la souplesse du faisceau réel reste à vérifier. Le bord extérieur de la monture est chanfreiné. Son intersection avec le corps vaut **0,00 mm³** au repos. Sur les 125 positions des cinq premiers millimètres du réveil, le jeu minimal avec les éléments optiques est **0,30 mm**. La profondeur des antennes et les tolérances de montage restent à résoudre avant impression. [Rapport comparatif, section `video_centree`](mesures-emboitement.json)
+
+### Faisceau pendant les gestes de tête
+
+Le contrôle complémentaire de 3 361 poses couvre six gestes, la levée maximale et le réglage de la bride. Le hochement et la levée maximale respectent 3 mm. Pendant le geste « curiosité », le jeu garanti côté corps descend à 2,08 mm. Pendant le geste « non », la borne inférieure côté biellette nº 2 atteint −0,73 mm. Le passage du câble doit encore évoluer avant le montage réel.
 
 ## Résultats des deux poses DIY antérieures
 

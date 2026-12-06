@@ -136,6 +136,9 @@ class Atelier:
                     if pollen and apercu is None:
                         apercu = ApercuPollen()
                     m, d = (apercu.modele, apercu.donnees) if pollen else classique
+                    if pollen:
+                        self.point_de_vue = ("face", (VUES["face"], 0., 0.))
+                    cam.lookat[2] = .16 if pollen else .20
                     graphics.close()
                     m.vis.global_.offwidth, m.vis.global_.offheight = width, height
                     rendu = graphics.enter_context(mj.Renderer(m, height=height, width=width))
