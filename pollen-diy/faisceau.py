@@ -38,7 +38,7 @@ def volumes_cartes(m, d):
     return volumes
 
 
-def mesurer(m, poses, libre=None, cartes=False):
+def mesurer(m, poses, libre=None, cartes=False, enregistrer_courbe=None):
     """La flèche d'un arc latéral règle la longueur entre deux reprises fixes."""
     d=mj.MjData(m)
     mj.mj_forward(m,d)
@@ -128,6 +128,9 @@ def mesurer(m, poses, libre=None, cartes=False):
         if passage is not None:
             nb_parois+=1
             monde_cable=(cable-P0)@R+1000*corps.xpos
+            if enregistrer_courbe is not None:
+                # Coordonnées monde en mètres, y compris les deux extrémités.
+                enregistrer_courbe(monde_cable[np.r_[0:len(cable)-1:5, len(cable)-1]] / 1000)
             # La dérivée seconde est linéaire par intervalle entre les nœuds.
             acceleration=np.linalg.norm(derivee_seconde@points_controle(fleche),axis=1).max()
             passage.relever(d,monde_cable,acceleration*pas_max**2/8)

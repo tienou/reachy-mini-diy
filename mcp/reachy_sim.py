@@ -46,6 +46,7 @@ async def state(client):
     etat = {key: data[key] for key in ("mode", "pose", "contacts", "actifs", "couple", "vue", "micro")}
     if "chargesAppuisN" in data:
         etat["chargesAppuisN"] = data["chargesAppuisN"]
+    etat["pollen"] = data.get("pollen", False)
     return etat
 
 
@@ -79,7 +80,11 @@ def create_server(engine=None, port=None):
             geste = geste.value
             animation = geste not in ("dodo","reveil")
             observed = await state(client)
+            if animation and observed["pollen"]:
+                raise ValueError("Pour ce geste, sélectionne l’Atelier classique. Le prototype rejoue le dodo et le réveil.")
             def finished():
+                if observed["pollen"]:
+                    return observed["mode"] == ("endormi" if geste == "dodo" else "éveillé")
                 if geste == "dodo":
                     return observed["mode"] == "endormi" and observed["contacts"] == 4 and observed["actifs"] == 0 and observed["couple"] == 0
                 return observed["mode"] == "éveillé" and observed["actifs"] == 9

@@ -45,7 +45,7 @@ def orienter_scene(scene, centre, angles):
         oeil.up[:] = haut
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
-ACTIONS.update(("MODELE_POLLEN","MODELE_ATELIER"))
+ACTIONS.update(("MODELE_POLLEN", "MODELE_ATELIER", "FAISCEAU_ON", "FAISCEAU_OFF"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
             "/pico.js": ("pico/pico.js", "text/javascript"),
@@ -113,11 +113,14 @@ class Atelier:
         mj.mj_forward(m, d)
         mouvement = MouvementVocal(m, d)
         classique = m, d
-        apercu = None
-        pollen = False
+        apercu = ApercuPollen()
+        pollen = True
+        faisceau = False
+        m, d = apercu.modele, apercu.donnees
+        self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
         camera(cam)
-        cam.lookat[:] = [0, 0, .20]
+        cam.lookat[:] = [0, 0, .16]
         cam.distance, cam.elevation = .64, -12
         width, height = 1728, 1152
         m.vis.global_.offwidth, m.vis.global_.offheight = width, height
@@ -133,8 +136,6 @@ class Atelier:
                     demande = None
                 if demande in ("MODELE_POLLEN","MODELE_ATELIER"):
                     pollen = demande == "MODELE_POLLEN"
-                    if pollen and apercu is None:
-                        apercu = ApercuPollen()
                     m, d = (apercu.modele, apercu.donnees) if pollen else classique
                     if pollen:
                         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
@@ -142,6 +143,8 @@ class Atelier:
                     graphics.close()
                     m.vis.global_.offwidth, m.vis.global_.offheight = width, height
                     rendu = graphics.enter_context(mj.Renderer(m, height=height, width=width))
+                elif demande in ("FAISCEAU_ON", "FAISCEAU_OFF") and pollen:
+                    faisceau = demande == "FAISCEAU_ON"
                 elif demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
                     if (w, h) != (width, height):
@@ -181,6 +184,8 @@ class Atelier:
                     cam.distance = .64 * 100 / zoom
                     cam.azimuth = VUES["trois-quarts"]
                     rendu.update_scene(d, camera=cam)
+                    if pollen and faisceau:
+                        apercu.afficher_faisceau(rendu.scene)
                     orienter_scene(rendu.scene, cam.lookat, angles)
                     rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
@@ -197,7 +202,8 @@ class Atelier:
                                        couple=round(float(max(abs(d.actuator_force))), 3),
                                        actifs=0 if m.opt.disableactuator & 1 else m.nu)
                     self.etat = json.dumps(dict(
-                        pollen=pollen, mode=mode, tempsEmotion=round(d.time-mouvement.debut, 2) if mode in EMOTIONS else None,
+                        pollen=pollen, faisceau=pollen and faisceau, mode=mode,
+                        tempsEmotion=round(d.time-mouvement.debut, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
                         audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),

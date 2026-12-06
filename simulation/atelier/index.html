@@ -11,7 +11,8 @@
 <div class="views" role="group" aria-label="Point de vue"><button data-vue="face">Face</button><button data-vue="trois-quarts" aria-pressed="true">Trois-quarts</button><button data-vue="profil">Profil</button></div></section>
 <aside class="pupitre" aria-label="Commandes de Reachy">
 <section class="controls"><h1>À toi de jouer</h1>
-<label for="modele-robot">Modèle 3D</label><select id="modele-robot"><option value="MODELE_ATELIER">Atelier classique</option><option value="MODELE_POLLEN">Dodo Pollen · prototype</option></select>
+<label for="modele-robot">Modèle 3D</label><select id="modele-robot"><option value="MODELE_POLLEN">Dodo Pollen · prototype</option><option value="MODELE_ATELIER">Atelier classique</option></select>
+<label id="option-faisceau" hidden><input id="faisceau" type="checkbox"> <span>Afficher le faisceau Ø9 mm</span></label>
 <button class="action yes" data-act="OUI" disabled><span class="icon" aria-hidden="true">✓</span><span><b>Dis oui</b><small>Hoche la tête</small></span><kbd>1</kbd></button>
 <button class="action sleep" data-act="DODO" disabled><span class="icon" aria-hidden="true">☾</span><span><b>Fais dodo</b><small>Pose la tête</small></span><kbd>2</kbd></button>
 <button class="action wake" data-act="REVEIL" disabled><span class="icon" aria-hidden="true">☀</span><span><b>Réveille-toi</b><small>Relève la tête</small></span><kbd>3</kbd></button>

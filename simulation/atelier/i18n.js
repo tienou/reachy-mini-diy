@@ -3,6 +3,7 @@ const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {"Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller Reachy","Laboratorio Reachy","Oficina Reachy","Reachy-werkplaats"],
 "Émotions":["Emotions","Gefühle","Emociones","Emozioni","Emoções","Emoties"],
 "Modèle 3D":["3D model","3D-Modell","Modelo 3D","Modello 3D","Modelo 3D","3D-model"],
+"Afficher le faisceau Ø9 mm":["Show Ø9 mm cable bundle","Kabelbündel Ø9 mm anzeigen","Mostrar el mazo de cables de Ø9 mm","Mostra il fascio di cavi da Ø9 mm","Mostrar o feixe de cabos de Ø9 mm","Kabelbundel Ø9 mm tonen"],
 "Atelier classique":["Classic workshop","Klassische Werkstatt","Taller clásico","Laboratorio classico","Oficina clássica","Klassieke werkplaats"],
 "Dodo Pollen · prototype":["Pollen sleep · prototype","Pollen-Schlaf · Prototyp","Sueño Pollen · prototipo","Sonno Pollen · prototipo","Sono Pollen · protótipo","Pollen-slaap · prototype"],
 "Glisse pour tourner · Maj + glisser pour le roulis":["Drag to rotate · Shift + drag to roll","Ziehen zum Drehen · Umschalt + Ziehen zum Rollen","Arrastra para girar · Mayús + arrastrar para inclinar","Trascina per ruotare · Maiusc + trascina per il rollio","Arrasta para rodar · Shift + arrastar para inclinar","Sleep om te draaien · Shift + slepen om te kantelen"],
