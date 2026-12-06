@@ -1,0 +1,110 @@
+{
+  "mg90s_yaw": [
+    {
+      "support": "body_foot_3dprint",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "body_foot_3dprint",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_stewart_1": [
+    {
+      "support": "platine_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "contreplaque_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_stewart_2": [
+    {
+      "support": "platine_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "contreplaque_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_stewart_3": [
+    {
+      "support": "platine_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "contreplaque_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_stewart_4": [
+    {
+      "support": "platine_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "contreplaque_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_stewart_5": [
+    {
+      "support": "platine_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "contreplaque_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_stewart_6": [
+    {
+      "support": "platine_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "contreplaque_henge_servo",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_antenna_right": [
+    {
+      "support": "antenna_holder_r_3dprint",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "antenna_holder_r_3dprint",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ],
+  "mg90s_antenna_left": [
+    {
+      "support": "antenna_holder_l_3dprint",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    },
+    {
+      "support": "antenna_holder_l_3dprint",
+      "portee_pct": 100.0,
+      "obstruction_avant_trou_mm3": 0.0
+    }
+  ]
+}

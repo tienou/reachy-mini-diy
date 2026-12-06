@@ -1,5 +1,7 @@
 # Ce que le Reachy Mini de Pollen apporte à notre DIY
 
+Pour le prototype actuel à coque Pollen et MG90S, voir la [revue de la documentation Pollen pour le DIY](documentation-pollen-pour-le-diy.md).
+
 La [fermeture révisée et ses huit STL](fermeture-interieure.md) succèdent à l’essai décrit ci-dessous. Les dimensions de 157,3 mm de large correspondent au premier prototype.
 
 **Décision pour le montage.** Garder les biellettes de 105 mm et travailler sur les attaches hautes. Dans MuJoCo, notre tête descend sur le corps lisse de Varshil, les deux barres blanches disparaissent et quatre zones portent encore la tête deux minutes après la coupure des neuf servos. Le premier montage occupe **155,0 × 157,3 × 289,3 mm** au repos. Deux interférences dans le cou et un dépassement latéral de 2,3 mm empêchent de le proposer à l’impression.

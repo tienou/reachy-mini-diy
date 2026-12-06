@@ -27,7 +27,10 @@ def volumes_cartes(m, d):
     volumes = []
     for i in range(m.ngeom):
         nom = m.geom(i).name
-        if nom.startswith('pi4_') or nom in ('henge','henge_connectique','hp_5w_gabarit'):
+        if nom == 'pi4_pcb' and m.geom_type[i] == mj.mjtGeom.mjGEOM_MESH:
+            centre, orientation = repere('pi')
+            volumes.append((nom, centre, orientation, np.array([42.5,28.,.8]), False))
+        elif nom.startswith('pi4_') or nom in ('henge','henge_connectique','hp_5w_gabarit'):
             volumes.append((nom, d.geom_xpos[i].copy()*1000, d.geom_xmat[i].reshape(3,3).copy(),
                             1000*m.geom_size[i], nom=='hp_5w_gabarit'))
         elif nom in ('servo2040_cablee','fiche_usb_servo','sortie_bornier_servo','fiches_jr','sortie_fils_jr'):

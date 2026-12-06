@@ -9,8 +9,9 @@ from emotions import CATALOGUE
 
 
 class ApercuPollen:
-    def __init__(self):
-        self.modele = mj.MjModel.from_xml_path(str(HERE.parent/'pollen-diy'/'scene-emboitement-options.xml'))
+    def __init__(self, durees_cycle=(5.,5.)):
+        self.durees_cycle = durees_cycle
+        self.modele = mj.MjModel.from_xml_path(str(HERE.parent/'pollen-diy'/'scene-fixations-options.xml'))
         self.donnees = mj.MjData(self.modele)
         with np.load(HERE/'cycle_pollen.npz', allow_pickle=False) as archive:
             self.descente = archive['descente']
@@ -77,7 +78,8 @@ class ApercuPollen:
             self.etat, self.trace, self.debut = 'endormissement', self.descente, maintenant
         if self.trace is not None:
             # Accélérer la lecture des relevés pour parcourir le cycle dans l'Atelier.
-            u = min(1., (maintenant-self.debut)/5.)
+            duree = self.durees_cycle[0 if self.trace is self.descente else 1]
+            u = min(1., (maintenant-self.debut)/duree)
             index = round(u * (len(self.trace) - 1))
             self.appliquer(self.trace[index])
             self.cable = self.faisceaux['descente' if self.trace is self.descente else 'levee'][index]

@@ -21,6 +21,8 @@ def normalize(text):
 
 def interpret(text, language):
     phrase = normalize(text)
+    if language == "fr":
+        phrase = re.sub(r"^(reachy|richie|ritchi) | (reachy|richie|ritchi)$", "", phrase).strip()
     for command, alternatives in zip(("OUI", "DODO", "REVEIL"), COMMANDS[language]):
         if any(phrase == normalize(choice) for choice in alternatives):
             return command

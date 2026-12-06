@@ -51,7 +51,6 @@ async function commander(action) {
   } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); return false; }
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
-element("modele-robot").onchange = e => commander(e.target.value);
 element("faisceau").onchange = e => commander(e.target.checked ? "FAISCEAU_ON" : "FAISCEAU_OFF");
 element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
 const cibleVue = element("robot");
@@ -179,7 +178,6 @@ window.addEventListener("keydown", e => {
   const b = actions[Number(e.key)-1];
   if (!b.disabled) b.click();
 });
-const decimal = n => n.toLocaleString(activeLanguage, {maximumFractionDigits:3});
 function afficher(s) {
   if (s.lang !== activeLanguage) setLanguage(s.lang);
   if (window.reachyDesktop) element("update").textContent = t(updateLabels[updateState]);
@@ -192,14 +190,11 @@ function afficher(s) {
   if(emotionLang!==activeLanguage) emotionPanel();
   for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
   emotionSound(emotion,s);
-  element("modele-robot").value = s.pollen ? "MODELE_POLLEN" : "MODELE_ATELIER";
-  element("option-faisceau").hidden = !s.pollen;
   element("faisceau").checked = !!s.faisceau;
-  element("option-electronique").hidden = !s.pollen;
   element("electronique").checked = !!s.electronique;
   actions[0].disabled = s.mode !== "éveillé";
-  actions[1].disabled = dort;
-  actions[2].disabled = !dort;
+  actions[1].disabled = s.mode !== "éveillé";
+  actions[2].disabled = s.mode !== "endormi";
   for (const b of vues) b.setAttribute("aria-pressed", String(b.dataset.vue === s.vue));
   const micro = element("micro");
   micro.disabled = !s.microPossible;
@@ -211,17 +206,6 @@ function afficher(s) {
     s.microPossible ? "" : t("Sur ce système, utilise les boutons ou les touches 1, 2 et 3."));
   element("aide-micro").textContent = aide;
   element("aide-micro").hidden = !aide;
-  if (s.pollen) {
-    actions[1].disabled = s.mode !== "éveillé";
-    actions[2].disabled = s.mode !== "endormi";
-    for (const id of ["pitch","axes","appuis","couple","servos"]) element(id).textContent = "—";
-  } else {
-    element("pitch").textContent = decimal(s.pose[0])+"°";
-    element("axes").textContent = s.pose.slice(1).map(n=>decimal(n)+"°").join(" / ");
-    element("appuis").textContent = decimal(s.chargesAppuisN.reduce((a,b)=>a+b,0))+" N";
-    element("servos").textContent = s.actifs+" / 9";
-    element("couple").textContent = decimal(s.couple)+" N·m";
-  }
   element("moteur").textContent = "MuJoCo "+s.version;
 }
 async function actualiser() {

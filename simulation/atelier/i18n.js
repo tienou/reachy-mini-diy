@@ -1,6 +1,8 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Pièces à imprimer":["Printable parts","Druckteile","Piezas para imprimir","Parti da stampare","Peças para imprimir","Te printen onderdelen"],
+"Toutes les pièces":["All parts","Alle Teile","Todas las piezas","Tutte le parti","Todas as peças","Alle onderdelen"],
 "Afficher l’électronique":["Show electronics","Elektronik anzeigen","Mostrar la electrónica","Mostra l’elettronica","Mostrar a eletrónica","Elektronica tonen"],
 "Partager une image avec le moteur vocal à chaque phrase":["Share a camera image with the voice provider each turn","Bei jedem Gesprächsbeitrag ein Kamerabild mit dem Sprachanbieter teilen","Compartir una imagen con el proveedor de voz en cada turno","Condividi un’immagine con il servizio vocale a ogni turno","Partilhar uma imagem com o serviço de voz a cada turno","Deel bij elke beurt een camerabeeld met de spraakdienst"],
 "Commandes vocales hors ligne":["Offline voice commands","Offline-Sprachbefehle","Órdenes de voz sin conexión","Comandi vocali offline","Comandos de voz offline","Offline spraakopdrachten"],
@@ -44,10 +46,7 @@ const messages = {
 "Renseigne ta clé personnelle dans l’Atelier.":["Enter your personal API key.","Gib deinen API-Schlüssel ein.","Introduce tu clave API personal.","Inserisci la tua chiave API.","Introduz a tua chave API pessoal.","Voer je eigen API-sleutel in."],
 "Atelier Reachy":["Reachy Workshop","Reachy-Werkstatt","Taller Reachy","Laboratorio Reachy","Oficina Reachy","Reachy-werkplaats"],
 "Émotions":["Emotions","Gefühle","Emociones","Emozioni","Emoções","Emoties"],
-"Modèle 3D":["3D model","3D-Modell","Modelo 3D","Modello 3D","Modelo 3D","3D-model"],
 "Afficher le faisceau Ø9 mm":["Show Ø9 mm cable bundle","Kabelbündel Ø9 mm anzeigen","Mostrar el mazo de cables de Ø9 mm","Mostra il fascio di cavi da Ø9 mm","Mostrar o feixe de cabos de Ø9 mm","Kabelbundel Ø9 mm tonen"],
-"Atelier classique":["Classic workshop","Klassische Werkstatt","Taller clásico","Laboratorio classico","Oficina clássica","Klassieke werkplaats"],
-"Dodo Pollen · prototype":["Pollen sleep · prototype","Pollen-Schlaf · Prototyp","Sueño Pollen · prototipo","Sonno Pollen · prototipo","Sono Pollen · protótipo","Pollen-slaap · prototype"],
 "Glisse pour tourner · Maj + glisser pour le roulis":["Drag to rotate · Shift + drag to roll","Ziehen zum Drehen · Umschalt + Ziehen zum Rollen","Arrastra para girar · Mayús + arrastrar para inclinar","Trascina per ruotare · Maiusc + trascina per il rollio","Arrasta para rodar · Shift + arrastar para inclinar","Sleep om te draaien · Shift + slepen om te kantelen"],
 "Dézoomer":["Zoom out","Verkleinern","Alejar","Riduci zoom","Diminuir zoom","Uitzoomen"],
 "Zoomer":["Zoom in","Vergrößern","Acercar","Aumenta zoom","Aumentar zoom","Inzoomen"],

@@ -4,6 +4,7 @@ from functools import lru_cache
 import mujoco as mj
 import numpy as np
 from PIL import ImageDraw, ImageFont
+from gestes import HERE
 
 
 # La première géométrie porte le repère. Les suivantes complètent le même composant.
@@ -12,11 +13,15 @@ MODULES = (
     ("Servo 2040", "servo2040_cablee fiches_jr fiche_usb_servo sortie_bornier_servo"),
     ("Henge 5 V", "henge henge_connectique"), ("MakerMind 5 W", "hp_5w_gabarit"),
     ("OV4689", "ov4689_camera"), ("reSpeaker Circular-4", "flex_circular4 nappe_flex"),
-    ("XIAO", "flex_xiao"),
+    ("XIAO", "flex_xiao"), ("USB-C PD", "cartouche-usbc-pd"),
+    ("Q1 · 2814", "coupure-generale-2814"), ("Q2 · 2815", "coupure-servos-2815"),
+    ("F1", "porte-fusible-lame-reserve"), ("F2", "porte-fusible-servos-reserve"),
+    ("ON/OFF", "bascule-volume-reserve"),
 )
 OPTIONS = (("PN532", "lecteur_pn532"), ("NFC", "antenne_nfc coaxial_nfc"),
            ("GY-521", "gy521 prise_gy521"), ("LD2450", "LD2450 prise_radar"),
-           ("LTR-303", "LTR-303 prise_LTR"), ("DHT22", "DHT22"))
+           ("LTR-303", "LTR-303 prise_LTR"), ("DHT22", "DHT22"),
+           ("Jack 3,5 mm", "jack-audio-volume-reserve"), ("LED", "voyant-3mm-reserve"))
 SERVOS = tuple((f"MG90S · {i}", f"mg90s_stewart_{i}") for i in range(1, 7)) + (
     ("MG90S · yaw", "mg90s_yaw"), ("MG90S · L", "mg90s_antenna_left"),
     ("MG90S · R", "mg90s_antenna_right"),
@@ -46,7 +51,7 @@ LANGUES = ("fr", "en", "de", "es", "it", "pt", "nl")
 
 @lru_cache(maxsize=24)
 def police(taille):
-    return ImageFont.load_default(size=taille)
+    return ImageFont.truetype(HERE / "atelier" / "polices" / "NotoSans-Regular.ttf", taille)
 
 
 class VueElectronique:

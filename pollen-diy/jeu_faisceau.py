@@ -12,6 +12,14 @@ EQUIPEMENTS_TETE = {"ov4689_camera", "flex_xiao", "flex_circular4", "nappe_flex"
                     "cassette_nfc", "lecteur_pn532", "coaxial_nfc", "prise_gy521", "gy521"}
 
 
+# Compléments présents dans la variante équipée.
+FIXATIONS = {"platine-amovible-fusible-F1","platine-amovible-fusible-F2", "patte-hp-1", "patte-hp-2", "patte-hp-3", "cartouche-usbc-pd",
+             "bride-cartouche-pd", "insert-jack-35-m6", "jack-audio-volume-reserve",
+             "voyant-3mm-reserve","bascule-volume-reserve","coupure-generale-2814",
+             "coupure-servos-2815","porte-fusible-lame-reserve","porte-fusible-servos-reserve",
+             "lens_cap_d40_3dprint", "antenna_holder_l_3dprint", "antenna_holder_r_3dprint"}
+
+
 class Surface:
     def __init__(self, modele, geom):
         self.solide = solide(*geometrie(modele, geom))
@@ -51,7 +59,7 @@ class ControlePassage:
             if ident < 0 or modele.geom_group[i] == 3:
                 continue
             nom = modele.geom(i).name or modele.mesh(ident).name
-            if nom not in PAROIS | LIAISONS | EQUIPEMENTS_TETE:
+            if nom not in PAROIS | LIAISONS | EQUIPEMENTS_TETE | FIXATIONS:
                 continue
             if ident not in cache:
                 cache[ident] = Surface(modele, i)

@@ -1,0 +1,50 @@
+{
+  "branches": 35,
+  "paires_validees_hors_terminaisons": 595,
+  "jeu_entre_branches_borne_mm": 0.87,
+  "jeu_fixe_verifie_mm": 0.34,
+  "jeu_cellules_balayees_mm": 0.56,
+  "jr13": {
+    "jeu_maillages_mm": 3.12,
+    "par_piece_mm": {
+      "bearing_6012zz": 3.32,
+      "body_turning_3dprint": 3.56,
+      "contreplaque_henge_servo": 3.12,
+      "dc15_a01_horn_dummy": 3.81,
+      "henge": 3.26,
+      "henge_connectique": 4.82,
+      "hp_5w_gabarit": 3.55,
+      "mg90s_stewart_2": 3.5,
+      "mg90s_yaw": 3.2,
+      "mp01062_stewart_arm_3": 3.61,
+      "pi4_composants": 5.15,
+      "pi4_ports": 3.53,
+      "platine_henge_servo": 3.19,
+      "porte-fusible-lame-reserve": 3.28,
+      "sortie_fils_jr": 4.75
+    },
+    "rayon_fil_mm": 1.4,
+    "approche_depart_mm": 6.87,
+    "approche_arrivee_mm": 13.06
+  },
+  "jr13_borne_cycle_mm": 3.11,
+  "grille_minimum_brut_mm": -0.45,
+  "jeu_gaine_vers_branches_mm": 5.13,
+  "cycle_corps_tete": {
+    "descente": {
+      "poses": 518,
+      "jeu_corps_tete_borne_mm": 40.77,
+      "perte_max_jeu_entre_fils_lacet_mm": 0.005
+    },
+    "levee": {
+      "poses": 1834,
+      "jeu_corps_tete_borne_mm": 40.77,
+      "perte_max_jeu_entre_fils_lacet_mm": 0.004
+    }
+  },
+  "zone_terminaison_commune_mm": 12,
+  "pas_grille_obstacles_mm": 1.5,
+  "reprise_basse_commune_mm": 12,
+  "longueur_gaine_jusqua_bride_mm": 165,
+  "approche_max_connecteur_mm": 13.06
+}

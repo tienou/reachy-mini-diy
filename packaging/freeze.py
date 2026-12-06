@@ -18,16 +18,16 @@ if sys.platform in ("win32", "darwin"):
     args.extend(["--collect-all", "_sounddevice_data"])
 elif sys.platform == "linux":
     args.extend(["--add-binary","/usr/lib/x86_64-linux-gnu/libportaudio.so.2:."])
-modele = sim/"reachy_fermeture.xml"
-assets = {modele, sim/"atelier"}
+assets = {sim/"atelier"}
 pollen = root/"pollen-diy"
-scene = pollen/"scene-emboitement-options.xml"
+scene = pollen/"scene-fixations-options.xml"
 robot = pollen/ET.parse(scene).find("include").get("file")
+sys.path.insert(0,str(sim))
+from pieces_impression import inventaire
+assets.update(inventaire(pollen))
 assets.update((scene, robot, sim/"cycle_pollen.npz"))
 for asset in ET.parse(robot).findall("asset/*[@file]"):
     assets.add((pollen/asset.get("file")).resolve())
-for asset in ET.parse(modele).findall("asset/*[@file]"):
-    assets.add((sim/asset.get("file")).resolve())
 for asset in sorted(assets):
     dest = (asset if asset.is_dir() else asset.parent).relative_to(root)
     args.extend(["--add-data", f"{asset}:{dest.as_posix()}"])

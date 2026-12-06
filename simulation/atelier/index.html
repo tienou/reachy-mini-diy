@@ -49,13 +49,17 @@
 <p id="aide-camera" role="status" hidden></p>
 <p id="aide-micro" role="status" hidden></p>
 </div></details>
-<details class="tiroir" id="reglages-atelier"><summary>Réglages de l’Atelier</summary><div class="rubrique"><label for="modele-robot">Modèle 3D</label><select id="modele-robot"><option value="MODELE_POLLEN">Dodo Pollen · prototype</option><option value="MODELE_ATELIER">Atelier classique</option></select>
-<label id="option-faisceau" hidden><input id="faisceau" type="checkbox"> <span>Afficher le faisceau Ø9 mm</span></label>
-<label id="option-electronique" hidden><input id="electronique" type="checkbox"> <span>Afficher l’électronique</span></label>
+<details class="tiroir" id="reglages-atelier"><summary>Réglages de l’Atelier</summary><div class="rubrique">
+<label id="option-faisceau"><input id="faisceau" type="checkbox"> <span>Afficher le faisceau Ø9 mm</span></label>
+<label id="option-electronique"><input id="electronique" type="checkbox"> <span>Afficher l’électronique</span></label>
+<button id="ouvrir-pieces">Pièces à imprimer</button>
 <label for="language">Langue</label> <select id="language"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option></select> <button id="update" hidden>Mises à jour</button>
 <details id="tech"><summary><span class="scope" aria-hidden="true">∿</span><span>Tableau technique</span><span id="moteur">MuJoCo</span></summary>
 <dl><div><dt>Tangage</dt><dd id="pitch">—</dd></div><div><dt>Roulis / lacet</dt><dd id="axes">—</dd></div><div><dt>Charge sur le bord du corps</dt><dd id="appuis">—</dd></div><div><dt>Servos actifs</dt><dd id="servos">—</dd></div><div><dt>Couple maximal instantané</dt><dd id="couple">—</dd></div></dl></details>
 </div></details>
 <p id="incident" role="alert" hidden></p></aside></main>
 <dialog id="cinema" aria-label="Conversation de démonstration"><video id="film" controls playsinline preload="none"></video><form method="dialog"><button>Fermer</button></form></dialog>
-<script src="/vad/ort.wasm.min.js" defer></script><script src="/vad/bundle.min.js" defer></script><script src="/conversation.js" defer></script></body></html>
+<dialog id="pieces" aria-labelledby="titre-pieces"><div class="barre-pieces"><h2 id="titre-pieces">Pièces à imprimer</h2><form method="dialog"><button>Fermer</button></form></div>
+<p id="info-pieces" role="status"></p><div id="grille-pieces"></div>
+<section id="detail-piece" hidden><button id="retour-pieces">Toutes les pièces</button><h3></h3><canvas tabindex="0" aria-label="Vue 3D"></canvas><p></p></section></dialog>
+<script src="/pieces.js" defer></script><script src="/vad/ort.wasm.min.js" defer></script><script src="/vad/bundle.min.js" defer></script><script src="/conversation.js" defer></script></body></html>

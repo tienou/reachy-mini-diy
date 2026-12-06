@@ -1,0 +1,44 @@
+"""Borne continue du jeu de JR 13 sur les maillages assemblés au neutre."""
+import numpy as np
+from cao import M
+from verifier import geometrie, monde, solide
+
+
+def mesurer_sur_maillages(modele, donnees, trace):
+    p = np.asarray(trace["points_mm"], dtype=float)
+    rayon = trace["rayon_enveloppe_mm"]
+    # Inscrire la vraie section circulaire dans chaque capsule polyédrique.
+    sphere = M.sphere(1., 24)
+    mesh = sphere.to_mesh64()
+    triangles = mesh.vert_properties[mesh.tri_verts, :3]
+    normales = np.cross(triangles[:, 1]-triangles[:, 0], triangles[:, 2]-triangles[:, 0])
+    apotheme = np.min(abs(np.einsum("ij,ij->i", normales, triangles[:, 0])) /
+                      np.linalg.norm(normales, axis=1))
+    cap = sphere.scale((rayon + .001) / apotheme)
+    extremites = [cap.translate(sommet) for sommet in p]
+    capsules = [M.batch_hull([a,b]) for a,b in zip(extremites,extremites[1:])]
+    # Inclure géométries natives, équipements, nervures et volumes réservés.
+    # Les objets éloignés ont une borne de boîte de distance au-delà du seuil de recherche.
+    seuil = 6.
+    extension = seuil + (rayon + .001) / apotheme
+    bas,haut = np.minimum(p[1:],p[:-1]),np.maximum(p[1:],p[:-1])
+    jeux = {}
+    for i in range(1, modele.ngeom):
+        if modele.geom_group[i] == 3:
+            continue
+        v, f = geometrie(modele,i)
+        v = monde(donnees,i,v)
+        indices = np.flatnonzero(np.all(bas <= v.max(0)+extension,axis=1) &
+                                 np.all(haut >= v.min(0)-extension,axis=1))
+        if not len(indices):
+            continue
+        obstacle = solide(v,f)
+        jeu = min(capsules[k].min_gap(obstacle,seuil) for k in indices)
+        if jeu < seuil:
+            nom = modele.geom(i).name or modele.mesh(modele.geom_dataid[i]).name
+            jeux[nom] = min(jeux.get(nom,seuil),float(np.floor(jeu*100)/100))
+    if not jeux:
+        raise ValueError("Aucun obstacle mesuré sur JR 13")
+    return {"jeu_maillages_mm":min(jeux.values()),"par_piece_mm":dict(sorted(jeux.items())),
+            "rayon_fil_mm":rayon,"approche_depart_mm":trace["approche_depart_mm"],
+            "approche_arrivee_mm":trace["approche_arrivee_mm"]}

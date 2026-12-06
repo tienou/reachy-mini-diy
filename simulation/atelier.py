@@ -19,12 +19,13 @@ import numpy as np
 from PIL import Image
 
 from gestes import HERE, camera
-from voix import MouvementVocal
 from speech_languages import COMMANDS, model_path
 from atelier_audio import Listening
 from emotions import EMOTIONS, CATALOGUE
 from apercu_pollen import ApercuPollen
+from pilote_local import PiloteLocal
 from vue_electronique import VueElectronique
+from pieces_impression import inventaire
 from conversation import repliquer, ErreurVoix
 from coffre_voix import coffre
 
@@ -48,7 +49,7 @@ def orienter_scene(scene, centre, angles):
         oeil.up[:] = haut
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
-ACTIONS.update(("MODELE_POLLEN", "MODELE_ATELIER", "FAISCEAU_ON", "FAISCEAU_OFF"))
+ACTIONS.update(("FAISCEAU_ON", "FAISCEAU_OFF"))
 ACTIONS.update(("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
@@ -56,6 +57,7 @@ FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/facefinder": ("pico/facefinder", "application/octet-stream"),
             "/i18n.js": ("i18n.js", "text/javascript"),
             "/pcm.js": ("pcm.js", "text/javascript")}
+FICHIERS["/pieces.js"] = ("pieces.js","text/javascript")
 FICHIERS["/emotions.json"] = ("emotions/catalogue.json", "application/json")
 for nom, mime in {
     "ort.wasm.min.js":"text/javascript", "bundle.min.js":"text/javascript", "vad.worklet.bundle.min.js":"text/javascript",
@@ -127,13 +129,8 @@ class Atelier:
             self.micro = Listening(self.lang, session)
 
     def animer(self, pret):
-        m = mj.MjModel.from_xml_path(str(HERE / "reachy_fermeture.xml"))
-        d = mj.MjData(m)
-        mj.mj_forward(m, d)
-        mouvement = MouvementVocal(m, d)
-        classique = m, d
         apercu = ApercuPollen()
-        pollen = True
+        pilote = PiloteLocal(apercu)
         faisceau = False
         electronique = False
         implantation = VueElectronique(apercu.modele)
@@ -155,18 +152,9 @@ class Atelier:
                     demande = self.commandes.get_nowait()
                 except queue.Empty:
                     demande = None
-                if demande in ("MODELE_POLLEN","MODELE_ATELIER"):
-                    pollen = demande == "MODELE_POLLEN"
-                    m, d = (apercu.modele, apercu.donnees) if pollen else classique
-                    if pollen:
-                        self.point_de_vue = ("face", (VUES["face"], 0., 0.))
-                    cam.lookat[2] = .16 if pollen else .20
-                    graphics.close()
-                    m.vis.global_.offwidth, m.vis.global_.offheight = width, height
-                    rendu = graphics.enter_context(mj.Renderer(m, height=height, width=width))
-                elif demande in ("FAISCEAU_ON", "FAISCEAU_OFF") and pollen:
+                if demande in ("FAISCEAU_ON", "FAISCEAU_OFF"):
                     faisceau = demande == "FAISCEAU_ON"
-                elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF") and pollen:
+                elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"):
                     electronique = demande == "ELECTRONIQUE_ON"
                 elif demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
@@ -194,44 +182,34 @@ class Atelier:
                         demande = self.micro.commands.get_nowait()
                     except queue.Empty:
                         pass
-                if pollen:
-                    apercu.avancer(demande)
-                    mode = apercu.etat
-                else:
-                    mouvement.avancer(m, d, demande, self.cible_fraiche())
-                    mode = mouvement.etat
-                self.autoriser_suivi(not pollen and mode == "éveillé")
+                with self.verrou_visage:
+                    if self.visage is not None and self.dernier_visage > pilote.dernier_visage:
+                        pilote.vers_visage(*self.visage,self.dernier_visage,time.monotonic(),camera_seule=True)
+                pilote.avancer(demande)
+                mode = apercu.etat
+                self.autoriser_suivi(mode == "éveillé" and pilote.intention == "REVEIL")
                 if time.monotonic() >= prochain_rendu:
                     vue, angles = self.point_de_vue
                     zoom = self.zoom
                     cam.distance = .64 * 100 / zoom
                     cam.azimuth = VUES["trois-quarts"]
                     rendu.update_scene(d, camera=cam)
-                    if pollen and faisceau:
+                    if faisceau:
                         apercu.afficher_faisceau(rendu.scene)
-                    if pollen and electronique:
+                    if electronique:
                         implantation.eclairer(rendu.scene)
                     orienter_scene(rendu.scene, cam.lookat, angles)
                     rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
                     trame = Image.fromarray(rendu.render())
-                    if pollen and electronique:
+                    if electronique:
                         implantation.annoter(trame, rendu.scene, d, self.lang)
                     trame.save(image, format="JPEG", quality=94, subsampling=0)
                     self.image = image.getvalue()
-                    if pollen:
-                        mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
-                    else:
-                        roll, pitch, yaw = mouvement.robot.pose(d)
-                        charges = mouvement.charges_appuis(d)
-                        mesures = dict(pose=[round(v, 1) for v in (pitch, roll, yaw)],
-                                       contacts=sum(charge > .02 for charge in charges),
-                                       chargesAppuisN=[round(charge, 3) for charge in charges],
-                                       couple=round(float(max(abs(d.actuator_force))), 3),
-                                       actifs=0 if m.opt.disableactuator & 1 else m.nu)
+                    mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
-                        pollen=pollen, faisceau=pollen and faisceau, electronique=pollen and electronique, mode=mode,
-                        tempsEmotion=round(apercu.temps_expression if pollen else d.time-mouvement.debut, 2) if mode in EMOTIONS else None,
+                        pollen=True, faisceau=faisceau, electronique=electronique, mode=mode,
+                        tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
                         audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),
@@ -248,6 +226,9 @@ class Atelier:
 
 def gestionnaire(atelier):
     parole = threading.Lock()
+    pieces = sorted(inventaire(HERE.parent/"pollen-diy").items(), key=lambda item:item[0].name)
+    catalogue = json.dumps([{"nom":p.name,"mm":scale,"quantite":2 if p.stem in
+        ("antenna_interface_3dprint","pastille_antenne_repli") else 1} for p,scale in pieces]).encode()
     class Page(BaseHTTPRequestHandler):
         def repondre(self, code, contenu=b"", type_mime="text/plain"):
             self.send_response(code)
@@ -265,6 +246,13 @@ def gestionnaire(atelier):
             if route in FICHIERS:
                 fichier, mime = FICHIERS[route]
                 self.repondre(200, (HERE/"atelier"/fichier).read_bytes(), mime)
+            elif route == "/pieces.json":
+                self.repondre(200, catalogue, "application/json")
+            elif match := re.fullmatch(r"/piece/(\d{1,3})\.stl", route):
+                i = int(match[1])
+                if i >= len(pieces):
+                    return self.repondre(404)
+                self.repondre(200, pieces[i][0].read_bytes(), "model/stl")
             elif route == "/etat":
                 self.repondre(200, atelier.etat, "application/json")
             elif route == "/scene.jpg":
@@ -396,9 +384,14 @@ def main():
         apercu = ApercuPollen()
         apercu.avancer("REVEIL", 0.)
         implantation = VueElectronique(apercu.modele)
-        assert len(implantation.reperes) == 22
-        from vue_electronique import police
-        assert police(16).getlength("Électronique") > 0
+        assert len(implantation.reperes) == 30
+        from vue_electronique import FONCTIONS, TRADUCTIONS, police
+        fonte = police(16)
+        glyphe_absent = bytes(fonte.getmask("\u0378"))
+        textes = [mot for table in (FONCTIONS, TRADUCTIONS) for ligne in table.values() for mot in ligne]
+        for lettre in set("".join(textes) + "·"):
+            if not lettre.isascii():
+                assert bytes(fonte.getmask(lettre)) != glyphe_absent, f"Glyphe manquant : {lettre}"
         apercu.avancer(None, 5.)
         assert apercu.etat == "éveillé"
         apercu.avancer("DODO", 6.)
@@ -407,8 +400,9 @@ def main():
         import vosk
         import sounddevice
         from speech_languages import interpret
-        model = mj.MjModel.from_xml_path(str(HERE / "reachy_fermeture.xml"))
-        assert model.nu == 9
+        assert apercu.modele.nu == 9
+        pieces = inventaire(HERE.parent/"pollen-diy")
+        assert len(pieces) == 32 and all(path.stat().st_size > 84 for path in pieces)
         for language, words in COMMANDS.items():
             assert [interpret(group[0], language) for group in words] == ["OUI", "DODO", "REVEIL"]
             rec = vosk.KaldiRecognizer(vosk.Model(str(model_path(language))),16000)

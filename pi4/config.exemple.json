@@ -1,0 +1,9 @@
+{
+  "langue": "fr",
+  "modele_vosk": "models/fr",
+  "micro": "reSpeaker",
+  "flex": {"vid": "0x2886", "pid": null, "sens": 1, "zero_deg": 0},
+  "camera": {"peripherique": "/dev/video0", "optique": [1.0, 1.0, 0.0, 0.0], "cascade": "/usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml"},
+  "port_serie": "/dev/serial/by-id/REMPLACER_PAR_LA_SERVO_2040",
+  "calibrage": {"1": [], "3": [], "5": [], "7": [], "9": [], "11": [], "13": [], "15": [], "17": []}
+}
