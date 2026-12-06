@@ -5,8 +5,26 @@ import numpy as np
 from scipy.spatial import ConvexHull
 
 from construire import ICI, quaternion, texte
-from cao import exporter
+from cao import boite, exporter
 from verifier import geometrie, mj, monde, solide
+
+
+def exporter_monture(local, triangles):
+    """Conserver les portées des verres et fermer l’ancien passage caméra Pollen."""
+    monture = solide(local, triangles)
+    # x + dépassement latéral <= 39,5 au voisinage du flanc y = -52.
+    direction = np.array([-1., .72, 0.])
+    seuil = -39.5 + .72*(-52.)
+    monture = monture.trim_by_plane(direction, seuil/np.linalg.norm(direction))
+    # La couronne autour du trou est plane sur ses deux faces. Son enveloppe
+    # prolonge exactement ces faces sur le perçage, y compris le chanfrein intérieur.
+    couronne = monture ^ boite([37.5, -4.75, 47.75], [40., 4.75, 57.25])
+    resultat = monture + couronne.hull()
+    if len(resultat.decompose()) != 1 or resultat.genus() != monture.genus() - 1:
+        raise ValueError('Le pont doit fermer un seul perçage et rester solidaire des lunettes.')
+    fichier = ICI/'pieces'/'platine'/'monture_lunettes_chanfreinee.stl'
+    exporter(fichier, resultat)
+    return fichier
 
 
 def generer(scene):
@@ -66,15 +84,7 @@ def generer(scene):
     _, points, triangles = surface(nom_monture)
     head = d.site('head')
     local = (points - 1000*head.xpos) @ head.xmat.reshape(3,3)
-    monture = solide(local, triangles)
-    # x + dépassement latéral <= 39,5 au voisinage du flanc y = -52.
-    direction = np.array([-1., .72, 0.])
-    seuil = -39.5 + .72*(-52.)
-    monture = monture.trim_by_plane(direction, seuil/np.linalg.norm(direction))
-    if len(monture.decompose()) != 1:
-        raise ValueError('Monture déconnectée après le chanfrein.')
-    fichier = ICI/'pieces'/'platine'/'monture_lunettes_chanfreinee.stl'
-    exporter(fichier, monture)
+    fichier = exporter_monture(local, triangles)
     mesh = asset.find(f"mesh[@name='{nom_monture}']")
     mesh.set('file', fichier.relative_to(ICI).as_posix())
     mesh.set('scale', '.001 .001 .001')
