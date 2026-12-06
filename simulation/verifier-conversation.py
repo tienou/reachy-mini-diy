@@ -8,6 +8,7 @@ import wave
 from unittest.mock import patch
 
 import numpy as np
+from PIL import Image
 from websockets.sync.server import serve
 
 from apercu_pollen import ApercuPollen
@@ -17,8 +18,11 @@ PCM = b"\x01\x00" * 4800
 BLOC = base64.b64encode(PCM).decode()
 
 
-def tester(moteur, micro, registre=None):
+def tester(moteur, micro, registre=None, vision=False):
     messages = []
+    photo = io.BytesIO()
+    Image.new("RGB", (48,32), "red").save(photo, "JPEG")
+    image = base64.b64encode(photo.getvalue()).decode()
     def serveur(ws):
         def recevoir():
             msg = json.loads(ws.recv(timeout=5))
@@ -30,17 +34,25 @@ def tester(moteur, micro, registre=None):
         if moteur == "gemini":
             assert config["setup"]["generationConfig"]["speechConfig"]["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Kore"
             envoyer({"setupComplete":{}})
-            if micro:
+            if micro or vision:
                 assert "activityStart" in recevoir()["realtimeInput"]
+            if vision:
+                assert recevoir()["realtimeInput"]["video"] == {"mimeType":"image/jpeg","data":image}
+            if micro:
+                assert "audio" in recevoir()["realtimeInput"]
                 while "activityEnd" not in recevoir()["realtimeInput"]:
                     pass
             else:
                 assert recevoir()["realtimeInput"]["text"] == "Bonjour"
+                if vision:
+                    assert "activityEnd" in recevoir()["realtimeInput"]
             envoyer({"serverContent":{"modelTurn":{"parts":[{"inlineData":{"mimeType":"audio/pcm;rate=24000","data":BLOC}}]},
                                       "outputTranscription":{"text":"Salut"},"turnComplete":True}})
         else:
             assert config["session"]["audio"]["output"].get("voice") == (None if moteur=="local" else "marin")
             envoyer({"type":"session.updated"})
+            if vision:
+                assert recevoir()["item"]["content"] == [{"type":"input_image","image_url":"data:image/jpeg;base64,"+image}]
             if micro and moteur == "local":
                 taille = 0
                 while taille < len(PCM)+48000:
@@ -73,6 +85,8 @@ def tester(moteur, micro, registre=None):
         params = dict(provider=moteur,key="example-for-test",url=url,text="" if micro else "Bonjour",audio=BLOC if micro else "")
         if registre:
             params["style"]="auto"
+        if vision:
+            params["image"] = image
         try:
             if moteur == "local":
                 res = repliquer(params)
@@ -125,4 +139,13 @@ if __name__=="__main__":
         raise AssertionError(url)
     for registre in ("jeu","soir"):
         tester("openai",True,registre)
+    for moteur in ("openai","gemini"):
+        for micro in (False, True):
+            tester(moteur, micro, "jeu" if moteur=="openai" else None, vision=True)
+    for moteur,image in (("local",BLOC), ("openai","not-a-jpeg"), ("gemini",BLOC)):
+        try:
+            repliquer(dict(provider=moteur,key="example-for-test",text="Bonjour",image=image))
+        except ErreurVoix:
+            continue
+        raise AssertionError("Image invalide acceptée")
     gestes()

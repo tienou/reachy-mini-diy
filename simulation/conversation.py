@@ -7,6 +7,7 @@ import re
 import ssl
 import time
 import wave
+from PIL import Image
 from urllib.parse import quote, urlsplit
 
 import certifi
@@ -93,7 +94,7 @@ def choisir_expression(ws, fin):
     raise ErreurVoix("Reachy n’a pas pu choisir son expression pour cette phrase.")
 
 
-def realtime(ws, local, instructions, texte, audio, fin, *, analyser=False):
+def realtime(ws, local, instructions, texte, audio, fin, *, analyser=False, image=None):
     fmt = {"type":"audio/pcm", "rate":24000}
     entree = {"format":fmt, "turn_detection":{"type":"server_vad"} if local else None}
     sortie = {"format":fmt}
@@ -104,6 +105,9 @@ def realtime(ws, local, instructions, texte, audio, fin, *, analyser=False):
     while recevoir(ws, fin).get("type") != "session.updated":
         pass
     geste, registre, phrase = None, None, ""
+    if image:
+        envoyer(ws, {"type":"conversation.item.create","item":{"type":"message","role":"user",
+                     "content":[{"type":"input_image","image_url":"data:image/jpeg;base64," + image}]}})
     if local and audio:
         # Le serveur Hugging Face segmente le tour avec son propre VAD.
         samples = audio + bytes(48000)
@@ -135,23 +139,27 @@ def realtime(ws, local, instructions, texte, audio, fin, *, analyser=False):
             return pcm, transcript, entendu or phrase, geste, registre
 
 
-def gemini(ws, modele, instructions, texte, audio, fin):
+def gemini(ws, modele, instructions, texte, audio, fin, *, image=None):
     config = {"responseModalities":["AUDIO"], "speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Kore"}}}}
     setup = {"model":"models/" + modele, "generationConfig":config, "systemInstruction":{"parts":[{"text":instructions}]},
              "inputAudioTranscription":{}, "outputAudioTranscription":{}}
-    if audio:
+    if audio or image:
         setup["realtimeInputConfig"] = {"automaticActivityDetection":{"disabled":True}}
     envoyer(ws, {"setup":setup})
     while "setupComplete" not in recevoir(ws, fin):
         pass
-    if audio:
+    if audio or image:
         envoyer(ws, {"realtimeInput":{"activityStart":{}}})
+    if image:
+        envoyer(ws, {"realtimeInput":{"video":{"mimeType":"image/jpeg","data":image}}})
+    if audio:
         for i in range(0, len(audio), 3200):
             morceau = base64.b64encode(audio[i:i+3200]).decode()
             envoyer(ws, {"realtimeInput":{"audio":{"mimeType":"audio/pcm;rate=16000","data":morceau}}})
-        envoyer(ws, {"realtimeInput":{"activityEnd":{}}})
     else:
         envoyer(ws, {"realtimeInput":{"text":texte}})
+    if audio or image:
+        envoyer(ws, {"realtimeInput":{"activityEnd":{}}})
     pcm, transcript, entendu = bytearray(), "", ""
     while True:
         content = recevoir(ws, fin).get("serverContent", {})
@@ -170,6 +178,17 @@ def repliquer(params):
     if moteur not in ("openai","gemini","local"):
         raise ErreurVoix("Choisis un moteur vocal.")
     local = moteur == "local"
+    image = params.get("image")
+    if image is not None:
+        if local or not isinstance(image, str) or not 1 <= len(image) <= 400000:
+            raise ErreurVoix("Image de caméra non prise en charge.")
+        try:
+            with Image.open(io.BytesIO(base64.b64decode(image, validate=True)), formats=["JPEG"]) as jpeg:
+                if max(jpeg.size) > 640:
+                    raise ValueError
+                jpeg.load()
+        except (ValueError, OSError, Image.DecompressionBombError) as exc:
+            raise ErreurVoix("Image de caméra illisible.") from exc
     cle = params.get("key","")
     if not local and (not isinstance(cle,str) or not re.fullmatch(r"[A-Za-z0-9._-]{12,512}", cle)):
         raise ErreurVoix("Renseigne ta clé personnelle dans l’Atelier.")
@@ -191,6 +210,12 @@ def repliquer(params):
                     "Un jeu vif appelle jeu et JOIE, une histoire pour dormir appelle soir et CALME. "
                     "Comprends les négations et utilise le contexte pour une suite implicite. "
                     "Historique du dialogue cité pour le contexte : " + str(params.get("history",""))[-2500:])
+    if image:
+        instructions += ("\nUne photo de la caméra accompagne cette phrase. Utilise les détails visibles quand ils "
+                         "éclairent la demande ou le choix du geste. Laisse la personne guider l’échange. "
+                         "Si l’objet est flou ou hors champ, dis-le et demande à mieux le montrer.")
+    else:
+        instructions += "\nTu n’as pas d’image pour ce tour. Si on te demande ce que tu vois maintenant, dis-le."
     options = dict(open_timeout=10,close_timeout=1,max_size=4_000_000,proxy=None)
     if local:
         url = adresse_locale(params.get("url",""))
@@ -209,11 +234,11 @@ def repliquer(params):
         with connect(url, **options) as ws:
             fin = time.monotonic() + 80
             if moteur == "gemini":
-                pcm, transcript, entendu = gemini(ws, modele, instructions, texte, audio, fin)
+                pcm, transcript, entendu = gemini(ws, modele, instructions, texte, audio, fin, image=image)
             else:
                 automatique = not local and params.get("style") == "auto" and not params.get("emotion")
                 pcm, transcript, entendu, geste, registre = realtime(
-                    ws, local, instructions, texte, audio, fin, analyser=automatique)
+                    ws, local, instructions, texte, audio, fin, analyser=automatique, image=image)
     except ErreurVoix:
         raise
     except Exception:

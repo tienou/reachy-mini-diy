@@ -1,6 +1,26 @@
 "use strict";
 const fournisseur = element("provider");
 const voixActive = () => Boolean(fournisseur.value);
+const vision = element("vision");
+function reglerVision() {
+  vision.checked = false;
+  element("vision-label").hidden = !fluxCamera || !["openai","gemini"].includes(fournisseur.value);
+}
+function imageDuTour() {
+  const piste = fluxCamera?.getVideoTracks()[0];
+  if (!vision.checked || element("vision-label").hidden || etat?.mode !== "éveillé" ||
+      !piste?.enabled || piste.muted || piste.readyState !== "live" || video.readyState < 2 ||
+      !video.videoWidth || !video.videoHeight) return;
+  const image = document.createElement("canvas");
+  const facteur = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
+  image.width = Math.max(1, Math.round(video.videoWidth * facteur));
+  image.height = Math.max(1, Math.round(video.videoHeight * facteur));
+  try {
+    image.getContext("2d").drawImage(video, 0, 0, image.width, image.height);
+    const jpeg = image.toDataURL("image/jpeg", .78);
+    if (jpeg.startsWith("data:image/jpeg;base64,") && jpeg.length <= 400000) return jpeg.split(",")[1];
+  } catch { /* Une caméra débranchée laisse la conversation vocale disponible. */ }
+}
 let accents = {}, dernierAccent = "", registrePrecedent = "", toursSansAccent = 0;
 const catalogueAccents = fetch("/accents.json").then(r=>r.json()).then(data=>{
   accents=data;
@@ -59,6 +79,7 @@ function arreterVoix() {
 }
 element("stop-voice").onclick = arreterVoix;
 fournisseur.onchange = () => {
+  reglerVision();
   arreterVoix(); historique = []; registrePrecedent = ""; toursSansAccent = 0; dernierAccent = ""; element("voice-key").value = "";
   activeSound?.pause(); activeSound = null;
   const local = fournisseur.value === "local";
@@ -108,7 +129,7 @@ async function parler(profil, audio = "", prise = null) {
   try {
     const params = {provider,key,saved:cleEnregistree, model:element("voice-model").value.trim(),url:element("voice-server").value.trim(),
       text:audio ? "" : phrase, audio, emotion:profil?.command, style, lang:activeLanguage,
-      history:historique.join("\n"), hour:new Date().getHours()};
+      history:historique.join("\n"), hour:new Date().getHours(), image:imageDuTour()};
     const r = await fetch("/conversation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(params),signal:controller.signal});
     if (!r.ok) throw Error((await r.text()) || t("Serveur vocal indisponible."));
     const data = await r.json();

@@ -365,6 +365,7 @@ function arreterCamera() {
   enAttente = false;
   if (fluxCamera) fluxCamera.getTracks().forEach(piste => piste.stop());
   video.srcObject = fluxCamera = null;
+  reglerVision();
   element("retour-camera").hidden = true;
   webcam.setAttribute("aria-pressed", "false");
   webcam.textContent = t("Activer la caméra");
@@ -394,6 +395,7 @@ async function demarrerCamera() {
     flux.getVideoTracks()[0].addEventListener("ended", () => {if (demande === demandeCamera) arreterCamera();}, {once:true});
     enAttente = false;
     element("retour-camera").hidden = false;
+    reglerVision();
     webcam.setAttribute("aria-pressed", "true");
     webcam.textContent = t("Couper la caméra");
     listerCameras();

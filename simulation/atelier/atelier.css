@@ -57,6 +57,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1f
 figcaption { font: 11px var(--mono); padding: 4px 8px }
 figcaption label { display: flex; align-items: center; min-height: 30px; cursor: pointer }
 #etat-suivi { display: block; margin-bottom: 4px }
+#vision-label[hidden] { display: none }
 
 .pupitre { overflow-y: auto; min-width: 0; padding: clamp(14px,1.4vw,24px); background: #fffefa; border-left: 1px solid var(--line) }
 .controls { display: grid; gap: 10px }

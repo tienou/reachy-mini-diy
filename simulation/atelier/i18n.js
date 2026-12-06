@@ -1,6 +1,7 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Partager une image avec le moteur vocal à chaque phrase":["Share a camera image with the voice provider each turn","Bei jedem Gesprächsbeitrag ein Kamerabild mit dem Sprachanbieter teilen","Compartir una imagen con el proveedor de voz en cada turno","Condividi un’immagine con il servizio vocale a ogni turno","Partilhar uma imagem com o serviço de voz a cada turno","Deel bij elke beurt een camerabeeld met de spraakdienst"],
 "Commandes vocales hors ligne":["Offline voice commands","Offline-Sprachbefehle","Órdenes de voz sin conexión","Comandi vocali offline","Comandos de voz offline","Offline spraakopdrachten"],
 "Couper les commandes vocales":["Stop voice commands","Sprachbefehle ausschalten","Desactivar órdenes de voz","Disattiva comandi vocali","Desativar comandos de voz","Spraakopdrachten uitzetten"],
 "Discuter avec Reachy":["Chat with Reachy","Mit Reachy sprechen","Hablar con Reachy","Parla con Reachy","Conversar com Reachy","Praat met Reachy"],
