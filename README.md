@@ -8,11 +8,13 @@ L’[étude de la prochaine mécanique sur la CAO Pollen](pollen-diy/README.md) 
 
 ## Installer
 
-Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). La bêta 15 fournit l’installateur **Windows x64**. Pour Linux x86-64 et macOS (Apple Silicon ou Intel), choisir la [bêta 7](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.7). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
+Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). La bêta 16 fournit l’installateur **Windows x64**. Pour Linux x86-64 et macOS (Apple Silicon ou Intel), choisir la [bêta 7](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.7). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
 
 Les éditions de bureau embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose directement sur le bord du corps et les neuf servos simulés sont relâchés.
 
 À partir de la bêta 8, un clic sur le bouton de mise à jour lance le téléchargement, l’installation silencieuse et le redémarrage lorsqu’une version est disponible. La bêta 7 Windows demande encore un deuxième clic pour installer la bêta 8. Hors ligne, transférer l’installateur par clé USB. Les commandes et la simulation fonctionnent hors ligne dès le premier lancement. Cette édition ne pilote aucun moteur physique.
+
+Sur le prototype Pollen, **Réglages de l’Atelier → Afficher l’électronique** révèle les composants derrière la coque. Chaque nom suit sa pièce quand on oriente la vue ou que la tête bouge. Les capteurs facultatifs portent la mention « option ». La case **Afficher le faisceau Ø9 mm** peut rester cochée en même temps.
 
 ## Écouter Reachy et discuter
 

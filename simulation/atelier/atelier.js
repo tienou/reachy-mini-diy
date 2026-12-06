@@ -53,6 +53,7 @@ async function commander(action) {
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
 element("modele-robot").onchange = e => commander(e.target.value);
 element("faisceau").onchange = e => commander(e.target.checked ? "FAISCEAU_ON" : "FAISCEAU_OFF");
+element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
 const cibleVue = element("robot");
 let anglesVue = [145,-12,0], gesteVue, envoiVue;
 const attentesVue = new Map();
@@ -194,6 +195,8 @@ function afficher(s) {
   element("modele-robot").value = s.pollen ? "MODELE_POLLEN" : "MODELE_ATELIER";
   element("option-faisceau").hidden = !s.pollen;
   element("faisceau").checked = !!s.faisceau;
+  element("option-electronique").hidden = !s.pollen;
+  element("electronique").checked = !!s.electronique;
   actions[0].disabled = s.mode !== "éveillé";
   actions[1].disabled = dort;
   actions[2].disabled = !dort;

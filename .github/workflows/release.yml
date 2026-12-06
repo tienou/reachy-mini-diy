@@ -124,4 +124,4 @@ jobs:
           grep -Fq "../$linux/" "$channel-linux.yml"
           test -s Atelier-Reachy-*-windows-x64.exe
           sha256sum *.exe *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64. En conversation avec OpenAI ou Gemini, une option sous la webcam permet de joindre une photo à chaque phrase, à la voix ou au clavier. Le partage et le suivi du visage se règlent séparément."
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64. Afficher l’électronique nomme les 22 composants du prototype en transparence, y compris les modules optionnels. En conversation avec OpenAI ou Gemini, une option sous la webcam permet de joindre une photo à chaque phrase, à la voix ou au clavier. Le partage et le suivi du visage se règlent séparément."

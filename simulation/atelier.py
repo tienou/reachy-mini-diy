@@ -24,6 +24,7 @@ from speech_languages import COMMANDS, model_path
 from atelier_audio import Listening
 from emotions import EMOTIONS, CATALOGUE
 from apercu_pollen import ApercuPollen
+from vue_electronique import VueElectronique
 from conversation import repliquer, ErreurVoix
 from coffre_voix import coffre
 
@@ -48,6 +49,7 @@ def orienter_scene(scene, centre, angles):
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 ACTIONS.update(("MODELE_POLLEN", "MODELE_ATELIER", "FAISCEAU_ON", "FAISCEAU_OFF"))
+ACTIONS.update(("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
             "/pico.js": ("pico/pico.js", "text/javascript"),
@@ -133,6 +135,8 @@ class Atelier:
         apercu = ApercuPollen()
         pollen = True
         faisceau = False
+        electronique = False
+        implantation = VueElectronique(apercu.modele)
         m, d = apercu.modele, apercu.donnees
         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
@@ -162,6 +166,8 @@ class Atelier:
                     rendu = graphics.enter_context(mj.Renderer(m, height=height, width=width))
                 elif demande in ("FAISCEAU_ON", "FAISCEAU_OFF") and pollen:
                     faisceau = demande == "FAISCEAU_ON"
+                elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF") and pollen:
+                    electronique = demande == "ELECTRONIQUE_ON"
                 elif demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
                     if (w, h) != (width, height):
@@ -203,10 +209,15 @@ class Atelier:
                     rendu.update_scene(d, camera=cam)
                     if pollen and faisceau:
                         apercu.afficher_faisceau(rendu.scene)
+                    if pollen and electronique:
+                        implantation.eclairer(rendu.scene)
                     orienter_scene(rendu.scene, cam.lookat, angles)
                     rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
-                    Image.fromarray(rendu.render()).save(image, format="JPEG", quality=94, subsampling=0)
+                    trame = Image.fromarray(rendu.render())
+                    if pollen and electronique:
+                        implantation.annoter(trame, rendu.scene, d, self.lang)
+                    trame.save(image, format="JPEG", quality=94, subsampling=0)
                     self.image = image.getvalue()
                     if pollen:
                         mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
@@ -219,7 +230,7 @@ class Atelier:
                                        couple=round(float(max(abs(d.actuator_force))), 3),
                                        actifs=0 if m.opt.disableactuator & 1 else m.nu)
                     self.etat = json.dumps(dict(
-                        pollen=pollen, faisceau=pollen and faisceau, mode=mode,
+                        pollen=pollen, faisceau=pollen and faisceau, electronique=pollen and electronique, mode=mode,
                         tempsEmotion=round(apercu.temps_expression if pollen else d.time-mouvement.debut, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
@@ -281,7 +292,7 @@ def gestionnaire(atelier):
                     return self.repondre(400)
             if self.path == "/conversation" and self.headers.get_content_type() == "application/json":
                 longueur = self.headers.get("Content-Length", "")
-                if not longueur.isdecimal() or not 1 <= int(longueur) <= 3_000_000:
+                if not longueur.isdecimal() or not 1 <= int(longueur) <= 3_400_000:
                     return self.repondre(413)
                 if not parole.acquire(blocking=False):
                     return self.repondre(429, "Une réponse est déjà en cours.".encode())
@@ -384,6 +395,10 @@ def main():
             assert WinVaultKeyring().get_password("Atelier Reachy test " + uuid4().hex, "probe") is None
         apercu = ApercuPollen()
         apercu.avancer("REVEIL", 0.)
+        implantation = VueElectronique(apercu.modele)
+        assert len(implantation.reperes) == 22
+        from vue_electronique import police
+        assert police(16).getlength("Électronique") > 0
         apercu.avancer(None, 5.)
         assert apercu.etat == "éveillé"
         apercu.avancer("DODO", 6.)
