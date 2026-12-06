@@ -2,7 +2,7 @@
 
 **Prototype numérique du 5 décembre 2026. La recette de montage échoue avec les neuf MG90S.** L’Atelier Windows distribué utilise toujours la version Varshil. Les STL de ce dossier servent à étudier les pièces et à vérifier leur encombrement avant impression.
 
-**Révision du 6 décembre 2026.** La [platine Henge et Servo 2040](platine-montage.md) intègre les cotes MakerMind, les neuf fiches servo et une contre-plaque évidée. Sa scène et ses résultats sont disponibles séparément pour comparer les deux montages.
+**Révision du 6 décembre 2026.** Sur 1 341 poses MG90S, la nouvelle implantation laisse 3,90 mm entre le Pi 4 et les moyeux, 3,92 mm entre le haut-parleur et la biellette nº 3 et 3,53 mm entre le Henge câblé et les palonniers. [Vue 3D, STL et essais de la platine](platine-montage.md).
 
 ![Dodo et coupe de la maquette avec le modèle MG90S](implantation-dodo.png)
 
@@ -14,7 +14,7 @@ Les neuf MG90S sont placés sur les axes Pollen. Les boîtiers du Pi 4, de la Se
 
 L’entraxe des six biellettes Pollen est de **85,00 mm entre centres de rotules**. Pour obtenir la coupe de tige M3, il faut retrancher les longueurs jusqu’aux centres des deux embouts montés et ajouter les profondeurs de vissage. Garder la tige de 1 m entière jusqu’au choix des embouts et du calage des servos.
 
-## Résultats du dodo et du réveil
+## Résultats du dodo et du réveil avant déplacement de la platine
 
 | Mesure | Actionneurs de référence Pollen | Hypothèse MG90S |
 |---|---:|---:|

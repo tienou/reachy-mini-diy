@@ -6,7 +6,7 @@ import numpy as np
 from faisceau import mesurer
 from implantation import controler
 from levee import essayer
-from palonniers import mesurer_palonniers
+from palonniers import jeux_deplacement, mesurer_palonniers
 from verifier import verifier
 
 
@@ -26,11 +26,12 @@ def recette(avec_options, platine=False):
         poses=[*trajet[::16],trajet[-1],eveil,dodo,*vertical[::6]]
         if vertical:
             poses.append(vertical[-1])
-        bilan['faisceau']=mesurer(m,np.vstack([*trajet,eveil,dodo,*vertical]))
+        bilan['faisceau']=mesurer(m,np.vstack([*trajet,eveil,dodo,*vertical]),cartes=platine)
         bilan['implantation']=controler(m,poses)
         bilan['poses_implantation']=len(poses)
         if platine and mg90s:
             bilan['palonniers_jeu_mm_intersection_mm3']=mesurer_palonniers(m,poses)
+            bilan['deplacement_electronique']=jeux_deplacement(m,[*trajet,eveil,dodo,*vertical])
         resultats['MG90S' if mg90s else 'reference']=bilan
     return resultats
 
@@ -55,7 +56,10 @@ if __name__=='__main__':
             and b['faisceau']['jeu_tiges_mm']>=3.)
     if args.platine:
         lev=b['essai_levee_verticale']
-        valide=(valide and min(v[0] for v in b['palonniers_jeu_mm_intersection_mm3'].values())>=3.
+        valide=(valide and b['deplacement_electronique']['trois_criteres_atteints']
+                and min(v[0] for v in b['palonniers_jeu_mm_intersection_mm3'].values())>=3.
+                and min(b['faisceau']['jeux_cartes_mm'].values(),default=0.)>=3.
+                and min(b['faisceau']['jeux_parois_borne_superieure_mm'].values(),default=0.)>=3.
                 and lev['trajet_accessible'] and abs(lev['levee_mm']-lev['consigne_mm'])<=.5
                 and lev['ecart_horizontal_5mm'] is not None and lev['ecart_horizontal_5mm']<=.5)
     res['controles_numeriques_reussis']=valide

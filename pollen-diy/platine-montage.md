@@ -16,9 +16,21 @@ Le montage utilise une sortie sur deux dans chaque banque, soit les canaux 1, 3,
 
 ## Montage étudié
 
-Le Henge descend au centre du corps, à 66,5 mm du dessous du pied. Deux traverses avec gorges reçoivent des colliers de 2,5 mm. La Servo 2040 se place sur chant à côté du convertisseur. Ses quatre sièges percés restent solidaires de la platine après les découpes. La contre-plaque conserve 92,6 % de son volume de départ après dégagement des connecteurs. Ce pourcentage décrit la géométrie. La tenue des fixations et du plastique reste à éprouver.
+Le Pi 4 est retourné, composants vers le bas. Le centre de son circuit passe de 36,5 à 49,7 mm du dessous du pied. Le haut-parleur monte de 3,82 mm et s’incline d’environ 27° par rapport à l’horizontale. Les centres du Henge et de la Servo 2040 sont respectivement à 64,60 et 74,21 mm. La Servo 2040 monte de 8,01 mm et bascule pour laisser passer les prises du Pi. Toutes les cotes correspondent au même pied bas.
+
+Six nervures relient les traverses du Henge et le cadre de la Servo 2040 à la platine. Deux ponts passent au-dessus des connecteurs pour réunir les trois branches de la contre-plaque. Après export, chaque STL est un solide connexe et les quatre avant-trous de la Servo 2040 sont libres. La contre-plaque conserve 92,5 % de la matière de la pièce Pollen. La résistance mécanique, la fixation définitive du Pi et la retenue sur le bord réel du haut-parleur restent à qualifier.
 
 Les deux pièces mécaniques sont la [platine inférieure](pieces/platine/platine_henge_servo.stl) et la [contre-plaque supérieure](pieces/platine/contreplaque_henge_servo.stl). Les autres STL du même répertoire représentent l’électronique et les connecteurs.
+
+## Trois jeux contrôlés sur le cycle MG90S
+
+| Éléments, prises incluses pour le Pi et le Henge | Précédente implantation | Nouvelle implantation |
+|---|---:|---:|
+| Pi 4 et moyeux | Intersection de 388 mm³ | 3,901 mm |
+| Haut-parleur et biellette nº 3 | Intersection de 13,74 mm³ | 3,920 mm |
+| Henge et palonniers | 0,53 mm | 3,530 mm |
+
+Les nouveaux minima portent sur 1 341 poses enregistrées, incluant la levée verticale. Le cycle utilise la limite d’effort des MG90S. Les surfaces de calcul des moyeux et palonniers viennent encore de la CAO Pollen. Ces jeux devront être revérifiés sur les adaptateurs MG90S définitifs, avec les câbles et les cosses montés. Les valeurs précédentes proviennent de la [première étude de la platine](https://github.com/tienou/reachy-mini-diy/blob/e1150ae/pollen-diy/platine-montage.md).
 
 ## Dodo et réveil
 
@@ -32,21 +44,21 @@ Les deux pièces mécaniques sont la [platine inférieure](pieces/platine/platin
 
 Le pied et les pièces de fixation intérieures tiennent dans l’empreinte prévue. La prochaine modification qui peut réduire la profondeur concerne les axes et le repli des antennes. La portance de la tête au moment de la coupure et le retour final au neutre nécessitent également une correction.
 
-## Jeux de montage
+## Marges restantes et passage des câbles
 
-| Éléments contrôlés avec les MG90S | Jeu minimal ou intersection sur le trajet mesuré |
-|---|---|
-| Cou et Henge, connectique comprise | 41,49 mm minimum. L’ancienne implantation donnait 5,52 cm³ d’intersection au repos. |
-| Cou et carte Servo 2040 | 36,09 mm jusqu’à la carte, 30,87 mm jusqu’au départ des fils. |
-| Fiches JR et contre-plaque | 0,60 mm à l’arrêt. L’évidement élimine les intersections précédentes. Ce jeu serré dépend des prises réellement livrées. |
-| Biellettes et pièces de montage | 5,02 mm jusqu’au boîtier du Henge, 2,01 mm jusqu’à sa connectique, 1,37 mm jusqu’à la Servo 2040, 0,35 mm jusqu’à la platine inférieure. |
-| Palonniers | 0,53 mm jusqu’au Henge. Un moyeu de la géométrie Pollen traverse le gabarit du circuit du Pi 4 de 388 mm³. |
-| Haut-parleur | La biellette nº 3 traverse de 13,74 mm³ le cylindre réservé. La forme exacte du saladier pourrait libérer ce volume. |
-| Boucle de câbles du cou | Pour 180 mm de longueur, 3,73 mm jusqu’aux tiges sur 1 341 poses. Le rayon de courbure descend à 2,88 mm pour un diamètre de faisceau estimé à 9 mm. Le passage reste à revoir. |
+| Paire de pièces | Jeu minimal sur les 119 poses du contrôle général MG90S |
+|---|---:|
+| Fiche USB de la Servo 2040 et biellette nº 4 | 1,154 mm |
+| Haut-parleur et biellette nº 6 | 1,234 mm |
+| Haut-parleur et cou mobile | 1,345 mm |
+| Connectique Henge et biellette nº 2 | 1,525 mm |
+| USB-C du Pi et biellette nº 2 | 1,538 mm |
 
-Le Pi empiète également de 6,58 mm³ sur la pièce tournante du corps. Les enveloppes Henge/carte, Henge/sortie de bornier et départ des fils/haut-parleur se touchent à la précision du modèle, avec des intersections allant jusqu’à 0,02 mm³. Elles n’offrent aucune marge d’assemblage. Il s’agit d’une variante d’étude. La fabrication du montage et la release Windows restent en attente.
+Le trajet proposé pour le faisceau du cou réserve 160,73 mm de longueur libre pour un diamètre de 9 mm. Sur 1 341 poses, il passe à 3,26 mm des biellettes et à 13,11 mm au moins des composants électroniques contrôlés. Le rayon minimal de sa courbe centrale atteint 7,82 mm. La souplesse admissible dépendra du câble choisi.
 
-Avec les cinq options montées, le couvercle du DHT22 empiète de 3,24 mm³ sur la contre-plaque. Le dodo, les contacts de coque et le réveil présentent les mêmes valeurs dans les deux scènes, qui partagent les mêmes paramètres d’inertie.
+**Le passage dans le cou reste à reprendre avant impression.** Sur 85 poses, des sommets de la surface du cou pénètrent de 4,44 mm dans l’enveloppe du faisceau. L’étude détecte aussi un conflit avec les parois avant et arrière de la tête. Le trajet est virtuel. Le guide inférieur devra être dessiné après résolution de ces contacts. La nappe courte de la Flex dans la tête est un élément distinct.
+
+Avec les cinq options montées, le couvercle DHT22 passe à 0,74 mm de la contre-plaque évidée. Les scènes partagent les mêmes inerties de référence. Les résultats d’effort et de stabilité restent à confirmer après mesure du matériel monté.
 
 [Mesures complètes sans options](mesures-platine.json) · [Mesures avec les cinq capteurs facultatifs](mesures-platine-options.json)
 

@@ -8,12 +8,29 @@ from verifier import mj, geometrie, monde, solide
 
 # Repère de fabrication commun, Z mesuré depuis le dessous du pied.
 POSES = {
-    'pi': ((-15.4,1.8,36.5),(-25,-5,1)),
-    'henge': ((5.6,0,66.5),(94,3,-10)),
-    'servo': ((-27.7,2.4,66.2),(88,-2,87)),
-    'hp': ((-10.51,2.86,101.87),(0,1.89,1.36)),
+    'pi': ((-9.17,7.69,49.70),(-17.14,-5.21,-179.22)),
+    'henge': ((.76,.12,64.60),(90.27,1.74,-7.58)),
+    'servo': ((-30.01,.92,74.21),(89.93,.79,110.59)),
+    'hp': ((-5.83,-2.69,105.69),(107.82,-3.00,27.22)),
 }
 TROUS = [(x,y) for x in (-28.3,28.3) for y in (-18.3,18.3)]
+# Extrémités des six nervures qui relient les supports à la platine Pollen.
+ANCRAGES_SERVO = [
+    ((-39.50,13.35,56.40),(-46.20,13.55,56.40)),
+    ((-39.50,-8.10,56.79),(-46.20,-8.10,56.41)),
+    ((-39.02,-23.25,58.37),(-47.18,-21.95,58.53)),
+]
+ANCRAGES_HENGE = [
+    ((22.71,-18.94,58.58),(27.99,-23.66,59.12)),
+    ((22.63,14.54,56.70),(30.47,20.46,57.30)),
+    ((-18.96,-18.89,52.99),(-23.64,-27.81,52.41)),
+]
+PONTS_SUPERIEURS = [
+    [(-32.5,-18.5,86.8),(-32.5,-18.5,92.5),(-26.5,-21.5,98.5),
+     (-22,-23,98.5),(-14.5,-27.5,94),(-11.5,-28,92),(-11.5,-29,86.8)],
+    [(-32.5,19,86.8),(-32.5,19,92.5),(-26.5,20.5,98.5),
+     (-23.5,22,98.5),(-16,25,95.5),(-8.5,28,89.5),(-8.5,28,86.8)],
+]
 DOSSIER = ICI/'pieces'/'platine'
 
 
@@ -126,7 +143,11 @@ def produire(options):
     moteurs=union(moteurs).minkowski_sum(M.sphere(.4,12))
     platine=native('stewart_main_plate_3dprint')-obstacle-moteurs
     support_cartes=support()-union([*pi,*equipement.values(),h,hp])-moteurs
-    ensemble=max((platine+support_cartes).decompose(),key=lambda s:s.volume())
+    nervures=union(tube(a,b,2.1) for a,b in ANCRAGES_SERVO+ANCRAGES_HENGE)
+    ensemble=max((platine+support_cartes+nervures).decompose(),key=lambda s:s.volume())
+    for morceau in support_cartes.decompose():
+        if morceau.volume()>100 and (ensemble^morceau).volume()<.99*morceau.volume():
+            raise ValueError('Un support de carte est déconnecté de la platine')
     # Vérifier la matière sur chaque siège après les découpes et la suppression
     # des fragments isolés. Le trou pilote mesure 2,06 mm de diamètre.
     for x,y in TROUS:
@@ -139,14 +160,27 @@ def produire(options):
     mesh('platine_henge_servo',ensemble,'.45 .51 .54 1',corps.find("geom[@mesh='stewart_main_plate_3dprint']"))
     originale=native('stewart_tricap_3dprint')
     degagement=ensemble.minkowski_sum(M.sphere(.35,8))
-    dessus=max((originale-obstacle-degagement).decompose(),key=lambda s:s.volume())
+    # Les deux ponts contournent les prises par le haut et réunissent les
+    # trois groupes de fixations d'origine après la découpe du passage.
+    ponts=union(M.batch_hull([M.sphere(2.35,20).translate(a),M.sphere(2.35,20).translate(b)])
+                for chemin in PONTS_SUPERIEURS for a,b in zip(chemin,chemin[1:]))
+    # La même contre-plaque fonctionne avec le couvercle DHT22 facultatif.
+    mo=mj.MjModel.from_xml_path(str(ICI/'reachy_pollen_options.xml'))
+    do=mj.MjData(mo);mj.mj_forward(mo,do);g=mo.geom('couvercle_DHT').id
+    v,f=geometrie(mo,g)
+    couvercle=solide(monde(do,g,v),f).minkowski_sum(M.sphere(.8,12))
+    branches=originale-obstacle-degagement-couvercle
+    dessus=max(((branches+ponts)-obstacle-degagement-couvercle).decompose(),key=lambda s:s.volume())
+    for morceau in branches.decompose():
+        if morceau.volume()>100 and (dessus^morceau).volume()<.99*morceau.volume():
+            raise ValueError('Une branche de fixation manque à la contre-plaque')
     mesh('contreplaque_henge_servo',dessus,'.45 .51 .54 1',corps.find("geom[@mesh='stewart_tricap_3dprint']"))
     suffixe='platine-options' if options else 'platine'
     fichier='reachy_pollen_'+suffixe+'.xml';ET.indent(xml);xml.write(ICI/fichier,encoding='utf-8',xml_declaration=True)
     scene.find('include').set('file',fichier)
     scene.write(ICI/('scene-'+suffixe+'.xml'),encoding='utf-8',xml_declaration=True)
     print(suffixe,'platine et contre-plaque (mm³)',round(ensemble.volume()),round(dessus.volume()),
-          'contre-plaque conservée (%)',round(100*dessus.volume()/originale.volume(),1))
+          'matière native conservée (%)',round(100*(dessus^originale).volume()/originale.volume(),1))
 
 if __name__=='__main__':
     produire(False)

@@ -9,6 +9,60 @@ from levee import essayer
 from verifier import geometrie, mj, solide, verifier
 
 
+def jeux_deplacement(modele, poses):
+    """Jeux de surface sur toutes les poses enregistrées, prises du Pi incluses."""
+    d = mj.MjData(modele)
+    mj.mj_forward(modele, d)
+    torse = d.body("body_down_3dprint")
+    mobiles = {}
+    fixes = {}
+    for i in range(modele.ngeom):
+        nom = modele.geom(i).name
+        if nom.startswith("pi4_") or nom in ("henge", "henge_connectique", "hp_5w_gabarit"):
+            r = torse.xmat.reshape(3, 3).T
+            pose = np.c_[r @ d.geom_xmat[i].reshape(3, 3), 1000 * r @ (d.geom_xpos[i] - torse.xpos)]
+            fixes[nom] = solide(*geometrie(modele, i)).transform(pose)
+        if modele.geom_dataid[i] < 0:
+            continue
+        nom_mesh = modele.mesh(modele.geom_dataid[i]).name
+        if nom_mesh in ("dc15_a01_horn_dummy", "mp01062_stewart_arm_3", "stewart_link_rod"):
+            mobiles[i] = (nom_mesh, solide(*geometrie(modele, i)))
+    couples = []
+    for i, (maillage, mobile) in mobiles.items():
+        corps = modele.body(modele.geom_bodyid[i]).name
+        if maillage == "dc15_a01_horn_dummy":
+            noms = [nom for nom in fixes if nom.startswith("pi4_")]
+            cle = "pi4_moyeux"
+        elif maillage == "mp01062_stewart_arm_3":
+            noms = ["henge", "henge_connectique"]
+            cle = "henge_palonnier"
+        elif corps == "stewart_link_rod_3":
+            noms = ["hp_5w_gabarit"]
+            cle = "hp_biellette_3"
+        else:
+            continue
+        couples.append((i, mobile, [(fixes[n], np.array(fixes[n].bounding_box())) for n in noms], cle))
+    minimum = dict.fromkeys(("pi4_moyeux", "henge_palonnier", "hp_biellette_3"), np.inf)
+    for q in poses:
+        d.qpos[:] = q
+        mj.mj_kinematics(modele, d)
+        r = torse.xmat.reshape(3, 3).T
+        for i, mobile, obstacles, cle in couples:
+            pose = np.c_[r @ d.geom_xmat[i].reshape(3, 3), 1000 * r @ (d.geom_xpos[i] - torse.xpos)]
+            piece = mobile.transform(pose)
+            b = np.array(piece.bounding_box())
+            for obstacle, a in obstacles:
+                limite = min(minimum[cle], 150.)
+                if limite > 0 and np.maximum(a[:3] - b[3:], b[:3] - a[3:]).max() < limite:
+                    minimum[cle] = min(limite, piece.min_gap(obstacle, limite))
+    if not all(np.isfinite(list(minimum.values()))):
+        raise ValueError("Une des trois paires mécaniques manque dans la scène")
+    conforme = (minimum["pi4_moyeux"] > 0 and minimum["hp_biellette_3"] > 0
+                and minimum["henge_palonnier"] >= 3.)
+    return {"poses":len(poses), "jeu_minimum_mm":{k:round(v, 3) for k,v in minimum.items()},
+            "trois_criteres_atteints":bool(conforme)}
+
+
 def mesurer_palonniers(modele, poses):
     donnees = mj.MjData(modele)
     mj.mj_forward(modele, donnees)
