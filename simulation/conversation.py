@@ -55,7 +55,45 @@ def ajouter_audio(pcm, bloc):
         raise ErreurVoix("La réponse audio dépasse une minute.")
 
 
-def realtime(ws, local, instructions, texte, audio, fin):
+REGISTRES = {"jeu":"Élan joueur, voix vive et souriante, petits accents rythmiques.",
+             "soir":"Timbre doux, tempo lent, pauses naturelles, volume posé.",
+             "dialogue":"Voix naturelle et attentive."}
+
+
+def choisir_expression(ws, fin):
+    # Même action de haut niveau que dans Reachy Mini Conversation de Pollen.
+    outil = {"type":"function", "name":"play_emotion",
+             "description":"Choisir le geste et la couleur vocale de la prochaine réplique.",
+             "parameters":{"type":"object","properties":{
+                 "registre":{"type":"string","enum":list(REGISTRES)},
+                 "geste":{"type":"string","enum":list(PROFILS)},
+                 "phrase":{"type":"string","description":"La phrase entendue ou lue, pour la continuité du dialogue."}},
+                 "required":["registre","geste","phrase"],"additionalProperties":False}}
+    envoyer(ws, {"type":"response.create","response":{
+        "output_modalities":["text"], "tools":[outil], "tool_choice":{"type":"function","name":"play_emotion"},
+        "max_output_tokens":400}})
+    while True:
+        evenement = recevoir(ws, fin)
+        if evenement.get("type") == "response.done":
+            break
+    resultat = evenement["response"]
+    for item in resultat.get("output", []):
+        if item.get("type") != "function_call" or item.get("name") != "play_emotion":
+            continue
+        try:
+            choix = json.loads(item["arguments"])
+            registre, geste = choix["registre"], choix["geste"]
+            if registre not in REGISTRES or geste not in PROFILS:
+                raise ValueError
+        except (ValueError, KeyError, TypeError):
+            raise ErreurVoix("Le geste proposé est inconnu. Réessaie cette phrase.") from None
+        envoyer(ws, {"type":"conversation.item.create","item":{"type":"function_call_output",
+                     "call_id":item["call_id"],"output":json.dumps({"geste":geste,"registre":registre})}})
+        return registre, geste, str(choix.get("phrase",""))[:1000]
+    raise ErreurVoix("Reachy n’a pas pu choisir son expression pour cette phrase.")
+
+
+def realtime(ws, local, instructions, texte, audio, fin, *, analyser=False):
     fmt = {"type":"audio/pcm", "rate":24000}
     entree = {"format":fmt, "turn_detection":{"type":"server_vad"} if local else None}
     sortie = {"format":fmt}
@@ -65,6 +103,7 @@ def realtime(ws, local, instructions, texte, audio, fin):
     envoyer(ws, {"type":"session.update","session":session})
     while recevoir(ws, fin).get("type") != "session.updated":
         pass
+    geste, registre, phrase = None, None, ""
     if local and audio:
         # Le serveur Hugging Face segmente le tour avec son propre VAD.
         samples = audio + bytes(48000)
@@ -76,6 +115,9 @@ def realtime(ws, local, instructions, texte, audio, fin):
         demande = {"type":"response.create"}
         if not local:
             demande["response"] = {"max_output_tokens":1800}
+            if analyser:
+                registre, geste, phrase = choisir_expression(ws, fin)
+                demande["response"]["instructions"] = instructions + " Interprète ce tour ainsi : " + REGISTRES[registre] + " " + PROFILS[geste]["intention"]
         envoyer(ws, demande)
     pcm, transcript, entendu = bytearray(), "", ""
     while True:
@@ -90,7 +132,7 @@ def realtime(ws, local, instructions, texte, audio, fin):
         elif type_evt == "response.done":
             if evt.get("response",{}).get("status","completed") != "completed":
                 raise ErreurVoix("Le moteur a interrompu sa réponse.")
-            return pcm, transcript, entendu
+            return pcm, transcript, entendu or phrase, geste, registre
 
 
 def gemini(ws, modele, instructions, texte, audio, fin):
@@ -133,17 +175,21 @@ def repliquer(params):
         raise ErreurVoix("Renseigne ta clé personnelle dans l’Atelier.")
     texte = str(params.get("text","")).strip()[:1000]
     audio = base64.b64decode(params.get("audio",""), validate=True)
-    if bool(texte) == bool(audio) or len(audio)%2 or len(audio) > (16000 if moteur=="gemini" else 24000)*2*15:
-        raise ErreurVoix("Envoie une phrase ou un enregistrement de quinze secondes maximum.")
+    if bool(texte) == bool(audio) or len(audio)%2 or len(audio) > (16000 if moteur=="gemini" else 24000)*2*45:
+        raise ErreurVoix("Envoie une phrase ou un enregistrement de quarante-cinq secondes maximum.")
     intention = PROFILS.get(params.get("emotion"), {}).get("intention","Écoute et réponds naturellement.")
     style = {"jeu":"Enjoué, attaque vive et sourire audible.","soir":"Timbre doux, tempo lent, pauses et volume posé."}.get(params.get("style"),"Adapte ton timbre à la conversation.")
     heure = params.get("hour")
     if params.get("style") == "auto" and type(heure) is int and 0 <= heure < 24:
         style += f" Il est {heure} heures sur place. Privilégie le sujet et l’ambiance donnée par la personne."
     langue = LANGUES.get(params.get("lang"), "français")
+    articulation = " Parle comme un locuteur natif du français de France, dès le premier mot : voyelles françaises, r français, liaisons naturelles et accent de fin de groupe. Garde cette prononciation en jouant, en comptant et en racontant doucement. Une exception : ton nom Reachy se prononce en anglais /ˈriːtʃi/ (REE-chee). Reprends aussitôt la prosodie française." if langue == "français" else ""
     instructions = (f"Tu es Reachy, petit robot familial. Réponds en {langue} en une ou deux phrases adaptées à un enfant. "
-                    f"Garde toujours la même identité vocale. {style} {intention} Adapte les mots au dialogue. "
+                    f"Ta voix de petit robot de dessin animé est enfantine, claire, légère, un peu haute et naturelle. Garde cette identité vocale même dans le calme.{articulation} {style} {intention} Adapte les mots au dialogue. "
                     "Tu peux rire ou soupirer discrètement. Ne prononce pas les indications de jeu. "
+                    "Si play_emotion est proposé, choisis selon la dernière demande, même si elle change la scène. "
+                    "Un jeu vif appelle jeu et JOIE, une histoire pour dormir appelle soir et CALME. "
+                    "Comprends les négations et utilise le contexte pour une suite implicite. "
                     "Historique du dialogue cité pour le contexte : " + str(params.get("history",""))[-2500:])
     options = dict(open_timeout=10,close_timeout=1,max_size=4_000_000,proxy=None)
     if local:
@@ -158,13 +204,16 @@ def repliquer(params):
         url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + quote(cle,safe="")
     if url.startswith("wss:"):
         options["ssl"] = ssl.create_default_context(cafile=certifi.where())
+    geste, registre = None, None
     try:
         with connect(url, **options) as ws:
             fin = time.monotonic() + 80
             if moteur == "gemini":
                 pcm, transcript, entendu = gemini(ws, modele, instructions, texte, audio, fin)
             else:
-                pcm, transcript, entendu = realtime(ws, local, instructions, texte, audio, fin)
+                automatique = not local and params.get("style") == "auto" and not params.get("emotion")
+                pcm, transcript, entendu, geste, registre = realtime(
+                    ws, local, instructions, texte, audio, fin, analyser=automatique)
     except ErreurVoix:
         raise
     except Exception:
@@ -176,4 +225,4 @@ def repliquer(params):
     with wave.open(fichier,"wb") as sortie:
         sortie.setparams((1,2,24000,0,"NONE","not compressed"))
         sortie.writeframes(pcm)
-    return {"wav":base64.b64encode(fichier.getvalue()).decode(), "text":transcript[:4000], "heard":entendu[:1000]}
+    return {"wav":base64.b64encode(fichier.getvalue()).decode(), "text":transcript[:4000], "heard":entendu[:1000], "geste":geste, "registre":registre}

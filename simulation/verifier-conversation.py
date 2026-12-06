@@ -17,7 +17,7 @@ PCM = b"\x01\x00" * 4800
 BLOC = base64.b64encode(PCM).decode()
 
 
-def tester(moteur, micro):
+def tester(moteur, micro, registre=None):
     messages = []
     def serveur(ws):
         def recevoir():
@@ -50,7 +50,19 @@ def tester(moteur, micro):
             else:
                 bloc = recevoir()["item"]["content"][0]
                 assert bloc == ({"type":"input_audio","audio":BLOC} if micro else {"type":"input_text","text":"Bonjour"})
-                assert recevoir()["type"] == "response.create"
+                demande = recevoir()
+                assert demande["type"] == "response.create"
+                if registre:
+                    assert demande["response"]["tool_choice"]["name"] == "play_emotion"
+                    geste = "CALME" if registre=="soir" else "JOIE"
+                    arguments = json.dumps({"registre":registre,"geste":geste,"phrase":"Bonjour"})
+                    envoyer({"type":"response.done","response":{"status":"completed","output":[{
+                        "type":"function_call","name":"play_emotion","call_id":"c1","arguments":arguments}]}})
+                    retour = recevoir()["item"]
+                    assert retour["call_id"]=="c1" and json.loads(retour["output"])["geste"]==geste
+                    parler = recevoir()["response"]
+                    assert "enfantine" in parler["instructions"] and "français de France" in parler["instructions"]
+                    assert ("tempo lent" if registre=="soir" else "joueur") in parler["instructions"]
             envoyer({"type":"response.output_audio.delta","delta":BLOC})
             envoyer({"type":"response.output_audio_transcript.done","transcript":"Salut"})
             envoyer({"type":"response.done","response":{"status":"completed"}})
@@ -59,6 +71,8 @@ def tester(moteur, micro):
         worker.start()
         url = f"ws://127.0.0.1:{service.socket.getsockname()[1]}/v1/realtime"
         params = dict(provider=moteur,key="example-for-test",url=url,text="" if micro else "Bonjour",audio=BLOC if micro else "")
+        if registre:
+            params["style"]="auto"
         try:
             if moteur == "local":
                 res = repliquer(params)
@@ -67,6 +81,8 @@ def tester(moteur, micro):
                 with patch("conversation.connect", side_effect=lambda *a,**k:connect(url,proxy=None)):
                     res = repliquer(params)
             assert res["text"]=="Salut"
+            if registre:
+                assert res["registre"]==registre and res["geste"]==("CALME" if registre=="soir" else "JOIE")
             with wave.open(io.BytesIO(base64.b64decode(res["wav"]))) as fichier:
                 assert fichier.getframerate()==24000 and fichier.readframes(4800)==PCM
         finally:
@@ -107,4 +123,6 @@ if __name__=="__main__":
         except ErreurVoix:
             continue
         raise AssertionError(url)
+    for registre in ("jeu","soir"):
+        tester("openai",True,registre)
     gestes()

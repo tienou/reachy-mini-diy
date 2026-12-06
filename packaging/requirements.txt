@@ -4,6 +4,7 @@ Pillow==11.3.0
 vosk==0.3.45; sys_platform != "darwin"
 vosk==0.3.44; sys_platform == "darwin"
 sounddevice==0.5.3
+keyring==25.6.0
 websockets==16.0
 certifi>=2025.10.5
 pyinstaller==6.22.0

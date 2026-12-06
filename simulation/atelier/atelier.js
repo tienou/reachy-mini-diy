@@ -183,6 +183,9 @@ function afficher(s) {
   if (s.lang !== activeLanguage) setLanguage(s.lang);
   if (window.reachyDesktop) element("update").textContent = t(updateLabels[updateState]);
   const dort = ["endormissement","pose sur appui","endormi"].includes(s.mode);
+  if (typeof window.verifierConversation === "function") window.verifierConversation(s);
+  actions[1].hidden = dort || s.mode==="réveil";
+  actions[2].hidden = !actions[1].hidden;
   const emotion=emotions.find(e=>e.command===s.mode);
   element("mode").textContent = t(emotion?.label || modes[s.mode] || s.mode);
   if(emotionLang!==activeLanguage) emotionPanel();
@@ -199,7 +202,7 @@ function afficher(s) {
   micro.disabled = !s.microPossible;
   micro.setAttribute("aria-pressed", String(s.micro));
   if (s.erreurMicro && capture) releaseAudio();
-  micro.textContent = s.micro ? t("Couper le micro") : (capture || s.microStarting) ? t("Annuler la demande") : s.microPossible ? t("Activer le micro") : t("Micro indisponible");
+  micro.textContent = s.micro ? t("Couper les commandes vocales") : (capture || s.microStarting) ? t("Annuler la demande") : s.microPossible ? t("Commandes vocales hors ligne") : t("Micro indisponible");
   element("audio-level").hidden = !capture?.stream;
   const aide = audioError || (s.erreurMicro && (t("Vérifie le micro et ses autorisations.") + " " + s.erreurMicro)) || (s.micro ? t("Dis « dis oui », « fais dodo » ou « réveille-toi ».") :
     s.microPossible ? "" : t("Sur ce système, utilise les boutons ou les touches 1, 2 et 3."));

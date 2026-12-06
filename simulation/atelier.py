@@ -25,6 +25,7 @@ from atelier_audio import Listening
 from emotions import EMOTIONS, CATALOGUE
 from apercu_pollen import ApercuPollen
 from conversation import repliquer, ErreurVoix
+from coffre_voix import coffre
 
 
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
@@ -54,10 +55,21 @@ FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/i18n.js": ("i18n.js", "text/javascript"),
             "/pcm.js": ("pcm.js", "text/javascript")}
 FICHIERS["/emotions.json"] = ("emotions/catalogue.json", "application/json")
+for nom, mime in {
+    "ort.wasm.min.js":"text/javascript", "bundle.min.js":"text/javascript", "vad.worklet.bundle.min.js":"text/javascript",
+    "ort-wasm-simd-threaded.mjs":"text/javascript", "ort-wasm-simd-threaded.wasm":"application/wasm",
+    "silero_vad_v5.onnx":"application/octet-stream"
+}.items():
+    FICHIERS["/vad/" + nom] = ("vad/" + nom, mime)
 FICHIERS["/conversation.js"] = ("conversation.js", "text/javascript")
 FICHIERS["/conversation-reachy.mp4"] = ("conversation-reachy.mp4", "video/mp4")
 for nom in ("curieux","compris","dodo"):
     FICHIERS["/signature-" + nom + ".wav"] = ("emotions/signature-" + nom + ".wav", "audio/wav")
+accents = json.loads((HERE/"atelier/emotions/accents/catalogue.json").read_text(encoding="utf-8"))
+FICHIERS["/accents.json"] = ("emotions/accents/catalogue.json", "application/json")
+for groupe in accents.values():
+    for nom in groupe:
+        FICHIERS[f"/accents/{nom}.wav"] = (f"emotions/accents/{nom}.wav", "audio/wav")
 for row in CATALOGUE:
     if row["audio"]:
         path = "emotions/" + row["file"] + ".ogg"
@@ -253,9 +265,23 @@ def gestionnaire(atelier):
             origine = f"http://127.0.0.1:{self.server.server_port}"
             if self.headers.get("Origin") != origine:
                 return self.repondre(403)
+            if self.path == "/coffre-voix" and self.headers.get_content_type() == "application/json":
+                longueur = self.headers.get("Content-Length", "")
+                if not longueur.isdecimal() or not 1 <= int(longueur) <= 1024:
+                    return self.repondre(413)
+                try:
+                    params = json.loads(self.rfile.read(int(longueur)))
+                    if not isinstance(params, dict) or params.get("action") not in ("statut","enregistrer","oublier"):
+                        return self.repondre(400)
+                    statut = coffre(params["action"], params["provider"], params.get("key"))
+                    return self.repondre(200, json.dumps(statut).encode(), "application/json")
+                except ErreurVoix as exc:
+                    return self.repondre(422, str(exc).encode(), "text/plain; charset=utf-8")
+                except (TypeError, ValueError, KeyError):
+                    return self.repondre(400)
             if self.path == "/conversation" and self.headers.get_content_type() == "application/json":
                 longueur = self.headers.get("Content-Length", "")
-                if not longueur.isdecimal() or not 1 <= int(longueur) <= 1_000_000:
+                if not longueur.isdecimal() or not 1 <= int(longueur) <= 3_000_000:
                     return self.repondre(413)
                 if not parole.acquire(blocking=False):
                     return self.repondre(429, "Une réponse est déjà en cours.".encode())
@@ -263,6 +289,8 @@ def gestionnaire(atelier):
                     params = json.loads(self.rfile.read(int(longueur)))
                     if not isinstance(params, dict):
                         raise ValueError
+                    if params.get("saved") is True and not params.get("key") and params.get("provider") in ("openai","gemini"):
+                        params["key"] = coffre("utiliser", params["provider"]) or ""
                     resultat = repliquer(params)
                     return self.repondre(200, json.dumps(resultat).encode(), "application/json")
                 except ErreurVoix as exc:
@@ -346,6 +374,14 @@ def main():
             sys.exit(str(exc))
         return
     if args.self_test:
+        for route in ("/vad/silero_vad_v5.onnx", "/vad/ort-wasm-simd-threaded.wasm", "/vad/vad.worklet.bundle.min.js"):
+            fichier, _ = FICHIERS[route]
+            assert (HERE/"atelier"/fichier).stat().st_size > 0
+        if sys.platform == "win32":
+            from keyring.backends.Windows import WinVaultKeyring
+            from uuid import uuid4
+            # Lire une entrée aléatoire pour tester les bibliothèques du binaire figé.
+            assert WinVaultKeyring().get_password("Atelier Reachy test " + uuid4().hex, "probe") is None
         apercu = ApercuPollen()
         apercu.avancer("REVEIL", 0.)
         apercu.avancer(None, 5.)

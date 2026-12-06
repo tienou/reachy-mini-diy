@@ -10,27 +10,31 @@
 <figure id="retour-camera" hidden><video id="video" muted autoplay playsinline aria-label="Retour en direct de ta webcam"></video><figcaption><label><input id="suivre" type="checkbox" checked> Suivre mon visage</label><span id="etat-suivi" role="status"></span></figcaption></figure>
 <div class="views" role="group" aria-label="Point de vue"><button data-vue="face">Face</button><button data-vue="trois-quarts" aria-pressed="true">Trois-quarts</button><button data-vue="profil">Profil</button></div></section>
 <aside class="pupitre" aria-label="Commandes de Reachy">
-<section class="controls"><h1>À toi de jouer</h1>
-<label for="modele-robot">Modèle 3D</label><select id="modele-robot"><option value="MODELE_POLLEN">Dodo Pollen · prototype</option><option value="MODELE_ATELIER">Atelier classique</option></select>
-<label id="option-faisceau" hidden><input id="faisceau" type="checkbox"> <span>Afficher le faisceau Ø9 mm</span></label>
-<button class="action yes" data-act="OUI" disabled><span class="icon" aria-hidden="true">✓</span><span><b>Dis oui</b><small>Hoche la tête</small></span><kbd>1</kbd></button>
+<h1>À toi de jouer</h1>
+<button id="record-voice" class="discussion" type="button">Discuter avec Reachy</button>
+<button id="stop-voice" class="discussion arret" hidden>Arrêter l’écoute</button>
+<p id="voice-status" role="status"></p>
+<section class="controls" aria-label="Mouvements"><button class="action yes" data-act="OUI" disabled><span class="icon" aria-hidden="true">✓</span><span><b>Dis oui</b><small>Hoche la tête</small></span><kbd>1</kbd></button>
 <button class="action sleep" data-act="DODO" disabled><span class="icon" aria-hidden="true">☾</span><span><b>Fais dodo</b><small>Pose la tête</small></span><kbd>2</kbd></button>
 <button class="action wake" data-act="REVEIL" disabled><span class="icon" aria-hidden="true">☀</span><span><b>Réveille-toi</b><small>Relève la tête</small></span><kbd>3</kbd></button>
 </section>
-<section class="emotions"><label for="famille">Émotions</label><select id="famille"></select><div id="gestes-emotion"></div></section>
-<section class="voix"><button id="demo" type="button">Écouter la fusée</button>
-<details><summary>Voix de Reachy</summary>
+<details class="tiroir" id="expressions"><summary>Émotions et sons</summary><div class="rubrique">
+<label for="famille">Émotions</label><select id="famille"></select><div id="gestes-emotion"></div>
+<label for="accent-choisi">Sons de Pollen</label><div class="ligne-son"><select id="accent-choisi" aria-label="Son robotique"></select> <button type="button" id="ecouter-accent">Écouter</button></div>
+<button id="demo" type="button">Écouter la fusée</button></div></details>
+<details class="tiroir voix" id="reglages-voix"><summary>Voix de Reachy</summary><div class="rubrique">
 <label for="provider">Moteur vocal</label><select id="provider"><option value="">Gestes et bruitages</option><option value="local">Local · Hugging Face</option><option value="openai">OpenAI Realtime</option><option value="gemini">Gemini Live</option></select>
 <div id="voice-settings" hidden>
-<label id="key-label">Clé API personnelle<input id="voice-key" type="password" maxlength="512" autocomplete="off" spellcheck="false"></label>
+<div id="key-label"><label for="voice-key">Clé API personnelle</label><input id="voice-key" type="password" maxlength="512" autocomplete="off" spellcheck="false">
+<button id="save-key" type="button">Enregistrer sur ce PC</button><button id="forget-key" type="button" hidden>Oublier la clé</button>
+<span id="key-status" role="status"></span></div>
 <label id="local-label">Serveur vocal local<input id="voice-server" value="ws://127.0.0.1:8765/v1/realtime" spellcheck="false"></label>
 <label id="gemini-label">Modèle Gemini<input id="voice-model" value="gemini-4-live" spellcheck="false"></label>
 <label for="delivery">Timbre</label><select id="delivery"><option value="auto">Selon la conversation</option><option value="jeu">Jeu</option><option value="soir">Histoire du soir</option></select>
-<label for="phrase">Ta phrase</label><textarea id="phrase" rows="2" maxlength="1000"></textarea>
-<div><button id="send-voice">Répondre</button> <button id="record-voice">Parler au micro</button> <button id="stop-voice" hidden>Arrêter</button></div>
-</div><p id="voice-status" role="status"></p></details></section>
-<div class="peripheriques"><button id="webcam" class="micro" aria-controls="camera-choices retour-camera" aria-expanded="false" aria-pressed="false">Activer la caméra</button>
-<button id="micro" class="micro" disabled>Activer le micro</button></div>
+<label for="phrase">Ta phrase</label><textarea id="phrase" rows="2" maxlength="1000"></textarea><button id="send-voice">Répondre</button>
+</div></div></details>
+<details class="tiroir" id="materiel"><summary>Micro et caméra</summary><div class="rubrique"><div class="peripheriques"><button id="webcam" class="micro" aria-controls="camera-choices retour-camera" aria-expanded="false" aria-pressed="false">Activer la caméra</button>
+<button id="micro" class="micro" disabled>Commandes vocales hors ligne</button></div>
 <div class="sources" id="camera-choices" hidden>
 <label for="camera-input">Caméra</label><select id="camera-input"><option value="">Par défaut</option></select>
 <button id="use-camera" class="micro" type="button">Utiliser cette caméra</button>
@@ -43,9 +47,13 @@
 <meter id="audio-level" aria-label="Niveau du micro" min="0" max="100" value="0" hidden></meter>
 <p id="aide-camera" role="status" hidden></p>
 <p id="aide-micro" role="status" hidden></p>
+</div></details>
+<details class="tiroir" id="reglages-atelier"><summary>Réglages de l’Atelier</summary><div class="rubrique"><label for="modele-robot">Modèle 3D</label><select id="modele-robot"><option value="MODELE_POLLEN">Dodo Pollen · prototype</option><option value="MODELE_ATELIER">Atelier classique</option></select>
+<label id="option-faisceau" hidden><input id="faisceau" type="checkbox"> <span>Afficher le faisceau Ø9 mm</span></label>
+<label for="language">Langue</label> <select id="language"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option></select> <button id="update" hidden>Mises à jour</button>
 <details id="tech"><summary><span class="scope" aria-hidden="true">∿</span><span>Tableau technique</span><span id="moteur">MuJoCo</span></summary>
 <dl><div><dt>Tangage</dt><dd id="pitch">—</dd></div><div><dt>Roulis / lacet</dt><dd id="axes">—</dd></div><div><dt>Charge sur le bord du corps</dt><dd id="appuis">—</dd></div><div><dt>Servos actifs</dt><dd id="servos">—</dd></div><div><dt>Couple maximal instantané</dt><dd id="couple">—</dd></div></dl></details>
-<label for="language">Langue</label> <select id="language"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option></select> <button id="update" hidden>Mises à jour</button>
+</div></details>
 <p id="incident" role="alert" hidden></p></aside></main>
 <dialog id="cinema" aria-label="Conversation de démonstration"><video id="film" controls playsinline preload="none"></video><form method="dialog"><button>Fermer</button></form></dialog>
-<script src="/conversation.js" defer></script></body></html>
+<script src="/vad/ort.wasm.min.js" defer></script><script src="/vad/bundle.min.js" defer></script><script src="/conversation.js" defer></script></body></html>

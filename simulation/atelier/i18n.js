@@ -1,6 +1,22 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Commandes vocales hors ligne":["Offline voice commands","Offline-Sprachbefehle","Órdenes de voz sin conexión","Comandi vocali offline","Comandos de voz offline","Offline spraakopdrachten"],
+"Couper les commandes vocales":["Stop voice commands","Sprachbefehle ausschalten","Desactivar órdenes de voz","Disattiva comandi vocali","Desativar comandos de voz","Spraakopdrachten uitzetten"],
+"Discuter avec Reachy":["Chat with Reachy","Mit Reachy sprechen","Hablar con Reachy","Parla con Reachy","Conversar com Reachy","Praat met Reachy"],
+"Arrêter l’écoute":["Stop listening","Zuhören beenden","Dejar de escuchar","Interrompi ascolto","Parar de ouvir","Stop met luisteren"],
+"Émotions et sons":["Emotions and sounds","Gefühle und Klänge","Emociones y sonidos","Emozioni e suoni","Emoções e sons","Emoties en geluiden"],
+"Micro et caméra":["Microphone and camera","Mikrofon und Kamera","Micro y cámara","Microfono e camera","Microfone e câmara","Microfoon en camera"],
+"Réglages de l’Atelier":["Workshop settings","Werkstatt-Einstellungen","Ajustes del taller","Impostazioni laboratorio","Definições da oficina","Werkplaatsinstellingen"],
+"Enregistrer sur ce PC":["Save on this computer","Auf diesem PC speichern","Guardar en este equipo","Salva su questo PC","Guardar neste PC","Opslaan op deze pc"],
+"Oublier la clé":["Forget key","Schlüssel vergessen","Olvidar la clave","Dimentica chiave","Esquecer a chave","Sleutel vergeten"],
+"Clé enregistrée sur ce PC":["Key saved on this computer","Schlüssel gespeichert","Clave guardada","Chiave salvata","Chave guardada","Sleutel opgeslagen"],
+"Je t’écoute…":["Listening…","Ich höre zu…","Te escucho…","Ti ascolto…","Estou a ouvir…","Ik luister…"],
+"Ouverture du micro…":["Opening microphone…","Mikrofon wird geöffnet…","Abriendo micrófono…","Apertura microfono…","A abrir o microfone…","Microfoon openen…"],
+
+"Sons de Pollen":["Pollen sounds","Pollen-Klänge","Sonidos de Pollen","Suoni di Pollen","Sons da Pollen","Pollen-geluiden"],
+"Son robotique":["Robot sound","Roboterklang","Sonido robótico","Suono robotico","Som robótico","Robotgeluid"],
+"Écouter":["Listen","Anhören","Escuchar","Ascolta","Ouvir","Luisteren"],
 "Écouter la fusée":["Listen to the rocket","Die Rakete anhören","Escuchar el cohete","Ascolta il razzo","Ouvir o foguete","Luister naar de raket"],
 "Voix de Reachy":["Reachy's voice","Reachys Stimme","Voz de Reachy","Voce di Reachy","Voz do Reachy","Reachy's stem"],
 "Moteur vocal":["Voice engine","Sprachdienst","Motor de voz","Motore vocale","Motor de voz","Spraakdienst"],
