@@ -8,11 +8,25 @@ L’[étude de la prochaine mécanique sur la CAO Pollen](pollen-diy/README.md) 
 
 ## Installer
 
-Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). La bêta 8 fournit l’installateur **Windows x64**. Pour Linux x86-64 et macOS (Apple Silicon ou Intel), choisir la [bêta 7](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.7). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
+Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). La bêta 13 fournit l’installateur **Windows x64**. Pour Linux x86-64 et macOS (Apple Silicon ou Intel), choisir la [bêta 7](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.7). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
 
 Les éditions de bureau embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose directement sur le bord du corps et les neuf servos simulés sont relâchés.
 
 À partir de la bêta 8, un clic sur le bouton de mise à jour lance le téléchargement, l’installation silencieuse et le redémarrage lorsqu’une version est disponible. La bêta 7 Windows demande encore un deuxième clic pour installer la bêta 8. Hors ligne, transférer l’installateur par clé USB. Les commandes et la simulation fonctionnent hors ligne dès le premier lancement. Cette édition ne pilote aucun moteur physique.
+
+## Écouter Reachy et discuter
+
+**Écouter la fusée** joue une scène de 29 secondes, disponible dès l’installation. Reachy répond à deux questions avec la même voix OpenAI Marin. Son débit, ses pauses et son timbre changent entre le jeu et l’histoire du soir. La scène filmée peut être rejouée hors ligne.
+
+Pour une nouvelle conversation, réveiller le robot puis ouvrir **Voix de Reachy**. Choisir le moteur, écrire une phrase ou cliquer sur **Parler au micro**, puis **Envoyer ma phrase** (15 secondes maximum). Un clic sur une émotion utilise le texte saisi et les derniers échanges. La réponse est lue une fois le tour généré. Le geste démarre avec la voix. Le menu *Timbre* permet de choisir le jeu ou l’histoire du soir. Le choix automatique prend en compte le dialogue et l’heure. Les commandes vocales de mouvement restent traitées sur place.
+
+| Moteur | Configuration |
+| --- | --- |
+| OpenAI Realtime | Clé API personnelle avec accès à Realtime. Voix Marin. |
+| Gemini Live | Clé Google AI et modèle Live audio disponible sur le compte. Voix Kore. |
+| Local Hugging Face | Sur la machine qui héberge les modèles, lancer `speech-to-speech serve`. Dans l’Atelier, indiquer `ws://127.0.0.1:8765/v1/realtime` ou l’adresse IP privée du serveur accessible depuis le robot. La voix et les modèles se règlent sur ce serveur. |
+
+Le microphone de conversation est ouvert à la demande. Les clés et l’historique des répliques restent en mémoire le temps de la session. En mode cloud, le fournisseur choisi reçoit le texte ou l’audio et le contexte récent, et facture le compte configuré. Pour un essai familial, un adulte peut écouter la démo avant de choisir quel service reçoit les prochaines phrases. Le mode local demande d’installer et de télécharger les modèles sur la machine de calcul. Pour le Pi 4, celle-ci peut être un ordinateur du réseau. [Instructions du serveur local](https://github.com/huggingface/speech-to-speech#connect-your-own-app) · [Exemple Reachy de Hugging Face](https://huggingface.co/blog/local-reachy-mini-conversation)
 
 ## Dodo avec la silhouette de Pollen
 

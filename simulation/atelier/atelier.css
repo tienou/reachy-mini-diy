@@ -102,6 +102,15 @@ dd { margin: 0; white-space: nowrap; font: 600 14px var(--mono) }
   .peripheriques, details { margin-top: 8px }
   #retour-camera { top: 52px; width: min(24%,115px) }
 }
+.voix { display:grid; gap:.6rem; }
+.voix summary { cursor:pointer; padding:.45rem 0; font-weight:650; }
+.voix label, #voice-settings { display:grid; gap:.35rem; margin-block:.3rem; }
+.voix [hidden], #voice-settings[hidden] { display:none; }
+.voix input,.voix textarea { width:100%; box-sizing:border-box; padding:.45rem; font:inherit; }
+#cinema { padding:.6rem; border:0; border-radius:.8rem; max-width:90vw; background:#172943; color:white; }
+#cinema::backdrop { background:#091726cf; }
+#film { display:block; max-width:84vw; max-height:76vh; }
+#cinema form { margin-top:.5rem; text-align:right; }
 @media (max-height: 500px) and (orientation: landscape) {
   header { padding-block: 4px }
   main { grid-template-columns: minmax(0,1fr) 215px }

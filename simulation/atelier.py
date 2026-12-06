@@ -24,6 +24,7 @@ from speech_languages import COMMANDS, model_path
 from atelier_audio import Listening
 from emotions import EMOTIONS, CATALOGUE
 from apercu_pollen import ApercuPollen
+from conversation import repliquer, ErreurVoix
 
 
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
@@ -53,6 +54,10 @@ FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/i18n.js": ("i18n.js", "text/javascript"),
             "/pcm.js": ("pcm.js", "text/javascript")}
 FICHIERS["/emotions.json"] = ("emotions/catalogue.json", "application/json")
+FICHIERS["/conversation.js"] = ("conversation.js", "text/javascript")
+FICHIERS["/conversation-reachy.mp4"] = ("conversation-reachy.mp4", "video/mp4")
+for nom in ("curieux","compris","dodo"):
+    FICHIERS["/signature-" + nom + ".wav"] = ("emotions/signature-" + nom + ".wav", "audio/wav")
 for row in CATALOGUE:
     if row["audio"]:
         path = "emotions/" + row["file"] + ".ogg"
@@ -203,7 +208,7 @@ class Atelier:
                                        actifs=0 if m.opt.disableactuator & 1 else m.nu)
                     self.etat = json.dumps(dict(
                         pollen=pollen, faisceau=pollen and faisceau, mode=mode,
-                        tempsEmotion=round(d.time-mouvement.debut, 2) if mode in EMOTIONS else None,
+                        tempsEmotion=round(apercu.temps_expression if pollen else d.time-mouvement.debut, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
                         audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),
@@ -219,6 +224,7 @@ class Atelier:
 
 
 def gestionnaire(atelier):
+    parole = threading.Lock()
     class Page(BaseHTTPRequestHandler):
         def repondre(self, code, contenu=b"", type_mime="text/plain"):
             self.send_response(code)
@@ -247,6 +253,24 @@ def gestionnaire(atelier):
             origine = f"http://127.0.0.1:{self.server.server_port}"
             if self.headers.get("Origin") != origine:
                 return self.repondre(403)
+            if self.path == "/conversation" and self.headers.get_content_type() == "application/json":
+                longueur = self.headers.get("Content-Length", "")
+                if not longueur.isdecimal() or not 1 <= int(longueur) <= 1_000_000:
+                    return self.repondre(413)
+                if not parole.acquire(blocking=False):
+                    return self.repondre(429, "Une réponse est déjà en cours.".encode())
+                try:
+                    params = json.loads(self.rfile.read(int(longueur)))
+                    if not isinstance(params, dict):
+                        raise ValueError
+                    resultat = repliquer(params)
+                    return self.repondre(200, json.dumps(resultat).encode(), "application/json")
+                except ErreurVoix as exc:
+                    return self.repondre(422, str(exc).encode(), "text/plain; charset=utf-8")
+                except (TypeError, ValueError, KeyError):
+                    return self.repondre(400)
+                finally:
+                    parole.release()
             if self.path.startswith("/audio/") and self.headers.get_content_type() == "application/octet-stream":
                 mic = atelier.micro
                 if not mic or self.path != "/audio/" + mic.session:

@@ -12,7 +12,7 @@ function emotionPanel() {
   if (families.includes(selected)) family.value=selected;
   element("gestes-emotion").replaceChildren(...emotions.filter(e=>e.family===family.value).map(e=>{
     const b=document.createElement("button"); b.textContent=t(e.label);
-    b.disabled=etat?.mode!=="éveillé"; b.onclick=()=>commander(e.command); return b;
+    b.disabled=etat?.mode!=="éveillé"; b.onclick=()=>voixActive() ? parler(e) : commander(e.command); return b;
   }));
   emotionLang=activeLanguage;
 }
@@ -21,7 +21,7 @@ fetch("/emotions.json").then(r=>r.json()).then(list=>{emotions=list;emotionPanel
 function emotionSound(emotion,s) {
   if (soundMode!==s.mode) {
     activeSound?.pause(); activeSound=null; soundMode=s.mode;
-    if (emotion?.audio) {
+    if (emotion?.audio && !voixActive()) {
       const sound=activeSound=new Audio("/emotions/"+emotion.file+".ogg");
       (async()=>{
         const sink=element("audio-output").value;
@@ -174,7 +174,7 @@ element("audio-input").onchange = async () => {
 };
 window.addEventListener("pagehide",releaseAudio);
 window.addEventListener("keydown", e => {
-  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || !["1","2","3"].includes(e.key)) return;
+  if (e.target.closest?.("input,textarea,select,dialog") || e.repeat || e.altKey || e.ctrlKey || e.metaKey || !["1","2","3"].includes(e.key)) return;
   const b = actions[Number(e.key)-1];
   if (!b.disabled) b.click();
 });
@@ -191,8 +191,7 @@ function afficher(s) {
   element("modele-robot").value = s.pollen ? "MODELE_POLLEN" : "MODELE_ATELIER";
   element("option-faisceau").hidden = !s.pollen;
   element("faisceau").checked = !!s.faisceau;
-  element("gestes-emotion").closest("section").hidden = !!s.pollen;
-  actions[0].disabled = s.pollen || s.mode !== "éveillé";
+  actions[0].disabled = s.mode !== "éveillé";
   actions[1].disabled = dort;
   actions[2].disabled = !dort;
   for (const b of vues) b.setAttribute("aria-pressed", String(b.dataset.vue === s.vue));

@@ -22,6 +22,8 @@ Anne-Charlotte, new-emotions, pick-a-boo, revision f4ff49c51da612b1680816725dc0a
 https://huggingface.co/datasets/Anne-Charlotte/new-emotions
 stellaaaa, thinking-animations, head-down-antennae-think, revision a7fb5f0b7de631a68b1a982edcb54b9795cc5555.
 https://huggingface.co/datasets/stellaaaa/thinking-animations
+In simulation/atelier/conversation-reachy.mp4 both voices are synthetic: OpenAI Realtime (Marin) voices Reachy, and Qwen voices the other speaker. The video shows the simulated Pollen-derived prototype. The short robot sounds were synthesized for this project.
+
 Motion playback is adapted to the Varshil mechanism. Localized labels and grouping are by this project.
 
 pollen-diy/maillages-pollen contains original Reachy Mini hardware meshes from Pollen Robotics, revision 77e6fbcb2c7e7486698359ff9f907721aee5cb08.

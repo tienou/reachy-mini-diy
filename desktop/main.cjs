@@ -6,6 +6,8 @@ const path = require("node:path");
 const fs = require("node:fs");
 const {onUpdateClick} = require("./update.cjs");
 let backend, window3d, origin, quitting = false;
+const ecouter = process.argv.includes("--ecouter-conversation");
+if (ecouter) app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 const executable = path.join(process.resourcesPath, "runtime", process.platform === "win32" ? "reachy-engine.exe" : "reachy-engine");
 
 function status(key) {
@@ -68,7 +70,7 @@ async function launch() {
   ipcMain.handle("update", e => {
     if (e.senderFrame === window3d.webContents.mainFrame) return update();
   });
-  await window3d.loadURL(url);
+  await window3d.loadURL(ecouter ? url + '?ecouter=1' : url);
 }
 app.on("before-quit",()=>{quitting=true;backend?.stdin?.end();});
 app.on("window-all-closed",()=>app.quit());

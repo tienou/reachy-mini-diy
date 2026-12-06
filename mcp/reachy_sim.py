@@ -80,8 +80,6 @@ def create_server(engine=None, port=None):
             geste = geste.value
             animation = geste not in ("dodo","reveil")
             observed = await state(client)
-            if animation and observed["pollen"]:
-                raise ValueError("Pour ce geste, sélectionne l’Atelier classique. Le prototype rejoue le dodo et le réveil.")
             def finished():
                 if observed["pollen"]:
                     return observed["mode"] == ("endormi" if geste == "dodo" else "éveillé")

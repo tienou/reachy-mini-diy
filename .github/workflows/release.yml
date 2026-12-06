@@ -67,6 +67,7 @@ jobs:
       - run: python simulation/verifier-fermeture.py
       - run: python simulation/verifier-suivi.py
       - run: python simulation/verifier-emotions.py
+      - run: python simulation/verifier-conversation.py
       - run: python packaging/freeze.py
       - name: Load all seven bundled models from the standalone engine
         shell: bash
@@ -123,4 +124,4 @@ jobs:
           grep -Fq "../$linux/" "$channel-linux.yml"
           test -s Atelier-Reachy-*-windows-x64.exe
           sha256sum *.exe *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64. Le pont noir des lunettes est désormais plein dans le simulateur et le STL à imprimer. La caméra OV4689 reste dans le grand œil. Le dodo et le réveil ont été vérifiés avec la monture corrigée."
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64. Écoutez la fusée hors ligne, puis choisissez OpenAI Realtime, Gemini Live ou votre serveur vocal local Hugging Face. Les vingt émotions du prototype Pollen associent mouvement, timbre et contexte."

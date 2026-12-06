@@ -5,6 +5,7 @@ import mujoco as mj
 import numpy as np
 
 from gestes import HERE
+from emotions import CATALOGUE
 
 
 class ApercuPollen:
@@ -23,6 +24,12 @@ class ApercuPollen:
                     or courbes.shape[1] < 2 or not np.isfinite(courbes).all()):
                 raise ValueError('Trajectoire du faisceau incompatible avec le mouvement.')
         self.sol = self.modele.geom('floor').id
+        self.expressions = {row['command']:row for row in CATALOGUE}
+        self.expressions['OUI'] = dict(direction='oui+', amplitude=.92, duration=1.6, cycles=1)
+        with np.load(HERE/'atelier/emotions/mouvements-pollen.npz', allow_pickle=False) as archive:
+            self.gestes = dict(archive)
+        self.expression = None
+        self.temps_expression = 0.
         self.cable = self.faisceaux['descente'][-1]
         self.etat = 'endormi'
         self.trace = None
@@ -36,6 +43,34 @@ class ApercuPollen:
 
     def avancer(self, demande, maintenant=None):
         maintenant = time.monotonic() if maintenant is None else maintenant
+        if self.etat == 'éveillé' and demande in self.expressions:
+            self.expression = self.expressions[demande]
+            self.etat = 'hochement' if demande == 'OUI' else demande
+            self.debut = maintenant
+        if self.expression is not None:
+            profil = self.expression
+            self.temps_expression = maintenant - self.debut
+            u = min(1., self.temps_expression / profil['duration'])
+            poses = self.gestes[profil['direction']]
+            excursion = (1 - np.cos(2*np.pi*u*profil['cycles'])) / 2
+            index = round((len(poses)-1)*profil['amplitude']*excursion)
+            cible = poses[index]
+            courbe = self.gestes['cable_' + profil['direction']][index]
+            # Les deux relevés de neutre ont des orientations de rotules légèrement différentes.
+            transition = min(1., (len(poses)-1)*excursion/3)
+            if transition < 1:
+                origine = self.levee[-1].copy()
+                vitesse = np.empty(self.modele.nv)
+                mj.mj_differentiatePos(self.modele, vitesse, 1., origine, cible)
+                mj.mj_integratePos(self.modele, origine, vitesse, transition)
+                cible = origine
+                courbe = (1-transition)*self.faisceaux['levee'][-1] + transition*courbe
+            self.appliquer(cible)
+            self.cable = courbe
+            if u >= 1:
+                self.expression = None
+                self.etat = 'éveillé'
+            return
         if self.etat == 'endormi' and demande == 'REVEIL':
             self.etat, self.trace, self.debut = 'réveil', self.levee, maintenant
         elif self.etat == 'éveillé' and demande == 'DODO':
