@@ -3,15 +3,16 @@ import numpy as np
 from cao import M, exporter
 from construire import ICI, quaternion, texte
 from verifier import geometrie, monde, solide
+from bride import installer as installer_bride
 
 # Les six points suivent la branche solidaire de la tête, du cou vers le XIAO.
 REPRISE_TETE = np.array([
     [-13.57, 33.90, -4.75], [-11.18, 20.49, 6.17], [-9.20, 8.28, 17.10],
     [-9.74, 1.57, 28.00], [-13.69, -1.25, 39.51], [-20., -.8, 48.8684],
 ])
-REPRISE_CORPS = np.array([[52.43, 43.91, 97.57], [46.50, 46.83, 107.32], [40.17, 50.36, 119.29]])
-LONGUEUR_LIBRE = 183.77
-azimut, elevation = np.deg2rad([136.32, -23.68])
+REPRISE_CORPS = np.array([[59.26, 28.55, 101.83], [53.73, 35.53, 112.05], [47.86, 43.65, 124.54]])
+LONGUEUR_A_LA_BRIDE = 176.7
+azimut, elevation = np.deg2rad([131.24, -38.10])
 DIRECTION_BOUCLE = np.array([np.cos(elevation)*np.cos(azimut), np.cos(elevation)*np.sin(azimut), np.sin(elevation)])
 
 
@@ -44,4 +45,5 @@ def degager_cou(xml, modele, donnees):
     inv = parent.xmat.reshape(3, 3).T
     geom.set("pos", texte(inv @ (tete.xpos - parent.xpos)))
     geom.set("quat", quaternion(inv @ rotation))
+    installer_bride(xml, cou, REPRISE_TETE)
     print("Matière conservée dans le cou (%)", round(100*cou.volume()/natif.volume(), 2))

@@ -187,6 +187,9 @@
               <geom name="flex_circular4" pos="-0.00611127 0.00370522 0.0291364" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" group="1" mass="0" contype="0" conaffinity="0" type="mesh" mesh="flex_circular4" rgba=".10 .43 .42 1" />
               <geom name="flex_xiao" pos="-0.00611127 0.00370522 0.0291364" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" group="1" mass="0" contype="0" conaffinity="0" type="mesh" mesh="flex_xiao" rgba=".10 .43 .42 1" />
               <geom name="nappe_flex" pos="-0.00611127 0.00370522 0.0291364" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" group="1" mass="0" contype="0" conaffinity="0" type="mesh" mesh="nappe_flex" rgba=".72 .52 .12 1" />
+              <geom name="selle_bride" mesh="selle_bride" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".13 .49 .51 1" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
+              <geom name="chapeau_bride" mesh="chapeau_bride" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".93 .57 .12 1" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
+              <geom name="vis_bride" mesh="vis_bride" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".39 .42 .44 1" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
             </body>
           </body>
         </body>
@@ -306,6 +309,9 @@
     <mesh name="flex_circular4" scale=".001 .001 .001" file="gabarits/flex_circular4.stl" />
     <mesh name="flex_xiao" scale=".001 .001 .001" file="gabarits/flex_xiao.stl" />
     <mesh name="nappe_flex" scale=".001 .001 .001" file="gabarits/nappe_flex.stl" />
+    <mesh name="selle_bride" file="pieces/platine/selle_bride.stl" scale=".001 .001 .001" />
+    <mesh name="chapeau_bride" file="pieces/platine/chapeau_bride.stl" scale=".001 .001 .001" />
+    <mesh name="vis_bride" file="pieces/platine/vis_bride.stl" scale=".001 .001 .001" />
     <mesh name="servo2040_cablee" file="pieces/platine/servo2040_cablee.stl" scale=".001 .001 .001" />
     <mesh name="fiches_jr" file="pieces/platine/fiches_jr.stl" scale=".001 .001 .001" />
     <mesh name="sortie_fils_jr" file="pieces/platine/sortie_fils_jr.stl" scale=".001 .001 .001" />

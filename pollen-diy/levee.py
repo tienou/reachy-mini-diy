@@ -3,7 +3,7 @@ import numpy as np
 from verifier import mj
 
 
-def chemin_rotules(m, pose, deplacements):
+def chemin_rotules(m, pose, deplacements, tolerance_deg=.1):
     d=mj.MjData(m)
     d.qpos[:]=pose
     mj.mj_forward(m,d)
@@ -35,16 +35,16 @@ def chemin_rotules(m, pose, deplacements):
         precedent=lignes[-1][1] if lignes else q
         angles=solutions[np.argmin(abs(solutions-precedent),axis=0),np.arange(6)]
         ecart=np.maximum(limites[:,0]-angles,angles-limites[:,1])
-        if ecart.max()>np.deg2rad(.1):
+        if ecart.max()>np.deg2rad(tolerance_deg):
             j=ecart.argmax()
             return lignes,f'À {h:g} mm, axe {j+1} hors butée de {np.rad2deg(ecart[j]):.1f} degrés'
         lignes.append((h,angles))
     return lignes, None
 
 
-def levee_verticale(m, pose, hauteur_max=12, pas=.25):
+def levee_verticale(m, pose, hauteur_max=12, pas=.25, tolerance_deg=.1):
     chemin=((h,np.array([0.,0.,h/1000])) for h in np.arange(0,hauteur_max+pas/2,pas))
-    return chemin_rotules(m,pose,chemin)
+    return chemin_rotules(m,pose,chemin,tolerance_deg)
 
 def essayer(m, pose_repos, trajet=None):
     """Essai sur le modèle muni des paramètres MG90S et de ses encodeurs virtuels."""

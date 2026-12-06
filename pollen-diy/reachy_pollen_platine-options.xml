@@ -193,6 +193,9 @@
               <geom name="coaxial_nfc" mesh="coaxial_nfc-platine-options" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".14 .16 .17 1" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
               <geom name="gy521" mesh="gy521-options" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".18 .54 .50 1" pos="0.1415933957 0.08979412813 0.04916935676" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" />
               <geom name="prise_gy521" mesh="prise_gy521-options" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".18 .54 .50 1" pos="0.1415933957 0.08979412813 0.04916935676" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" />
+              <geom name="selle_bride" mesh="selle_bride" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".13 .49 .51 1" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
+              <geom name="chapeau_bride" mesh="chapeau_bride" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".93 .57 .12 1" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
+              <geom name="vis_bride" mesh="vis_bride" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".39 .42 .44 1" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
               <geom name="liaison_grove_nfc" type="mesh" group="1" mass="0" contype="0" conaffinity="0" rgba=".35 .22 .17 1" mesh="liaison_grove_nfc-platine-options" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" />
             </body>
           </body>
@@ -331,6 +334,13 @@
     <mesh name="prise_LTR-options" file="pieces/options/prise_LTR.stl" scale=".001 .001 .001" />
     <mesh name="DHT22-options" file="pieces/options/DHT22.stl" scale=".001 .001 .001" />
     <mesh name="couvercle_DHT-options" file="pieces/options/couvercle_DHT.stl" scale=".001 .001 .001" />
+    <mesh name="selle_bride" file="pieces/platine/selle_bride.stl" scale=".001 .001 .001" />
+    <mesh name="chapeau_bride" file="pieces/platine/chapeau_bride.stl" scale=".001 .001 .001" />
+    <mesh name="vis_bride" file="pieces/platine/vis_bride.stl" scale=".001 .001 .001" />
+    <mesh name="cassette_nfc-platine-options" file="pieces/platine-options/cassette_nfc.stl" scale=".001 .001 .001" />
+    <mesh name="antenne_nfc-platine-options" file="pieces/platine-options/antenne_nfc.stl" scale=".001 .001 .001" />
+    <mesh name="coaxial_nfc-platine-options" file="pieces/platine-options/coaxial_nfc.stl" scale=".001 .001 .001" />
+    <mesh name="liaison_grove_nfc-platine-options" file="pieces/platine-options/liaison_grove_nfc.stl" scale=".001 .001 .001" />
     <mesh name="servo2040_cablee" file="pieces/platine/servo2040_cablee.stl" scale=".001 .001 .001" />
     <mesh name="fiches_jr" file="pieces/platine/fiches_jr.stl" scale=".001 .001 .001" />
     <mesh name="sortie_fils_jr" file="pieces/platine/sortie_fils_jr.stl" scale=".001 .001 .001" />
@@ -338,10 +348,6 @@
     <mesh name="sortie_bornier_servo" file="pieces/platine/sortie_bornier_servo.stl" scale=".001 .001 .001" />
     <mesh name="platine_henge_servo" file="pieces/platine/platine_henge_servo.stl" scale=".001 .001 .001" />
     <mesh name="contreplaque_henge_servo" file="pieces/platine/contreplaque_henge_servo.stl" scale=".001 .001 .001" />
-    <mesh name="cassette_nfc-platine-options" file="pieces/platine-options/cassette_nfc.stl" scale=".001 .001 .001" />
-    <mesh name="antenne_nfc-platine-options" file="pieces/platine-options/antenne_nfc.stl" scale=".001 .001 .001" />
-    <mesh name="coaxial_nfc-platine-options" file="pieces/platine-options/coaxial_nfc.stl" scale=".001 .001 .001" />
-    <mesh name="liaison_grove_nfc-platine-options" file="pieces/platine-options/liaison_grove_nfc.stl" scale=".001 .001 .001" />
   </asset>
   <actuator>
     <position class="chosen_actuator" name="yaw_body" joint="yaw_body" inheritrange="1" />

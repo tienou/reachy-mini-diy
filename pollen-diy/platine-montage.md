@@ -56,6 +56,8 @@ Le pied et les pièces de fixation intérieures tiennent dans l’empreinte pré
 
 ## Faisceau du cou et câblage NFC
 
+Le montage actuel utilise le [cou avec selle intégrée, le chapeau et le réglage tête haute](bride-reglage.md). Les mesures ci-dessous décrivent la première boucle oblique, avant la pose de la bride.
+
 ![Cou en position dodo et tête ouverte avec le lecteur, le coaxial et la branche Grove](passage-cou-nfc.png)
 
 Le [cou modifié](pieces/platine/cou_passage_faisceau.stl) ménage un passage oblique côté intérieur. L’outil de découpe fait Ø18 mm. Le cou reste en une pièce et conserve 94,2 % de son volume initial. Le bord de la découpe passe à 11,95 mm du centre de la rotule la plus proche. Les six attaches de biellettes et les coques avant et arrière gardent leurs positions. La tenue de la section découpée reste à vérifier sur la pièce imprimée.
@@ -89,7 +91,7 @@ Entre le corps et la tête, les fils montent entre les biellettes et traversent 
 
 **Comparaison numérique.** Dans le cou Pollen d’origine, un cylindre Ø9 mm centré sur l’axe Z du repère de tête, de Z = −5 à +27 mm, laisse **3,925 mm** au cou. En faisant suivre à ce même gabarit les 1 341 poses de notre tête, le jeu avec notre haut-parleur descend à **1,601 mm**. En prolongeant l’extrémité basse jusqu’à −20 mm, le cylindre traverse le gabarit du haut-parleur. C’est un essai d’entrée rectiligne. Il ne reconstitue pas la trajectoire des fils souples de Pollen et n’exclut pas d’autres entrées courbes par l’ouverture native.
 
-Pour le DIY, garder l’entrée oblique mesurée, ancrer la branche Grove avec le faisceau et régler la reprise haute en extension avant l’essai de fermeture. Une bride démontable façon Pollen reste à dimensionner sur la gaine et les fiches livrées. Le kit NFC officiel se branche en USB à l’intérieur de la tête. Notre PN532 utilise une liaison Grove qui redescend vers le Pi. [Montage NFC Wireless et Lite chez Pollen](https://github.com/pollen-robotics/reachy_mini/blob/main/docs/source/accessories/nfc_hats.md#installation)
+Le kit NFC officiel se branche en USB à l’intérieur de la tête. Notre PN532 utilise une liaison Grove qui redescend vers le Pi dans la gaine commune. [Montage NFC Wireless et Lite chez Pollen](https://github.com/pollen-robotics/reachy_mini/blob/main/docs/source/accessories/nfc_hats.md#installation)
 
 Avec les cinq options montées, le couvercle DHT22 passe à 0,74 mm de la contre-plaque évidée. Les scènes partagent les mêmes inerties de référence. Les résultats d’effort et de stabilité restent à confirmer après mesure du matériel monté.
 

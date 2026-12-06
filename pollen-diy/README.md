@@ -4,7 +4,7 @@
 
 **Révision du 6 décembre 2026.** Sur 1 341 poses MG90S, la nouvelle implantation laisse 3,90 mm entre le Pi 4 et les moyeux, 3,92 mm entre le haut-parleur et la biellette nº 3 et 3,53 mm entre le Henge câblé et les palonniers. [Vue 3D, STL et essais de la platine](platine-montage.md).
 
-**Passage du cou avec ou sans NFC.** Le nouveau passage réserve au moins 3,86 mm aux parois et 3,62 mm aux biellettes sur le cycle MG90S. La liaison Grove rejoint le toron mobile. Le coaxial reste dans la tête avec le lecteur. [Vue en coupe, pièces et vérification](platine-montage.md#faisceau-du-cou-et-câblage-nfc).
+**Faisceau Ø9 mm avec ou sans NFC.** Une bride ouvrante à deux vis retient la gaine dans le passage oblique. La liaison Grove rejoint le faisceau mobile et le coaxial reste dans la tête. [Pièces à imprimer, réglage tête haute et essai MG90S](bride-reglage.md).
 
 ![Dodo et coupe de la maquette avec le modèle MG90S](implantation-dodo.png)
 

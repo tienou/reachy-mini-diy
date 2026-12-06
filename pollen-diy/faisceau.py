@@ -5,7 +5,8 @@ from scipy.optimize import brentq
 from jeu_faisceau import ControlePassage, PAROIS, EQUIPEMENTS_TETE
 
 from verifier import geometrie, mj, monde, solide
-from passage_cou import REPRISE_CORPS, REPRISE_TETE, LONGUEUR_LIBRE, DIRECTION_BOUCLE
+from passage_cou import REPRISE_CORPS, REPRISE_TETE, LONGUEUR_A_LA_BRIDE, DIRECTION_BOUCLE
+from bride import INDEX_BRIDE, pente_bride
 from cablage_nfc import INDEX_JONCTION, angle_jonction
 
 # Centres des deux extrémités et des guides droits (gabarit de faisceau Ø9).
@@ -46,7 +47,7 @@ def mesurer(m, poses, libre=None, cartes=False):
     guides=REPRISE_CORPS if cartes else CORPS
     guides_tete=REPRISE_TETE if cartes else TETE
     if libre is None:
-        libre=LONGUEUR_LIBRE if cartes else 180.
+        libre=LONGUEUR_A_LA_BRIDE if cartes else 180.
     direction=DIRECTION_BOUCLE if cartes else np.array([-.57,.82,0.])
     borne=0.
     rayon_min=np.inf
@@ -64,6 +65,25 @@ def mesurer(m, poses, libre=None, cartes=False):
     derivee_seconde=spline(noeuds,2)
     avec_grove=cartes and mj.mj_name2id(m,mj.mjtObj.mjOBJ_GEOM,'liaison_grove_nfc')>=0
     pente_jonction=spline(noeuds[5+INDEX_JONCTION],1)
+    if cartes:
+        # La bride immobilise à la fois un point matériel et sa tangente.
+        # Toute la longueur au-dessus reste solidaire de la tête.
+        k=5+INDEX_BRIDE
+        identite=np.eye(len(noeuds)+1)
+        pente=identite[-1]
+        inf=CubicSpline(noeuds[:k+1],identite[:k+1],bc_type=((2,0*pente),(1,pente)))
+        sup=CubicSpline(noeuds[k:],identite[k:-1],bc_type=((1,pente),(2,0*pente)))
+        t_bas=np.linspace(0,noeuds[k],190)
+        t_haut=np.linspace(noeuds[k],noeuds[-1],35)
+        temps=np.r_[t_bas,t_haut[1:]]
+        base=np.vstack([inf(t_bas),sup(t_haut[1:])])
+        derivee_seconde=np.vstack([inf(noeuds[:k+1],2),sup(noeuds[k:],2)])
+        pente_jonction=sup(noeuds[5+INDEX_JONCTION],1)
+        tangente=pente_bride(guides_tete)
+        branche_fixe=longueur(sup(t_haut)@np.vstack([np.zeros((5,3)),guides_tete,tangente]))
+    fin_reglage=len(t_bas) if cartes else len(temps)
+    pas_max=np.diff(temps).max()
+    reserve_min=np.inf
     angle_grove=0.
     for index,q in enumerate(poses):
         d.qpos[:]=q
@@ -78,13 +98,17 @@ def mesurer(m, poses, libre=None, cartes=False):
         def points_controle(fleche):
             milieu=guides[-1]+np.array([.32,.68])[:,None]*delta
             milieu+=direction*fleche
-            return np.vstack([guides,milieu,haut])
+            points=np.vstack([guides,milieu,haut])
+            return np.vstack([points,R@tete.xmat.reshape(3,3)@tangente]) if cartes else points
         def courbe(fleche):
             return base@points_controle(fleche)
-        if longueur(courbe(0.))>libre or longueur(courbe(95.))<libre:
+        def distance_reglage(f):
+            return longueur(courbe(f)[:fin_reglage])
+        reserve_min=min(reserve_min,libre-distance_reglage(0.))
+        if distance_reglage(0.)>libre or distance_reglage(95.)<libre:
             impossibles+=1
             continue
-        fleche=brentq(lambda f:longueur(courbe(f))-libre,0,95)
+        fleche=brentq(lambda f:distance_reglage(f)-libre,0,95)
         cable=courbe(fleche)
         if avec_grove:
             vers_cou=-(pente_jonction@points_controle(fleche))@(R@tete.xmat.reshape(3,3))
@@ -94,7 +118,7 @@ def mesurer(m, poses, libre=None, cartes=False):
             monde_cable=(cable-P0)@R+1000*corps.xpos
             # La dérivée seconde est linéaire par intervalle entre les nœuds.
             acceleration=np.linalg.norm(derivee_seconde@points_controle(fleche),axis=1).max()
-            passage.relever(d,monde_cable,acceleration*(temps[1]-temps[0])**2/8)
+            passage.relever(d,monde_cable,acceleration*pas_max**2/8)
         for nom,centre,rotation,taille,cylindrique in volumes:
             local=(cable-centre)@rotation
             if cylindrique:
@@ -117,8 +141,11 @@ def mesurer(m, poses, libre=None, cartes=False):
             jeu_biellettes=min(jeu_biellettes,(dist-4.5-1.5).min())
     bilan=dict(longueur_testee_mm=libre, minimum_geometrique_mm=round(borne,2),
                 poses_impossibles=impossibles, poses=len(poses),
-                rayon_mini_mm=round(rayon_min,2),jeu_tiges_mm=round(jeu_biellettes,2))
+                rayon_mini_mm=round(rayon_min,2) if np.isfinite(rayon_min) else None,
+                jeu_tiges_mm=round(jeu_biellettes,2) if np.isfinite(jeu_biellettes) else None)
     if cartes:
+        bilan.update(longueur_testee_mm=round(libre+branche_fixe,2),longueur_a_la_bride_mm=libre,
+                     branche_fixe_mm=round(branche_fixe,2),reserve_boucle_mini_mm=round(reserve_min,2))
         bilan['jeux_cartes_mm']={k:round(v,2) for k,v in jeux.items()} if impossibles<len(poses) else {}
         bilan['poses_parois']=nb_parois
         bornes=passage.resultat() if nb_parois else {}
