@@ -51,6 +51,7 @@ async function commander(action) {
   } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); return false; }
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
+element("modele-robot").onchange = e => commander(e.target.value);
 const cibleVue = element("robot");
 let anglesVue = [145,-12,0], gesteVue, envoiVue;
 const attentesVue = new Map();
@@ -186,7 +187,9 @@ function afficher(s) {
   if(emotionLang!==activeLanguage) emotionPanel();
   for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
   emotionSound(emotion,s);
-  actions[0].disabled = s.mode !== "éveillé";
+  element("modele-robot").value = s.pollen ? "MODELE_POLLEN" : "MODELE_ATELIER";
+  element("gestes-emotion").closest("section").hidden = !!s.pollen;
+  actions[0].disabled = s.pollen || s.mode !== "éveillé";
   actions[1].disabled = dort;
   actions[2].disabled = !dort;
   for (const b of vues) b.setAttribute("aria-pressed", String(b.dataset.vue === s.vue));
@@ -200,11 +203,17 @@ function afficher(s) {
     s.microPossible ? "" : t("Sur ce système, utilise les boutons ou les touches 1, 2 et 3."));
   element("aide-micro").textContent = aide;
   element("aide-micro").hidden = !aide;
-  element("pitch").textContent = decimal(s.pose[0])+"°";
-  element("axes").textContent = s.pose.slice(1).map(n=>decimal(n)+"°").join(" / ");
-  element("appuis").textContent = decimal(s.chargesAppuisN.reduce((a,b)=>a+b,0))+" N";
-  element("servos").textContent = s.actifs+" / 9";
-  element("couple").textContent = decimal(s.couple)+" N·m";
+  if (s.pollen) {
+    actions[1].disabled = s.mode !== "éveillé";
+    actions[2].disabled = s.mode !== "endormi";
+    for (const id of ["pitch","axes","appuis","couple","servos"]) element(id).textContent = "—";
+  } else {
+    element("pitch").textContent = decimal(s.pose[0])+"°";
+    element("axes").textContent = s.pose.slice(1).map(n=>decimal(n)+"°").join(" / ");
+    element("appuis").textContent = decimal(s.chargesAppuisN.reduce((a,b)=>a+b,0))+" N";
+    element("servos").textContent = s.actifs+" / 9";
+    element("couple").textContent = decimal(s.couple)+" N·m";
+  }
   element("moteur").textContent = "MuJoCo "+s.version;
 }
 async function actualiser() {

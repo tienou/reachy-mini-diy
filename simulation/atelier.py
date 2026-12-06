@@ -23,6 +23,7 @@ from voix import MouvementVocal
 from speech_languages import COMMANDS, model_path
 from atelier_audio import Listening
 from emotions import EMOTIONS, CATALOGUE
+from apercu_pollen import ApercuPollen
 
 
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
@@ -44,6 +45,7 @@ def orienter_scene(scene, centre, angles):
         oeil.up[:] = haut
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
+ACTIONS.update(("MODELE_POLLEN","MODELE_ATELIER"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
             "/pico.js": ("pico/pico.js", "text/javascript"),
@@ -110,6 +112,9 @@ class Atelier:
         d = mj.MjData(m)
         mj.mj_forward(m, d)
         mouvement = MouvementVocal(m, d)
+        classique = m, d
+        apercu = None
+        pollen = False
         cam = mj.MjvCamera()
         camera(cam)
         cam.lookat[:] = [0, 0, .20]
@@ -126,7 +131,15 @@ class Atelier:
                     demande = self.commandes.get_nowait()
                 except queue.Empty:
                     demande = None
-                if demande and demande.startswith("VIEW_"):
+                if demande in ("MODELE_POLLEN","MODELE_ATELIER"):
+                    pollen = demande == "MODELE_POLLEN"
+                    if pollen and apercu is None:
+                        apercu = ApercuPollen()
+                    m, d = (apercu.modele, apercu.donnees) if pollen else classique
+                    graphics.close()
+                    m.vis.global_.offwidth, m.vis.global_.offheight = width, height
+                    rendu = graphics.enter_context(mj.Renderer(m, height=height, width=width))
+                elif demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
                     if (w, h) != (width, height):
                         graphics.close()
@@ -152,8 +165,13 @@ class Atelier:
                         demande = self.micro.commands.get_nowait()
                     except queue.Empty:
                         pass
-                mouvement.avancer(m, d, demande, self.cible_fraiche())
-                self.autoriser_suivi(mouvement.etat == "éveillé")
+                if pollen:
+                    apercu.avancer(demande)
+                    mode = apercu.etat
+                else:
+                    mouvement.avancer(m, d, demande, self.cible_fraiche())
+                    mode = mouvement.etat
+                self.autoriser_suivi(not pollen and mode == "éveillé")
                 if time.monotonic() >= prochain_rendu:
                     vue, angles = self.point_de_vue
                     zoom = self.zoom
@@ -165,15 +183,19 @@ class Atelier:
                     image = io.BytesIO()
                     Image.fromarray(rendu.render()).save(image, format="JPEG", quality=94, subsampling=0)
                     self.image = image.getvalue()
-                    roll, pitch, yaw = mouvement.robot.pose(d)
-                    charges = mouvement.charges_appuis(d)
+                    if pollen:
+                        mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
+                    else:
+                        roll, pitch, yaw = mouvement.robot.pose(d)
+                        charges = mouvement.charges_appuis(d)
+                        mesures = dict(pose=[round(v, 1) for v in (pitch, roll, yaw)],
+                                       contacts=sum(charge > .02 for charge in charges),
+                                       chargesAppuisN=[round(charge, 3) for charge in charges],
+                                       couple=round(float(max(abs(d.actuator_force))), 3),
+                                       actifs=0 if m.opt.disableactuator & 1 else m.nu)
                     self.etat = json.dumps(dict(
-                        mode=mouvement.etat, tempsEmotion=round(d.time-mouvement.debut, 2) if mouvement.etat in EMOTIONS else None,
-                        pose=[round(v, 1) for v in (pitch, roll, yaw)],
-                        contacts=sum(charge > .02 for charge in charges),
-                        chargesAppuisN=[round(charge, 3) for charge in charges],
-                        couple=round(float(max(abs(d.actuator_force))), 3),
-                        actifs=0 if m.opt.disableactuator & 1 else m.nu, vue=vue, anglesVue=angles, zoom=zoom,
+                        pollen=pollen, mode=mode, tempsEmotion=round(d.time-mouvement.debut, 2) if mode in EMOTIONS else None,
+                        **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
                         audioSession=self.micro.session if self.micro else None, browserAudio=model_path(self.lang).is_dir(),
                         microPossible=model_path(self.lang).is_dir() or (self.lang=="fr" and sys.platform=="win32"),
@@ -291,6 +313,13 @@ def main():
             sys.exit(str(exc))
         return
     if args.self_test:
+        apercu = ApercuPollen()
+        apercu.avancer("REVEIL", 0.)
+        apercu.avancer(None, 5.)
+        assert apercu.etat == "éveillé"
+        apercu.avancer("DODO", 6.)
+        apercu.avancer(None, 11.)
+        assert apercu.etat == "endormi"
         import vosk
         import sounddevice
         from speech_languages import interpret

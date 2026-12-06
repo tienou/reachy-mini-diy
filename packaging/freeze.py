@@ -18,6 +18,12 @@ elif sys.platform == "linux":
     args.extend(["--add-binary","/usr/lib/x86_64-linux-gnu/libportaudio.so.2:."])
 modele = sim/"reachy_fermeture.xml"
 assets = {modele, sim/"atelier"}
+pollen = root/"pollen-diy"
+scene = pollen/"scene-emboitement-options.xml"
+robot = pollen/ET.parse(scene).find("include").get("file")
+assets.update((scene, robot, sim/"cycle_pollen.npz"))
+for asset in ET.parse(robot).findall("asset/*[@file]"):
+    assets.add((pollen/asset.get("file")).resolve())
 for asset in ET.parse(modele).findall("asset/*[@file]"):
     assets.add((sim/asset.get("file")).resolve())
 for asset in sorted(assets):

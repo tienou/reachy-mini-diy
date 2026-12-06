@@ -142,7 +142,7 @@
               <geom type="mesh" class="visual" pos="-0.0244054 -0.0696173 0.0280123" quat="0.182968 0.474809 0.465151 0.724371" mesh="small_lens_d30" material="small_lens_d30_material" />
               <geom type="mesh" class="visual" pos="-0.0109132 -0.00132777 0.0861703" quat="0.297432 -0.759048 0.40183 0.417029" mesh="stewart_link_ball__2" material="stewart_link_ball__2_material" />
               <geom type="mesh" class="visual" pos="-0.0215 0.0366458 0.00104087" quat="0.865869 0.0566689 -0.018366 -0.496711" mesh="stewart_link_ball__2" material="stewart_link_ball__2_material" />
-              <geom type="mesh" class="visual" pos="-0.0535717 -0.0190178 0.0256147" quat="0.664652 0.38283 -0.641585 -0.00682952" mesh="glasses_dolder_3dprint" material="glasses_dolder_3dprint_material" />
+              <geom type="mesh" class="visual" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" mesh="glasses_dolder_3dprint" material="glasses_dolder_3dprint_material" />
               <geom type="mesh" class="visual" pos="-0.00611127 0.00370522 0.0291364" quat="0.465151 0.724371 -0.182968 -0.474809" mesh="head_front_3dprint" material="head_front_3dprint_material" />
               <geom type="mesh" class="visual" pos="0.1415933957 0.08979412813 0.04916935676" quat="0.4651510758 0.7243711181 -0.1829680298 -0.4748090774" mesh="head_mic_3dprint" material="head_mic_3dprint_material" />
               <geom type="mesh" class="visual" pos="-0.0285824 0.0487174 0.00138374" quat="0.865869 0.0566689 -0.018366 -0.496711" mesh="stewart_link_ball__2" material="stewart_link_ball__2_material" />
@@ -272,7 +272,7 @@
     <mesh file="pieces/platine/head_front_3dprint_repli.stl" name="head_front_3dprint" scale=".001 .001 .001" />
     <mesh file="maillages-pollen/stewart_link_ball__2.stl" name="stewart_link_ball__2" />
     <mesh file="pieces/options/head_mic_3dprint.stl" name="head_mic_3dprint" scale=".001 .001 .001" />
-    <mesh file="maillages-pollen/glasses_dolder_3dprint.stl" name="glasses_dolder_3dprint" />
+    <mesh file="pieces/platine/monture_lunettes_chanfreinee.stl" name="glasses_dolder_3dprint" scale=".001 .001 .001" />
     <mesh file="maillages-pollen/body_turning_3dprint.stl" name="body_turning_3dprint" />
     <mesh file="maillages-pollen/stewart_link_rod.stl" name="stewart_link_rod" />
     <mesh file="maillages-pollen/antenna_holder_l_3dprint.stl" name="antenna_holder_l_3dprint" />

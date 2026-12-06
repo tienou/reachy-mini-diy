@@ -104,10 +104,7 @@ jobs:
         run: |
           version=v$(jq -r .version package.json)
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "$version" = "$GITHUB_REF_NAME"; fi
-          git archive --format=zip --output="assets/Reachy-dodo-STL-$version.zip" HEAD \
-            'corps-interieur/*-fermeture.stl' 'corps-interieur/porte-antenne-dos-*.stl' \
-            corps-interieur/moyeu-antenne-pollen-mm.stl docs/antennes-pollen.md docs/antennes-pollen-diy.png docs/fermeture-interieure.md \
-            docs/fermeture-interieure.png docs/joint-coque-dodo.png docs/corps-sans-collerette.png docs/coupe-bord-pollen-diy.png NOTICE licenses/Varshil.md licenses/CC-BY-NC-SA-4.0.txt
+          git archive --format=zip --output="assets/Reachy-Pollen-prototype-$version.zip" HEAD pollen-diy/pieces/platine pollen-diy/pieces/platine-options pollen-diy/repli-dodo.md pollen-diy/mesures-emboitement.json pollen-diy/comparaison-fermeture.png pollen-diy/repli-expressions.png pollen-diy/README.md NOTICE LICENSE licenses/CC-BY-NC-SA-4.0.txt
           cd assets
           flags=()
           channel=latest
@@ -124,4 +121,4 @@ jobs:
           grep -Fq "../$linux/" "$channel-linux.yml"
           test -s Atelier-Reachy-*-windows-x64.exe
           sha256sum *.exe *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64 et sept langues hors ligne. Corps à paroi unique, antennes sur moyeux Pollen, geste de croisement et yeux sombres sur verres clairs. Les STL et la notice sont dans l’archive de montage. Le bouton de mise à jour de cette version téléchargera et installera la suivante en un clic."
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64. Dans l’Atelier, choisir Modèle 3D → Dodo Pollen · prototype, puis Réveil et Dodo. Le modèle rejoue les trajectoires mesurées avec les MG90S. Tête centrée, yeux masqués au repos, monture chanfreinée. Les antennes entières portent encore la profondeur à 201,16 mm pour 155 mm de largeur. Les STL joints sont des pièces d’étude."

@@ -5,6 +5,7 @@ import numpy as np
 from scipy.spatial import ConvexHull
 
 from construire import ICI, quaternion, texte
+from cao import exporter
 from verifier import geometrie, mj, monde, solide
 
 
@@ -59,6 +60,28 @@ def generer(scene):
 
     tete, avant, _ = surface('head_front_3dprint')
     _, arriere, _ = surface('head_back_3dprint')
+    # Chanfrein sur le bord extérieur du grand cercle. Les portées centrales
+    # des verres et les fixations côté caméra conservent leurs cotes.
+    nom_monture = 'glasses_dolder_3dprint'
+    _, points, triangles = surface(nom_monture)
+    head = d.site('head')
+    local = (points - 1000*head.xpos) @ head.xmat.reshape(3,3)
+    monture = solide(local, triangles)
+    # x + dépassement latéral <= 39,5 au voisinage du flanc y = -52.
+    direction = np.array([-1., .72, 0.])
+    seuil = -39.5 + .72*(-52.)
+    monture = monture.trim_by_plane(direction, seuil/np.linalg.norm(direction))
+    if len(monture.decompose()) != 1:
+        raise ValueError('Monture déconnectée après le chanfrein.')
+    fichier = ICI/'pieces'/'platine'/'monture_lunettes_chanfreinee.stl'
+    exporter(fichier, monture)
+    mesh = asset.find(f"mesh[@name='{nom_monture}']")
+    mesh.set('file', fichier.relative_to(ICI).as_posix())
+    mesh.set('scale', '.001 .001 .001')
+    geom = parent(tete).find(f"geom[@mesh='{nom_monture}']")
+    site = parent(tete).find("site[@name='head']")
+    geom.set('pos', site.get('pos'))
+    geom.set('quat', site.get('quat'))
     remplacer(tete, 'head_one_3dprint_collider_')
     ajouter('head_one_3dprint_collider_0_fine', tete, np.vstack([avant, arriere]))
     nom = include.get('file').replace('platine', 'emboitement')

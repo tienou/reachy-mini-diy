@@ -126,6 +126,8 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None, repos_mesu
         cible=neutre.copy()
         cible[1:7]+=pitch*np.array([1,-1,-1,1,1,-1])
         transition(cible)
+    if bilan is not None and trajet is not None:
+        bilan['debut_descente']=len(trajet)
     transition(repos,replier=repli_corrige)
     if repli_corrige:
         transition(appui)
@@ -168,6 +170,8 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None, repos_mesu
         if trajet is not None:
             trajet.append(d.qpos.copy())
     dodo=d.qpos.copy()
+    if bilan is not None and trajet is not None:
+        bilan['debut_reveil']=len(trajet)
     if trajet is not None:
         trajet.append(dodo.copy())
     taille=emprise()

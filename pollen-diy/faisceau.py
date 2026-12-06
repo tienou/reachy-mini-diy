@@ -47,9 +47,19 @@ def mesurer(m, poses, libre=None, cartes=False):
     P0=1000*corps.xpos.copy()
     guides=REPRISE_CORPS if cartes else CORPS
     guides_tete=REPRISE_TETE if cartes else TETE
-    if libre is None:
-        libre=LONGUEUR_A_LA_BRIDE if cartes else 180.
+    longueur_par_defaut=LONGUEUR_A_LA_BRIDE if cartes else 180.
     direction=DIRECTION_BOUCLE if cartes else np.array([-.57,.82,0.])
+    fractions=POSITIONS_BOUCLE if cartes else np.array([.32,.68])
+    amplitudes=FLECHES_BOUCLE[:,None] if cartes else 1.
+    if cartes and mj.mj_name2id(m,mj.mjtObj.mjOBJ_MESH,'head_one_3dprint_collider_0_fine')>=0:
+        guides=np.array([[46.15,35.94,106.65],[45.15,42.14,113.35],[44.40,49.37,121.89]])
+        azimut,elevation=np.deg2rad([157.92,-17.20])
+        direction=np.array([np.cos(elevation)*np.cos(azimut),np.cos(elevation)*np.sin(azimut),np.sin(elevation)])
+        fractions=np.array([.36892,.77248])
+        amplitudes=np.array([[1.],[.52710]])
+        longueur_par_defaut=163.68
+    if libre is None:
+        libre=longueur_par_defaut
     borne=0.
     rayon_min=np.inf
     jeu_biellettes=np.inf
@@ -97,9 +107,8 @@ def mesurer(m, poses, libre=None, cartes=False):
         delta=haut[0]-guides[-1]
         borne=max(borne,longueur(guides)+np.linalg.norm(delta)+longueur(haut))
         def points_controle(fleche):
-            fractions=POSITIONS_BOUCLE if cartes else np.array([.32,.68])
             milieu=guides[-1]+fractions[:,None]*delta
-            milieu+=(FLECHES_BOUCLE[:,None] if cartes else 1.)*direction*fleche
+            milieu+=amplitudes*direction*fleche
             points=np.vstack([guides,milieu,haut])
             return np.vstack([points,R@tete.xmat.reshape(3,3)@tangente]) if cartes else points
         def courbe(fleche):
