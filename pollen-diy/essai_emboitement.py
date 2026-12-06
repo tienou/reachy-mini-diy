@@ -7,7 +7,10 @@ import numpy as np
 from scipy.spatial import ConvexHull
 
 from controle_repli import enveloppe
+from essai_repli import CONSIGNES
+from extension import extension_maximale
 from faisceau import mesurer
+from mouvements import gestes
 from verifier import geometrie, mj, monde, solide, verifier
 from visibilite import mesurer_yeux
 
@@ -68,6 +71,25 @@ def comparer():
         b['intersection_monture_lunettes_corps_mm3'] = intersection_coques(m, fin, ('glasses_dolder_3dprint',))
         if profond:
             b['faisceau_cycle'] = mesurer(m, cycle, cartes=True)
+        if nom == 'video_centree':
+            # Réutiliser le modèle calibré par verifier(), y compris ses limites MG90S.
+            traces, b['amplitudes_mg90s'] = gestes(m, eveil, CONSIGNES)
+            for geste, amplitude in {'non+': 23.71, 'non-': -24.36,
+                                     'curiosite+': 17.68, 'curiosite-': -17.63}.items():
+                atteint = b['amplitudes_mg90s'][geste]['atteint_deg']
+                if np.sign(amplitude)*atteint < abs(amplitude)-.1:
+                    raise ValueError(f'Amplitude MG90S réduite pour {geste} : {atteint}°')
+            manuel, extension, _ = extension_maximale(m)
+            b['faisceau_par_mouvement'] = {}
+            for geste, poses in {**traces, 'extension': extension,
+                                 'reglage_bride': [manuel]}.items():
+                b['faisceau_par_mouvement'][geste] = mesurer(m, poses, cartes=True)
+            for geste, essai in {'cycle': b['faisceau_cycle'], **b['faisceau_par_mouvement']}.items():
+                minima = [min(essai[k].values()) for k in ('jeux_cartes_mm',
+                          'jeux_tete_borne_inferieure_mm', 'jeux_liaisons_borne_inferieure_mm',
+                          'jeux_parois_borne_inferieure_mm')]
+                if essai['poses_parois'] != essai['poses'] or essai['poses_impossibles'] or min(minima) < 3.:
+                    raise ValueError(f'Passage du faisceau hors tolérance pour {geste} : {minima}')
         rapport[nom] = b
     return rapport
 

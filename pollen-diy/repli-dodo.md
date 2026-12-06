@@ -16,11 +16,26 @@ L’image centrale montre le premier essai incliné. La tête y dérivait de **7
 
 La nouvelle scène calcule l’appui sur 32 secteurs du chant, dérivés des STL. Les contacts de la tête utilisent l’enveloppe convexe de ses deux demi-coques. Les consignes des six moteurs du cou sont symétriques pendant la descente, puis une dernière consigne assied la tête avant la coupure. L’écart mesuré vaut **0,139 mm à la coupure**, **0,147 mm au maximum** sur 121 poses et **0,134 mm après 120 secondes**. Les quatre quadrants du corps restent chargés aux 120 relevés. La tête garde environ **20,4° d’inclinaison vers l’avant** et **0,22° de roulis**. L’intersection mesurée des deux coques de tête et du corps au dernier relevé est de **0,00 mm³** à la précision du rapport.
 
-Au réveil, la levée atteint **12,13 mm** et la tête finit à **0,058 mm** du neutre simulé. La largeur totale en dodo est **155,00 mm**. En profondeur, les antennes portent l’encombrement à **201,16 mm** sur toute la phase passive et à **200,84 mm** au dernier relevé. Sur les 3 009 poses de ce cycle, la gaine Ø9 mm garde au moins **3,90 mm avec le cou**, **5,21 mm avec les liaisons** et **3,53 mm avec la nappe**. La longueur libre jusqu’à la bride est de **163,68 mm**. Le rayon minimal de la ligne centrale vaut seulement **4,25 mm** et la souplesse du faisceau réel reste à vérifier. Le bord extérieur de la monture est chanfreiné. Son intersection avec le corps vaut **0,00 mm³** au repos. Sur les 125 positions des cinq premiers millimètres du réveil, le jeu minimal avec les éléments optiques est **0,30 mm**. La profondeur des antennes et les tolérances de montage restent à résoudre avant impression. [Rapport comparatif, section `video_centree`](mesures-emboitement.json)
+Au réveil, la levée atteint **12,13 mm** et la tête finit à **0,058 mm** du neutre simulé. La largeur totale en dodo est **155,00 mm**. En profondeur, les antennes portent l’encombrement à **201,16 mm** sur toute la phase passive et à **200,84 mm** au dernier relevé. Sur les 3 009 poses du cycle avec la gaine Ø9 mm réglée à **165,0 mm** jusqu’au centre de la bride, les jeux minimaux sont **3,67 mm** côté parois, **5,75 mm** côté liaisons et **3,53 mm** côté nappe. Le rayon minimal de la ligne centrale vaut **4,94 mm**. La souplesse du faisceau réel à ce rayon reste à vérifier. Le bord extérieur de la monture est chanfreiné, avec **0,00 mm³** d’intersection au repos. Sur les 125 positions des cinq premiers millimètres du réveil, le jeu minimal avec les éléments optiques est **0,30 mm**. [Rapport comparatif, rubrique `video_centree`](mesures-emboitement.json)
 
 ### Faisceau pendant les gestes de tête
 
-Le contrôle complémentaire de 3 361 poses couvre six gestes, la levée maximale et le réglage de la bride. Le hochement et la levée maximale respectent 3 mm. Pendant le geste « curiosité », le jeu garanti côté corps descend à 2,08 mm. Pendant le geste « non », la borne inférieure côté biellette nº 2 atteint −0,73 mm. Le passage du câble doit encore évoluer avant le montage réel.
+Les MG90S reçoivent les mêmes consignes qu’avant le réglage de la bride. Le test réutilise leurs limites d’effort et leurs paramètres dynamiques sur les six gestes, l’extension et le cycle. Le précédent relevé des grands gestes avait utilisé les actionneurs par défaut du XML lors du rechargement de la scène. Les écarts précédemment annoncés de −0,73 mm et 2,08 mm concernaient cette autre dynamique.
+
+| Mouvement | Amplitude atteinte | Gaine / parois | Gaine / liaisons | Gaine / nappe |
+|---|---:|---:|---:|---:|
+| Non | −24,36° à +23,71° | 3,91 mm | 3,92 mm | 3,53 mm |
+| Curiosité | −17,63° à +17,68° | 3,75 mm | 5,91 mm | 3,53 mm |
+| Hochement | −17,29° à +14,20° | 3,91 mm | 5,94 mm | 3,53 mm |
+| Extension motorisée | 1 812 poses | 3,90 mm | 3,98 mm | 3,53 mm |
+
+Chaque paire de gestes compte 516 poses. Le contrôle comprend aussi 3 009 poses du cycle et la pose manuelle de réglage, soit 6 370 poses en tout. [Réglage de la gaine](bride-reglage.md)
+
+### Peut-on replier les antennes entières dans le pied ?
+
+Avec la tête centrée dans sa pose de dodo, chaque pivot actuel a été balayé sur toute sa course, par pas de 0,1° au maximum. Le calcul inclut les extrémités, tient compte d’une hauteur maximale de 240 mm et majore le déplacement des sommets entre deux angles testés. Sur la fixation droite, **au moins 45,69 mm dépassent** du carré de 155 mm. Pour rester dans le carré avec ces axes, la hauteur devrait être d’au moins **322,03 mm**, avant même de vérifier les contacts et la tenue passive. La profondeur du cycle livré atteint **201,16 mm**. [Calcul reproductible sur les maillages](etudier_repli.py)
+
+Un essai avec les deux axes déplacés en miroir a donné 155,00 × 154,995 mm à l’arrêt. Sur la trajectoire, les deux tiges rencontrent le haut du corps et l’arrière de la tête. Une autre implantation donnait environ 188,33 mm de profondeur à l’arrêt, avec un jeu positif sur 124 poses échantillonnées entre les tiges et les coques. Cette seconde étude demande encore des logements de MG90S et une vérification des fixations et du mouvement complet. La configuration retenue garde les petites pastilles contre les joues et les tiges entières.
 
 ## Résultats des deux poses DIY antérieures
 

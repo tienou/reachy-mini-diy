@@ -57,7 +57,8 @@ def mesurer(m, poses, libre=None, cartes=False):
         direction=np.array([np.cos(elevation)*np.cos(azimut),np.cos(elevation)*np.sin(azimut),np.sin(elevation)])
         fractions=np.array([.36892,.77248])
         amplitudes=np.array([[1.],[.52710]])
-        longueur_par_defaut=163.68
+        # Cote le long de la gaine Ø9, du repère bas au centre de la bride.
+        longueur_par_defaut=165.
     if libre is None:
         libre=longueur_par_defaut
     borne=0.

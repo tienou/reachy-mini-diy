@@ -4,7 +4,11 @@ La selle est intégrée au cou. Le chapeau s’enlève pour poser la gaine par l
 
 ![Bride montée et vue éclatée de la selle, du chapeau et des vis](bride-reglage.png)
 
-## Pièces et montage
+## Réglage du prototype Pollen à tête centrée
+
+Mesurer **165,0 mm de gaine Ø9 mm** depuis le premier repère bas jusqu’au centre de la bride, tête soutenue au maximum. Cela donne **1,32 mm de longueur libre supplémentaire** par rapport à la bêta 10. Les fils NFC passent dans la gaine avec l’USB. Dans les axes de la scène au neutre, les trois centres du passage bas sont (46,15 ; 35,94 ; 106,65), (45,15 ; 42,14 ; 113,35) et (44,40 ; 49,37 ; 121,89) mm. La branche solidaire de la tête, du centre de la bride au dernier repère, mesure 36,82 mm. La tenue de la reprise basse et le rayon de courbure de 4,94 mm demandent un essai avec la gaine assemblée. [Jeux mesurés pendant les gestes et le dodo](repli-dodo.md)
+
+## Pièces et montage de la variante compacte antérieure
 
 1. Imprimer le [cou avec sa selle](pieces/platine/cou_avec_selle.stl) et le [chapeau](pieces/platine/chapeau_bride.stl). Présenter les deux vis autotaraudeuses à tête ronde Ø2 × 6 mm. L’entraxe est de 16,8 mm, les avant-trous de Ø1,6 mm et le passage dans le chapeau de Ø2,3 mm. Les vis représentées dans la scène servent au contrôle de leur encombrement.
 2. Présenter le faisceau réel. La gorge évasée serre la gaine sur 3,2 mm au centre. Les deux faces d’arrêt limitent la fermeture à Ø8,9 mm nominal. Mesurer la gaine assemblée et essayer la tenue sur une chute. Une gaine qui glisse ou qui s’écrase demande un chapeau adapté. Garder la jonction Grove au-dessus de la bride et les fiches en dehors de la gorge.
