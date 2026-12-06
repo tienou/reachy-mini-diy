@@ -2,6 +2,8 @@
 
 **Prototype numérique du 5 décembre 2026. La recette de montage échoue avec les neuf MG90S.** L’Atelier Windows distribué utilise toujours la version Varshil. Les STL de ce dossier servent à étudier les pièces et à vérifier leur encombrement avant impression.
 
+**Révision du 6 décembre 2026.** La [platine Henge et Servo 2040](platine-montage.md) intègre les cotes MakerMind, les neuf fiches servo et une contre-plaque évidée. Sa scène et ses résultats sont disponibles séparément pour comparer les deux montages.
+
 ![Dodo et coupe de la maquette avec le modèle MG90S](implantation-dodo.png)
 
 ## Ce qui a changé

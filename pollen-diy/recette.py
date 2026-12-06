@@ -6,33 +6,42 @@ import numpy as np
 from faisceau import mesurer
 from implantation import controler
 from levee import essayer
+from palonniers import mesurer_palonniers
 from verifier import verifier
 
 
-def recette(avec_options):
+def recette(avec_options, platine=False):
     scene='scene-options.xml' if avec_options else 'scene.xml'
+    if platine:
+        scene='scene-platine-options.xml' if avec_options else 'scene-platine.xml'
     resultats={}
     for mg90s in (False,True):
         trajet=[]
         bilan={}
         m,eveil,dodo=verifier(trajet,mg90s,scene,bilan)
-        # Donner au dodo et aux extrémités une place explicite dans chaque échantillon.
-        poses=np.vstack([trajet[::16],trajet[-1],eveil,dodo])
-        bilan['faisceau']=mesurer(m,np.vstack([trajet,eveil,dodo]))
+        vertical=[]
+        if mg90s:
+            bilan['essai_levee_verticale']=essayer(m,dodo,vertical if platine else None)
+        # Le premier point de la levée contrôlée repart du dodo passif.
+        poses=[*trajet[::16],trajet[-1],eveil,dodo,*vertical[::6]]
+        if vertical:
+            poses.append(vertical[-1])
+        bilan['faisceau']=mesurer(m,np.vstack([*trajet,eveil,dodo,*vertical]))
         bilan['implantation']=controler(m,poses)
         bilan['poses_implantation']=len(poses)
-        if mg90s:
-            bilan['essai_levee_verticale']=essayer(m,dodo)
+        if platine and mg90s:
+            bilan['palonniers_jeu_mm_intersection_mm3']=mesurer_palonniers(m,poses)
         resultats['MG90S' if mg90s else 'reference']=bilan
     return resultats
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--platine',action='store_true')
     parser.add_argument('--options',action='store_true')
     parser.add_argument('--rapport',type=Path,required=True)
     args=parser.parse_args()
-    res=recette(args.options)
+    res=recette(args.options,args.platine)
     b=res['MG90S']
     # Le cou ne doit pas traverser les boîtiers du corps. Les supports de
     # la tête touchent en revanche les surfaces qu'ils sont conçus pour porter.
@@ -44,6 +53,11 @@ if __name__=='__main__':
             and max(b['emprise_mm'][:2])<=155.01 and b['emprise_mm'][2]<=240.
             and min(jeux)>=3. and b['faisceau']['poses_impossibles']==0
             and b['faisceau']['jeu_tiges_mm']>=3.)
+    if args.platine:
+        lev=b['essai_levee_verticale']
+        valide=(valide and min(v[0] for v in b['palonniers_jeu_mm_intersection_mm3'].values())>=3.
+                and lev['trajet_accessible'] and abs(lev['levee_mm']-lev['consigne_mm'])<=.5
+                and lev['ecart_horizontal_5mm'] is not None and lev['ecart_horizontal_5mm']<=.5)
     res['controles_numeriques_reussis']=valide
     args.rapport.write_text(json.dumps(res,ensure_ascii=False,indent=2)+'\n','utf8')
     raise SystemExit(0 if valide else 1)

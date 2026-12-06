@@ -1,0 +1,3523 @@
+{
+  "reference": {
+    "derive_premiers_5mm": 6.88,
+    "emprise_mm": [
+      185.86,
+      160.35,
+      227.64
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.05,
+    "avertissements": 0,
+    "faisceau": {
+      "longueur_testee_mm": 180.0,
+      "minimum_geometrique_mm": 153.58,
+      "poses_impossibles": 0,
+      "poses": 1047,
+      "rayon_mini_mm": 2.85,
+      "jeu_tiges_mm": 3.67
+    },
+    "implantation": {
+      "statiques_jeu_mm_intersection_mm3": {
+        "nappe_flex/ov4689_camera": [
+          9.6,
+          0.0
+        ],
+        "nappe_flex/mg90s_antenna_left": [
+          3.049,
+          0.0
+        ],
+        "nappe_flex/mg90s_antenna_right": [
+          3.056,
+          0.0
+        ],
+        "nappe_flex/head_back_3dprint": [
+          0.15,
+          0.0
+        ],
+        "nappe_flex/head_front_3dprint": [
+          15.221,
+          0.0
+        ],
+        "nappe_flex/head_mic_3dprint": [
+          5.81,
+          0.0
+        ],
+        "flex_circular4/head_back_3dprint": [
+          0.379,
+          0.0
+        ],
+        "flex_circular4/head_front_3dprint": [
+          0.6,
+          0.0
+        ],
+        "flex_circular4/head_mic_3dprint": [
+          0.0,
+          0.0
+        ],
+        "flex_xiao/head_back_3dprint": [
+          0.386,
+          0.0
+        ],
+        "flex_xiao/head_front_3dprint": [
+          0.3,
+          0.0
+        ],
+        "flex_xiao/head_mic_3dprint": [
+          4.295,
+          0.0
+        ],
+        "ov4689_camera/head_back_3dprint": [
+          11.145,
+          0.0
+        ],
+        "ov4689_camera/head_front_3dprint": [
+          14.796,
+          0.0
+        ],
+        "ov4689_camera/head_mic_3dprint": [
+          23.774,
+          0.0
+        ],
+        "henge/servo2040_cablee": [
+          0.0,
+          0.006
+        ],
+        "henge/fiches_jr": [
+          5.257,
+          0.0
+        ],
+        "henge/sortie_fils_jr": [
+          3.695,
+          0.0
+        ],
+        "henge/fiche_usb_servo": [
+          6.412,
+          0.0
+        ],
+        "henge/sortie_bornier_servo": [
+          0.0,
+          0.006
+        ],
+        "henge_connectique/servo2040_cablee": [
+          10.551,
+          0.0
+        ],
+        "henge_connectique/fiches_jr": [
+          8.884,
+          0.0
+        ],
+        "henge_connectique/sortie_fils_jr": [
+          3.493,
+          0.0
+        ],
+        "henge_connectique/fiche_usb_servo": [
+          17.412,
+          0.0
+        ],
+        "henge_connectique/sortie_bornier_servo": [
+          10.375,
+          0.0
+        ],
+        "henge/pi4_pcb": [
+          14.063,
+          0.0
+        ],
+        "henge/pi4_ports": [
+          1.693,
+          0.0
+        ],
+        "henge/pi4_fiches": [
+          5.025,
+          0.0
+        ],
+        "henge/pi4_usbc": [
+          40.942,
+          0.0
+        ],
+        "henge/pi4_gpio": [
+          6.563,
+          0.0
+        ],
+        "henge/pi4_composants": [
+          10.394,
+          0.0
+        ],
+        "henge_connectique/pi4_pcb": [
+          14.66,
+          0.0
+        ],
+        "henge_connectique/pi4_ports": [
+          1.65,
+          0.0
+        ],
+        "henge_connectique/pi4_fiches": [
+          4.65,
+          0.0
+        ],
+        "henge_connectique/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "henge_connectique/pi4_gpio": [
+          7.192,
+          0.0
+        ],
+        "henge_connectique/pi4_composants": [
+          11.037,
+          0.0
+        ],
+        "henge/hp_5w_gabarit": [
+          11.176,
+          0.0
+        ],
+        "henge_connectique/hp_5w_gabarit": [
+          10.804,
+          0.0
+        ],
+        "henge/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "henge_connectique/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "servo2040_cablee/pi4_pcb": [
+          5.716,
+          0.0
+        ],
+        "servo2040_cablee/pi4_ports": [
+          10.338,
+          0.0
+        ],
+        "servo2040_cablee/pi4_fiches": [
+          36.793,
+          0.0
+        ],
+        "servo2040_cablee/pi4_usbc": [
+          20.788,
+          0.0
+        ],
+        "servo2040_cablee/pi4_gpio": [
+          1.023,
+          0.0
+        ],
+        "servo2040_cablee/pi4_composants": [
+          2.459,
+          0.0
+        ],
+        "fiches_jr/pi4_pcb": [
+          39.728,
+          0.0
+        ],
+        "fiches_jr/pi4_ports": [
+          26.223,
+          0.0
+        ],
+        "fiches_jr/pi4_fiches": [
+          39.626,
+          0.0
+        ],
+        "fiches_jr/pi4_usbc": [
+          44.488,
+          0.0
+        ],
+        "fiches_jr/pi4_gpio": [
+          34.605,
+          0.0
+        ],
+        "fiches_jr/pi4_composants": [
+          36.029,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_pcb": [
+          38.929,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_ports": [
+          24.929,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_fiches": [
+          33.323,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_gpio": [
+          33.614,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_composants": [
+          35.161,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_pcb": [
+          19.687,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_ports": [
+          11.251,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_fiches": [
+          37.505,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_usbc": [
+          31.317,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_composants": [
+          20.178,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_pcb": [
+          31.623,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_ports": [
+          35.749,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_gpio": [
+          24.123,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_composants": [
+          28.233,
+          0.0
+        ],
+        "servo2040_cablee/hp_5w_gabarit": [
+          2.197,
+          0.0
+        ],
+        "fiches_jr/hp_5w_gabarit": [
+          1.467,
+          0.0
+        ],
+        "sortie_fils_jr/hp_5w_gabarit": [
+          0.0,
+          0.02
+        ],
+        "fiche_usb_servo/hp_5w_gabarit": [
+          18.491,
+          0.0
+        ],
+        "sortie_bornier_servo/hp_5w_gabarit": [
+          9.169,
+          0.0
+        ],
+        "servo2040_cablee/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "fiches_jr/platine_henge_servo": [
+          2.571,
+          0.0
+        ],
+        "sortie_fils_jr/platine_henge_servo": [
+          16.642,
+          0.0
+        ],
+        "fiche_usb_servo/platine_henge_servo": [
+          0.628,
+          0.0
+        ],
+        "sortie_bornier_servo/platine_henge_servo": [
+          1.5,
+          0.0
+        ],
+        "pi4_pcb/hp_5w_gabarit": [
+          47.73,
+          0.0
+        ],
+        "pi4_ports/hp_5w_gabarit": [
+          33.73,
+          0.0
+        ],
+        "pi4_fiches/hp_5w_gabarit": [
+          36.302,
+          0.0
+        ],
+        "pi4_usbc/hp_5w_gabarit": [
+          50.0,
+          0.0
+        ],
+        "pi4_gpio/hp_5w_gabarit": [
+          41.855,
+          0.0
+        ],
+        "pi4_composants/hp_5w_gabarit": [
+          44.791,
+          0.0
+        ],
+        "pi4_pcb/platine_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "pi4_ports/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "pi4_fiches/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "pi4_usbc/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "pi4_gpio/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "pi4_composants/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "hp_5w_gabarit/platine_henge_servo": [
+          3.97,
+          0.0
+        ],
+        "henge/contreplaque_henge_servo": [
+          0.639,
+          0.0
+        ],
+        "henge/body_top_3dprint": [
+          27.526,
+          0.0
+        ],
+        "henge/body_down_3dprint": [
+          22.408,
+          0.0
+        ],
+        "henge/body_turning_3dprint": [
+          18.061,
+          0.0
+        ],
+        "henge/bearing_6012zz": [
+          21.188,
+          0.0
+        ],
+        "henge/mg90s_stewart_1": [
+          7.163,
+          0.0
+        ],
+        "henge/mg90s_stewart_2": [
+          7.693,
+          0.0
+        ],
+        "henge/mg90s_stewart_3": [
+          27.439,
+          0.0
+        ],
+        "henge/mg90s_stewart_4": [
+          28.738,
+          0.0
+        ],
+        "henge/mg90s_stewart_5": [
+          10.02,
+          0.0
+        ],
+        "henge/mg90s_stewart_6": [
+          3.905,
+          0.0
+        ],
+        "henge_connectique/contreplaque_henge_servo": [
+          0.626,
+          0.0
+        ],
+        "henge_connectique/body_top_3dprint": [
+          38.191,
+          0.0
+        ],
+        "henge_connectique/body_down_3dprint": [
+          33.154,
+          0.0
+        ],
+        "henge_connectique/body_turning_3dprint": [
+          19.512,
+          0.0
+        ],
+        "henge_connectique/bearing_6012zz": [
+          22.446,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_1": [
+          17.138,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_2": [
+          7.162,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_3": [
+          38.007,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_4": [
+          39.373,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_5": [
+          7.02,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_6": [
+          12.21,
+          0.0
+        ],
+        "servo2040_cablee/contreplaque_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "servo2040_cablee/body_top_3dprint": [
+          23.1,
+          0.0
+        ],
+        "servo2040_cablee/body_down_3dprint": [
+          19.122,
+          0.0
+        ],
+        "servo2040_cablee/body_turning_3dprint": [
+          11.695,
+          0.0
+        ],
+        "servo2040_cablee/bearing_6012zz": [
+          13.108,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_1": [
+          43.947,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_2": [
+          29.775,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_3": [
+          12.81,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_4": [
+          12.077,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_5": [
+          33.254,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_6": [
+          46.73,
+          0.0
+        ],
+        "fiches_jr/contreplaque_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "fiches_jr/body_top_3dprint": [
+          29.39,
+          0.0
+        ],
+        "fiches_jr/body_down_3dprint": [
+          27.29,
+          0.0
+        ],
+        "fiches_jr/body_turning_3dprint": [
+          44.001,
+          0.0
+        ],
+        "fiches_jr/bearing_6012zz": [
+          47.431,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_1": [
+          40.269,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_2": [
+          29.455,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_3": [
+          17.366,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_4": [
+          16.617,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_5": [
+          30.679,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_6": [
+          41.766,
+          0.0
+        ],
+        "sortie_fils_jr/contreplaque_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "sortie_fils_jr/body_top_3dprint": [
+          42.604,
+          0.0
+        ],
+        "sortie_fils_jr/body_down_3dprint": [
+          39.816,
+          0.0
+        ],
+        "sortie_fils_jr/body_turning_3dprint": [
+          43.393,
+          0.0
+        ],
+        "sortie_fils_jr/bearing_6012zz": [
+          47.756,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_1": [
+          32.414,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_2": [
+          23.957,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_3": [
+          31.456,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_4": [
+          30.717,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_5": [
+          24.511,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_6": [
+          33.743,
+          0.0
+        ],
+        "fiche_usb_servo/contreplaque_henge_servo": [
+          8.306,
+          0.0
+        ],
+        "fiche_usb_servo/body_top_3dprint": [
+          24.428,
+          0.0
+        ],
+        "fiche_usb_servo/body_down_3dprint": [
+          20.679,
+          0.0
+        ],
+        "fiche_usb_servo/body_turning_3dprint": [
+          25.707,
+          0.0
+        ],
+        "fiche_usb_servo/bearing_6012zz": [
+          26.779,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_1": [
+          50.0,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_2": [
+          50.0,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_3": [
+          36.395,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_4": [
+          21.022,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_5": [
+          29.494,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_6": [
+          46.243,
+          0.0
+        ],
+        "sortie_bornier_servo/contreplaque_henge_servo": [
+          1.578,
+          0.0
+        ],
+        "sortie_bornier_servo/body_top_3dprint": [
+          26.686,
+          0.0
+        ],
+        "sortie_bornier_servo/body_down_3dprint": [
+          23.067,
+          0.0
+        ],
+        "sortie_bornier_servo/body_turning_3dprint": [
+          36.57,
+          0.0
+        ],
+        "sortie_bornier_servo/bearing_6012zz": [
+          38.171,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_1": [
+          43.47,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_2": [
+          26.709,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_3": [
+          21.371,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_4": [
+          36.313,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_5": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_6": [
+          50.0,
+          0.0
+        ],
+        "pi4_pcb/contreplaque_henge_servo": [
+          23.012,
+          0.0
+        ],
+        "pi4_pcb/body_top_3dprint": [
+          32.067,
+          0.0
+        ],
+        "pi4_pcb/body_down_3dprint": [
+          1.313,
+          0.0
+        ],
+        "pi4_pcb/body_turning_3dprint": [
+          0.0,
+          6.583
+        ],
+        "pi4_pcb/bearing_6012zz": [
+          0.624,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_1": [
+          30.918,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_2": [
+          33.346,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_3": [
+          19.927,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_4": [
+          19.602,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_5": [
+          18.698,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_6": [
+          23.487,
+          0.0
+        ],
+        "pi4_ports/contreplaque_henge_servo": [
+          14.757,
+          0.0
+        ],
+        "pi4_ports/body_top_3dprint": [
+          32.435,
+          0.0
+        ],
+        "pi4_ports/body_down_3dprint": [
+          19.2,
+          0.0
+        ],
+        "pi4_ports/body_turning_3dprint": [
+          1.261,
+          0.0
+        ],
+        "pi4_ports/bearing_6012zz": [
+          4.956,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_1": [
+          26.8,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_2": [
+          29.212,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_3": [
+          50.0,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_4": [
+          44.873,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_5": [
+          9.701,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_6": [
+          15.925,
+          0.0
+        ],
+        "pi4_fiches/contreplaque_henge_servo": [
+          11.958,
+          0.0
+        ],
+        "pi4_fiches/body_top_3dprint": [
+          23.708,
+          0.0
+        ],
+        "pi4_fiches/body_down_3dprint": [
+          14.16,
+          0.0
+        ],
+        "pi4_fiches/body_turning_3dprint": [
+          5.123,
+          0.0
+        ],
+        "pi4_fiches/bearing_6012zz": [
+          8.139,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_1": [
+          27.712,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_2": [
+          39.171,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_3": [
+          50.0,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_4": [
+          50.0,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_5": [
+          18.127,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_6": [
+          8.054,
+          0.0
+        ],
+        "pi4_usbc/contreplaque_henge_servo": [
+          19.708,
+          0.0
+        ],
+        "pi4_usbc/body_top_3dprint": [
+          26.506,
+          0.0
+        ],
+        "pi4_usbc/body_down_3dprint": [
+          1.945,
+          0.0
+        ],
+        "pi4_usbc/body_turning_3dprint": [
+          1.221,
+          0.0
+        ],
+        "pi4_usbc/bearing_6012zz": [
+          3.249,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_1": [
+          50.0,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_2": [
+          50.0,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_3": [
+          18.555,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_4": [
+          14.507,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_5": [
+          50.0,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_6": [
+          50.0,
+          0.0
+        ],
+        "pi4_gpio/contreplaque_henge_servo": [
+          24.78,
+          0.0
+        ],
+        "pi4_gpio/body_top_3dprint": [
+          28.111,
+          0.0
+        ],
+        "pi4_gpio/body_down_3dprint": [
+          7.267,
+          0.0
+        ],
+        "pi4_gpio/body_turning_3dprint": [
+          2.872,
+          0.0
+        ],
+        "pi4_gpio/bearing_6012zz": [
+          3.74,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_1": [
+          31.045,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_2": [
+          30.65,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_3": [
+          27.533,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_4": [
+          43.641,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_5": [
+          50.0,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_6": [
+          50.0,
+          0.0
+        ],
+        "pi4_composants/contreplaque_henge_servo": [
+          27.268,
+          0.0
+        ],
+        "pi4_composants/body_top_3dprint": [
+          38.252,
+          0.0
+        ],
+        "pi4_composants/body_down_3dprint": [
+          18.53,
+          0.0
+        ],
+        "pi4_composants/body_turning_3dprint": [
+          1.005,
+          0.0
+        ],
+        "pi4_composants/bearing_6012zz": [
+          3.579,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_1": [
+          42.374,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_2": [
+          43.08,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_3": [
+          20.899,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_4": [
+          19.828,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_5": [
+          37.375,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_6": [
+          41.057,
+          0.0
+        ],
+        "hp_5w_gabarit/contreplaque_henge_servo": [
+          1.098,
+          0.0
+        ],
+        "hp_5w_gabarit/body_top_3dprint": [
+          30.159,
+          0.0
+        ],
+        "hp_5w_gabarit/body_down_3dprint": [
+          33.682,
+          0.0
+        ],
+        "hp_5w_gabarit/body_turning_3dprint": [
+          50.0,
+          0.0
+        ],
+        "hp_5w_gabarit/bearing_6012zz": [
+          50.0,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_1": [
+          27.12,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_2": [
+          23.474,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_3": [
+          13.621,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_4": [
+          14.567,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_5": [
+          28.052,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_6": [
+          30.587,
+          0.0
+        ],
+        "platine_henge_servo/contreplaque_henge_servo": [
+          0.287,
+          0.0
+        ],
+        "platine_henge_servo/body_top_3dprint": [
+          5.097,
+          0.0
+        ],
+        "platine_henge_servo/body_down_3dprint": [
+          0.0,
+          0.0
+        ],
+        "platine_henge_servo/body_turning_3dprint": [
+          0.981,
+          0.0
+        ],
+        "platine_henge_servo/bearing_6012zz": [
+          2.086,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_1": [
+          0.376,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_2": [
+          0.376,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_3": [
+          0.386,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_4": [
+          0.386,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_5": [
+          0.376,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_6": [
+          0.376,
+          0.0
+        ]
+      },
+      "mobiles_jeu_mm_intersection_mm3": {
+        "neck_reference_3dprint(xl_330)/henge": [
+          38.114,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/henge_connectique": [
+          37.614,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/servo2040_cablee": [
+          33.176,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/hp_5w_gabarit": [
+          1.507,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_pcb": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_composants": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/fiches_jr": [
+          30.185,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/sortie_fils_jr": [
+          26.078,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/fiche_usb_servo": [
+          49.084,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/sortie_bornier_servo": [
+          39.712,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/platine_henge_servo": [
+          37.38,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/contreplaque_henge_servo": [
+          27.122,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/henge": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/henge": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/henge_connectique": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/henge_connectique": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/servo2040_cablee": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/servo2040_cablee": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/hp_5w_gabarit": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/hp_5w_gabarit": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_pcb": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_pcb": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_composants": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_composants": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/fiches_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/fiches_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/sortie_fils_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/sortie_fils_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/platine_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/platine_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/contreplaque_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/contreplaque_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/henge": [
+          5.491,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/henge": [
+          4.159,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/henge": [
+          19.995,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/henge": [
+          23.39,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/henge": [
+          2.378,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/henge": [
+          2.161,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/henge_connectique": [
+          15.466,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/henge_connectique": [
+          1.122,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/henge_connectique": [
+          28.583,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/henge_connectique": [
+          33.24,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/henge_connectique": [
+          1.816,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/henge_connectique": [
+          12.047,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/servo2040_cablee": [
+          32.005,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/servo2040_cablee": [
+          9.529,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/servo2040_cablee": [
+          5.048,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/servo2040_cablee": [
+          5.296,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/servo2040_cablee": [
+          10.756,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/servo2040_cablee": [
+          33.844,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/hp_5w_gabarit": [
+          0.083,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/hp_5w_gabarit": [
+          1.857,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/hp_5w_gabarit": [
+          5.252,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/hp_5w_gabarit": [
+          5.867,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/hp_5w_gabarit": [
+          0.0,
+          0.229
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/hp_5w_gabarit": [
+          0.0,
+          0.087
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_pcb": [
+          13.216,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_pcb": [
+          14.064,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_pcb": [
+          18.7,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_pcb": [
+          31.711,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_pcb": [
+          4.484,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_pcb": [
+          19.588,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_ports": [
+          8.782,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_ports": [
+          27.372,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_ports": [
+          30.753,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_ports": [
+          5.12,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_ports": [
+          13.877,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_fiches": [
+          7.523,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_fiches": [
+          46.801,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_fiches": [
+          25.685,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_fiches": [
+          0.848,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_usbc": [
+          34.285,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_usbc": [
+          45.525,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_gpio": [
+          32.348,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_gpio": [
+          12.943,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_gpio": [
+          11.592,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_gpio": [
+          43.606,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_composants": [
+          35.077,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_composants": [
+          25.379,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_composants": [
+          24.901,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_composants": [
+          39.521,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_composants": [
+          20.515,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_composants": [
+          38.952,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/fiches_jr": [
+          27.284,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/fiches_jr": [
+          11.158,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/fiches_jr": [
+          12.265,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/fiches_jr": [
+          11.872,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/fiches_jr": [
+          8.488,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/fiches_jr": [
+          28.889,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/sortie_fils_jr": [
+          19.672,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/sortie_fils_jr": [
+          9.504,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/sortie_fils_jr": [
+          24.698,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/sortie_fils_jr": [
+          23.08,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/sortie_fils_jr": [
+          5.803,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/sortie_fils_jr": [
+          21.244,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/fiche_usb_servo": [
+          4.891,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/fiche_usb_servo": [
+          2.663,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/fiche_usb_servo": [
+          43.333,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/sortie_bornier_servo": [
+          36.842,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/sortie_bornier_servo": [
+          3.056,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/sortie_bornier_servo": [
+          7.092,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/platine_henge_servo": [
+          3.725,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/platine_henge_servo": [
+          1.535,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/platine_henge_servo": [
+          3.107,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/platine_henge_servo": [
+          4.877,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/platine_henge_servo": [
+          1.382,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/platine_henge_servo": [
+          3.157,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/contreplaque_henge_servo": [
+          1.629,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/contreplaque_henge_servo": [
+          3.403,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/contreplaque_henge_servo": [
+          10.463,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/contreplaque_henge_servo": [
+          10.199,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/contreplaque_henge_servo": [
+          0.815,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/contreplaque_henge_servo": [
+          0.856,
+          0.0
+        ]
+      }
+    },
+    "poses_implantation": 69,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "MG90S": {
+    "derive_premiers_5mm": 1.8,
+    "emprise_mm": [
+      178.27,
+      155.0,
+      229.1
+    ],
+    "zones_min": 0,
+    "retour_mm": 15.19,
+    "avertissements": 0,
+    "essai_levee_verticale": {
+      "trajet_accessible": true,
+      "consigne_mm": 12.0,
+      "levee_mm": 12.09,
+      "ecart_horizontal_5mm": 0.37
+    },
+    "faisceau": {
+      "longueur_testee_mm": 180.0,
+      "minimum_geometrique_mm": 152.8,
+      "poses_impossibles": 0,
+      "poses": 1341,
+      "rayon_mini_mm": 2.88,
+      "jeu_tiges_mm": 3.73
+    },
+    "implantation": {
+      "statiques_jeu_mm_intersection_mm3": {
+        "nappe_flex/ov4689_camera": [
+          9.6,
+          0.0
+        ],
+        "nappe_flex/mg90s_antenna_left": [
+          3.049,
+          0.0
+        ],
+        "nappe_flex/mg90s_antenna_right": [
+          3.056,
+          0.0
+        ],
+        "nappe_flex/head_back_3dprint": [
+          0.15,
+          0.0
+        ],
+        "nappe_flex/head_front_3dprint": [
+          15.221,
+          0.0
+        ],
+        "nappe_flex/head_mic_3dprint": [
+          5.81,
+          0.0
+        ],
+        "flex_circular4/head_back_3dprint": [
+          0.379,
+          0.0
+        ],
+        "flex_circular4/head_front_3dprint": [
+          0.6,
+          0.0
+        ],
+        "flex_circular4/head_mic_3dprint": [
+          0.0,
+          0.0
+        ],
+        "flex_xiao/head_back_3dprint": [
+          0.386,
+          0.0
+        ],
+        "flex_xiao/head_front_3dprint": [
+          0.3,
+          0.0
+        ],
+        "flex_xiao/head_mic_3dprint": [
+          4.295,
+          0.0
+        ],
+        "ov4689_camera/head_back_3dprint": [
+          11.145,
+          0.0
+        ],
+        "ov4689_camera/head_front_3dprint": [
+          14.796,
+          0.0
+        ],
+        "ov4689_camera/head_mic_3dprint": [
+          23.774,
+          0.0
+        ],
+        "henge/servo2040_cablee": [
+          0.0,
+          0.006
+        ],
+        "henge/fiches_jr": [
+          5.257,
+          0.0
+        ],
+        "henge/sortie_fils_jr": [
+          3.695,
+          0.0
+        ],
+        "henge/fiche_usb_servo": [
+          6.412,
+          0.0
+        ],
+        "henge/sortie_bornier_servo": [
+          0.0,
+          0.006
+        ],
+        "henge_connectique/servo2040_cablee": [
+          10.551,
+          0.0
+        ],
+        "henge_connectique/fiches_jr": [
+          8.884,
+          0.0
+        ],
+        "henge_connectique/sortie_fils_jr": [
+          3.493,
+          0.0
+        ],
+        "henge_connectique/fiche_usb_servo": [
+          17.412,
+          0.0
+        ],
+        "henge_connectique/sortie_bornier_servo": [
+          10.375,
+          0.0
+        ],
+        "henge/pi4_pcb": [
+          14.063,
+          0.0
+        ],
+        "henge/pi4_ports": [
+          1.693,
+          0.0
+        ],
+        "henge/pi4_fiches": [
+          5.025,
+          0.0
+        ],
+        "henge/pi4_usbc": [
+          40.942,
+          0.0
+        ],
+        "henge/pi4_gpio": [
+          6.563,
+          0.0
+        ],
+        "henge/pi4_composants": [
+          10.394,
+          0.0
+        ],
+        "henge_connectique/pi4_pcb": [
+          14.66,
+          0.0
+        ],
+        "henge_connectique/pi4_ports": [
+          1.65,
+          0.0
+        ],
+        "henge_connectique/pi4_fiches": [
+          4.65,
+          0.0
+        ],
+        "henge_connectique/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "henge_connectique/pi4_gpio": [
+          7.192,
+          0.0
+        ],
+        "henge_connectique/pi4_composants": [
+          11.037,
+          0.0
+        ],
+        "henge/hp_5w_gabarit": [
+          11.176,
+          0.0
+        ],
+        "henge_connectique/hp_5w_gabarit": [
+          10.804,
+          0.0
+        ],
+        "henge/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "henge_connectique/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "servo2040_cablee/pi4_pcb": [
+          5.716,
+          0.0
+        ],
+        "servo2040_cablee/pi4_ports": [
+          10.338,
+          0.0
+        ],
+        "servo2040_cablee/pi4_fiches": [
+          36.793,
+          0.0
+        ],
+        "servo2040_cablee/pi4_usbc": [
+          20.788,
+          0.0
+        ],
+        "servo2040_cablee/pi4_gpio": [
+          1.023,
+          0.0
+        ],
+        "servo2040_cablee/pi4_composants": [
+          2.459,
+          0.0
+        ],
+        "fiches_jr/pi4_pcb": [
+          39.728,
+          0.0
+        ],
+        "fiches_jr/pi4_ports": [
+          26.223,
+          0.0
+        ],
+        "fiches_jr/pi4_fiches": [
+          39.626,
+          0.0
+        ],
+        "fiches_jr/pi4_usbc": [
+          44.488,
+          0.0
+        ],
+        "fiches_jr/pi4_gpio": [
+          34.605,
+          0.0
+        ],
+        "fiches_jr/pi4_composants": [
+          36.029,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_pcb": [
+          38.929,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_ports": [
+          24.929,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_fiches": [
+          33.323,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_gpio": [
+          33.614,
+          0.0
+        ],
+        "sortie_fils_jr/pi4_composants": [
+          35.161,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_pcb": [
+          19.687,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_ports": [
+          11.251,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_fiches": [
+          37.505,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_usbc": [
+          31.317,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "fiche_usb_servo/pi4_composants": [
+          20.178,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_pcb": [
+          31.623,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_ports": [
+          35.749,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_gpio": [
+          24.123,
+          0.0
+        ],
+        "sortie_bornier_servo/pi4_composants": [
+          28.233,
+          0.0
+        ],
+        "servo2040_cablee/hp_5w_gabarit": [
+          2.197,
+          0.0
+        ],
+        "fiches_jr/hp_5w_gabarit": [
+          1.467,
+          0.0
+        ],
+        "sortie_fils_jr/hp_5w_gabarit": [
+          0.0,
+          0.02
+        ],
+        "fiche_usb_servo/hp_5w_gabarit": [
+          18.491,
+          0.0
+        ],
+        "sortie_bornier_servo/hp_5w_gabarit": [
+          9.169,
+          0.0
+        ],
+        "servo2040_cablee/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "fiches_jr/platine_henge_servo": [
+          2.571,
+          0.0
+        ],
+        "sortie_fils_jr/platine_henge_servo": [
+          16.642,
+          0.0
+        ],
+        "fiche_usb_servo/platine_henge_servo": [
+          0.628,
+          0.0
+        ],
+        "sortie_bornier_servo/platine_henge_servo": [
+          1.5,
+          0.0
+        ],
+        "pi4_pcb/hp_5w_gabarit": [
+          47.73,
+          0.0
+        ],
+        "pi4_ports/hp_5w_gabarit": [
+          33.73,
+          0.0
+        ],
+        "pi4_fiches/hp_5w_gabarit": [
+          36.302,
+          0.0
+        ],
+        "pi4_usbc/hp_5w_gabarit": [
+          50.0,
+          0.0
+        ],
+        "pi4_gpio/hp_5w_gabarit": [
+          41.855,
+          0.0
+        ],
+        "pi4_composants/hp_5w_gabarit": [
+          44.791,
+          0.0
+        ],
+        "pi4_pcb/platine_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "pi4_ports/platine_henge_servo": [
+          0.0,
+          0.0
+        ],
+        "pi4_fiches/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "pi4_usbc/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "pi4_gpio/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "pi4_composants/platine_henge_servo": [
+          0.601,
+          0.0
+        ],
+        "hp_5w_gabarit/platine_henge_servo": [
+          3.97,
+          0.0
+        ],
+        "henge/contreplaque_henge_servo": [
+          0.639,
+          0.0
+        ],
+        "henge/body_top_3dprint": [
+          27.526,
+          0.0
+        ],
+        "henge/body_down_3dprint": [
+          22.408,
+          0.0
+        ],
+        "henge/body_turning_3dprint": [
+          18.061,
+          0.0
+        ],
+        "henge/bearing_6012zz": [
+          21.188,
+          0.0
+        ],
+        "henge/mg90s_stewart_1": [
+          7.163,
+          0.0
+        ],
+        "henge/mg90s_stewart_2": [
+          7.693,
+          0.0
+        ],
+        "henge/mg90s_stewart_3": [
+          27.439,
+          0.0
+        ],
+        "henge/mg90s_stewart_4": [
+          28.738,
+          0.0
+        ],
+        "henge/mg90s_stewart_5": [
+          10.02,
+          0.0
+        ],
+        "henge/mg90s_stewart_6": [
+          3.905,
+          0.0
+        ],
+        "henge_connectique/contreplaque_henge_servo": [
+          0.626,
+          0.0
+        ],
+        "henge_connectique/body_top_3dprint": [
+          38.191,
+          0.0
+        ],
+        "henge_connectique/body_down_3dprint": [
+          33.154,
+          0.0
+        ],
+        "henge_connectique/body_turning_3dprint": [
+          19.512,
+          0.0
+        ],
+        "henge_connectique/bearing_6012zz": [
+          22.446,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_1": [
+          17.138,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_2": [
+          7.162,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_3": [
+          38.007,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_4": [
+          39.373,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_5": [
+          7.02,
+          0.0
+        ],
+        "henge_connectique/mg90s_stewart_6": [
+          12.21,
+          0.0
+        ],
+        "servo2040_cablee/contreplaque_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "servo2040_cablee/body_top_3dprint": [
+          23.1,
+          0.0
+        ],
+        "servo2040_cablee/body_down_3dprint": [
+          19.122,
+          0.0
+        ],
+        "servo2040_cablee/body_turning_3dprint": [
+          11.695,
+          0.0
+        ],
+        "servo2040_cablee/bearing_6012zz": [
+          13.108,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_1": [
+          43.947,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_2": [
+          29.775,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_3": [
+          12.81,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_4": [
+          12.077,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_5": [
+          33.254,
+          0.0
+        ],
+        "servo2040_cablee/mg90s_stewart_6": [
+          46.73,
+          0.0
+        ],
+        "fiches_jr/contreplaque_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "fiches_jr/body_top_3dprint": [
+          29.39,
+          0.0
+        ],
+        "fiches_jr/body_down_3dprint": [
+          27.29,
+          0.0
+        ],
+        "fiches_jr/body_turning_3dprint": [
+          44.001,
+          0.0
+        ],
+        "fiches_jr/bearing_6012zz": [
+          47.431,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_1": [
+          40.269,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_2": [
+          29.455,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_3": [
+          17.366,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_4": [
+          16.617,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_5": [
+          30.679,
+          0.0
+        ],
+        "fiches_jr/mg90s_stewart_6": [
+          41.766,
+          0.0
+        ],
+        "sortie_fils_jr/contreplaque_henge_servo": [
+          0.599,
+          0.0
+        ],
+        "sortie_fils_jr/body_top_3dprint": [
+          42.604,
+          0.0
+        ],
+        "sortie_fils_jr/body_down_3dprint": [
+          39.816,
+          0.0
+        ],
+        "sortie_fils_jr/body_turning_3dprint": [
+          43.393,
+          0.0
+        ],
+        "sortie_fils_jr/bearing_6012zz": [
+          47.756,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_1": [
+          32.414,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_2": [
+          23.957,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_3": [
+          31.456,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_4": [
+          30.717,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_5": [
+          24.511,
+          0.0
+        ],
+        "sortie_fils_jr/mg90s_stewart_6": [
+          33.743,
+          0.0
+        ],
+        "fiche_usb_servo/contreplaque_henge_servo": [
+          8.306,
+          0.0
+        ],
+        "fiche_usb_servo/body_top_3dprint": [
+          24.428,
+          0.0
+        ],
+        "fiche_usb_servo/body_down_3dprint": [
+          20.679,
+          0.0
+        ],
+        "fiche_usb_servo/body_turning_3dprint": [
+          25.707,
+          0.0
+        ],
+        "fiche_usb_servo/bearing_6012zz": [
+          26.779,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_1": [
+          50.0,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_2": [
+          50.0,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_3": [
+          36.395,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_4": [
+          21.022,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_5": [
+          29.494,
+          0.0
+        ],
+        "fiche_usb_servo/mg90s_stewart_6": [
+          46.243,
+          0.0
+        ],
+        "sortie_bornier_servo/contreplaque_henge_servo": [
+          1.578,
+          0.0
+        ],
+        "sortie_bornier_servo/body_top_3dprint": [
+          26.686,
+          0.0
+        ],
+        "sortie_bornier_servo/body_down_3dprint": [
+          23.067,
+          0.0
+        ],
+        "sortie_bornier_servo/body_turning_3dprint": [
+          36.57,
+          0.0
+        ],
+        "sortie_bornier_servo/bearing_6012zz": [
+          38.171,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_1": [
+          43.47,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_2": [
+          26.709,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_3": [
+          21.371,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_4": [
+          36.313,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_5": [
+          50.0,
+          0.0
+        ],
+        "sortie_bornier_servo/mg90s_stewart_6": [
+          50.0,
+          0.0
+        ],
+        "pi4_pcb/contreplaque_henge_servo": [
+          23.012,
+          0.0
+        ],
+        "pi4_pcb/body_top_3dprint": [
+          32.067,
+          0.0
+        ],
+        "pi4_pcb/body_down_3dprint": [
+          1.313,
+          0.0
+        ],
+        "pi4_pcb/body_turning_3dprint": [
+          0.0,
+          6.583
+        ],
+        "pi4_pcb/bearing_6012zz": [
+          0.624,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_1": [
+          30.918,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_2": [
+          33.346,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_3": [
+          19.927,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_4": [
+          19.602,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_5": [
+          18.698,
+          0.0
+        ],
+        "pi4_pcb/mg90s_stewart_6": [
+          23.487,
+          0.0
+        ],
+        "pi4_ports/contreplaque_henge_servo": [
+          14.757,
+          0.0
+        ],
+        "pi4_ports/body_top_3dprint": [
+          32.435,
+          0.0
+        ],
+        "pi4_ports/body_down_3dprint": [
+          19.2,
+          0.0
+        ],
+        "pi4_ports/body_turning_3dprint": [
+          1.261,
+          0.0
+        ],
+        "pi4_ports/bearing_6012zz": [
+          4.956,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_1": [
+          26.8,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_2": [
+          29.212,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_3": [
+          50.0,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_4": [
+          44.873,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_5": [
+          9.701,
+          0.0
+        ],
+        "pi4_ports/mg90s_stewart_6": [
+          15.925,
+          0.0
+        ],
+        "pi4_fiches/contreplaque_henge_servo": [
+          11.958,
+          0.0
+        ],
+        "pi4_fiches/body_top_3dprint": [
+          23.708,
+          0.0
+        ],
+        "pi4_fiches/body_down_3dprint": [
+          14.16,
+          0.0
+        ],
+        "pi4_fiches/body_turning_3dprint": [
+          5.123,
+          0.0
+        ],
+        "pi4_fiches/bearing_6012zz": [
+          8.139,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_1": [
+          27.712,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_2": [
+          39.171,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_3": [
+          50.0,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_4": [
+          50.0,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_5": [
+          18.127,
+          0.0
+        ],
+        "pi4_fiches/mg90s_stewart_6": [
+          8.054,
+          0.0
+        ],
+        "pi4_usbc/contreplaque_henge_servo": [
+          19.708,
+          0.0
+        ],
+        "pi4_usbc/body_top_3dprint": [
+          26.506,
+          0.0
+        ],
+        "pi4_usbc/body_down_3dprint": [
+          1.945,
+          0.0
+        ],
+        "pi4_usbc/body_turning_3dprint": [
+          1.221,
+          0.0
+        ],
+        "pi4_usbc/bearing_6012zz": [
+          3.249,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_1": [
+          50.0,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_2": [
+          50.0,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_3": [
+          18.555,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_4": [
+          14.507,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_5": [
+          50.0,
+          0.0
+        ],
+        "pi4_usbc/mg90s_stewart_6": [
+          50.0,
+          0.0
+        ],
+        "pi4_gpio/contreplaque_henge_servo": [
+          24.78,
+          0.0
+        ],
+        "pi4_gpio/body_top_3dprint": [
+          28.111,
+          0.0
+        ],
+        "pi4_gpio/body_down_3dprint": [
+          7.267,
+          0.0
+        ],
+        "pi4_gpio/body_turning_3dprint": [
+          2.872,
+          0.0
+        ],
+        "pi4_gpio/bearing_6012zz": [
+          3.74,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_1": [
+          31.045,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_2": [
+          30.65,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_3": [
+          27.533,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_4": [
+          43.641,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_5": [
+          50.0,
+          0.0
+        ],
+        "pi4_gpio/mg90s_stewart_6": [
+          50.0,
+          0.0
+        ],
+        "pi4_composants/contreplaque_henge_servo": [
+          27.268,
+          0.0
+        ],
+        "pi4_composants/body_top_3dprint": [
+          38.252,
+          0.0
+        ],
+        "pi4_composants/body_down_3dprint": [
+          18.53,
+          0.0
+        ],
+        "pi4_composants/body_turning_3dprint": [
+          1.005,
+          0.0
+        ],
+        "pi4_composants/bearing_6012zz": [
+          3.579,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_1": [
+          42.374,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_2": [
+          43.08,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_3": [
+          20.899,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_4": [
+          19.828,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_5": [
+          37.375,
+          0.0
+        ],
+        "pi4_composants/mg90s_stewart_6": [
+          41.057,
+          0.0
+        ],
+        "hp_5w_gabarit/contreplaque_henge_servo": [
+          1.098,
+          0.0
+        ],
+        "hp_5w_gabarit/body_top_3dprint": [
+          30.159,
+          0.0
+        ],
+        "hp_5w_gabarit/body_down_3dprint": [
+          33.682,
+          0.0
+        ],
+        "hp_5w_gabarit/body_turning_3dprint": [
+          50.0,
+          0.0
+        ],
+        "hp_5w_gabarit/bearing_6012zz": [
+          50.0,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_1": [
+          27.12,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_2": [
+          23.474,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_3": [
+          13.621,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_4": [
+          14.567,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_5": [
+          28.052,
+          0.0
+        ],
+        "hp_5w_gabarit/mg90s_stewart_6": [
+          30.587,
+          0.0
+        ],
+        "platine_henge_servo/contreplaque_henge_servo": [
+          0.287,
+          0.0
+        ],
+        "platine_henge_servo/body_top_3dprint": [
+          5.097,
+          0.0
+        ],
+        "platine_henge_servo/body_down_3dprint": [
+          0.0,
+          0.0
+        ],
+        "platine_henge_servo/body_turning_3dprint": [
+          0.981,
+          0.0
+        ],
+        "platine_henge_servo/bearing_6012zz": [
+          2.086,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_1": [
+          0.376,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_2": [
+          0.376,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_3": [
+          0.386,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_4": [
+          0.386,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_5": [
+          0.376,
+          0.0
+        ],
+        "platine_henge_servo/mg90s_stewart_6": [
+          0.376,
+          0.0
+        ]
+      },
+      "mobiles_jeu_mm_intersection_mm3": {
+        "neck_reference_3dprint(xl_330)/henge": [
+          41.588,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/henge_connectique": [
+          41.491,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/servo2040_cablee": [
+          36.087,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/hp_5w_gabarit": [
+          5.26,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_pcb": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/pi4_composants": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/fiches_jr": [
+          34.001,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/sortie_fils_jr": [
+          30.874,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/sortie_bornier_servo": [
+          42.808,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/platine_henge_servo": [
+          40.507,
+          0.0
+        ],
+        "neck_reference_3dprint(xl_330)/contreplaque_henge_servo": [
+          30.475,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/henge": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/henge": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/henge_connectique": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/henge_connectique": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/servo2040_cablee": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/servo2040_cablee": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/hp_5w_gabarit": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/hp_5w_gabarit": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_pcb": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_pcb": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/pi4_composants": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/pi4_composants": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/fiches_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/fiches_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/sortie_fils_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/sortie_fils_jr": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/platine_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/platine_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_7)/contreplaque_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "antenna_body_3dprint(dc15_a01_horn_dummy_8)/contreplaque_henge_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/henge": [
+          7.749,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/henge": [
+          5.024,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/henge": [
+          17.903,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/henge": [
+          21.182,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/henge": [
+          7.912,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/henge": [
+          9.989,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/henge_connectique": [
+          18.058,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/henge_connectique": [
+          2.012,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/henge_connectique": [
+          26.655,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/henge_connectique": [
+          30.462,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/henge_connectique": [
+          7.907,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/henge_connectique": [
+          19.892,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/servo2040_cablee": [
+          37.696,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/servo2040_cablee": [
+          8.803,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/servo2040_cablee": [
+          1.367,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/servo2040_cablee": [
+          1.726,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/servo2040_cablee": [
+          13.542,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/servo2040_cablee": [
+          42.405,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/hp_5w_gabarit": [
+          1.743,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/hp_5w_gabarit": [
+          0.211,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/hp_5w_gabarit": [
+          0.0,
+          13.739
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/hp_5w_gabarit": [
+          2.047,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/hp_5w_gabarit": [
+          9.411,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/hp_5w_gabarit": [
+          8.7,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_pcb": [
+          12.329,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_pcb": [
+          14.774,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_pcb": [
+          16.967,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_pcb": [
+          26.083,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_pcb": [
+          13.972,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_pcb": [
+          22.958,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_ports": [
+          8.851,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_ports": [
+          30.762,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_ports": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_ports": [
+          29.368,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_ports": [
+          13.672,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_ports": [
+          19.508,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_fiches": [
+          7.424,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_fiches": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_fiches": [
+          35.295,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_fiches": [
+          5.844,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_usbc": [
+          28.965,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_usbc": [
+          45.752,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_usbc": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_gpio": [
+          33.179,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_gpio": [
+          14.003,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_gpio": [
+          9.809,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_gpio": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_gpio": [
+          48.808,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/pi4_composants": [
+          35.436,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/pi4_composants": [
+          26.496,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/pi4_composants": [
+          23.783,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/pi4_composants": [
+          34.951,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/pi4_composants": [
+          26.555,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/pi4_composants": [
+          43.823,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/fiches_jr": [
+          31.972,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/fiches_jr": [
+          11.104,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/fiches_jr": [
+          8.578,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/fiches_jr": [
+          8.339,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/fiches_jr": [
+          14.552,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/fiches_jr": [
+          37.064,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/sortie_fils_jr": [
+          24.091,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/sortie_fils_jr": [
+          8.888,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/sortie_fils_jr": [
+          19.733,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/sortie_fils_jr": [
+          18.79,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/sortie_fils_jr": [
+          12.817,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/sortie_fils_jr": [
+          29.373,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/fiche_usb_servo": [
+          3.656,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/fiche_usb_servo": [
+          3.633,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/fiche_usb_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/sortie_bornier_servo": [
+          41.529,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/sortie_bornier_servo": [
+          2.104,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/sortie_bornier_servo": [
+          4.215,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/sortie_bornier_servo": [
+          50.0,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/platine_henge_servo": [
+          4.298,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/platine_henge_servo": [
+          3.304,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/platine_henge_servo": [
+          0.348,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/platine_henge_servo": [
+          1.182,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/platine_henge_servo": [
+          8.043,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/platine_henge_servo": [
+          9.226,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod)/contreplaque_henge_servo": [
+          3.925,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_2)/contreplaque_henge_servo": [
+          3.056,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_3)/contreplaque_henge_servo": [
+          6.31,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_4)/contreplaque_henge_servo": [
+          6.66,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_5)/contreplaque_henge_servo": [
+          7.558,
+          0.0
+        ],
+        "stewart_link_rod(stewart_link_rod_6)/contreplaque_henge_servo": [
+          8.366,
+          0.0
+        ]
+      }
+    },
+    "poses_implantation": 119,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 108,
+      "releves_avec_quatre_zones": 100,
+      "zones_au_dernier_releve": 4
+    },
+    "palonniers_jeu_mm_intersection_mm3": {
+      "dc15_a01_horn_dummy/pi4_pcb": [
+        0.0,
+        388.431
+      ],
+      "dc15_a01_horn_dummy/pi4_ports": [
+        0.0,
+        3.283
+      ],
+      "dc15_a01_horn_dummy/pi4_fiches": [
+        12.476,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/pi4_usbc": [
+        27.989,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/pi4_gpio": [
+        8.192,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/pi4_composants": [
+        0.0,
+        75.896
+      ],
+      "dc15_a01_horn_dummy/henge": [
+        3.761,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/henge_connectique": [
+        6.261,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/hp_5w_gabarit": [
+        10.556,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/servo2040_cablee": [
+        11.93,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/fiches_jr": [
+        16.971,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/sortie_fils_jr": [
+        24.404,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/fiche_usb_servo": [
+        17.966,
+        0.0
+      ],
+      "dc15_a01_horn_dummy/sortie_bornier_servo": [
+        18.693,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/pi4_pcb": [
+        16.603,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/pi4_ports": [
+        7.566,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/pi4_fiches": [
+        5.246,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/pi4_usbc": [
+        24.885,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/pi4_gpio": [
+        13.007,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/pi4_composants": [
+        24.521,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/henge": [
+        0.53,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/henge_connectique": [
+        3.07,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/hp_5w_gabarit": [
+        7.468,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/servo2040_cablee": [
+        8.56,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/fiches_jr": [
+        13.286,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/sortie_fils_jr": [
+        21.204,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/fiche_usb_servo": [
+        10.783,
+        0.0
+      ],
+      "mp01062_stewart_arm_3/sortie_bornier_servo": [
+        12.379,
+        0.0
+      ],
+      "stewart_link_ball/pi4_pcb": [
+        12.625,
+        0.0
+      ],
+      "stewart_link_ball/pi4_ports": [
+        11.916,
+        0.0
+      ],
+      "stewart_link_ball/pi4_fiches": [
+        6.617,
+        0.0
+      ],
+      "stewart_link_ball/pi4_usbc": [
+        30.759,
+        0.0
+      ],
+      "stewart_link_ball/pi4_gpio": [
+        11.787,
+        0.0
+      ],
+      "stewart_link_ball/pi4_composants": [
+        24.82,
+        0.0
+      ],
+      "stewart_link_ball/henge": [
+        15.027,
+        0.0
+      ],
+      "stewart_link_ball/henge_connectique": [
+        13.992,
+        0.0
+      ],
+      "stewart_link_ball/hp_5w_gabarit": [
+        18.262,
+        0.0
+      ],
+      "stewart_link_ball/servo2040_cablee": [
+        10.674,
+        0.0
+      ],
+      "stewart_link_ball/fiches_jr": [
+        20.44,
+        0.0
+      ],
+      "stewart_link_ball/sortie_fils_jr": [
+        27.486,
+        0.0
+      ],
+      "stewart_link_ball/fiche_usb_servo": [
+        4.364,
+        0.0
+      ],
+      "stewart_link_ball/sortie_bornier_servo": [
+        8.35,
+        0.0
+      ],
+      "stewart_link_ball__2/pi4_pcb": [
+        50.0,
+        0.0
+      ],
+      "stewart_link_ball__2/pi4_ports": [
+        50.0,
+        0.0
+      ],
+      "stewart_link_ball__2/pi4_fiches": [
+        50.0,
+        0.0
+      ],
+      "stewart_link_ball__2/pi4_usbc": [
+        50.0,
+        0.0
+      ],
+      "stewart_link_ball__2/pi4_gpio": [
+        50.0,
+        0.0
+      ],
+      "stewart_link_ball__2/pi4_composants": [
+        50.0,
+        0.0
+      ],
+      "stewart_link_ball__2/henge": [
+        40.631,
+        0.0
+      ],
+      "stewart_link_ball__2/henge_connectique": [
+        40.729,
+        0.0
+      ],
+      "stewart_link_ball__2/hp_5w_gabarit": [
+        4.122,
+        0.0
+      ],
+      "stewart_link_ball__2/servo2040_cablee": [
+        35.465,
+        0.0
+      ],
+      "stewart_link_ball__2/fiches_jr": [
+        33.019,
+        0.0
+      ],
+      "stewart_link_ball__2/sortie_fils_jr": [
+        30.022,
+        0.0
+      ],
+      "stewart_link_ball__2/fiche_usb_servo": [
+        50.0,
+        0.0
+      ],
+      "stewart_link_ball__2/sortie_bornier_servo": [
+        41.799,
+        0.0
+      ]
+    }
+  },
+  "controles_numeriques_reussis": false
+}

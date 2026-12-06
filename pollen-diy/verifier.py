@@ -109,6 +109,7 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
     m.opt.disableactuator |= 1
     faibles=np.full(4,np.inf)
     zones_min = 4
+    nombre_zones_chargées=[]
     for _ in range(120):
         mj.mj_step(m,d,nstep=round(1/m.opt.timestep))
         mj.mj_forward(m,d)
@@ -124,6 +125,7 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
         if np.any(d.actuator_force):
             raise AssertionError('Couple non nul après la coupure')
         zones_min=min(zones_min,len(charges))
+        nombre_zones_chargées.append(len(charges))
         if len(charges)==4:
             faibles=np.minimum(faibles,[charges[k] for k in sorted(charges)])
         if trajet is not None:
@@ -138,8 +140,8 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
         print('Charges minimales des quatre zones (N)',faibles.round(2))
     cou=forme(geom_maillage('neck_reference_3dprint'))
     henge=forme(m.geom('henge').id)+forme(m.geom('henge_connectique').id)
-    print('Intersection cou / Henge à son ancien emplacement (mm³)',round((henge^cou).volume(),1))
-    print('Jeu cou / Servo 2040 câblée au repos (mm)',round(cou.min_gap(forme(m.geom('servo2040_cablee').id),30),2))
+    print('Intersection cou / Henge et connectique au repos (mm³)',round((henge^cou).volume(),1))
+    print('Jeu cou / gabarit Servo 2040 au repos (mm, plafonné à 50)',round(cou.min_gap(forme(m.geom('servo2040_cablee').id),50),2))
     m.opt.disableactuator &= ~1
     levee=[1000*d.site('head').xpos.copy()]
     transition(NEUTRE,levee)
@@ -155,6 +157,12 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
     print('Retour au neutre de la référence (mm)',round(ecart,2))
     if bilan is not None:
         bilan.update(derive_premiers_5mm=derive, emprise_mm=taille.round(2).tolist(), zones_min=zones_min, retour_mm=round(ecart,2), avertissements=int(d.warning.number.sum()))
+        bilan['repos_sans_couple']={
+            'releves_a_1_hz':len(nombre_zones_chargées),
+            'releves_avec_contact':sum(n>0 for n in nombre_zones_chargées),
+            'releves_avec_quatre_zones':nombre_zones_chargées.count(4),
+            'zones_au_dernier_releve':nombre_zones_chargées[-1],
+        }
     elif zones_min!=4 or ecart>=1 or np.any(d.warning.number):
         raise AssertionError((zones_min,ecart,d.warning.number))
     return m, eveil, dodo

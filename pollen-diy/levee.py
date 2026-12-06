@@ -46,7 +46,7 @@ def levee_verticale(m, pose, hauteur_max=12, pas=.25):
     chemin=((h,np.array([0.,0.,h/1000])) for h in np.arange(0,hauteur_max+pas/2,pas))
     return chemin_rotules(m,pose,chemin)
 
-def essayer(m, pose_repos):
+def essayer(m, pose_repos, trajet=None):
     """Essai sur le modèle muni des paramètres MG90S et de ses encodeurs virtuels."""
     d=mj.MjData(m)
     d.qpos[:]=pose_repos
@@ -67,6 +67,8 @@ def essayer(m, pose_repos):
             mj.mj_step(m,d,nstep=8)
             mj.mj_forward(m,d)
             points.append((d.site('head').xpos-depart)*1000)
+            if trajet is not None:
+                trajet.append(d.qpos.copy())
     positions=np.array(points)
     indices=np.flatnonzero(positions[:,2]>=5.)
     derive=None
