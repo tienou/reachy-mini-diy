@@ -43,8 +43,27 @@ def solide(v, f):
     return s
 
 
-def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
+def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None, repos_mesures=None, pose_video=False):
     m = mj.MjModel.from_xml_path(str(ICI/scene))
+    repli_corrige=mg90s and m.joint('right_antenna').limited.item()
+    neutre=np.array(NEUTRE)
+    repos=REPOS
+    if pose_video and not repli_corrige:
+        raise ValueError('Le dodo vidéo utilise la scène à platine MG90S.')
+    if repli_corrige:
+        from mouvements import ANTENNES_EVEIL, APPUI, APPUI_VIDEO, SOMMEIL, antennes_successives, reveiller
+        assise_centree=pose_video and mj.mj_name2id(m,mj.mjtObj.mjOBJ_MESH,'head_one_3dprint_collider_0_fine')>=0
+        neutre[-2:]=ANTENNES_EVEIL
+        repos=SOMMEIL.copy()
+        appui=APPUI
+        if pose_video:
+            repos[1:7]=REPOS[1:7]
+            appui=APPUI_VIDEO.copy()
+            if assise_centree:
+                # Les six axes sont disposés par paires en miroir (1/6, 2/5, 3/4).
+                for consigne in (repos,appui):
+                    angles=consigne[1:7]
+                    consigne[1:7]=(angles-angles[::-1])/2
     if mg90s:
         # Hypothèses d'effort du modèle DIY existant. Les masses de la tête
         # et le frottement des articulations restent ceux du modèle Pollen.
@@ -80,10 +99,12 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
     def emprise():
         xyz=np.vstack([monde(d,g,v) for g,(v,_) in donnees.items()])
         return np.ptp(xyz,axis=0)
-    def transition(cible, suivi=None):
+    def transition(cible, suivi=None, replier=False):
         depart=d.ctrl.copy()
         for u in np.linspace(1/120,1,120):
             d.ctrl[:]=depart+u*(np.asarray(cible)-depart)
+            if replier:
+                d.ctrl[-2:]=antennes_successives(depart[-2:],cible[-2:],u)
             mj.mj_step(m,d,nstep=8)
             if suivi is not None:
                 mj.mj_forward(m,d)
@@ -96,17 +117,25 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
                 trajet.append(d.qpos.copy())
         mj.mj_forward(m,d)
     transition(np.zeros(9))
-    transition(NEUTRE)
+    transition(neutre)
     eveil=d.qpos.copy()
     pos_initiale=d.site('head').xpos.copy()
     for pitch in (0.08,-0.08,0.):
         # Exciter les trois paires autour du neutre pour contrôler la garde
         # dans la tête en mouvement. Les valeurs sont des angles de moteur.
-        cible=np.array(NEUTRE)
+        cible=neutre.copy()
         cible[1:7]+=pitch*np.array([1,-1,-1,1,1,-1])
         transition(cible)
-    transition(REPOS)
+    transition(repos,replier=repli_corrige)
+    if repli_corrige:
+        transition(appui)
+        if assise_centree:
+            fin=appui.copy()
+            fin[1:7]=np.deg2rad([-37.21,62.10,-19.95,19.57,-62.41,38.22])
+            transition(fin)
     m.opt.disableactuator |= 1
+    if repos_mesures is not None:
+        repos_mesures.append(d.qpos.copy())
     faibles=np.full(4,np.inf)
     zones_min = 4
     nombre_zones_chargées=[]
@@ -117,15 +146,23 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
         charges={}
         for i,c in enumerate(d.contact):
             noms=[m.mesh(m.geom_dataid[g]).name for g in c.geom if m.geom_type[g]==mj.mjtGeom.mjGEOM_MESH]
-            if 'head_one_3dprint_collider_0' not in noms:continue
+            if not any(n.startswith('head_one_3dprint_collider_0') for n in noms):continue
             zone=next((x for x in noms if x.startswith('body_top_3dprint_collider_')),None)
             if zone:
                 mj.mj_contactForce(m,d,i,effort)
+                if '_secteur_' in zone:
+                    torse=d.body('body_down_3dprint')
+                    # Les quadrants sont exprimés dans les axes de la coque,
+                    # indépendamment du lacet du socle.
+                    xy=torse.xmat.reshape(3,3).T@(c.pos-torse.xpos)
+                    zone=('avant' if xy[0]>=0 else 'arriere')+('_g' if xy[1]>=0 else '_d')
                 if effort[0]>.02: charges[zone]=charges.get(zone,0.)+effort[0]
         if np.any(d.actuator_force):
             raise AssertionError('Couple non nul après la coupure')
         zones_min=min(zones_min,len(charges))
         nombre_zones_chargées.append(len(charges))
+        if repos_mesures is not None:
+            repos_mesures.append(d.qpos.copy())
         if len(charges)==4:
             faibles=np.minimum(faibles,[charges[k] for k in sorted(charges)])
         if trajet is not None:
@@ -144,7 +181,13 @@ def verifier(trajet=None, mg90s=False, scene='scene.xml', bilan=None):
     print('Jeu cou / gabarit Servo 2040 au repos (mm, plafonné à 50)',round(cou.min_gap(forme(m.geom('servo2040_cablee').id),50),2))
     m.opt.disableactuator &= ~1
     levee=[1000*d.site('head').xpos.copy()]
-    transition(NEUTRE,levee)
+    if repli_corrige:
+        mesures,retour=reveiller(m,d,eveil,trajet)
+        levee.extend(mesures)
+        if bilan is not None:
+            bilan['reveil_corrige']=retour
+    else:
+        transition(neutre,levee)
     delta=np.array(levee)-levee[0]
     indices=np.flatnonzero(delta[:,2]>=5.)
     derive=None
@@ -172,5 +215,8 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mg90s',action='store_true')
     parser.add_argument('--options',action='store_true')
+    parser.add_argument('--emboitement',action='store_true',help='Rejouer le dodo centré sur les neuf MG90S.')
     args=parser.parse_args()
-    verifier(mg90s=args.mg90s,scene='scene-options.xml' if args.options else 'scene.xml')
+    prefixe='scene-emboitement' if args.emboitement else 'scene'
+    suffixe='-options.xml' if args.options else '.xml'
+    verifier(mg90s=args.mg90s or args.emboitement,scene=prefixe+suffixe,pose_video=args.emboitement)

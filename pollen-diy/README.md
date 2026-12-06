@@ -1,5 +1,7 @@
 # Reachy sur la mécanique de Pollen
 
+**Derniers essais MG90S.** Antennes entières repliées, retour au neutre et amplitudes réellement atteintes sur les trois axes de la tête. [Voir les poses et les mesures](repli-dodo.md).
+
 **Prototype numérique du 5 décembre 2026. La recette de montage échoue avec les neuf MG90S.** L’Atelier Windows distribué utilise toujours la version Varshil. Les STL de ce dossier servent à étudier les pièces et à vérifier leur encombrement avant impression.
 
 **Révision du 6 décembre 2026.** Sur 1 341 poses MG90S, la nouvelle implantation laisse 3,90 mm entre le Pi 4 et les moyeux, 3,92 mm entre le haut-parleur et la biellette nº 3 et 3,53 mm entre le Henge câblé et les palonniers. [Vue 3D, STL et essais de la platine](platine-montage.md).

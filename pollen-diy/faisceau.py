@@ -6,6 +6,7 @@ from jeu_faisceau import ControlePassage, PAROIS, EQUIPEMENTS_TETE
 
 from verifier import geometrie, mj, monde, solide
 from passage_cou import REPRISE_CORPS, REPRISE_TETE, LONGUEUR_A_LA_BRIDE, DIRECTION_BOUCLE
+from passage_cou import POSITIONS_BOUCLE, FLECHES_BOUCLE
 from bride import INDEX_BRIDE, pente_bride
 from cablage_nfc import INDEX_JONCTION, angle_jonction
 
@@ -96,8 +97,9 @@ def mesurer(m, poses, libre=None, cartes=False):
         delta=haut[0]-guides[-1]
         borne=max(borne,longueur(guides)+np.linalg.norm(delta)+longueur(haut))
         def points_controle(fleche):
-            milieu=guides[-1]+np.array([.32,.68])[:,None]*delta
-            milieu+=direction*fleche
+            fractions=POSITIONS_BOUCLE if cartes else np.array([.32,.68])
+            milieu=guides[-1]+fractions[:,None]*delta
+            milieu+=(FLECHES_BOUCLE[:,None] if cartes else 1.)*direction*fleche
             points=np.vstack([guides,milieu,haut])
             return np.vstack([points,R@tete.xmat.reshape(3,3)@tangente]) if cartes else points
         def courbe(fleche):

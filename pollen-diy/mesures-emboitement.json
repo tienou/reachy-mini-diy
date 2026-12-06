@@ -1,0 +1,461 @@
+{
+  "compact": {
+    "reveil_corrige": {
+      "translation_mm": 0.178,
+      "orientation_deg": 0.247,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 18.19,
+      "levee_verticale_mm": [
+        -0.043,
+        -0.008,
+        12.138
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      155.0,
+      155.0,
+      229.14
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.18,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    },
+    "surface_visible_pourcent": {
+      "eveil": {
+        "big_lens_d40": 87.7,
+        "small_lens_d30": 90.5
+      },
+      "coupure": {
+        "big_lens_d40": 51.5,
+        "small_lens_d30": 60.4
+      },
+      "1_s": {
+        "big_lens_d40": 51.6,
+        "small_lens_d30": 60.6
+      },
+      "10_s": {
+        "big_lens_d40": 51.8,
+        "small_lens_d30": 61.4
+      },
+      "120_s": {
+        "big_lens_d40": 51.8,
+        "small_lens_d30": 61.4
+      }
+    },
+    "empreinte_depuis_coupure": {
+      "poses": 121,
+      "minimum_mm": [
+        -77.5003,
+        -77.4976,
+        -0.2
+      ],
+      "maximum_mm": [
+        77.4998,
+        77.4976,
+        228.9483
+      ],
+      "dimensions_mm": [
+        155.0,
+        154.995,
+        229.148
+      ],
+      "debord_mm": {}
+    },
+    "centrage": {
+      "coupure_mm": 2.854,
+      "fin_mm": 2.855,
+      "maximum_absolu_mm": 2.855,
+      "poses": 121
+    },
+    "intersection_maillages_coques_mm3": 223.98,
+    "intersection_monture_lunettes_corps_mm3": 0.0
+  },
+  "inspire_video": {
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.105,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 28.75,
+      "levee_verticale_mm": [
+        -0.026,
+        -0.074,
+        12.14
+      ]
+    },
+    "derive_premiers_5mm": 0.46,
+    "emprise_mm": [
+      199.38,
+      159.32,
+      227.67
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    },
+    "surface_visible_pourcent": {
+      "eveil": {
+        "big_lens_d40": 87.7,
+        "small_lens_d30": 90.5
+      },
+      "coupure": {
+        "big_lens_d40": 5.3,
+        "small_lens_d30": 4.3
+      },
+      "1_s": {
+        "big_lens_d40": 4.9,
+        "small_lens_d30": 4.0
+      },
+      "10_s": {
+        "big_lens_d40": 3.1,
+        "small_lens_d30": 4.1
+      },
+      "120_s": {
+        "big_lens_d40": 0.0,
+        "small_lens_d30": 7.9
+      }
+    },
+    "empreinte_depuis_coupure": {
+      "poses": 121,
+      "minimum_mm": [
+        -121.8839,
+        -77.4976,
+        -0.2
+      ],
+      "maximum_mm": [
+        77.4998,
+        81.8235,
+        227.5593
+      ],
+      "dimensions_mm": [
+        199.384,
+        159.321,
+        227.759
+      ],
+      "debord_mm": {
+        "xl_330/head_back_3dprint": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.3
+          ]
+        ],
+        "xl_330/head_front_3dprint": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.323
+          ]
+        ],
+        "dc15_a01_horn_dummy_7/antenna": [
+          [
+            40.732,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "dc15_a01_horn_dummy_8/antenna": [
+          [
+            44.384,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "centrage": {
+      "coupure_mm": 4.569,
+      "fin_mm": 7.723,
+      "maximum_absolu_mm": 7.723,
+      "poses": 121
+    },
+    "intersection_maillages_coques_mm3": 103.3,
+    "faisceau_cycle": {
+      "longueur_testee_mm": 222.12,
+      "minimum_geometrique_mm": 191.58,
+      "poses_impossibles": 0,
+      "poses": 2842,
+      "rayon_mini_mm": 4.18,
+      "jeu_tiges_mm": 5.47,
+      "longueur_a_la_bride_mm": 185.3,
+      "branche_fixe_mm": 36.82,
+      "reserve_boucle_mini_mm": 19.82,
+      "jeux_cartes_mm": {
+        "pi4_pcb": 40.89,
+        "pi4_ports": 40.7,
+        "pi4_fiches": 48.28,
+        "pi4_usbc": 55.36,
+        "pi4_gpio": 82.85,
+        "pi4_composants": 58.13,
+        "henge": 38.48,
+        "henge_connectique": 40.65,
+        "hp_5w_gabarit": 14.55,
+        "servo2040_cablee": 23.32,
+        "fiches_jr": 29.2,
+        "sortie_fils_jr": 36.51,
+        "fiche_usb_servo": 72.15,
+        "sortie_bornier_servo": 23.42
+      },
+      "poses_parois": 2842,
+      "jeux_parois_borne_inferieure_mm": {
+        "body_down_3dprint": 10.0,
+        "body_top_3dprint": -4.51,
+        "platine_henge_servo": 10.0,
+        "contreplaque_henge_servo": 9.43,
+        "neck_reference_3dprint": 3.91,
+        "head_back_3dprint": 4.5,
+        "head_front_3dprint": 1.17,
+        "head_mic_3dprint": 10.0
+      },
+      "jeux_liaisons_borne_inferieure_mm": {
+        "dc15_a01_horn_dummy/body_foot_3dprint": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy": 5.74,
+        "stewart_link_ball/dc15_a01_horn_dummy": 10.0,
+        "stewart_link_rod/stewart_link_rod": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_2": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_2": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_2": 10.0,
+        "stewart_link_rod/stewart_link_rod_2": 4.28,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_3": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_rod/stewart_link_rod_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_4": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_4": 10.0,
+        "stewart_link_rod/stewart_link_rod_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_rod/stewart_link_rod_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_6": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_rod/stewart_link_rod_6": 10.0,
+        "stewart_link_ball__2/xl_330": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_7": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_8": 10.0
+      },
+      "jeux_tete_borne_inferieure_mm": {
+        "mg90s_antenna_right": 10.0,
+        "mg90s_antenna_left": 10.0,
+        "ov4689_camera": 10.0,
+        "flex_circular4": 10.0,
+        "flex_xiao": 4.55,
+        "nappe_flex": 3.53,
+        "antenne_nfc": 10.0,
+        "cassette_nfc": 10.0,
+        "lecteur_pn532": 10.0,
+        "coaxial_nfc": 10.0,
+        "gy521": 7.77,
+        "prise_gy521": 6.59
+      },
+      "angle_jonction_grove_max_deg": 0.001
+    },
+    "intersection_monture_lunettes_corps_mm3": 40.6
+  },
+  "video_centree": {
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.11,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.31,
+      "levee_verticale_mm": [
+        -0.01,
+        -0.039,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.84,
+      155.0,
+      225.62
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    },
+    "surface_visible_pourcent": {
+      "eveil": {
+        "big_lens_d40": 87.7,
+        "small_lens_d30": 90.5
+      },
+      "coupure": {
+        "big_lens_d40": 0.2,
+        "small_lens_d30": 0.0
+      },
+      "1_s": {
+        "big_lens_d40": 0.2,
+        "small_lens_d30": 0.0
+      },
+      "10_s": {
+        "big_lens_d40": 0.1,
+        "small_lens_d30": 0.0
+      },
+      "120_s": {
+        "big_lens_d40": 0.0,
+        "small_lens_d30": 0.0
+      }
+    },
+    "empreinte_depuis_coupure": {
+      "poses": 121,
+      "minimum_mm": [
+        -123.6588,
+        -77.4976,
+        -0.2
+      ],
+      "maximum_mm": [
+        77.4998,
+        77.4976,
+        225.4483
+      ],
+      "dimensions_mm": [
+        201.159,
+        154.995,
+        225.648
+      ],
+      "debord_mm": {
+        "dc15_a01_horn_dummy_7/antenna": [
+          [
+            46.159,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "dc15_a01_horn_dummy_8/antenna": [
+          [
+            45.742,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "centrage": {
+      "coupure_mm": 0.139,
+      "fin_mm": 0.134,
+      "maximum_absolu_mm": 0.147,
+      "poses": 121
+    },
+    "intersection_maillages_coques_mm3": 0.0,
+    "faisceau_cycle": {
+      "longueur_testee_mm": 222.12,
+      "minimum_geometrique_mm": 192.67,
+      "poses_impossibles": 0,
+      "poses": 3009,
+      "rayon_mini_mm": 3.83,
+      "jeu_tiges_mm": 6.76,
+      "longueur_a_la_bride_mm": 185.3,
+      "branche_fixe_mm": 36.82,
+      "reserve_boucle_mini_mm": 18.84,
+      "jeux_cartes_mm": {
+        "pi4_pcb": 40.89,
+        "pi4_ports": 40.7,
+        "pi4_fiches": 48.28,
+        "pi4_usbc": 55.6,
+        "pi4_gpio": 82.66,
+        "pi4_composants": 58.13,
+        "henge": 38.48,
+        "henge_connectique": 40.37,
+        "hp_5w_gabarit": 14.35,
+        "servo2040_cablee": 23.17,
+        "fiches_jr": 28.92,
+        "sortie_fils_jr": 36.86,
+        "fiche_usb_servo": 70.22,
+        "sortie_bornier_servo": 22.97
+      },
+      "poses_parois": 3009,
+      "jeux_parois_borne_inferieure_mm": {
+        "body_down_3dprint": 10.0,
+        "body_top_3dprint": 0.31,
+        "platine_henge_servo": 10.0,
+        "contreplaque_henge_servo": 9.43,
+        "neck_reference_3dprint": 3.91,
+        "head_back_3dprint": 4.5,
+        "head_front_3dprint": 1.05,
+        "head_mic_3dprint": 10.0
+      },
+      "jeux_liaisons_borne_inferieure_mm": {
+        "dc15_a01_horn_dummy/body_foot_3dprint": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy": 5.74,
+        "stewart_link_ball/dc15_a01_horn_dummy": 10.0,
+        "stewart_link_rod/stewart_link_rod": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_2": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_2": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_2": 10.0,
+        "stewart_link_rod/stewart_link_rod_2": 5.59,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_3": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_3": 10.0,
+        "stewart_link_rod/stewart_link_rod_3": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_4": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_4": 10.0,
+        "stewart_link_rod/stewart_link_rod_4": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_5": 10.0,
+        "stewart_link_rod/stewart_link_rod_5": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_ball/dc15_a01_horn_dummy_6": 10.0,
+        "mp01062_stewart_arm_3/dc15_a01_horn_dummy_6": 10.0,
+        "stewart_link_rod/stewart_link_rod_6": 10.0,
+        "stewart_link_ball__2/xl_330": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_7": 10.0,
+        "dc15_a01_horn_dummy/dc15_a01_horn_dummy_8": 10.0
+      },
+      "jeux_tete_borne_inferieure_mm": {
+        "mg90s_antenna_right": 10.0,
+        "mg90s_antenna_left": 10.0,
+        "ov4689_camera": 10.0,
+        "flex_circular4": 10.0,
+        "flex_xiao": 4.55,
+        "nappe_flex": 3.53,
+        "antenne_nfc": 10.0,
+        "cassette_nfc": 10.0,
+        "lecteur_pn532": 10.0,
+        "coaxial_nfc": 10.0,
+        "gy521": 7.77,
+        "prise_gy521": 6.59
+      },
+      "angle_jonction_grove_max_deg": 0.001
+    },
+    "intersection_monture_lunettes_corps_mm3": 4.07
+  }
+}

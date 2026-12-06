@@ -1,5 +1,7 @@
 # Platine Henge et Servo 2040
 
+Le [contrôle du repli et des gestes](repli-dodo.md) décrit le déplacement ultérieur du haut-parleur et les jeux de la révision actuelle. L’illustration ci-dessous documente la première implantation.
+
 Étude du 6 décembre 2026 pour les neuf MG90S, le Pi 4 et le haut-parleur MakerMind. Le rendu montre les solides utilisés pour les mesures.
 
 ![De gauche à droite, platine équipée et pièces du support](platine-interieure.png)

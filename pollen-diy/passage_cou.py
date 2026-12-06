@@ -10,9 +10,11 @@ REPRISE_TETE = np.array([
     [-13.57, 33.90, -4.75], [-11.18, 20.49, 6.17], [-9.20, 8.28, 17.10],
     [-9.74, 1.57, 28.00], [-13.69, -1.25, 39.51], [-20., -.8, 48.8684],
 ])
-REPRISE_CORPS = np.array([[59.26, 28.55, 101.83], [53.73, 35.53, 112.05], [47.86, 43.65, 124.54]])
-LONGUEUR_A_LA_BRIDE = 176.7
-azimut, elevation = np.deg2rad([131.24, -38.10])
+REPRISE_CORPS = np.array([[55.27, 31.52, 97.34], [51.16, 37.94, 110.86], [46.90, 45.42, 127.08]])
+LONGUEUR_A_LA_BRIDE = 185.3
+azimut, elevation = np.deg2rad([152.97, -21.54])
+POSITIONS_BOUCLE=np.array([.2915,.8048])
+FLECHES_BOUCLE=np.array([1.,.6552])
 DIRECTION_BOUCLE = np.array([np.cos(elevation)*np.cos(azimut), np.cos(elevation)*np.sin(azimut), np.sin(elevation)])
 
 

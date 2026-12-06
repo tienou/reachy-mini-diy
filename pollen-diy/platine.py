@@ -5,6 +5,7 @@ from scipy.spatial.transform import Rotation
 from cao import M, boite, cyl, tube, union, exporter
 from construire import ICI, quaternion, texte
 from passage_cou import degager_cou
+from repli import ajuster_flancs, incliner_pastilles
 from cablage_nfc import installer as installer_nfc
 from verifier import mj, geometrie, monde, solide
 
@@ -13,7 +14,7 @@ POSES = {
     'pi': ((-9.17,7.69,49.70),(-17.14,-5.21,-179.22)),
     'henge': ((.76,.12,64.60),(90.27,1.74,-7.58)),
     'servo': ((-30.01,.92,74.21),(89.93,.79,110.59)),
-    'hp': ((-5.83,-2.69,105.69),(107.82,-3.00,27.22)),
+    'hp': ((3.90,.01,101.95),(-.1517,17.1994,-.5129)),
 }
 TROUS = [(x,y) for x in (-28.3,28.3) for y in (-18.3,18.3)]
 # Extrémités des six nervures qui relient les supports à la platine Pollen.
@@ -102,6 +103,8 @@ def produire(options):
     modele=mj.MjModel.from_xml_path(str(ICI/origine));d=mj.MjData(modele);mj.mj_forward(modele,d)
     xml=ET.parse(ICI/origine)
     degager_cou(xml,modele,d)
+    incliner_pastilles(xml,modele,d)
+    ajuster_flancs(xml,modele,d)
     if options:
         installer_nfc(xml,modele,d)
     corps=xml.find(".//body[@name='body_down_3dprint']")
@@ -110,6 +113,11 @@ def produire(options):
         el.set('pos',texte(inv@(p/1000-b.xpos)))
         el.set('quat',quaternion(inv@r))
     def mesh(n,objet,couleur,remplace=None):
+        if n in ('platine_henge_servo','contreplaque_henge_servo'):
+            # Supprimer les triangles sous le micron issus des découpes
+            # avant la quantification float32 du STL.
+            arrondi=objet.to_mesh()
+            objet=solide(arrondi.vert_properties[:,:3],arrondi.tri_verts).simplify(.0001)
         path=DOSSIER/(n+'.stl');exporter(path,objet)
         ET.SubElement(xml.find('asset'),'mesh',name=n,file=path.relative_to(ICI).as_posix(),scale='.001 .001 .001')
         if remplace is not None:corps.remove(remplace)
@@ -184,6 +192,8 @@ def produire(options):
     fichier='reachy_pollen_'+suffixe+'.xml';ET.indent(xml);xml.write(ICI/fichier,encoding='utf-8',xml_declaration=True)
     scene.find('include').set('file',fichier)
     scene.write(ICI/('scene-'+suffixe+'.xml'),encoding='utf-8',xml_declaration=True)
+    from contact_coque import generer
+    generer(ICI/('scene-'+suffixe+'.xml'))
     print(suffixe,'platine et contre-plaque (mm³)',round(ensemble.volume()),round(dessus.volume()),
           'matière native conservée (%)',round(100*(dessus^originale).volume()/originale.volume(),1))
 
