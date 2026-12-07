@@ -51,9 +51,28 @@ async function commander(action) {
   } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); return false; }
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
-element("faisceau").onchange = e => commander(e.target.checked ? "FAISCEAU_ON" : "FAISCEAU_OFF");
-element("s3").onchange = e => commander(e.target.checked ? "S3_ON" : "S3_OFF");
-element("voyant").onchange = e => commander(e.target.checked ? "VOYANT_ON" : "VOYANT_OFF");
+const choixCables = element("cables");
+choixCables.onchange = () => commander("CABLE_" + choixCables.value);
+let langueCables;
+function afficherChoixCables(etat) {
+  const catalogue = etat.catalogueCables;
+  if (!catalogue) return;
+  if (langueCables !== activeLanguage) {
+    choixCables.replaceChildren(new Option(t("Aucun câble"), "AUCUN"), new Option(t("Tous les câbles"), "TOUS"));
+    for (const [id, cable] of Object.entries(catalogue)) {
+      const nom = cable.nom ? t(cable.nom) : t(cable.de) + " → " + t(cable.vers);
+      choixCables.add(new Option(nom + (cable.option ? " (" + t("option") + ")" : ""), id));
+    }
+    const multiple = new Option(t("Sélection multiple"), "MULTIPLE");
+    multiple.disabled = multiple.hidden = true;
+    choixCables.add(multiple);
+    langueCables = activeLanguage;
+    choixCables.disabled = false;
+  }
+  const actifs = etat.cables;
+  choixCables.value = !actifs.length ? "AUCUN" : actifs.length === 1 ? actifs[0] :
+    actifs.length === Object.keys(catalogue).length ? "TOUS" : "MULTIPLE";
+}
 element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
 const cibleVue = element("robot");
 let anglesVue = [145,-12,0], gesteVue, envoiVue;
@@ -192,9 +211,7 @@ function afficher(s) {
   if(emotionLang!==activeLanguage) emotionPanel();
   for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
   emotionSound(emotion,s);
-  element("faisceau").checked = !!s.faisceau;
-  element("s3").checked = !!s.s3;
-  element("voyant").checked = !!s.voyant;
+  afficherChoixCables(s);
   element("electronique").checked = !!s.electronique;
   actions[0].disabled = s.mode !== "éveillé";
   actions[1].disabled = s.mode !== "éveillé";

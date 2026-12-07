@@ -56,6 +56,7 @@ def verifier_routes(traces,fixe,mobile):
     mj.mj_forward(modele,neutre)
     for t in traces:
         t["jeu_fixe_verifie_mm"] = t["jeu_cellules_fixes_mm"]
+        t["sorties_prises_mm"] = np.asarray([SORTIES[t["de"]], SORTIES[t["vers"]]]).tolist()
         t.pop("controle_maillages",None)
         if t["de"] in ("Q2", "F1 sortie", "Henge", "LED", "JR 3", "JR 5", "JR 7", "JR 9", "JR 11", "JR 13") or t["vers"] == "USB Servo" or t["jeu_cellules_fixes_mm"] <= 0:
             mesure = mesurer_sur_maillages(modele,neutre,t)
@@ -66,7 +67,6 @@ def verifier_routes(traces,fixe,mobile):
                 # Inclure les deux approches rectilignes vers les repères des prises.
                 # Le contrôle général des branches porte sur la gaine libre entre les fiches.
                 points = [SORTIES[t["de"]], *t["points_mm"], SORTIES[t["vers"]]]
-                t["sorties_prises_mm"] = np.asarray([points[0], points[-1]]).tolist()
                 complet = mesurer_sur_maillages(modele, neutre, dict(t, points_mm=points))
                 # L'absence d'une pièce à moins de 6 mm borne aussi son jeu,
                 # à condition que sa géométrie soit présente dans la scène.

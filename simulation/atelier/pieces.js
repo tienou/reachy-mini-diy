@@ -2,11 +2,13 @@
 (() => {
   const panel = document.querySelector("#pieces");
   const canvas = panel.querySelector("canvas");
+  const legends = panel.querySelector("#noms-pieces");
+  const ink = legends.getContext("2d");
   const select = panel.querySelector("select");
   const slider = panel.querySelector("input");
   const isolate = panel.querySelector("#isoler-piece");
   const status = panel.querySelector("#info-pieces");
-  const openButton = document.querySelector("#ouvrir-pieces");
+  const toggle = document.querySelector("#ouvrir-pieces");
   const instances = [];
   let gl, program, locations, loading, drag, selected, isolated = false;
   let yaw = -.82, tilt = .34, zoom = 1;
@@ -24,7 +26,24 @@
   };
   const bilateral = /^(antenna_|pastille|lens_cap|platine-amovible|patte-hp)/;
   const colors = [[.22,.55,.63],[.28,.47,.74],[.85,.56,.27],[.42,.65,.49],[.65,.50,.70],[.51,.60,.67]];
-  const title = name => name.replace(/\.stl$/i,"").replace(/[_-]/g," ");
+  const names = {
+    antenna_holder_l:"Support d’antenne G", antenna_holder_r:"Support d’antenne D", antenna_interface:"Interface d’antenne",
+    body_down:"Coque inférieure", body_foot:"Pied", body_top:"Coque supérieure", body_turning:"Plateau tournant",
+    "bride-cartouche":"Bride USB-C", "cartouche-usbc":"Cartouche USB-C", cassette:"Cassette NFC",
+    chapeau:"Chapeau de bride", contreplaque:"Contre-plaque Henge / Servo", cou_avec:"Cou et selle de faisceau",
+    couvercle:"Couvercle DHT22", essai:"Gabarit de façade", head_back:"Arrière de tête", head_front:"Avant de tête",
+    head_mic:"Toit des micros", "insert-jack":"Insert jack 3,5 mm", jauge:"Jauge Phonocar",
+    lens_cap_d30:"Bague du petit œil", lens_cap_d40:"Bague du grand œil", monture:"Monture des lunettes",
+    "obturateur-jack":"Obturateur jack", "obturateur-voyant":"Obturateur du voyant", pastille:"Pastille d’antenne",
+    "patte-hp":"Patte de haut-parleur", "platine-amovible":"Platine de fusible", platine_henge:"Platine Henge / Servo"
+  };
+  function title(part) {
+    const file = part.item.nom;
+    const key = Object.keys(names).find(prefix => file.startsWith(prefix));
+    const suffix = /(?:patte-hp-|platine-amovible-fusible-)([\w]+)\.stl$/.exec(file);
+    return (key ? t(names[key]) : file.replace(/\.stl$/i,"").replace(/[_-]/g," ")) +
+      (suffix ? " " + suffix[1] : "") + part.copy;
+  }
   function init() {
     gl=canvas.getContext("webgl",{antialias:true});
     if (!gl) throw Error(t("WebGL indisponible"));
@@ -82,8 +101,39 @@
       if(bilateral.test(item.nom)) delta[1]*=Math.sign(centre[1])||1;
       const base=item.poses.length?[0,0,0]:[30-centre[0],275-centre[1],130-sideIndex*42-centre[2]];
       const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
-      const label=title(item.nom)+(poses.length>1?" · "+(poses.indexOf(pose)+1):"");
-      instances.push({buffer,count:count*3,bounds,base,delta,item,label,size:rawHi.map((v,k)=>v-rawLo[k]),color:item.nom.startsWith("monture")?[.26,.34,.43]:colors[index%colors.length]});
+      const copy=poses.length>1?" · "+(poses.indexOf(pose)+1):"";
+      instances.push({buffer,count:count*3,bounds,base,delta,item,copy,centre,size:rawHi.map((v,k)=>v-rawLo[k]),color:item.nom.startsWith("monture")?[.26,.34,.43]:colors[index%colors.length]});
+    }
+  }
+  function drawNames(parts, axes, mid, pixels, w, h, ratio) {
+    if(legends.width!==canvas.width || legends.height!==canvas.height){legends.width=canvas.width;legends.height=canvas.height;}
+    ink.setTransform(ratio,0,0,ratio,0,0);
+    ink.clearRect(0,0,w,h);
+    ink.font = "12px system-ui, sans-serif";
+    ink.textBaseline = "middle";
+    const anchors = parts.map(part=>{
+      const world=part.centre.map((v,k)=>v+part.shift[k]);
+      return {part, x:w/2+(dot(axes[0],world)-mid[0])*pixels, y:h/2-(dot(axes[1],world)-mid[1])*pixels};
+    }).filter(p=>p.x>=0 && p.x<=w && p.y>=0 && p.y<=h).sort((a,b)=>a.x-b.x);
+    const split=Math.ceil(anchors.length/2);
+    for (const [side,column] of [anchors.slice(0,split),anchors.slice(split)].entries()) {
+      column.sort((a,b)=>a.y-b.y);
+      const maxRows=Math.max(1,Math.floor(h/20));
+      // Sur les petits écrans, garder la sélection et répartir les autres noms.
+      const shown=column.length<=maxRows?column:column.filter((p,i)=>
+        p.part===selected || Math.floor((i+1)*Math.max(1,maxRows-1)/column.length)>Math.floor(i*Math.max(1,maxRows-1)/column.length));
+      let last=0;
+      shown.forEach(({part,x,y},i)=>{
+        const cy=Math.min(h-10-20*(shown.length-i-1),Math.max(last+20,y,10));
+        last=cy;
+        const name=title(part), width=Math.min(w*.41,ink.measureText(name).width+12);
+        const left=side?w-width-4:4, edge=side?left:left+width;
+        ink.strokeStyle=part===selected?"#935306":"#445d68";
+        ink.beginPath();ink.moveTo(x,y);ink.lineTo(edge,cy);ink.stroke();
+        ink.fillStyle=ink.strokeStyle;ink.beginPath();ink.arc(x,y,2,0,Math.PI*2);ink.fill();
+        ink.fillStyle=part===selected?"#ffdfa0":"#f8fbfced";ink.fillRect(left,cy-8,width,16);
+        ink.fillStyle="#182d39";ink.fillText(name,left+6,cy,width-12);
+      });
     }
   }
   function draw(pick) {
@@ -125,7 +175,7 @@
       const rect=canvas.getBoundingClientRect(), pixel=new Uint8Array(4);
       gl.readPixels(Math.floor((pick.x-rect.left)*W/w),H-1-Math.floor((pick.y-rect.top)*H/h),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
       choose(instances[pixel[0]-1]);
-    }
+    } else drawNames(visible, axes, mid, pixels, w, h, ratio);
   }
   function choose(part) {
     selected=part;
@@ -144,15 +194,20 @@
       await loadItem(item,i,item.poses.length?0:side++);
       status.textContent=(i+1)+" / "+items.length+" STL";
     }
+    fillOptions();
+    choose(null);
+  }
+  function fillOptions() {
     const group=(key)=>{const g=document.createElement("optgroup");g.label=t(key);select.append(g);return g;};
     select.replaceChildren(new Option(t("Toutes les pièces"),""));
     const mounted=group("Pièces du robot"),extras=group("Gabarits et obturateurs");
-    instances.forEach((p,i)=>(p.item.poses.length?mounted:extras).append(new Option(p.label,String(i))));
-    choose(null);
+    instances.forEach((p,i)=>(p.item.poses.length?mounted:extras).append(new Option(title(p),String(i))));
   }
-  const close=()=>{panel.hidden=true;openButton.setAttribute("aria-expanded","false");openButton.focus();};
-  openButton.onclick=async()=>{
-    panel.hidden=false;openButton.setAttribute("aria-expanded","true");panel.scrollIntoView({block:"nearest"});canvas.focus();
+  document.addEventListener("atelier-langue",()=>{if(instances.length){fillOptions();choose(selected);}});
+  const close=()=>{panel.hidden=true;toggle.checked=false;toggle.setAttribute("aria-expanded","false");toggle.focus();};
+  toggle.onchange=async()=>{
+    if(!toggle.checked){close();return;}
+    panel.hidden=false;toggle.setAttribute("aria-expanded","true");panel.scrollIntoView({block:"nearest"});canvas.focus();
     if(!loading) loading=load().catch(error=>{
       for(const p of instances) gl.deleteBuffer(p.buffer); instances.length=0;loading=null;
       status.textContent=error.message;

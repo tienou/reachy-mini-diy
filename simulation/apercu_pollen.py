@@ -1,5 +1,4 @@
 """Lecture des trajectoires mesurées du prototype, avec caméra orbitale libre."""
-import json
 import time
 
 import mujoco as mj
@@ -7,31 +6,7 @@ import numpy as np
 
 from gestes import HERE
 from emotions import CATALOGUE
-
-
-class PassageSocle:
-    def __init__(self, trace, neutre, pied_fixe):
-        debut, fin = trace["sorties_prises_mm"]
-        points = np.asarray([debut, *trace["points_mm"], fin]) / 1000
-        self.rayon = trace["rayon_enveloppe_mm"] / 1000
-        torse = neutre.body("body_down_3dprint")
-        self.local = (points - torse.xpos) @ torse.xmat.reshape(3, 3)
-        self.poids_pied = None
-        if pied_fixe:
-            pied = neutre.body("body_foot_3dprint")
-            self.local_pied = (points - pied.xpos) @ pied.xmat.reshape(3, 3)
-            arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
-            self.poids_pied = (1 - arc / arc[-1])[:, None]
-
-    def courbe(self, donnees):
-        torse = donnees.body("body_down_3dprint")
-        points = self.local @ torse.xmat.reshape(3, 3).T + torse.xpos
-        if self.poids_pied is not None:
-            # Le voyant est dans le pied fixe et le Henge sur la platine tournante.
-            pied = donnees.body("body_foot_3dprint")
-            fixes = self.local_pied @ pied.xmat.reshape(3, 3).T + pied.xpos
-            points += self.poids_pied * (fixes - points)
-        return points
+from passages_cables import Cablage
 
 
 class ApercuPollen:
@@ -40,10 +15,7 @@ class ApercuPollen:
         self.modele = mj.MjModel.from_xml_path(str(HERE.parent/'pollen-diy'/'scene-fixations-options.xml'))
         self.donnees = mj.MjData(self.modele)
         mj.mj_kinematics(self.modele, self.donnees)
-        routes = json.loads((HERE.parent/"pollen-diy"/"passages-branches.json").read_text("utf-8"))
-        par_liaison = {(r["de"], r["vers"]): r for r in routes}
-        self.s3 = PassageSocle(par_liaison["JR 5", "S3"], self.donnees, False)
-        self.voyant = PassageSocle(par_liaison["LED", "Henge"], self.donnees, True)
+        self.cablage = Cablage(self.modele, self.donnees)
         with np.load(HERE/'cycle_pollen.npz', allow_pickle=False) as archive:
             self.descente = archive['descente']
             self.levee = archive['levee']
@@ -117,25 +89,3 @@ class ApercuPollen:
             if u >= 1.:
                 self.etat = 'endormi' if self.trace is self.descente else 'éveillé'
                 self.trace = None
-
-    def afficher_cables(self, scene, faisceau=False, s3=False, voyant=False):
-        for geom in scene.geoms[:scene.ngeom]:
-            if geom.objtype == mj.mjtObj.mjOBJ_GEOM and geom.objid != self.sol:
-                geom.rgba[3] = min(geom.rgba[3], .16)
-        if faisceau:
-            self.tracer(scene, self.cable, .0045, (1., .32, .03, 1.))
-        if s3:
-            self.tracer(scene, self.s3.courbe(self.donnees), self.s3.rayon, (.04, .81, .89, 1.))
-        if voyant:
-            self.tracer(scene, self.voyant.courbe(self.donnees), self.voyant.rayon, (1., .76, .12, 1.))
-
-    @staticmethod
-    def tracer(scene, points, rayon, couleur):
-        couleur = np.asarray(couleur, dtype=np.float32)
-        taille, axes = np.zeros(3), np.eye(3).ravel()
-        for debut, fin in zip(points, points[1:]):
-            geom = scene.geoms[scene.ngeom]
-            mj.mjv_initGeom(geom, mj.mjtGeom.mjGEOM_CAPSULE, taille, debut, axes, couleur)
-            mj.mjv_connector(geom, mj.mjtGeom.mjGEOM_CAPSULE, rayon, debut, fin)
-            geom.emission = .35
-            scene.ngeom += 1

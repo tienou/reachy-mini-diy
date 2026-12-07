@@ -84,6 +84,7 @@ for row in CATALOGUE:
 class Atelier:
     def __init__(self):
         self.commandes = queue.Queue(maxsize=32)
+        self.choix_cables = set()
         self.pieces = sorted(inventaire(HERE.parent/"pollen-diy").items(), key=lambda item: item[0].name)
         self.image = b""
         self.etat = b"{}"
@@ -138,8 +139,9 @@ class Atelier:
         self.catalogue = json.dumps(montage(HERE.parent/"pollen-diy", self.pieces,
                                             apercu.modele, neutre)).encode()
         pilote = PiloteLocal(apercu)
-        faisceau = False
-        s3 = voyant = False
+        cablage = apercu.cablage
+        self.choix_cables = {"CABLE_" + ident for ident in (*cablage.catalogue, "TOUS", "AUCUN")}
+        selection = set()
         electronique = False
         implantation = VueElectronique(apercu.modele)
         m, d = apercu.modele, apercu.donnees
@@ -160,12 +162,16 @@ class Atelier:
                     demande = self.commandes.get_nowait()
                 except queue.Empty:
                     demande = None
-                if demande in ("FAISCEAU_ON", "FAISCEAU_OFF"):
-                    faisceau = demande == "FAISCEAU_ON"
-                elif demande in ("S3_ON", "S3_OFF"):
-                    s3 = demande == "S3_ON"
-                elif demande in ("VOYANT_ON", "VOYANT_OFF"):
-                    voyant = demande == "VOYANT_ON"
+                if demande in self.choix_cables:
+                    choix = demande.removeprefix("CABLE_")
+                    selection = set(cablage.catalogue) if choix == "TOUS" else {choix}
+                    selection.discard("AUCUN")
+                elif demande in ("FAISCEAU_ON", "FAISCEAU_OFF", "S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"):
+                    ident, mode = demande.split("_")
+                    if mode == "ON":
+                        selection.add(ident)
+                    else:
+                        selection.discard(ident)
                 elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"):
                     electronique = demande == "ELECTRONIQUE_ON"
                 elif demande and demande.startswith("VIEW_"):
@@ -206,10 +212,10 @@ class Atelier:
                     cam.distance = .64 * 100 / zoom
                     cam.azimuth = VUES["trois-quarts"]
                     rendu.update_scene(d, camera=cam)
-                    if faisceau or s3 or voyant:
-                        apercu.afficher_cables(rendu.scene, faisceau, s3, voyant)
                     if electronique:
                         implantation.eclairer(rendu.scene)
+                    if selection:
+                        cablage.afficher(rendu.scene, d, selection, apercu.cable, electronique)
                     orienter_scene(rendu.scene, cam.lookat, angles)
                     rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
@@ -220,7 +226,8 @@ class Atelier:
                     self.image = image.getvalue()
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
-                        pollen=True, faisceau=faisceau, s3=s3, voyant=voyant, electronique=electronique, mode=mode,
+                        pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
+                        cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, mode=mode,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
@@ -354,7 +361,7 @@ def gestionnaire(atelier):
                 return self.repondre(204)
             size = re.fullmatch(r"VIEW_(\d{2,4})x(\d{2,4})", action)
             viewport = size and 128 <= int(size[1]) <= 2048 and 128 <= int(size[2]) <= 1440 and int(size[1])*int(size[2]) <= 2400000
-            if action not in ACTIONS and not viewport and not re.fullmatch("MICRO_ON_[0-9a-f]{16}", action):
+            if action not in ACTIONS and action not in atelier.choix_cables and not viewport and not re.fullmatch("MICRO_ON_[0-9a-f]{16}", action):
                 return self.repondre(400)
             try:
                 atelier.commandes.put_nowait(action)
@@ -407,14 +414,19 @@ def main():
         apercu.avancer("DODO", 6.)
         apercu.avancer(None, 11.)
         assert apercu.etat == "endormi"
-        scene = mj.MjvScene(apercu.modele, maxgeom=1000)
+        scene = mj.MjvScene(apercu.modele, maxgeom=10000)
+        cablage = apercu.cablage
         for poses in (apercu.levee, apercu.descente):
-            for pose in (poses[0], poses[len(poses)//2], poses[-1]):
+            for index in (0, len(poses)//2, -1):
+                pose = poses[index]
                 apercu.appliquer(pose)
-                for s3, voyant in ((True, False), (False, True), (True, True)):
+                faisceau = apercu.faisceaux["levee" if poses is apercu.levee else "descente"][index]
+                for selection in ({"S3"}, {"VOYANT"}, set(cablage.catalogue)):
                     scene.ngeom = 0
-                    apercu.afficher_cables(scene, s3=s3, voyant=voyant)
-                    n = s3 * (len(apercu.s3.local)-1) + voyant * (len(apercu.voyant.local)-1)
+                    cablage.afficher(scene, apercu.donnees, selection, faisceau)
+                    n = sum(len(p.local)-1 for k,p in cablage.passages.items() if k in selection)
+                    if "FAISCEAU" in selection:
+                        n += len(faisceau)-1
                     assert scene.ngeom == n and n > 0
                     assert np.isfinite(scene.geoms[n-1].pos).all()
         import vosk

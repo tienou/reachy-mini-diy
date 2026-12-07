@@ -6,7 +6,7 @@
 <main><section class="scene" aria-label="Simulation 3D">
 <section id="pieces" aria-labelledby="titre-pieces" hidden>
 <div class="barre-eclate"><h2 id="titre-pieces">Vue éclatée</h2><button id="fermer-pieces">Revenir au robot</button></div>
-<canvas id="eclate" tabindex="0" aria-label="Vue éclatée"></canvas>
+<div class="dessin-eclate"><canvas id="eclate" tabindex="0" aria-label="Vue éclatée"></canvas><canvas id="noms-pieces" aria-hidden="true"></canvas></div>
 <div class="commandes-eclate">
 <label><span>Écartement</span><input id="ecartement" type="range" min="0" max="100" value="65"><output for="ecartement">65 %</output></label>
 <div><select id="piece-choisie" aria-label="Pièces à imprimer"></select><button id="isoler-piece" aria-pressed="false" disabled>Isoler</button></div>
@@ -58,11 +58,9 @@
 <p id="aide-micro" role="status" hidden></p>
 </div></details>
 <details class="tiroir" id="reglages-atelier"><summary>Réglages de l’Atelier</summary><div class="rubrique">
-<label id="option-faisceau"><input id="faisceau" type="checkbox"> <span>Afficher le faisceau Ø9 mm</span></label>
-<label class="option-cordon"><input id="s3" type="checkbox"> <i class="teinte-s3" aria-hidden="true"></i> <span>Cordon JR 5 → S3</span></label>
-<label class="option-cordon"><input id="voyant" type="checkbox"> <i class="teinte-voyant" aria-hidden="true"></i> <span>Fil du voyant → Henge (option)</span></label>
+<label for="cables">Câbles en vue 3D</label><select id="cables" disabled><option value="AUCUN">Aucun câble</option></select>
 <label id="option-electronique"><input id="electronique" type="checkbox"> <span>Afficher l’électronique</span></label>
-<button id="ouvrir-pieces" aria-controls="pieces" aria-expanded="false">Pièces à imprimer</button>
+<label id="option-pieces"><input type="checkbox" id="ouvrir-pieces" aria-controls="pieces" aria-expanded="false"> <span>Pièces à imprimer</span></label>
 <label for="language">Langue</label> <select id="language"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option></select> <button id="update" hidden>Mises à jour</button>
 <details id="tech"><summary><span class="scope" aria-hidden="true">∿</span><span>Tableau technique</span><span id="moteur">MuJoCo</span></summary>
 <dl><div><dt>Tangage</dt><dd id="pitch">—</dd></div><div><dt>Roulis / lacet</dt><dd id="axes">—</dd></div><div><dt>Charge sur le bord du corps</dt><dd id="appuis">—</dd></div><div><dt>Servos actifs</dt><dd id="servos">—</dd></div><div><dt>Couple maximal instantané</dt><dd id="couple">—</dd></div></dl></details>
