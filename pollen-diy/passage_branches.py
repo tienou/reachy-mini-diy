@@ -15,8 +15,8 @@ DIM = (108,108,167)
 # Départs et arrivées en sortie de prise. Le raccord final dépend des fiches montées.
 SORTIES = {
     "PD":(-27,15,7), "F1":(-18,17,9), "Q1":(-28,-45,42), "Henge":(0,37,73), "Henge entrée":(0,-37,73),
-    "F2":(-18,-17,9), "Q2":(45,14,38), "bornier":(-19,41,75), "Pi 5 V":(-29,55,44),
-    "Pi USB":(51,-19,47), "USB Servo":(-45,29,79), "GPIO":(-50,-18,45),
+    "F2":(-18,-17,9), "Q2":(45,14,38), "Pi 5 V":(-29,55,44),
+    "Pi USB":(51,-19,47), "GPIO":(-50,-18,45),
     "reprise cou":(46.15,35.94,106.65), "HP":(5,-26,100), "DHT22":(-50,34,92),
     "LTR303":(-38,-51,137), "radar":(52,30,140), "JR":(1,0,82), "lacet":(20,0,9),
     "bascule":(-32,-21,6), "LED":(-32,-31,10), "jack":(-29,-8,7),
@@ -29,6 +29,9 @@ SORTIES = {
 # Sorties de fils au-dessus des neuf boîtiers JR espacés de la platine.
 from platine import repere
 centre_servo, axes_servo = repere("servo")
+# Point d’entrée EXT et sortie latérale du câble USB coudé dans le repère du PCB (mm).
+SORTIES["bornier"] = centre_servo + axes_servo @ np.array((40.0787180, 5.1117021, 9.7886395))
+SORTIES["USB Servo"] = centre_servo + axes_servo @ np.array([-36.0, 7.0, 5.0])
 for groupe, origine in enumerate((-17.4,0.,17.4)):
     for canal in (0,2,4):
         physique = 1+groupe*6+canal
@@ -165,8 +168,8 @@ def plan(mesures):
     pages = [("Alimentations et coupures",0,11),("Données, son et capteurs du corps",11,19),
              ("Liaisons des servos et caméra",19,28),("Départs dans la tête",28,len(mesures))]
     palette=("#006e82","#a14300","#4d5bb0","#21824d","#a13965","#5e5e30")
-    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1790" viewBox="0 0 1140 1790">',
-         '<rect width="1140" height="1790" fill="#fff"/><g font-family="Segoe UI,Arial" fill="#173442">',
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="2100" viewBox="0 0 1140 2100">',
+         '<rect width="1140" height="2100" fill="#fff"/><g font-family="Segoe UI,Arial" fill="#173442">',
          '<text x="24" y="46" font-size="32">Passages de câbles au neutre</text>',
          '<text x="25" y="76" font-size="16">Vue de dessus · avant à droite (+X). Les cercles blancs repèrent les retenues d’alimentation moteurs, USB et radar.</text>']
     from retenues_cablage import EMPLACEMENTS
@@ -176,7 +179,7 @@ def plan(mesures):
         svg.append(f'<g transform="translate({dx},{dy})"><text font-size="20" font-weight="bold">{titre}</text>')
         svg.append('<circle cx="125" cy="158" r="118" fill="#f3f5f5" stroke="#adb9bb"/>')
         for numero,route in enumerate(mesures[debut:fin]):
-            couleur=palette[numero%len(palette)];pts=route["points_mm"] + route.get("raccord_ext_mm", [])
+            couleur=palette[numero%len(palette)];pts=route["points_mm"] + route.get("raccord_ext_mm", []) + route.get("raccord_usb_mm", [])
             label=escape(route["de"]+" → "+route["vers"])
             if pts:
                 coords=" ".join(f"{125+x*1.52:.1f},{158-y*1.52:.1f}" for x,y,z in pts)
@@ -197,7 +200,7 @@ def plan(mesures):
         svg.append('<path d="M66 113h160m-142 15V37" fill="none" stroke="#aab7bf"/><text x="229" y="118" font-size="12">X</text><text x="72" y="34" font-size="12">Z</text>')
         rang=0
         for t in mesures:
-            p=np.asarray(t["points_mm"] + t.get("raccord_ext_mm", []))
+            p=np.asarray(t["points_mm"] + t.get("raccord_ext_mm", []) + t.get("raccord_usb_mm", []))
             for a,b in zip(p[:-1],p[1:]):
                 if (a[1]>y)==(b[1]>y):continue
                 q=a+(y-a[1])/(b[1]-a[1])*(b-a)
@@ -238,6 +241,29 @@ def plan(mesures):
         svg.append('<text x="365" y="1650">B · Repère de comparaison à 6,36 mm de l’entrée du bornier.</text>')
         svg.append('<text x="365" y="1685">C · Entrée électrique EXT sur la Servo 2040.</text>')
         svg.append('<text x="365" y="1730">Le trait représente l’axe de la paire. Les jeux se mesurent en 3D.</text>')
+    svg.append('<text x="24" y="1790" font-weight="bold" font-size="21">Pose de S3 et du fil du voyant</text>')
+    svg.append('<text x="24" y="1822">Vue de dessus. Avant (+X) à droite, +Y vers le haut. Z est mesuré depuis le dessous du pied.</text>')
+    details = (
+        ("JR 5", "S3", "JR 5 → S3 · flanc de la coque", [(-38,34,51),(-51,26,52),(-57,15,46)]),
+        ("LED", "Henge", "Voyant → Henge · bord du plateau", [(-18,48,24),(4,54,28),(4,39,43)]),
+    )
+    for col, (de, vers, titre, reperes) in enumerate(details):
+        trace = next(t for t in mesures if (t["de"], t["vers"]) == (de, vers))
+        p = np.asarray(trace["points_mm"])
+        indices = [np.linalg.norm(p-repere, axis=1).argmin() for repere in reperes]
+        centre = (p[:, :2].min(axis=0) + p[:, :2].max(axis=0))/2
+        echelle = 176/max(1., np.ptp(p[:, :2], axis=0).max())
+        xy = (p[:, :2]-centre)*[echelle, -echelle] + [120, 120]
+        ligne = " ".join(f"{x:.1f},{y:.1f}" for x,y in xy)
+        svg.append(f'<g transform="translate({24+555*col},1865)"><text font-weight="bold">{titre}</text>')
+        svg.append(f'<polyline points="{ligne}" stroke="#006e82" stroke-width="3" fill="none"/>')
+        svg.append('<text x="242" y="58">Axe du câble (X, Y, Z en mm)</text>')
+        for rang, idx in enumerate(indices, start=1):
+            x, y = xy[idx]
+            cote = " / ".join(f"{v:.1f}".replace(".", ",") for v in p[idx])
+            svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#a14300"/><text x="{x+6:.1f}" y="{y-4:.1f}">{rang}</text>')
+            svg.append(f'<text x="242" y="{64+rang*28}">{rang} · {cote}</text>')
+        svg.append('</g>')
     svg.append('</g></svg>')
     (ICI/"plan-passages.svg").write_text("\n".join(svg),encoding="utf-8")
 

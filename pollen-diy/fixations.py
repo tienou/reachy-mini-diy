@@ -324,10 +324,34 @@ def passage_s6(m, traces):
     m.ajouts[hote].append(nervure)
 
 
+def degager_supports_servo(m, traces):
+    """Réserver les sorties électriques autour des deux supports dans le repère du torse."""
+    par_branche = {(t["de"], t["vers"]): t for t in traces}
+    # Longueurs indexées sur les tracés de fabrication, rayon du câble inclus à la découpe.
+    platine = "platine_henge_servo"
+    contreplaque = "contreplaque_henge_servo"
+    passages = (
+        (platine, "F1 sortie", "Q1", 50, 70, 1.05),
+        (platine, "Henge", "F2", 123, 148, 1.15),
+        (platine, "GPIO", "reprise cou", 0, 25, 1.10),
+        (contreplaque, "GPIO", "reprise cou", 40, 62, 1.10),
+        (platine, "GPIO", "LTR303", 0, 24, 1.15),
+        (platine, "JR 7", "S4", 89, 130, 1.05),
+        (contreplaque, "JR 7", "S4", 23, 42, 1.05),
+        (contreplaque, "JR 3", "S2", 0, 13, 1.0),
+        (contreplaque, "JR 9", "S5", 12, 33, 1.55),
+    )
+    for hote, de, vers, debut, fin, jeu in passages:
+        t = par_branche[de, vers]
+        gorge = enveloppe_arrondie(t["points_mm"][debut:fin], t["rayon_enveloppe_mm"] + jeu)
+        m.vides.setdefault(hote, []).append(gorge)
+
+
 def retenues_electriques(m):
     traces = json.loads((ICI / "passages-branches.json").read_text(encoding="utf-8"))
     passage_q2(m, traces)
     passage_s6(m, traces)
+    degager_supports_servo(m, traces)
     # Imprimer au choix la contre-plaque équipée du guide radar ou la même pièce sans lui.
     radar = None
     for de, vers, hote, centre, (guide, fente, collier) in retenues_montees(traces):

@@ -50,6 +50,7 @@ def orienter_scene(scene, centre, angles):
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 ACTIONS.update(("FAISCEAU_ON", "FAISCEAU_OFF"))
+ACTIONS.update(("S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"))
 ACTIONS.update(("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
@@ -138,6 +139,7 @@ class Atelier:
                                             apercu.modele, neutre)).encode()
         pilote = PiloteLocal(apercu)
         faisceau = False
+        s3 = voyant = False
         electronique = False
         implantation = VueElectronique(apercu.modele)
         m, d = apercu.modele, apercu.donnees
@@ -160,6 +162,10 @@ class Atelier:
                     demande = None
                 if demande in ("FAISCEAU_ON", "FAISCEAU_OFF"):
                     faisceau = demande == "FAISCEAU_ON"
+                elif demande in ("S3_ON", "S3_OFF"):
+                    s3 = demande == "S3_ON"
+                elif demande in ("VOYANT_ON", "VOYANT_OFF"):
+                    voyant = demande == "VOYANT_ON"
                 elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"):
                     electronique = demande == "ELECTRONIQUE_ON"
                 elif demande and demande.startswith("VIEW_"):
@@ -200,8 +206,8 @@ class Atelier:
                     cam.distance = .64 * 100 / zoom
                     cam.azimuth = VUES["trois-quarts"]
                     rendu.update_scene(d, camera=cam)
-                    if faisceau:
-                        apercu.afficher_faisceau(rendu.scene)
+                    if faisceau or s3 or voyant:
+                        apercu.afficher_cables(rendu.scene, faisceau, s3, voyant)
                     if electronique:
                         implantation.eclairer(rendu.scene)
                     orienter_scene(rendu.scene, cam.lookat, angles)
@@ -214,7 +220,7 @@ class Atelier:
                     self.image = image.getvalue()
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
-                        pollen=True, faisceau=faisceau, electronique=electronique, mode=mode,
+                        pollen=True, faisceau=faisceau, s3=s3, voyant=voyant, electronique=electronique, mode=mode,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
@@ -401,6 +407,16 @@ def main():
         apercu.avancer("DODO", 6.)
         apercu.avancer(None, 11.)
         assert apercu.etat == "endormi"
+        scene = mj.MjvScene(apercu.modele, maxgeom=1000)
+        for poses in (apercu.levee, apercu.descente):
+            for pose in (poses[0], poses[len(poses)//2], poses[-1]):
+                apercu.appliquer(pose)
+                for s3, voyant in ((True, False), (False, True), (True, True)):
+                    scene.ngeom = 0
+                    apercu.afficher_cables(scene, s3=s3, voyant=voyant)
+                    n = s3 * (len(apercu.s3.local)-1) + voyant * (len(apercu.voyant.local)-1)
+                    assert scene.ngeom == n and n > 0
+                    assert np.isfinite(scene.geoms[n-1].pos).all()
         import vosk
         import sounddevice
         from speech_languages import interpret

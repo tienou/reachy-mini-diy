@@ -57,10 +57,23 @@ def verifier_routes(traces,fixe,mobile):
     for t in traces:
         t["jeu_fixe_verifie_mm"] = t["jeu_cellules_fixes_mm"]
         t.pop("controle_maillages",None)
-        if t["de"] in ("Q2", "JR 3", "JR 9", "JR 11", "JR 13") or t["jeu_cellules_fixes_mm"] <= 0:
+        if t["de"] in ("Q2", "F1 sortie", "Henge", "LED", "JR 3", "JR 5", "JR 7", "JR 9", "JR 11", "JR 13") or t["vers"] == "USB Servo" or t["jeu_cellules_fixes_mm"] <= 0:
             mesure = mesurer_sur_maillages(modele,neutre,t)
             t["controle_maillages"] = mesure
             t["jeu_fixe_verifie_mm"] = mesure["jeu_maillages_mm"]
+            cible = {("JR 5", "S3"): "body_down_3dprint", ("LED", "Henge"): "body_turning_3dprint"}.get((t["de"], t["vers"]))
+            if cible:
+                # Inclure les deux approches rectilignes vers les repères des prises.
+                # Le contrôle général des branches porte sur la gaine libre entre les fiches.
+                points = [SORTIES[t["de"]], *t["points_mm"], SORTIES[t["vers"]]]
+                t["sorties_prises_mm"] = np.asarray([points[0], points[-1]]).tolist()
+                complet = mesurer_sur_maillages(modele, neutre, dict(t, points_mm=points))
+                # L'absence d'une pièce à moins de 6 mm borne aussi son jeu,
+                # à condition que sa géométrie soit présente dans la scène.
+                if not any((modele.geom(g).name or modele.mesh(modele.geom_dataid[g]).name) == cible
+                           for g in range(1, modele.ngeom) if modele.geom_dataid[g] >= 0 and modele.geom_group[g] != 3):
+                    raise ValueError(f"Maillage introuvable pour le contrôle de {t['de']} : {cible}")
+                mesure["jeu_cible_avec_approches_mm"] = complet["par_piece_mm"].get(cible, 6.)
     return traces
 
 
@@ -119,16 +132,24 @@ if __name__=="__main__":
     from balayage_gaine import mesurer_jeux, nuages
     nuages_gaine = nuages(m)
     mesurer_jeux(traces,nuages_gaine)
-    from raccord_ext import verifier_raccord
+    from raccord_ext import verifier_raccord, verifier_sortie_usb
     raccord_ext = verifier_raccord(traces, m, nuages_gaine)
+    raccord_usb = verifier_sortie_usb(traces, m, nuages_gaine)
     jeux=minimums(traces)
     dyn=cycle_corps_tete(traces,m)
     par_servo = {t["vers"]: t["controle_maillages"]["par_piece_mm"]
                  for t in traces if t["vers"] in ("S5", "S6")}
+    voyant = next(t for t in traces if (t["de"], t["vers"]) == ("LED", "Henge"))
+    s3 = next(t for t in traces if (t["de"], t["vers"]) == ("JR 5", "S3"))
     q2 = next(t for t in traces if t["de"] == "Q2" and t["vers"] == "bornier")
     for phase in dyn.values():
         # Le plateau appartient au pied, le Henge et son connecteur au torse comme S6.
         derive = phase["perte_max_jeu_entre_fils_lacet_mm"]
+        # Appliquer aussi au câble souple la réserve de rotation entre le corps et le pied.
+        coque = s3["controle_maillages"]["jeu_cible_avec_approches_mm"]
+        phase["s3_coque_inferieure_mm"] = float(np.floor((coque-derive)*100)/100)
+        plateau = voyant["controle_maillages"]["jeu_cible_avec_approches_mm"]
+        phase["voyant_plateau_mm"] = float(np.floor((plateau-derive)*100)/100)
         phase["s5_plateau_mm"] = float(np.floor((par_servo["S5"]["body_turning_3dprint"]-derive)*100)/100)
         q2_coque = q2["controle_maillages"]["par_piece_mm"]["body_down_3dprint"]
         phase["q2_coque_inferieure_mm"] = float(np.floor((q2_coque-derive)*100)/100)
@@ -145,27 +166,33 @@ if __name__=="__main__":
         donnees={"branches":len(traces),"paires_validees_hors_terminaisons":len(traces)*(len(traces)-1)//2,
                  **jeux,"jr13":jr["controle_maillages"],"jr13_borne_cycle_mm":float(np.floor(jr_cycle*100)/100),
                  "grille_minimum_brut_mm":min(t["jeu_cellules_fixes_mm"] for t in traces),
-                 "jeu_gaine_vers_branches_mm":gaine,"cycle_corps_tete":dyn,"raccord_ext":raccord_ext,
+                 "jeu_gaine_vers_branches_mm":gaine,"cycle_corps_tete":dyn,"raccord_ext":raccord_ext, "raccord_usb":raccord_usb,
                  "zone_terminaison_commune_mm":12,"pas_grille_obstacles_mm":PAS,
                  "reprise_basse_commune_mm":12,"longueur_gaine_jusqua_bride_mm":165,
                  "approche_max_connecteur_mm":max(max(t["approche_depart_mm"],t["approche_arrivee_mm"]) for t in traces)}
         options.bilan.write_text(json.dumps(donnees,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if options.rapport: options.rapport.write_text(json.dumps(traces,ensure_ascii=False)+"\n",encoding="utf-8")
+    if (raccord_usb["raccord_vers_fixes_mm"] < 3 or min(raccord_usb["raccord_vers_mobiles_mm"].values()) < 3
+        or raccord_usb["toutes_branches_avec_raccords_mm"] < .87 or raccord_usb["raccord_vers_gaine_mm"] < 5.13):
+        raise ValueError(f"Jeu insuffisant sur la sortie USB : {raccord_usb}")
     seuils_cycle = {
-        "q2_coque_inferieure_mm": 3.35, "s6_contreplaque_mm": 3.37,
-        "q2_sortie_ext_trajet_libre_mm": 3., "s6_haut_parleur_mm": 3.,
+        "s3_coque_inferieure_mm": 3., "voyant_plateau_mm": 3.,
+        "q2_coque_inferieure_mm": 3.35, "s6_contreplaque_mm": 3.47,
+        "q2_sortie_ext_trajet_libre_mm": 3., "s6_haut_parleur_mm": 3.45,
         "s5_plateau_mm": 3.92, "s6_henge_mm": 3.16, "s6_connectique_mm": 4.04,
     }
     for nom, phase in dyn.items():
         for cle, seuil in seuils_cycle.items():
             if phase[cle] < seuil:
                 raise SystemExit(f"{nom}, {cle} : {phase[cle]} mm pour {seuil} mm requis")
-    if (raccord_ext["jeu_jusqu_au_repere_mm"] < 1.22 or min(raccord_ext["jeu_mobiles_par_mouvement_mm"].values()) < 1.04
+    if (raccord_ext["jeu_jusqu_au_repere_mm"] < 3. or min(raccord_ext["jeu_mobiles_par_mouvement_mm"].values()) < 3.
+        or min(raccord_ext["q2_vers_biellette_2_mm"].values()) < 3.
+        or min(raccord_ext["boitier_vers_biellette_2_mm"].values()) < 3.
         or raccord_ext["jeu_autres_maillages_au_neutre_borne_mm"] < 3 or raccord_ext["jeu_autres_fils_au_neutre_borne_mm"] < 1.04
         or raccord_ext["jeu_gaine_cycle_gestes_mm"] < 5.13):
         raise SystemExit(f"Jeu insuffisant sur le raccord EXT : {raccord_ext}")
     raise SystemExit(jr_cycle < 3.11 or any(v <= 0 for v in jeux.values()) or gaine < 5.13
-                     or jeux["jeu_entre_branches_borne_mm"] < .66 or any(
+                     or jeux["jeu_entre_branches_borne_mm"] < .87 or any(
                          x["jeu_corps_tete_borne_mm"] <= 0 or
                          x["perte_max_jeu_entre_fils_lacet_mm"] >= jeux["jeu_entre_branches_borne_mm"]
                          for x in dyn.values()))

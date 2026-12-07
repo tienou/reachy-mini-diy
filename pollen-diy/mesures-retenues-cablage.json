@@ -15,8 +15,8 @@
         "jeu_gaine_cycle_et_gestes_mm": 4.74
       },
       "Pi USB → USB Servo": {
-        "jeu_aux_autres_pieces_mm": 2.2,
-        "piece_proche": "hp_5w_gabarit",
+        "jeu_aux_autres_pieces_mm": 0.69,
+        "piece_proche": "platine_henge_servo",
         "jeu_autres_branches_neutre_mm": 6.0,
         "jeu_gaine_cycle_et_gestes_mm": 23.91
       },
@@ -44,8 +44,8 @@
         "jeu_gaine_cycle_et_gestes_mm": 4.74
       },
       "Pi USB → USB Servo": {
-        "jeu_aux_autres_pieces_mm": 2.2,
-        "piece_proche": "hp_5w_gabarit",
+        "jeu_aux_autres_pieces_mm": 0.69,
+        "piece_proche": "platine_henge_servo",
         "jeu_autres_branches_neutre_mm": 6.0,
         "jeu_gaine_cycle_et_gestes_mm": 23.91
       },

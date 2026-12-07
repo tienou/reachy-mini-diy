@@ -4,6 +4,8 @@ Le dossier **impression-mm** regroupe les pièces à trancher en millimètres. *
 
 **Imprimer une seule contre-plaque Henge / Servo 2040.** Pour prévoir le radar LD2450, prendre `impression-mm/contreplaque_henge_servo-equipe.stl`. Pour un montage sans son clip, prendre `variantes-mm/contreplaque-sans-retenue-radar.stl` à sa place. Les deux versions gardent les retenues des moteurs, de l’USB et de la paire du haut-parleur.
 
+**Passage de S3 et du voyant optionnel.** Depuis JR 5, former la courbe vers le moteur S3 en suivant les trois repères du plan. Garder la gaine côté intérieur du flanc. Pour le voyant, contourner le bord du plateau avant de remonter au Henge. Les vues de détail en bas du plan donnent les positions X, Y et Z. Le contrôle du dodo et du réveil donne au moins 3,00 mm entre S3 et la coque et 3,50 mm entre le fil du voyant et le plateau. Ces jeux supposent un cordon S3 de Ø2,8 mm et un fil de voyant sous gaine de Ø2,4 mm. Présenter les cordons à blanc avant de fermer le robot. Au montage hors tension, présenter une cale de 3 mm dans chaque passage, puis la retirer avant le premier mouvement.
+
 ![Schéma des alimentations, de la commande et des liaisons](schema-cablage.svg)
 
 ## Alimentation et commandes
@@ -73,9 +75,11 @@ Sur les 518 positions de descente et les 1 834 positions de réveil, les bornes 
 
 Les cercles blancs sur le [plan des passages](plan-passages.svg) repèrent les quatre nouvelles retenues. Les coordonnées en mm indiquent le centre du câble dans le repère du robot au neutre.
 
-Pour mettre à niveau depuis la révision à 0,68 mm entre S6 et le haut-parleur, réimprimer uniquement la contre-plaque correspondant à l’option radar. Pour une révision antérieure sans le dégagement intérieur de Q2, utiliser également la coque inférieure équipée du ZIP.
+Pour une première impression, prendre la platine Henge / Servo 2040 et sa contre-plaque dans ce même ZIP. Le centre de la Servo 2040 est décalé de 4,86 mm et la carte pivote de 6,30°. Les quatre appuis suivent ses trous de fixation. Choisir la contre-plaque avec ou sans retenue radar selon l’équipement.
 
-Depuis Q2, suivre le clip et le passage dans la coque. Former la courbe finale vers EXT comme sur le plan. Le trajet modélisé mesure 349 mm jusqu’à la fin du chemin libre, puis 10,21 mm jusqu’au point de raccordement. Prévoir en plus le mou de montage et la terminaison côté Q2. La paire nominale de Ø5,6 mm garde 3,40 mm avec le gabarit d’entrée du bornier sur le trajet libre. Au même repère que la révision précédente, à 6,36 mm du raccord, le jeu passe de 0,32 à **1,22 mm**. Avec la position actuelle de la carte et une enveloppe ronde de Ø5,6 mm, atteindre 3 mm à ce repère empiéterait sur le volume parcouru par le mécanisme. Le contrôle a couvert les directions autour de l’entrée sur une sphère de rayon 6,36 mm, avec les mouvements de dodo, de réveil et les gestes. Sur la partie terminale, la borne de jeu avec les pièces mobiles est de 3,00 mm en descente et de 1,04 mm au réveil. La forme de la paire au serrage et son orientation sont à vérifier sur la carte réelle.
+Depuis Q2, suivre le clip et le dégagement de la coque. Former la dernière courbe suivant le plan. L’axe de la paire Ø5,6 mm parcourt 352 mm jusqu’à la fin du trajet libre, puis 8,2 mm jusqu’à EXT. Ajouter le mou nécessaire côté Q2. Le trajet libre garde 4,91 mm avec le gabarit du bornier. À 6,36 mm de l’entrée électrique, le jeu atteint 3,18 mm. Pendant la descente et la levée, la paire entière, raccord compris, garde au moins 3,05 mm avec la biellette nº 2. Le boîtier du bornier lui-même garde au moins 6,67 mm avec cette biellette au réveil. Vérifier la formation de la paire avant de serrer le bornier.
+
+Pour l’USB, monter la fiche coudée avec le câble sortant par le flanc vers les connecteurs JR (côté +Y de la carte). Le modèle réserve un surmoulage de 16 × 14 × 10 mm. Présenter la fiche réelle dans cette orientation avant de refermer. Suivre la selle côté Pi, puis contourner le mécanisme jusqu’à la fiche.
 
 | Fil | Pièce et position X, Y, Z (mm) | Montage |
 |---|---|---|

@@ -1,6 +1,8 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Cordon JR 5 → S3":["JR 5 → S3 servo lead","Servokabel JR 5 → S3","Cable de servo JR 5 → S3","Cavo servo JR 5 → S3","Cabo de servo JR 5 → S3","Servokabel JR 5 → S3"],
+"Fil du voyant → Henge (option)":["Indicator wire → Henge (optional)","Anzeigeleitung → Henge (optional)","Cable del indicador → Henge (opcional)","Filo della spia → Henge (opzionale)","Fio do indicador → Henge (opcional)","Indicatordraad → Henge (optioneel)"],
 "Vue éclatée":["Exploded view","Explosionsansicht","Vista explosionada","Vista esplosa","Vista explodida","Explosietekening"],
 "Écartement":["Spacing","Abstand","Separación","Distanza","Espaçamento","Afstand"],
 "Revenir au robot":["Back to robot","Zurück zum Roboter","Volver al robot","Torna al robot","Voltar ao robô","Terug naar de robot"],

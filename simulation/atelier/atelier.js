@@ -52,6 +52,8 @@ async function commander(action) {
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
 element("faisceau").onchange = e => commander(e.target.checked ? "FAISCEAU_ON" : "FAISCEAU_OFF");
+element("s3").onchange = e => commander(e.target.checked ? "S3_ON" : "S3_OFF");
+element("voyant").onchange = e => commander(e.target.checked ? "VOYANT_ON" : "VOYANT_OFF");
 element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
 const cibleVue = element("robot");
 let anglesVue = [145,-12,0], gesteVue, envoiVue;
@@ -191,6 +193,8 @@ function afficher(s) {
   for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
   emotionSound(emotion,s);
   element("faisceau").checked = !!s.faisceau;
+  element("s3").checked = !!s.s3;
+  element("voyant").checked = !!s.voyant;
   element("electronique").checked = !!s.electronique;
   actions[0].disabled = s.mode !== "éveillé";
   actions[1].disabled = s.mode !== "éveillé";

@@ -8,21 +8,21 @@ Les STL intègrent quatre guides de cordons MG90S et quatre retenues pour les de
 
 Chaque longueur mesure la polyligne 3D entre les sorties de raccordement, en millimètres arrondis. Ce sont des longueurs de trajet, à compléter par les raccords aux fiches, le mou de maintenance et, pour les liaisons de tête, la portion commune dans le cou. Ne pas les utiliser comme longueurs de coupe. Les coordonnées sont en millimètres dans le repère du robot au neutre.
 
-Le jeu fixe est une borne calculée entre l’enveloppe extérieure nominale du câble et les pièces de la scène au neutre. G indique le contrôle sur grille de 1,5 mm et M le contrôle sur maillages. Le résultat G peut être sensiblement inférieur au jeu réel. Le jeu fixe et la distance à la biellette en mouvement sont deux mesures distinctes. Les résultats dodo/réveil figurent dans [le rapport des six cordons](mesures-clips-mg90s.json). Les mesures en mouvement des quatre retenues figurent dans [le contrôle des retenues](mesures-retenues-cablage.json). La tenue mécanique des clips et le rayon de courbure des cordons livrés se vérifient sur les pièces imprimées.
+Le jeu fixe est une borne calculée entre l’enveloppe extérieure nominale du câble et les pièces de la scène au neutre. G indique le contrôle sur grille de 1,5 mm et M le contrôle sur maillages. Les trajets S3 et voyant sont contrôlés directement sur les maillages. Le bilan du cycle inclut leurs approches vers les deux connecteurs et le déplacement relatif du plateau. Le jeu fixe et la distance à la biellette en mouvement sont deux mesures distinctes. Les résultats dodo/réveil figurent dans [le rapport des six cordons](mesures-clips-mg90s.json). Les mesures en mouvement des quatre retenues figurent dans [le contrôle des retenues](mesures-retenues-cablage.json). La tenue mécanique des clips et le rayon de courbure des cordons livrés se vérifient sur les pièces imprimées.
 
 ## Alimentation, façade et commande
 
 | Liaison | Trajet (mm) | Jeu fixe (mm) | Décision | Emplacement et raison |
 |---|---:|---:|---|---|
 | Entrée USB-C PD → F1 | 4 | 1,18 G | Conserver la cartouche | La portion entre les sorties de raccordement est très courte. Immobiliser la cartouche par sa bride et laisser l’accès aux cosses de F1. |
-| Sortie F1 → interrupteur électronique Q1 | 76 | 0,75 G | Retenue démontable à étudier | Placer une retenue du côté fixe après la réserve de démontage du Phonocar. Laisser la platine sortir sans tirer sur les cosses. |
+| Sortie F1 → interrupteur électronique Q1 | 76 | 0,76 M | Retenue démontable à étudier | Placer une retenue du côté fixe après la réserve de démontage du Phonocar. Laisser la platine sortir sans tirer sur les cosses. |
 | Q1 → entrée 20 V du Henge | 121 | 0,87 G | Soulager les soudures | Reprendre la paire à proximité du Henge sur la platine qui porte le convertisseur. Garder la boucle de torsion si la liaison traverse deux parties mobiles l’une par rapport à l’autre. |
-| Henge 5 V → fusible moteurs F2 | 207 | 0,85 G | Conserver le passage et le mou | Utiliser le bas de l’ouverture côté Y positif. Une retenue sur le côté fixe peut guider l’entrée dans le passage. Garder la traversée et le retrait de F2 libres. |
+| Henge 5 V → fusible moteurs F2 | 207 | 1,06 M | Conserver le passage et le mou | Utiliser le bas de l’ouverture côté Y positif. Une retenue sur le côté fixe peut guider l’entrée dans le passage. Garder la traversée et le retrait de F2 libres. |
 | Sortie F2 → interrupteur moteurs Q2 | 326 | 0,36 M | Clip de puissance intégré | Poser la paire dans le clip de la contre-plaque. Conserver assez de mou pour sortir la platine à fusible. |
-| Q2 → bornier EXT de la Servo 2040 | 349 + 10 | 0,63 M | Clip de puissance sur la contre-plaque | Conserver la boucle de torsion, suivre la coque puis incurver la paire vers EXT. Jeu avec la coque en mouvement de 3,35 mm. Sur le trajet libre, le jeu avec le gabarit d’entrée EXT est de 3,40 mm. À 6,36 mm du raccord électrique, il est de 1,22 mm. Les 10 mm de raccord sont dessinés sur le plan. |
+| Q2 → bornier EXT de la Servo 2040 | 352 + 8 | 0,63 M | Clip de puissance sur la contre-plaque | Suivre la coque puis incurver la paire vers EXT. Jeu avec la coque en mouvement de 3,35 mm. Sur le trajet libre, le gabarit d’entrée garde 4,91 mm. À 6,36 mm du raccord électrique, le jeu est de 3,18 mm. |
 | Henge → entrée USB-C 5 V du Pi 4 | 134 | 0,78 G | Retenue côté Pi à étudier | Reprendre la gaine sur le support du Pi avant la fiche coudée. Laisser la place pour débrancher le Pi et préserver le rayon de sortie réel de la fiche. |
 | Bascule arrière → commande Q1 | 97 | 0,83 G | Retenir au départ si nécessaire | Laisser la bascule démontable. Un point de reprise de la paire de commande derrière la façade suffirait si ses fils tirent sur les bornes. |
-| Voyant arrière → Henge | 172 | 0,89 G | Option | Immobiliser la gaine et la jonction de la résistance côté façade. Laisser les pattes de LED et le bouchon accessibles. |
+| Voyant arrière → Henge | 189 | 0,86 M | Option | Contourner le plateau avec au moins 3,50 mm au dodo et au réveil. Suivre les trois repères du plan, puis remonter au Henge. Garder la résistance côté façade. |
 | Jack arrière → sortie audio du Pi | 69 | 0,85 G | Option | La bague tient l’embase. Une reprise légère du câble blindé derrière la façade est utile si ses soudures portent le poids du cordon. Éloigner ce trajet des départs moteurs. |
 | GPIO du Pi → commande Q2 | 159 | 0,59 G | Partager un guide de signaux si nécessaire | Reprendre le signal près de Q2, à l’écart du bornier de puissance. La résistance de rappel se monte au niveau de la commande. |
 
@@ -30,7 +30,7 @@ Le jeu fixe est une borne calculée entre l’enveloppe extérieure nominale du 
 
 | Liaison | Trajet (mm) | Jeu fixe (mm) | Décision | Emplacement et raison |
 |---|---:|---:|---|---|
-| Pi USB → Servo 2040 | 199 | 0,67 M | Selle à collier intégrée | Le berceau de la contre-plaque reprend la gaine Ø3,4 mm. Passer le collier de 2,5 mm, positionner le fermoir comme indiqué dans la notice et préserver l’accès aux fiches. |
+| Pi USB → Servo 2040 | 196 + 9 | 0,67 M | Selle à collier intégrée | La fiche coudée fait sortir le fil sur son flanc vers les connecteurs JR. Le berceau de la contre-plaque reprend la gaine Ø3,4 mm. Passer le collier de 2,5 mm, positionner le fermoir comme indiqué dans la notice et préserver l’accès aux fiches. |
 | Pi USB → reprise du cou, Flex audio | 130 | 1,45 G | Utiliser la bride du cou | Soulager la fiche du Pi sur le côté fixe et conserver la réserve de longueur jusqu’à la bride. Vérifier la souplesse avec le second câble USB monté. |
 | Pi USB caméra → reprise du cou | 124 | 0,59 G | Reprise sur le côté fixe | Retenir la gaine sur le trajet fixe avant son entrée dans le cou. Vérifier le diamètre combiné avec l’USB Flex avant de choisir un guide commun. |
 | GPIO → reprise du cou, capteurs de tête | 181 | 0,87 G | Utiliser la bride commune | Grouper les conducteurs de signaux sur la branche fixe avant leur entrée dans le toron. Prévoir assez de mou pour les options réellement montées. |
@@ -41,9 +41,9 @@ Le jeu fixe est une borne calculée entre l’enveloppe extérieure nominale du 
 | Liaison | Trajet (mm) | Jeu fixe (mm) | Décision | Emplacement et raison |
 |---|---:|---:|---|---|
 | JR 1 → servo S1 | 155 | 0,37 M | Guide intégré | Poser le cordon de côté dans le nouveau guide de la platine Henge / Servo 2040. |
-| JR 3 → servo S2 | 205 | 0,64 M | Guide intégré | Poser le cordon dans le nouveau guide de la coque inférieure. Garder sa remontée libre en sortie du guide. |
-| JR 5 → servo S3 | 144 | 0,45 G | Garder le trajet libre | Les points essayés gênent notamment la carte, le support ou la zone de branchement. Le fil reste à contrôler avec ses vraies terminaisons. |
-| JR 7 → servo S4 | 159 | 0,70 G | Garder le trajet libre | Les placements essayés du côté de S3 et S4 rapprochent une retenue des boîtiers moteurs ou des fils voisins. |
+| JR 3 → servo S2 | 204 | 0,64 M | Guide intégré | Poser le cordon dans le nouveau guide de la coque inférieure. Garder sa remontée libre en sortie du guide. |
+| JR 5 → servo S3 | 151 | 0,57 M | Garder le trajet libre | Le cordon longe le flanc intérieur avec au moins 3,00 mm par rapport à la coque sur le cycle. Suivre les trois repères du plan de pose. |
+| JR 7 → servo S4 | 159 | 0,60 M | Garder le trajet libre | Les placements essayés du côté de S3 et S4 rapprochent une retenue des boîtiers moteurs ou des fils voisins. |
 | JR 9 → servo S5 | 146 | 1,25 M | Guide intégré | La branche contourne le plateau avec au moins 3,92 mm sur le cycle étudié. |
 | JR 11 → servo S6 | 128 | 0,88 M | Guide intégré | Suivre la gorge sous la nervure arrondie. S6 garde 3,47 mm avec la contre-plaque, 3,16 mm avec le Henge, 4,04 mm avec sa connectique et au moins 3,45 mm avec le haut-parleur pendant le cycle. Le point fixe le plus proche est sur la platine Henge / Servo 2040. |
 | JR 13 → servo de lacet | 182 | 3,12 M | Conserver le canal | Le canal dédié traverse la platine et le plateau. Laisser la réserve de torsion entre pied et corps et garder la tête d’un éventuel collier hors du roulement. Borne de 3,11 mm au cours du cycle. |
