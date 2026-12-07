@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from scipy.spatial import cKDTree
+from manifold3d import CrossSection
 from cao import M, boite, cyl, exporter, tube, union
 from construire import ICI
 from platine import repere
@@ -215,6 +216,19 @@ def camera(m):
             m.vides.setdefault("lens_cap_d40_3dprint",[]).append(tube(a-[.5,0,0],b,.8))
 
 
+def bride_pd():
+    # Le fil du PD sort à (-27, 15, 7). Ramener la traverse vers l'arrière
+    # au centre tout en gardant les deux portées et perçages d'origine.
+    profil = [(-32.,6.6), (-28.4,6.6), (-28.4,9.0), (-32.4,12.3),
+              (-32.4,17.7), (-28.4,20.0), (-28.4,22.4), (-32.,22.4),
+              (-32.,21.8), (-35.8,18.3), (-35.8,11.7), (-32.,8.3)]
+    traverse = CrossSection([profil]).extrude(2.1).translate([0,0,8.5])
+    for y in (6.6,22.4):
+        traverse += cyl(-30.2,y,2.4,8.5,10.6)
+        traverse -= cyl(-30.2,y,1.14,8,11)
+    return traverse
+
+
 def cablage(m):
     # Cartouche démontable par les deux trous existants du pied (entraxe 18).
     # Espace carte pour la Joy-IT COM-ZYPDS 19 x 10 x 5 mm. La prise regarde -X.
@@ -229,14 +243,11 @@ def cablage(m):
         socle-=tube(a-[1,0,0],b+[.2,0,0],1.22)
     # Une traverse amovible porte sur les rives du PCB. Les sorties de puissance
     # passent dans son ouverture centrale ; pas de vis à travers la carte.
-    traverse=boite([-32,6.6,8.5],[-28.4,22.4,10.6])
     for y in (6.6,22.4):
         socle+=cyl(-30.2,y,2.4,2.4,8.45)
         socle-=cyl(-30.2,y,.83,3.3,9)
-        traverse+=cyl(-30.2,y,2.4,8.5,10.6)
-        traverse-=cyl(-30.2,y,1.14,8,11)
     m.sauver("cartouche-usbc-pd",socle,m.ids["body_foot_3dprint"])
-    m.sauver("bride-cartouche-pd",traverse,m.ids["body_foot_3dprint"])
+    m.sauver("bride-cartouche-pd",bride_pd(),m.ids["body_foot_3dprint"])
     # Pontets pour les colliers de 2,5 mm. Le câble entre de côté, même avec
     # les prises déjà serties. Ne jamais enfiler un USB-A dans le toron du cou.
     def pontet(hote, nom, centre, angle):
@@ -415,9 +426,6 @@ def produire():
     echantillon = (union([m.forme("body_foot_3dprint"), *m.ajouts["body_foot_3dprint"]])
                    - union(m.vides["body_foot_3dprint"])) ^ boite([-52,-35,0],[-45,29,15.4])
     exporter(DOSSIER/"essai-facade-arriere.stl", echantillon.rotate([0,90,0]))
-    # Le logement du fusible sert aussi de jauge, fusible et cosses montés.
-    jauge = boite([-19.4,-8.4,0],[19.4,8.4,2])-boite([-18,-7,-1],[18,7,3])
-    exporter(DOSSIER/"jauge-phonocar-36x14.stl", jauge)
     return m.rapport
 
 

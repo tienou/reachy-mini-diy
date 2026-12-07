@@ -1,5 +1,6 @@
-"""Ancrages des deux coupures, du porte-fusible à lame et de la bascule."""
+"""Ancrages des deux coupures, des porte-fusibles PF5 et de la bascule."""
 import numpy as np
+from pf5 import platine_pf5
 from cao import M, boite, cyl, tube, union
 
 
@@ -76,30 +77,5 @@ def distribution(m):
 
     berceau(corps,"coupure-generale-2814",(-40,-45,40.5),(22.86,20.32,4.1))
     berceau(corps,"coupure-servos-2815",(57,14,35.5),(22.86,20.32,4.1))
-    for repere, y, nom in (("F1",17,"porte-fusible-lame-reserve"),
-                           ("F2",-17,"porte-fusible-servos-reserve")):
-        # Face inférieure plane à Z=1,8. Les colliers sont passés avant montage.
-        plateau = boite([-17,y-8.6,1.8],[17,y+8.6,3.55])
-        for x in (-14.,14.):
-            canal = boite([x-1.6,y-9.2,1.28],[x+1.6,y+9.2,2.77])
-            plateau -= canal
-            m.vides[pied].append(canal)
-            for s in (-1,1):
-                bord = y+s*7.9
-                plateau += boite([x-2.8,bord-.6,3.48],[x+2.8,bord+.6,4.85])
-        # Deux vis fraisées introduites sous le pied, entraxe nominal 20 mm.
-        for s in (-1,1):
-            x, cy = s*10, y+np.sign(y)*10
-            plateau += cyl(x,cy,2.8,1.8,6.8)
-            plateau -= cyl(x,cy,.82,1.65,6.15)
-            m.vides[pied].extend([cyl(x,cy,1.1,-.2,2.1),
-                                 M.cylinder(1.15,2.25,1.10,64).translate([x,cy,-.05])])
-        reserve = boite([-18,y-7,3.55],[18,y+7,25.55])
-        m.vides[pied].append(reserve)
-        # Échancrer la platine autour des nervures du pied et des plots du lacet.
-        zone = boite([-22,y-14,1.81],[22,y+14,9])
-        relief = union([m.forme(pied), *m.ajouts[pied]]) ^ zone
-        if not relief.is_empty():
-            plateau -= relief.minkowski_sum(M.sphere(.23,12))
-        m.sauver("platine-amovible-fusible-"+repere,plateau,m.ids[pied])
-        m.sauver(nom,reserve,m.ids[pied])
+    platine_pf5(m, 'F1', 1)
+    platine_pf5(m, 'F2', -1)

@@ -18,7 +18,7 @@ def inventaire(cad):
             if len(scale) != 1:
                 raise ValueError(f"Échelle anisotrope dans {path}")
             candidats[path] = 1000 * scale.pop()
-    for path in ("pieces/platine/cou_avec_selle.stl","pieces/fixations/obturateur-jack-35.stl","pieces/fixations/obturateur-voyant.stl","pieces/fixations/essai-facade-arriere.stl","pieces/fixations/jauge-phonocar-36x14.stl"):
+    for path in ("pieces/platine/cou_avec_selle.stl","pieces/fixations/obturateur-jack-35.stl","pieces/fixations/obturateur-voyant.stl","pieces/fixations/essai-facade-arriere.stl"):
         candidats[cad / path] = 1.
     return candidats
 

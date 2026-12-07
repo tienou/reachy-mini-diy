@@ -30,8 +30,8 @@ def dessiner():
             pen.polygon(pts,fill=1 if signe>0 else 0)
         image.paste(col,mask=mask)
     # Le trait ocre délimite exclusivement la réserve pour le boîtier.
-    dessin.rectangle([xy(-18,24),xy(18,10)],outline="#ac6421",width=3)
-    for x in (-14,14):
+    dessin.rectangle([xy(-15.75,21.5),xy(17.35,8.5)],outline="#ac6421",width=3)
+    for x in (-9,8):
         px,_=xy(x,17)
         for y in range(xy(x,25)[1],xy(x,9)[1],15):
             dessin.line([(px,y),(px,y+8)],fill="#204c71",width=3)
@@ -41,13 +41,13 @@ def dessiner():
         dessin.line([(px,py-7),(px,py+7)],fill="white",width=2)
     for y,mark,note in ((161,"Deux vis M2 × 5","Sous le pied · entraxe 20 mm"),
                          (256,"Deux colliers de 2,5 mm","Passer sous la platine avant vissage"),
-                         (351,"Réserve du porte-fusible","36 × 14 mm au sol · 22 mm en hauteur")):
+                         (351,"PF5 horizontal","33,1 × 13 mm · bouchon vers +X")):
         texte(620,y,mark,22)
         texte(620,y+36,note,18)
     dessin.line([(45,510),(1065,510)],fill="#c9d2cc",width=2)
-    texte(44,537,"En ocre, l’encombrement prévu. Tester le boîtier avec sa lame et ses cosses isolées.",19)
+    texte(44,537,"En ocre, le PF5 fermé. Circuit de F1 sous le boîtier ; circuit de F2 au-dessus.",19)
     texte(44,574,"Pour remplacer le support, conserver l’entraxe des vis. Débrancher la source avant dépose.",18)
-    image.save(ICI/"platine-phonocar.png")
+    image.save(ICI/"platine-pf5.png")
 
 
 if __name__=="__main__":

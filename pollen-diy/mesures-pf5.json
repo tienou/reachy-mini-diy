@@ -1,0 +1,56 @@
+{
+  "supports_mm": {
+    "F1": {
+      "body_foot_3dprint": 3.306,
+      "bearing_6012zz": 3.28
+    },
+    "F2": {
+      "body_foot_3dprint": 3.334,
+      "bearing_6012zz": 3.28
+    }
+  },
+  "phases": {
+    "descente": {
+      "poses": 518,
+      "raccords_mm": {
+        "F1": {
+          "body_foot_3dprint": 3.066,
+          "bearing_6012zz": 3.251
+        },
+        "F1 sortie": {
+          "body_foot_3dprint": 4.164,
+          "bearing_6012zz": 3.78
+        },
+        "F2": {
+          "body_foot_3dprint": 5.398,
+          "bearing_6012zz": 3.207
+        },
+        "F2 sortie": {
+          "body_foot_3dprint": 7.857,
+          "bearing_6012zz": 3.122
+        }
+      }
+    },
+    "levee": {
+      "poses": 1834,
+      "raccords_mm": {
+        "F1": {
+          "body_foot_3dprint": 3.066,
+          "bearing_6012zz": 3.251
+        },
+        "F1 sortie": {
+          "body_foot_3dprint": 4.165,
+          "bearing_6012zz": 3.781
+        },
+        "F2": {
+          "body_foot_3dprint": 5.399,
+          "bearing_6012zz": 3.208
+        },
+        "F2 sortie": {
+          "body_foot_3dprint": 7.858,
+          "bearing_6012zz": 3.122
+        }
+      }
+    }
+  }
+}

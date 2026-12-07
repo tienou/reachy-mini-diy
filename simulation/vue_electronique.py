@@ -15,7 +15,7 @@ MODULES = (
     ("OV4689", "ov4689_camera"), ("reSpeaker Circular-4", "flex_circular4 nappe_flex"),
     ("XIAO", "flex_xiao"), ("USB-C PD", "cartouche-usbc-pd"),
     ("Q1 · 2814", "coupure-generale-2814"), ("Q2 · 2815", "coupure-servos-2815"),
-    ("F1", "porte-fusible-lame-reserve"), ("F2", "porte-fusible-servos-reserve"),
+    ("F1 · PF5", "porte-fusible-lame-reserve"), ("F2 · PF5", "porte-fusible-servos-reserve"),
     ("ON/OFF", "bascule-volume-reserve"),
 )
 OPTIONS = (("PN532", "lecteur_pn532"), ("NFC", "antenne_nfc coaxial_nfc"),

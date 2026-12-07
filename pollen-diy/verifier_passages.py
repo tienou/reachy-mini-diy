@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import binary_erosion
 from scipy.spatial import cKDTree
+from pf5 import renseigner_raccords
 from controle_branches import mesurer
 from passage_branches import PAS, ORIGINE, SORTIES, ROUTES, espace, balayage, ICI, mj
 
@@ -33,6 +34,9 @@ class CellulesOccupees:
 def verifier_routes(traces,fixe,mobile):
     if [(t["de"],t["vers"],t["rayon_enveloppe_mm"]) for t in traces]!=list(ROUTES):
         raise ValueError("Le nom, le diamètre ou le nombre des liaisons a changé.")
+    for t in traces:
+        t["sorties_prises_mm"] = np.asarray([SORTIES[t["de"]], SORTIES[t["vers"]]]).tolist()
+        renseigner_raccords(t)
     champ=np.minimum(fixe,mobile-1.)
     mesurer(traces,champ,ORIGINE,PAS,SORTIES)
     if any(max(t["approche_depart_mm"],t["approche_arrivee_mm"])>14 for t in traces):
@@ -56,7 +60,6 @@ def verifier_routes(traces,fixe,mobile):
     mj.mj_forward(modele,neutre)
     for t in traces:
         t["jeu_fixe_verifie_mm"] = t["jeu_cellules_fixes_mm"]
-        t["sorties_prises_mm"] = np.asarray([SORTIES[t["de"]], SORTIES[t["vers"]]]).tolist()
         t.pop("controle_maillages",None)
         if t["de"] in ("Q2", "F1 sortie", "Henge", "LED", "JR 3", "JR 5", "JR 7", "JR 9", "JR 11", "JR 13") or t["vers"] == "USB Servo" or t["jeu_cellules_fixes_mm"] <= 0:
             mesure = mesurer_sur_maillages(modele,neutre,t)

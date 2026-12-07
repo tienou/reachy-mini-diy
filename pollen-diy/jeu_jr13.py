@@ -1,5 +1,6 @@
 """Borne continue du jeu de JR 13 sur les maillages assemblés au neutre."""
 import numpy as np
+from pf5 import NOMS, RACCORDS
 from cao import M
 from verifier import geometrie, monde, solide
 
@@ -23,6 +24,9 @@ def mesurer_sur_maillages(modele, donnees, trace):
     extension = seuil + (rayon + .001) / apotheme
     bas,haut = np.minimum(p[1:],p[:-1]),np.maximum(p[1:],p[:-1])
     jeux = {}
+    terminaison = next((nom for nom in RACCORDS if nom in (trace["de"],trace["vers"])),None)
+    contacts = {}
+
     for i in range(1, modele.ngeom):
         if modele.geom_group[i] == 3:
             continue
@@ -33,12 +37,27 @@ def mesurer_sur_maillages(modele, donnees, trace):
         if not len(indices):
             continue
         obstacle = solide(v,f)
+        nom = modele.geom(i).name or modele.mesh(modele.geom_dataid[i]).name
+        if terminaison and nom == NOMS[terminaison[:2]]:
+            # La broche et le manchon soudés sont inclus dans le STL du porte-fusible.
+            # Isoler seulement le tronçon contigu à son propre raccord ; tester le
+            # reste du câble contre le boîtier, et tous les autres obstacles partout.
+            origine = np.array(RACCORDS[terminaison][0])
+            ordre = range(len(capsules)) if trace["de"]==terminaison else reversed(range(len(capsules)))
+            joint = set()
+            for k in ordre:
+                if max(np.linalg.norm(p[k]-origine),np.linalg.norm(p[k+1]-origine))>6.0:
+                    break
+                joint.add(k)
+            contacts[nom] = {"longueur_zone_radiale_mm":6.0, "segments":len(joint)}
+            indices = [k for k in indices if k not in joint]
+            if not len(indices):
+                continue
         jeu = min(capsules[k].min_gap(obstacle,seuil) for k in indices)
         if jeu < seuil:
-            nom = modele.geom(i).name or modele.mesh(modele.geom_dataid[i]).name
             jeux[nom] = min(jeux.get(nom,seuil),float(np.floor(jeu*100)/100))
     if not jeux:
         raise ValueError("Aucun obstacle mesuré sur JR 13")
-    return {"jeu_maillages_mm":min(jeux.values()),"par_piece_mm":dict(sorted(jeux.items())),
+    return {**({"terminaisons_pf5":contacts} if contacts else {}),"jeu_maillages_mm":min(jeux.values()),"par_piece_mm":dict(sorted(jeux.items())),
             "rayon_fil_mm":rayon,"approche_depart_mm":trace["approche_depart_mm"],
             "approche_arrivee_mm":trace["approche_arrivee_mm"]}

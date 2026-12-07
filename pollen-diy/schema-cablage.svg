@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1010" viewBox="0 0 1160 1010" role="img" aria-labelledby="titre">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1220" viewBox="0 0 1160 1220" role="img" aria-labelledby="titre" aria-describedby="description">
 <title id="titre">Reachy DIY avec Pi 4 — alimentation, données et sorties</title>
+<desc id="description">Le bornier EXT alimente la Servo 2040 et les neuf moteurs via Q2. Dans le seul câble USB dédié à cette carte, le fil VBUS est interrompu et isolé aux deux extrémités. D−, D+ et GND restent continus.</desc>
 <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#183642;font-size:17px}.titre{font-size:32px;font-weight:700}.section{font-size:21px;font-weight:700}.label{font-weight:600}.note{font-size:15px}.fond{fill:#fff}.pd{fill:#fff0df;stroke:#bf792f}.reg{fill:#e2f4ee;stroke:#27876d}.sig{fill:#ecf2fc;stroke:#5382ae} path{fill:none;stroke:#324f5d;stroke-width:2.4}rect{rx:7}</style>
-<rect width="1160" height="1010" class="fond"/><text x="32" y="52" class="titre">Câblage du Reachy DIY · Raspberry Pi 4</text>
+<rect width="1160" height="1220" class="fond"/><text x="32" y="52" class="titre">Câblage du Reachy DIY · Raspberry Pi 4</text>
 <text x="32" y="88" class="section">Distribution d’alimentation</text>
 <g class="pd"><rect x="32" y="112" width="230" height="74"/><rect x="292" y="112" width="240" height="74"/><rect x="562" y="112" width="235" height="74"/><rect x="827" y="112" width="300" height="74"/></g>
-<g class="label"><text x="45" y="141">Chargeur OU batterie</text><text x="305" y="141">USB-C femelle PD</text><text x="575" y="141">F1 · platine Phonocar</text><text x="840" y="141">Q1 · coupure générale</text></g>
+<g class="label"><text x="45" y="141">Chargeur OU batterie</text><text x="305" y="141">USB-C femelle PD</text><text x="575" y="141">F1 · fusible 5 × 20 mm</text><text x="840" y="141">Q1 · coupure générale</text></g>
 <g class="note"><text x="45" y="168">Profil 20 V par USB-C</text><text x="305" y="168">Déclencheur réglé à 20 V</text><text x="575" y="168">En série sur le positif</text><text x="840" y="168">Pololu 2814 · bascule SW/GND</text></g>
 <path d="M262 150h30m240 0h30m235 0h30M975 186v30H600v23"/>
 <rect x="440" y="239" width="350" height="60" class="reg"/><text x="457" y="264" class="label">Henge · 20 V → 5 V</text><text x="457" y="286" class="note">Distribution en étoile et masse commune</text>
@@ -14,14 +15,24 @@
 <text x="405" y="374" class="label">F2 moteur → Q2 Pololu 2815</text><text x="405" y="401" class="note">Commande GPIO27 → ON · masse commune</text>
 <text x="833" y="374" class="label">Voyant arrière facultatif</text><text x="833" y="401" class="note">+5 V → résistance 1 kΩ → LED → GND</text>
 <path d="M600 421v22"/><rect x="391" y="443" width="385" height="61" class="reg"/><text x="405" y="469" class="label">EXT + GND de la Servo 2040</text><text x="405" y="491" class="note">9 MG90S · limite du bornier 10 A continus</text>
-<text x="32" y="558" class="section">Données et audio</text><text x="32" y="588">Chaque ligne indique la source, le câble et la destination. Les GPIO sont numérotés en BCM.</text>
+<text x="32" y="548" class="section">Cordon USB dédié à la Servo 2040</text>
+<rect x="32" y="563" width="1095" height="165" class="sig"/>
+<text x="50" y="590" class="label">Pi 4 · USB-A</text><text x="355" y="590" class="label">Dans le câble</text><text x="810" y="590" class="label">Servo 2040 · USB-C</text>
+<text x="50" y="620">1 · VBUS (+5 V)</text><path d="M200 615H348 M742 615H790"/><circle cx="348" cy="615" r="4" fill="white" stroke="#324f5d"/><circle cx="742" cy="615" r="4" fill="white" stroke="#324f5d"/>
+<text x="545" y="620" text-anchor="middle" class="label">Couper et isoler chaque bout séparément</text><text x="810" y="620">VBUS</text>
+<text x="50" y="651">2 · D−</text><path d="M200 646H790"/><text x="810" y="651">D−</text>
+<text x="50" y="682">3 · D+</text><path d="M200 677H790"/><text x="810" y="682">D+</text>
+<text x="50" y="713">4 · GND</text><path d="M200 708H790"/><text x="810" y="713">GND</text>
+<g transform="translate(0 210)">
+<text x="32" y="558" class="section">Données et audio</text><text x="32" y="588">Les ports de la caméra et de la Flex fournissent les données et le 5 V. Les numéros GPIO suivent la convention BCM.</text>
 <g class="sig"><rect x="32" y="608" width="1095" height="48"/><rect x="32" y="665" width="1095" height="48"/><rect x="32" y="722" width="1095" height="48"/><rect x="32" y="779" width="1095" height="48"/><rect x="32" y="836" width="1095" height="48"/></g>
-<text x="47" y="638">Pi USB-A → Servo 2040 (D+, D−, GND ; VBUS isolé)    ·    Pi USB-A → OV4689 (USB 2.0 complet)</text>
+<text x="47" y="638">Pi USB-A → caméra OV4689 dans le grand œil · câble USB 2.0 complet</text>
 <text x="47" y="695">Pi USB-A → Flex, entrée USB audio UAC → nappe 24 broches → anneau de micros dans la tête</text>
 <text x="47" y="752">Flex SPK+ / SPK− → MakerMind 4 Ω    ·    Sortie casque du Pi → jack femelle TRS du pied (option)</text>
 <text x="47" y="809">Pi GPIO2/3 (I²C) → LTR-303 et GY-521    ·    GPIO17 → DHT22    ·    GPIO27 → commande Q2</text>
 <text x="47" y="866">Pi UART principal GPIO14/15 ↔ LD2450    ·    UART3 GPIO4/5 ↔ NFC Grove PN532 (deux ports distincts)</text>
 <text x="32" y="925" class="section">Dodo et arrêt général</text>
-<text x="32" y="954">Dodo : tête déposée, PWM arrêté, Q2 ouvert. Le Pi écoute. Réveil : Q2 fermé, attendre le retour USB des servos.</text>
+<text x="32" y="954">Tête posée, le Pi arrête les PWM puis ouvre Q2. Au réveil, il ferme Q2 et attend la reconnexion USB de la Servo 2040.</text>
 <text x="32" y="983">Bascule arrière OFF : Q1 ouvert, tous les circuits du robot aval éteints. Seul le récepteur USB-C reste connecté à la source.</text>
+</g>
 </svg>

@@ -2,7 +2,7 @@
   "branches": 35,
   "paires_validees_hors_terminaisons": 595,
   "jeu_entre_branches_borne_mm": 0.87,
-  "jeu_fixe_verifie_mm": 0.36,
+  "jeu_fixe_verifie_mm": 0.13,
   "jeu_cellules_balayees_mm": 0.44,
   "jr13": {
     "jeu_maillages_mm": 3.12,
@@ -20,14 +20,14 @@
       "pi4_composants": 5.15,
       "pi4_ports": 3.53,
       "platine_henge_servo": 3.19,
-      "porte-fusible-lame-reserve": 3.28
+      "porte-fusible-lame-reserve": 3.97
     },
     "rayon_fil_mm": 1.4,
     "approche_depart_mm": 11.29,
     "approche_arrivee_mm": 13.06
   },
   "jr13_borne_cycle_mm": 3.11,
-  "grille_minimum_brut_mm": -1.23,
+  "grille_minimum_brut_mm": -2.81,
   "jeu_gaine_vers_branches_mm": 5.13,
   "cycle_corps_tete": {
     "descente": {

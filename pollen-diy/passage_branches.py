@@ -36,10 +36,11 @@ for groupe, origine in enumerate((-17.4,0.,17.4)):
     for canal in (0,2,4):
         physique = 1+groupe*6+canal
         SORTIES[f"JR {physique}"] = centre_servo + axes_servo@np.array([origine+(canal-2.5)*2.54,17.3,25.8])
-SORTIES["F2 sortie"] = (-18.,-17.,17.)
+from pf5 import RACCORDS
+SORTIES.update({nom: points[0] for nom, points in RACCORDS.items()})
 SORTIES["Pi USB caméra"] = (51,-24,47)
 SORTIES["Flex SPK"] = (-32,9,214)
-SORTIES["F1 sortie"] = (-18.,17.,17.)
+
 
 ROUTES = [
     ("PD","F1",2.5),("F1 sortie","Q1",2.5),("Q1","Henge entrée",2.5),("Henge","F2",2.8),
@@ -163,7 +164,7 @@ def chemin(champs,debut,fin,rayon,occupation=None,strict=True):
     return pts,da,db
 
 
-def plan(mesures):
+def plan(mesures, sortie=None):
     """Vue de dessus de chaque nappe de fils, dans le repère du robot."""
     pages = [("Alimentations et coupures",0,11),("Données, son et capteurs du corps",11,19),
              ("Liaisons des servos et caméra",19,28),("Départs dans la tête",28,len(mesures))]
@@ -187,7 +188,7 @@ def plan(mesures):
                 svg.append(f'<polyline {tirets} points="{coords}" fill="none" stroke="{couleur}" stroke-width="2.5"><title>{label}</title></polyline>')
                 sommet = points_retenus.get((route["de"],route["vers"]))
                 if sommet is not None:
-                    x,y,_ = pts[sommet]
+                    x,y,_ = route["centre_retenue_mm"] if "centre_retenue_mm" in route else pts[sommet]
                     svg.append(f'<circle cx="{125+x*1.52:.1f}" cy="{158-y*1.52:.1f}" r="5" stroke="#1b2224" stroke-width="2" fill="white"><title>Retenue {label}</title></circle>')
             yy=43+numero*24
             svg.append(f'<path d="M253 {yy}h18" stroke="{couleur}" stroke-width="3"/><text x="277" y="{yy+4}" font-size="15">{label}</text>')
@@ -265,7 +266,7 @@ def plan(mesures):
             svg.append(f'<text x="242" y="{64+rang*28}">{rang} · {cote}</text>')
         svg.append('</g>')
     svg.append('</g></svg>')
-    (ICI/"plan-passages.svg").write_text("\n".join(svg),encoding="utf-8")
+    (sortie if sortie is not None else ICI/"plan-passages.svg").write_text("\n".join(svg),encoding="utf-8")
 
 
 def router(champ, champ_mobile):

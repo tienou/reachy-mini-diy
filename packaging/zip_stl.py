@@ -34,9 +34,9 @@ def construire(sortie):
     fichiers.update((CAD / el.attrib["file"]).resolve() for el in modele.findall("asset/mesh[@file]"))
     candidats = inventaire(CAD)
     fichiers.update([MODEL, CAD / "scene-fixations-options.xml", CAD / "mesures-fixations.json",
-                     CAD / "montage-fixations.md", CAD / "mesures-passages-cycle.json", CAD / "mesures-emboitement.json", CAD / "schema-cablage.svg",
+                     CAD / "montage-fixations.md", CAD / "mesures-passages-cycle.json", CAD / "mesures-emboitement.json", CAD / "schema-cablage.svg", CAD / "mesures-pf5.json",
                      CAD / "mesures-faisceau-fixations.json", CAD / "passages-branches.json", CAD / "mesures-fixations-mg90s.json",
-                     CAD / "plan-passages.svg", CAD / "platine-phonocar.png", CAD / "guides-contreplaque.png",
+                     CAD / "plan-passages.svg", CAD / "platine-pf5.png", CAD / "guides-contreplaque.png",
                      CAD / "clips-cordons-mg90s.png", CAD / "mesures-retenues-cablage.json", CAD / "mesures-clips-mg90s.json", CAD / "revue-guidage-cables.md",
                      CAD / "repli-dodo.md", CAD / "README.md",
                      CAD / "comparaison-fermeture.png", CAD / "repli-expressions.png",
@@ -48,7 +48,7 @@ def construire(sortie):
         archive.write(ROOT / "docs/filament-impression.md", "filament-impression.md")
         archive.write(CAD / "schema-cablage.svg", "schema-cablage.svg")
         archive.write(CAD / "plan-passages.svg", "plan-passages.svg")
-        archive.write(CAD / "platine-phonocar.png", "platine-phonocar.png")
+        archive.write(CAD / "platine-pf5.png", "platine-pf5.png")
         archive.write(CAD / "guides-contreplaque.png", "guides-contreplaque.png")
         archive.write(CAD / "clips-cordons-mg90s.png", "clips-cordons-mg90s.png")
         archive.write(CAD / "revue-guidage-cables.md", "revue-guidage-cables.md")
