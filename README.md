@@ -1,63 +1,63 @@
-# Reachy Mini DIY · Atelier Reachy
+# Atelier Reachy · Reachy Mini DIY
 
-Atelier familial indépendant dérivé du Reachy Mini de Pollen Robotics et de l’adaptation de Varshil Gandhi. Simulateur MuJoCo d’un robot à biellettes de 105 mm, neuf servos, webcam et commandes vocales locales.
+Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer. Faites-lui dire oui, parlez-lui ou demandez-lui de dormir. Vous pouvez ensuite ouvrir le robot en 3D, suivre un câble et voir quelle bobine de PLA utiliser pour chaque pièce. Ce projet familial indépendant s’inspire du Reachy Mini de Pollen Robotics et du montage DIY de Varshil Gandhi.
 
-[Montage des antennes sur les moyeux Pollen](docs/antennes-pollen.md) · [Rendu des yeux de Varshil](docs/yeux-varshil.md)
+**[Télécharger l’Atelier pour Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.26/Atelier-Reachy-0.1.0-beta.26-windows-x64.exe)** · **[Télécharger les STL du prototype](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.26/Reachy-Pollen-prototype-v0.1.0-beta.26.zip)** · [Notes de la bêta 26](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.26)
 
-L’[étude de la prochaine mécanique sur la CAO Pollen](pollen-diy/README.md) comprend une maquette séparée, les logements des capteurs et les mesures en dodo avec les MG90S.
+![Le prototype dans le simulateur, tête levée et antennes verticales à gauche, puis tête posée et antennes repliées à droite.](docs/atelier-eveil-dodo.jpg)
 
-## Installer
+## Installer et essayer
 
-Télécharger la [version bêta depuis les releases](https://github.com/tienou/reachy-mini-diy/releases). La bêta 16 fournit l’installateur **Windows x64**. Pour Linux x86-64 et macOS (Apple Silicon ou Intel), choisir la [bêta 7](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.7). Sous Linux, autoriser l’exécution du fichier dans ses propriétés. Une session graphique avec OpenGL est nécessaire. Selon la distribution, AppImage peut nécessiter FUSE 2 ; l’option `--appimage-extract-and-run` permet aussi l’extraction. Sous Windows, l’installateur de cette première version est distribué sans certificat de signature commerciale.
+| Système | Version disponible | Installation |
+| --- | --- | --- |
+| Windows x64 | [Bêta 26](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.26) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
+| Linux x86-64 | [Bêta 7 · AppImage](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.7/Atelier-Reachy-0.1.0-beta.7-linux-x86_64.AppImage) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
+| macOS | [Bêta 7 · Apple Silicon](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.7/Atelier-Reachy-0.1.0-beta.7-mac-arm64.dmg) · [Intel](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.7/Atelier-Reachy-0.1.0-beta.7-mac-x64.dmg) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
 
-Les éditions de bureau embarquent le moteur, une fenêtre dédiée et sept petits modèles de voix : français, anglais, allemand, espagnol, italien, portugais et néerlandais. Choisir la langue puis activer le micro. Les exemples de commandes s’affichent à l’écran. La webcam est optionnelle. L’aperçu et le suivi de visage sont locaux ; seules les coordonnées de la cible arrivent au simulateur. En mode sommeil, la tête repose directement sur le bord du corps et les neuf servos simulés sont relâchés.
+**Premier essai sous Windows.** Activez le micro et dites « Réveille-toi », puis « Fais dodo ». La tête se redresse au réveil et vient se poser sur le corps pour dormir. Activez la webcam pour essayer le suivi du visage. La souris permet de tourner autour du robot et la molette règle le zoom.
 
-À partir de la bêta 8, un clic sur le bouton de mise à jour lance le téléchargement, l’installation silencieuse et le redémarrage lorsqu’une version est disponible. La bêta 7 Windows demande encore un deuxième clic pour installer la bêta 8. Hors ligne, transférer l’installateur par clé USB. Les commandes et la simulation fonctionnent hors ligne dès le premier lancement. Cette édition ne pilote aucun moteur physique.
+Le simulateur et les commandes vocales de mouvement fonctionnent hors ligne. Les sept langues embarquées sont le français, l’anglais, l’allemand, l’espagnol, l’italien, le portugais et le néerlandais. Les fonctions décrites ci-dessous correspondent à la bêta Windows 26.
 
-Sur le prototype Pollen, **Réglages de l’Atelier → Afficher l’électronique** révèle les composants derrière la coque. Chaque nom suit sa pièce quand on oriente la vue ou que la tête bouge. Les capteurs facultatifs portent la mention « option ». La case **Afficher le faisceau Ø9 mm** peut rester cochée en même temps.
+## Préparer une impression
 
-## Écouter Reachy et discuter
+1. Dans **Réglages de l’Atelier → Couleurs des pièces**, choisissez la couleur de la tête, du corps et de chacun des deux moyeux d’antenne. Cinq teintes sont proposées et la combinaison est mémorisée.
+2. Cochez **Pièces à imprimer**. Écartez les pièces, puis cliquez sur celle qui vous intéresse pour lire le nom du STL, ses dimensions et sa masse de PLA. **Isoler** permet de l’examiner seule.
+3. Ouvrez **PLA par couleur** pour préparer les bobines. Les pièces sont regroupées par filament, même lorsque les deux moyeux issus du même STL sont de couleurs différentes.
 
-**Écouter la fusée** joue une scène de 29 secondes, disponible dès l’installation. Reachy répond à deux questions avec la même voix OpenAI Marin. Son débit, ses pauses et son timbre changent entre le jeu et l’histoire du soir. La scène filmée peut être rejouée hors ligne.
+| Exemple de répartition | Exemplaires | PLA estimé |
+| --- | ---: | ---: |
+| Blanc · tête, toit des micros et coque du corps | 5 | 481,88 g |
+| Bleu glacier · moyeu gauche et moyeu droit | 2 | 5,56 g |
+| Noir · monture des lunettes | 1 | 17,74 g |
+| Couleur libre · pied, supports, platines, options et gabarits | 26 | 276,19 g |
+| **Lot complet** | **34** | **781,37 g** |
 
-Pour discuter, choisir le moteur dans **Voix de Reachy**, puis cliquer une fois sur **Discuter avec Reachy**. Le robot se réveille, écoute et répond après environ 0,9 seconde de pause. Silero VAD v5 détecte la parole sur le PC. Pendant la réponse, l’entrée micro est suspendue ; elle reprend automatiquement après la lecture. **Arrêter l’écoute** libère le micro. On peut aussi écrire une phrase. Un clic sur une émotion utilise le texte saisi et les derniers échanges. La réponse est lue une fois le tour généré. Le geste démarre avec la voix. Le mode automatique OpenAI appelle `play_emotion` à chaque tour pour choisir le geste et la couleur de la voix à partir de la phrase entendue et du dialogue récent. Ce choix utilise une courte génération supplémentaire sur le compte configuré. Le personnage garde une voix légère et enfantine dans le jeu et dans l’histoire du soir. On peut écouter séparément ses 24 extraits sonores dans **Émotions et sons → Sons de Pollen**. [Application de conversation de Pollen](https://github.com/pollen-robotics/reachy_mini_conversation_app) · [Bibliothèque d’émotions](https://huggingface.co/datasets/pollen-robotics/reachy-mini-emotions-library)
+Ces estimations incluent les supports, les options et les gabarits. Elles correspondent à 32 STL distincts, tranchés un par plateau sur une Anycubic Kobra S1 avec une buse de 0,4 mm, des couches de 0,20 mm et 15 % de remplissage. Pour l’impression, utilisez le dossier **impression-mm** du ZIP. [Méthode de calcul du filament](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/docs/filament-impression.md)
 
-Dans **Micro et caméra**, démarre la caméra puis coche **Partager une image avec le moteur vocal à chaque phrase** pour montrer un objet à Reachy. À chaque tour parlé ou écrit, l’Atelier transmet une photo de la webcam sélectionnée à OpenAI Realtime ou Gemini Live. Le suivi du visage fonctionne indépendamment. Couper la caméra ou changer de moteur désactive le partage. L’Atelier ne conserve pas les photos. Le mode vocal local reste audio.
+## Explorer la mécanique et le câblage
 
-Le menu *Timbre* permet de choisir le jeu ou l’histoire du soir. Le choix automatique prend en compte le dialogue et l’heure. Les commandes vocales de mouvement restent traitées sur place.
+Le prototype reprend la silhouette de Pollen, avec neuf MG90S et les tiges d’antenne entières. **Afficher l’électronique** révèle notamment le Raspberry Pi 4, la Servo 2040 et les composants optionnels. Dans **Câbles en vue 3D**, affichez un fil ou tout le faisceau. Un clic sur un fil indique son départ et son arrivée.
+
+Les jeux et les trajectoires sont vérifiés dans la maquette numérique. Le montage réel demande encore de vérifier les courses des servos, le passage du faisceau et la fermeture sur les pièces imprimées. [Pièces et fixations](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pollen-diy/montage-fixations.md) · [Schéma de câblage](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pollen-diy/schema-cablage.svg) · [Étude du dodo et du réveil](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pollen-diy/repli-dodo.md)
+
+## Parler avec Reachy
+
+Le panneau **Émotions** associe des gestes de tête et d’antennes aux sons de Reachy. Pour une conversation mains libres, choisissez un moteur dans **Voix de Reachy**, puis cliquez sur **Discuter avec Reachy**. Le robot écoute les pauses et reprend l’écoute après sa réponse.
 
 | Moteur | Configuration |
 | --- | --- |
-| OpenAI Realtime | Clé API personnelle avec accès à Realtime. Voix Marin. |
-| Gemini Live | Clé Google AI et modèle Live audio disponible sur le compte. Voix Kore. |
-| Local Hugging Face | Sur la machine qui héberge les modèles, lancer `speech-to-speech serve`. Dans l’Atelier, indiquer `ws://127.0.0.1:8765/v1/realtime` ou l’adresse IP privée du serveur accessible depuis le robot. La voix et les modèles se règlent sur ce serveur. |
+| OpenAI Realtime | Clé API personnelle avec accès à Realtime. |
+| Gemini Live | Clé Google AI et modèle Live disponible sur le compte. |
+| Local Hugging Face | Serveur [speech-to-speech](https://github.com/huggingface/speech-to-speech#connect-your-own-app) et modèles installés sur la machine de calcul. |
 
-Le microphone de conversation est ouvert à la demande. L’historique reste en mémoire pendant la session. **Enregistrer sur ce PC** conserve la clé du fournisseur dans le coffre d’identifiants du compte système. **Oublier la clé** la supprime. Sans enregistrement, la clé saisie reste en mémoire. En mode cloud, le fournisseur choisi reçoit le texte ou l’audio et le contexte récent, et facture le compte configuré. Pour un essai familial, un adulte peut écouter la démo avant de choisir quel service reçoit les prochaines phrases. Le mode local demande d’installer et de télécharger les modèles sur la machine de calcul. Pour le Pi 4, celle-ci peut être un ordinateur du réseau. [Instructions du serveur local](https://github.com/huggingface/speech-to-speech#connect-your-own-app) · [Exemple Reachy de Hugging Face](https://huggingface.co/blog/local-reachy-mini-conversation)
+Le suivi du visage s’effectue localement et se met en pause en dodo. L’option **Partager une image avec le moteur vocal** permet de joindre une image de la webcam à chaque tour de conversation avec OpenAI ou Gemini. La démo **Écouter la fusée** peut être rejouée hors ligne.
 
-## Dodo avec la silhouette de Pollen
+## Construire et développer
 
-La coque inférieure porte directement la tête en dodo. Le pied mesure **155 × 155 mm** et la hauteur simulée est de **24 cm** avec les tiges entières. Au réveil, la tête commence par monter verticalement. Dans la vue 3D, faire glisser la souris pour tourner, et maintenir **Maj** ou utiliser le bouton droit en glissant pour le roulis. La molette et les boutons − et + règlent le zoom de 50 à 300 %. Cliquer sur le pourcentage rétablit 100 %. Face, Profil et Trois-quarts rétablissent une vue droite en conservant le zoom.
+- **Construire le robot.** Le guide du Pi 4 décrit le réveil vocal local et la visée vers la voix avec les micros, affinée par la caméra du grand œil. [Guide Raspberry Pi 4](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pi4/README.md)
+- **Reproduire l’application.** La bêta Windows associe un simulateur Python/MuJoCo et une fenêtre Electron. Le workflow indique les dépendances, les modèles vocaux et les tests utilisés pour fabriquer l’installeur. [Sources de la bêta 26](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.26) · [Construction automatisée](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/.github/workflows/release.yml)
+- **Piloter le simulateur depuis Codex.** Le connecteur MCP local expose `lire_etat`, `faire_geste` et `voir_simulation`. Lancez l’Atelier, puis configurez le serveur avec le chemin du moteur installé. [Connecteur et dépendances](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.26/mcp)
 
-La [fiche de montage et de mesures](docs/fermeture-interieure.md) décrit les pièces compatibles et les contrôles numériques. Le [rapport sur le modèle de Pollen](docs/rapport-pollen.md) retrace les études précédentes.
+## Origines et licences
 
-## Construire
-
-### Émotions et périphériques
-
-Le panneau **Émotions** permet de choisir une famille puis un mouvement. Les vingt trajectoires sont embarquées et dix-huit ont un son associé. **Activer la caméra** ouvre le choix de source avant le démarrage de la capture. L’édition de bureau mémorise séparément la caméra, le micro et la sortie son. **Par défaut** suit le réglage du système.
-
-Dans **Réglages → Pièces à imprimer**, la vue 3D montre le robot en éclaté. Le curseur règle l’écartement depuis la pose assemblée. Clique sur une pièce pour lire son nom de STL et ses dimensions, ou utilise la liste puis **Isoler**. Les gabarits et les obturateurs apparaissent à côté du robot. Ouvre **PLA par couleur** pour lire le poids de chaque groupe avec tes teintes actuelles. La liste regroupe les exemplaires par filament, y compris les deux moyeux si leur couleur diffère.
-
-Le [guide du Raspberry Pi 4](pi4/README.md) décrit le réveil vocal local, la visée avec les microphones et la caméra, et le calibrage des MG90S.
-
-### Connecteur MCP local
-
-Dans un environnement Python 3.11 ou ultérieur, installer `mcp/requirements.txt`. Enregistrer ensuite le serveur stdio avec `codex mcp add reachy-sim -- "<python absolu>" "<chemin absolu vers mcp/reachy_sim.py>" --engine "<chemin absolu vers reachy-engine.exe>"`. Lancer l’Atelier avant d’utiliser `lire_etat`, `faire_geste` ou `voir_simulation`. Pour une instance de développement, remplacer `--engine` et son chemin par `--port` et le port du simulateur. La caméra et le micro se commandent depuis l’interface de l’Atelier.
-
-Sur Mac, choisir le DMG **arm64** pour une puce Apple ou **x64** pour un processeur Intel. Ouvrir le DMG puis glisser **Atelier Reachy** dans **Applications**. La bêta 7 macOS est distribuée sans notarisation Apple. Son bouton de mise à jour ouvre la liste des versions pour télécharger le DMG suivant.
-
-Les étapes reproductibles et les versions utilisées se trouvent dans [le workflow de release](.github/workflows/release.yml). Python 3.11, Node.js, les fichiers de packaging et les sept modèles avec empreintes SHA-256 sont requis pour produire les binaires. Les modèles sont récupérés lors de la construction, jamais au premier lancement. Les sources Python du simulateur sont dans `simulation/`; la fenêtre et les mises à jour dans `desktop/`.
-
-## Licences
-
-Logiciel du projet sous Apache-2.0. Modèles matériels et adaptations de Pollen Robotics et Varshil Gandhi sous CC BY-NC-SA 4.0. Détecteur de visages pico sous MIT. Les conditions et attributions par composant sont dans [NOTICE](NOTICE) et [licenses](licenses/). [Projet Pollen](https://github.com/pollen-robotics/reachy_mini) · [Sources Varshil](https://github.com/vjg28/diy-reachy-mini/tree/e7bf22fddf20b0f9c679d15e6afb067a741e6447) · [Modèles vocaux Vosk](https://alphacephei.com/vosk/models).
+Le logiciel du projet est sous licence Apache-2.0. Les modèles matériels et adaptations de Pollen Robotics et de Varshil Gandhi sont sous CC BY-NC-SA 4.0. Les conditions propres aux modèles vocaux et aux composants tiers figurent dans les notices. [Pollen Robotics](https://github.com/pollen-robotics/reachy_mini) · [Projet de Varshil Gandhi](https://github.com/vjg28/diy-reachy-mini) · [Attributions](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/NOTICE) · [Licences des composants](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.26/licenses)
