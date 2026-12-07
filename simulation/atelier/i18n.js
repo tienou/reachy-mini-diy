@@ -1,6 +1,9 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Départ":["From","Von","Origen","Partenza","Origem","Van"],
+"Arrivée":["To","Nach","Destino","Arrivo","Destino","Naar"],
+"Antenne NFC":["NFC antenna","NFC-Antenne","Antena NFC","Antenna NFC","Antena NFC","NFC-antenne"],
 "Câbles en vue 3D":["3D wiring","3D-Verkabelung","Cableado 3D","Cablaggio 3D","Cablagem 3D","3D-bedrading"],
 "Aucun câble":["No cables","Keine Kabel","Ningún cable","Nessun cavo","Nenhum cabo","Geen kabels"],
 "Tous les câbles":["All cables","Alle Kabel","Todos los cables","Tutti i cavi","Todos os cabos","Alle kabels"],

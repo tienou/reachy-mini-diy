@@ -13,6 +13,8 @@
 <output id="info-pieces" role="status"></output>
 </div></section>
 <img id="robot" alt="Reachy dans le simulateur 3D" aria-describedby="aide-orbite" draggable="false" tabindex="0" hidden><div class="scene-top"><span class="vis"><i></i> VUE 3D</span><strong id="mode" role="status">Chargement…</strong></div>
+<canvas id="noms-cables" aria-hidden="true"></canvas>
+<div id="fiche-cable" hidden><span id="nom-cable-actif" role="status"></span><button id="retour-cables">Tous les câbles</button></div>
 <small id="aide-orbite">Glisse pour tourner · Maj + glisser pour le roulis</small>
 <div class="zoom" role="group" aria-label="Zoom"><button id="zoom-moins" aria-label="Dézoomer">−</button><button id="zoom-reset" aria-label="Rétablir le zoom à 100 %">100 %</button><button id="zoom-plus" aria-label="Zoomer">+</button></div>
 <figure id="retour-camera" hidden><video id="video" muted autoplay playsinline aria-label="Retour en direct de ta webcam"></video><figcaption><label><input id="suivre" type="checkbox" checked> Suivre mon visage</label><span id="etat-suivi" role="status"></span>
@@ -67,4 +69,4 @@
 </div></details>
 <p id="incident" role="alert" hidden></p></aside></main>
 <dialog id="cinema" aria-label="Conversation de démonstration"><video id="film" controls playsinline preload="none"></video><form method="dialog"><button>Fermer</button></form></dialog>
-<script src="/pieces.js" defer></script><script src="/vad/ort.wasm.min.js" defer></script><script src="/vad/bundle.min.js" defer></script><script src="/conversation.js" defer></script></body></html>
+<script src="/cables.js" defer></script><script src="/pieces.js" defer></script><script src="/vad/ort.wasm.min.js" defer></script><script src="/vad/bundle.min.js" defer></script><script src="/conversation.js" defer></script></body></html>

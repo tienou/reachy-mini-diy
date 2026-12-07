@@ -59,6 +59,7 @@ FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/i18n.js": ("i18n.js", "text/javascript"),
             "/pcm.js": ("pcm.js", "text/javascript")}
 FICHIERS["/pieces.js"] = ("pieces.js","text/javascript")
+FICHIERS["/cables.js"] = ("cables.js","text/javascript")
 FICHIERS["/emotions.json"] = ("emotions/catalogue.json", "application/json")
 for nom, mime in {
     "ort.wasm.min.js":"text/javascript", "bundle.min.js":"text/javascript", "vad.worklet.bundle.min.js":"text/javascript",
@@ -87,6 +88,7 @@ class Atelier:
         self.choix_cables = set()
         self.pieces = sorted(inventaire(HERE.parent/"pollen-diy").items(), key=lambda item: item[0].name)
         self.image = b""
+        self.trame_interactive = b""
         self.etat = b"{}"
         self.micro = None
         self.erreur_micro = ""
@@ -214,8 +216,7 @@ class Atelier:
                     rendu.update_scene(d, camera=cam)
                     if electronique:
                         implantation.eclairer(rendu.scene)
-                    if selection:
-                        cablage.afficher(rendu.scene, d, selection, apercu.cable, electronique)
+                    reperes = cablage.afficher(rendu.scene, d, selection, apercu.cable, electronique) if selection else {}
                     orienter_scene(rendu.scene, cam.lookat, angles)
                     rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
@@ -224,6 +225,10 @@ class Atelier:
                         implantation.annoter(trame, rendu.scene, d, self.lang)
                     trame.save(image, format="JPEG", quality=94, subsampling=0)
                     self.image = image.getvalue()
+                    legendes, masque = cablage.carte_selection(rendu, reperes, width, height) if reperes else ({}, b"")
+                    noms = json.dumps(legendes, separators=(",", ":")).encode()
+                    self.trame_interactive = b"".join((len(noms).to_bytes(4, "big"), len(masque).to_bytes(4, "big"),
+                                                       noms, masque, self.image))
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
                         pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
@@ -274,6 +279,8 @@ def gestionnaire(atelier):
                 self.repondre(200, atelier.etat, "application/json")
             elif route == "/scene.jpg":
                 self.repondre(200, atelier.image, "image/jpeg")
+            elif route == "/vue-3d":
+                self.repondre(200, atelier.trame_interactive, "application/octet-stream")
             else:
                 self.repondre(404)
 

@@ -28,6 +28,9 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1f
 .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
 #robot { cursor: grab; touch-action: none; user-select: none }
 #robot:active { cursor: grabbing }
+#noms-cables { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#fiche-cable:not([hidden]) { position:absolute; right:12px; top:54px; max-width:calc(100% - 150px); display:flex; flex-wrap:wrap; align-items:center; gap:5px 10px; padding:5px 8px; border-radius:10px; color:white; background:#192d3e; font-size:13px; }
+#retour-cables { color:inherit; background:#294753; border:1px solid #79909e; border-radius:12px; padding:4px 8px; }
 .zoom { position: absolute; top: 54px; left: 12px; display: flex; padding: 2px; color: white; background: #192d3e; border: 1px solid #79909e; border-radius: 22px }
 .zoom button { min-width: 34px; min-height: 34px; border: 0; border-radius: 20px; color: inherit; background: transparent; font: 600 17px var(--mono) }
 .zoom button:hover:enabled { background: #38536a }

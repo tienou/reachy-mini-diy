@@ -120,14 +120,22 @@ function tournerVue(dx, dy, roulis) {
 }
 cibleVue.onpointerdown = e => {
   if (!e.isPrimary || (e.button !== 0 && e.button !== 2)) return;
-  gesteVue = {id:e.pointerId,x:e.clientX,y:e.clientY,roulis:e.button===2};
+  gesteVue = {id:e.pointerId,x:e.clientX,y:e.clientY,origineX:e.clientX,origineY:e.clientY,
+    glisse:false,roulis:e.button===2,fil:e.button===0 ? fenetreCables.cible(e) : null};
   cibleVue.setPointerCapture(e.pointerId);
 };
 cibleVue.onpointermove = e => {
-  if (e.pointerId !== gesteVue?.id) return;
+  if (e.pointerId !== gesteVue?.id) { if(e.pointerType==="mouse") fenetreCables.survol(e); return; }
+  if(!gesteVue.glisse && Math.hypot(e.clientX-gesteVue.origineX,e.clientY-gesteVue.origineY)<4) return;
+  gesteVue.glisse=true;
   tournerVue((e.clientX-gesteVue.x)*.5, (e.clientY-gesteVue.y)*.5, gesteVue.roulis || e.shiftKey);
   gesteVue.x = e.clientX; gesteVue.y = e.clientY;
 };
+cibleVue.onpointerup = e => {
+  if(e.pointerId===gesteVue?.id && !gesteVue.glisse && gesteVue.fil &&
+      Math.hypot(e.clientX-gesteVue.origineX,e.clientY-gesteVue.origineY)<4) commander("CABLE_"+gesteVue.fil);
+};
+cibleVue.onpointerleave = () => fenetreCables.survol(null);
 cibleVue.onlostpointercapture = () => { gesteVue = null; };
 cibleVue.oncontextmenu = e => e.preventDefault();
 cibleVue.onkeydown = e => {
@@ -255,13 +263,8 @@ async function actualiser() {
 async function scene() {
   try {
     if (!document.hidden && element("pieces").hidden) {
-      const r = await fetch("/scene.jpg");
-      if (r.ok) {
-        const url = URL.createObjectURL(await r.blob()), robot = element("robot"), ancien = robot.src;
-        robot.src = url;
-        robot.hidden = false;
-        if (ancien.startsWith("blob:")) URL.revokeObjectURL(ancien);
-      }
+      const r = await fetch("/vue-3d");
+      if (r.ok) await fenetreCables.afficher(await r.arrayBuffer());
     }
   } catch {
     // L'indicateur de connexion est géré par la requête de télémétrie.
