@@ -2,7 +2,10 @@
 
 Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer. Faites-lui dire oui, parlez-lui ou demandez-lui de dormir. Vous pouvez ensuite ouvrir le robot en 3D, suivre un câble et voir quelle bobine de PLA utiliser pour chaque pièce. Ce projet familial indépendant s’inspire du Reachy Mini de Pollen Robotics et du montage DIY de Varshil Gandhi.
 
-**[Télécharger l’Atelier pour Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.26/Atelier-Reachy-0.1.0-beta.26-windows-x64.exe)** · **[Télécharger les STL du prototype](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.26/Reachy-Pollen-prototype-v0.1.0-beta.26.zip)** · [Notes de la bêta 26](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.26)
+**[Télécharger l’Atelier pour Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-windows-x64.exe)** · **[Télécharger les STL du prototype](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Reachy-Pollen-prototype-v0.1.0-beta.28.zip)** · [Notes de la bêta 28](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.28)
+
+**Impression sur coque Pollen.** Le bouton **STL** de l’Atelier ouvre les [pièces communes](impression-mm/communes/), l’[adaptateur Pollen S3](impression-mm/biellettes-pollen/) et le [gabarit pour chapes AliExpress K M3](impression-mm/biellettes-aliexpress/). Les deux variantes restent expérimentales. Les 3 mm visés autour de la visserie M2 restent à obtenir sur le montage distribué.
+
 
 ![Le prototype dans le simulateur, tête levée et antennes verticales à gauche, puis tête posée et antennes repliées à droite.](docs/atelier-eveil-dodo.jpg)
 
@@ -10,13 +13,13 @@ Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer
 
 | Système | Version disponible | Installation |
 | --- | --- | --- |
-| Windows x64 | [Bêta 26](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.26) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
-| Linux x86-64 | [Bêta 7 · AppImage](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.7/Atelier-Reachy-0.1.0-beta.7-linux-x86_64.AppImage) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
-| macOS | [Bêta 7 · Apple Silicon](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.7/Atelier-Reachy-0.1.0-beta.7-mac-arm64.dmg) · [Intel](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.7/Atelier-Reachy-0.1.0-beta.7-mac-x64.dmg) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
+| Windows x64 | [Bêta 28](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.28) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
+| Linux x86-64 | [Bêta 28 · AppImage](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-linux-x86_64.AppImage) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
+| macOS | [Bêta 28 · Apple Silicon](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-mac-arm64.dmg) · [Intel](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-mac-x64.dmg) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
 
 **Premier essai sous Windows.** Activez le micro et dites « Réveille-toi », puis « Fais dodo ». La tête se redresse au réveil et vient se poser sur le corps pour dormir. Activez la webcam pour essayer le suivi du visage. La souris permet de tourner autour du robot et la molette règle le zoom.
 
-Le simulateur et les commandes vocales de mouvement fonctionnent hors ligne. Les sept langues embarquées sont le français, l’anglais, l’allemand, l’espagnol, l’italien, le portugais et le néerlandais. Les fonctions décrites ci-dessous correspondent à la bêta Windows 26.
+Le simulateur et les commandes vocales de mouvement fonctionnent hors ligne. Les sept langues embarquées sont le français, l’anglais, l’allemand, l’espagnol, l’italien, le portugais et le néerlandais. Les fonctions décrites ci-dessous correspondent à la bêta 28.
 
 ## Préparer une impression
 
@@ -32,13 +35,13 @@ Le simulateur et les commandes vocales de mouvement fonctionnent hors ligne. Les
 | Couleur libre · pied, supports, platines, options et gabarits | 26 | 276,19 g |
 | **Lot complet** | **34** | **781,37 g** |
 
-Ces estimations incluent les supports, les options et les gabarits. Elles correspondent à 32 STL distincts, tranchés un par plateau sur une Anycubic Kobra S1 avec une buse de 0,4 mm, des couches de 0,20 mm et 15 % de remplissage. Pour l’impression, utilisez le dossier **impression-mm** du ZIP. [Méthode de calcul du filament](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/docs/filament-impression.md)
+Ces estimations incluent les supports, les options et les gabarits. Elles correspondent au lot de référence de 32 STL distincts de la bêta 26, tranchés un par plateau sur une Anycubic Kobra S1 avec une buse de 0,4 mm, des couches de 0,20 mm et 15 % de remplissage. Pour l’impression, utilisez le dossier **impression-mm** du ZIP. [Méthode de calcul du filament](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/docs/filament-impression.md)
 
 ## Explorer la mécanique et le câblage
 
 Le prototype reprend la silhouette de Pollen, avec neuf MG90S et les tiges d’antenne entières. **Afficher l’électronique** révèle notamment le Raspberry Pi 4, la Servo 2040 et les composants optionnels. Dans **Câbles en vue 3D**, affichez un fil ou tout le faisceau. Un clic sur un fil indique son départ et son arrivée.
 
-Les jeux et les trajectoires sont vérifiés dans la maquette numérique. Le montage réel demande encore de vérifier les courses des servos, le passage du faisceau et la fermeture sur les pièces imprimées. [Pièces et fixations](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pollen-diy/montage-fixations.md) · [Schéma de câblage](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pollen-diy/schema-cablage.svg) · [Étude du dodo et du réveil](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pollen-diy/repli-dodo.md)
+Les jeux et les trajectoires sont vérifiés dans la maquette numérique. Le montage réel demande encore de vérifier les courses des servos, le passage du faisceau et la fermeture sur les pièces imprimées. [Pièces et fixations](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/pollen-diy/montage-fixations.md) · [Schéma de câblage](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/pollen-diy/schema-cablage.svg) · [Étude du dodo et du réveil](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/pollen-diy/repli-dodo.md)
 
 ## Parler avec Reachy
 
@@ -54,10 +57,10 @@ Le suivi du visage s’effectue localement et se met en pause en dodo. L’optio
 
 ## Construire et développer
 
-- **Construire le robot.** Le guide du Pi 4 décrit le réveil vocal local et la visée vers la voix avec les micros, affinée par la caméra du grand œil. [Guide Raspberry Pi 4](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/pi4/README.md)
-- **Reproduire l’application.** La bêta Windows associe un simulateur Python/MuJoCo et une fenêtre Electron. Le workflow indique les dépendances, les modèles vocaux et les tests utilisés pour fabriquer l’installeur. [Sources de la bêta 26](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.26) · [Construction automatisée](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/.github/workflows/release.yml)
-- **Piloter le simulateur depuis Codex.** Le connecteur MCP local expose `lire_etat`, `faire_geste` et `voir_simulation`. Lancez l’Atelier, puis configurez le serveur avec le chemin du moteur installé. [Connecteur et dépendances](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.26/mcp)
+- **Construire le robot.** Le guide du Pi 4 décrit le réveil vocal local et la visée vers la voix avec les micros, affinée par la caméra du grand œil. [Guide Raspberry Pi 4](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/pi4/README.md)
+- **Reproduire l’application.** La bêta Windows associe un simulateur Python/MuJoCo et une fenêtre Electron. Le workflow indique les dépendances, les modèles vocaux et les tests utilisés pour fabriquer l’installeur. [Sources de la bêta 28](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.28) · [Construction automatisée](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/.github/workflows/release.yml)
+- **Piloter le simulateur depuis Codex.** Le connecteur MCP local expose `lire_etat`, `faire_geste` et `voir_simulation`. Lancez l’Atelier, puis configurez le serveur avec le chemin du moteur installé. [Connecteur et dépendances](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.28/mcp)
 
 ## Origines et licences
 
-Le logiciel du projet est sous licence Apache-2.0. Les modèles matériels et adaptations de Pollen Robotics et de Varshil Gandhi sont sous CC BY-NC-SA 4.0. Les conditions propres aux modèles vocaux et aux composants tiers figurent dans les notices. [Pollen Robotics](https://github.com/pollen-robotics/reachy_mini) · [Projet de Varshil Gandhi](https://github.com/vjg28/diy-reachy-mini) · [Attributions](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.26/NOTICE) · [Licences des composants](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.26/licenses)
+Le logiciel du projet est sous licence Apache-2.0. Les modèles matériels et adaptations de Pollen Robotics et de Varshil Gandhi sont sous CC BY-NC-SA 4.0. Les conditions propres aux modèles vocaux et aux composants tiers figurent dans les notices. [Pollen Robotics](https://github.com/pollen-robotics/reachy_mini) · [Projet de Varshil Gandhi](https://github.com/vjg28/diy-reachy-mini) · [Attributions](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/NOTICE) · [Licences des composants](https://github.com/tienou/reachy-mini-diy/tree/v0.1.0-beta.28/licenses)

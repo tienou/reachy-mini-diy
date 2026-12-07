@@ -1,0 +1,66 @@
+{
+  "JOIE": [
+    "cheerful1",
+    "dance3"
+  ],
+  "RIRE": [
+    "laughing1"
+  ],
+  "FIERTE": [
+    "proud1"
+  ],
+  "CURIOSITE": [
+    "curious1"
+  ],
+  "IMPATIENCE": [
+    "impatient1"
+  ],
+  "ATTENTION": [
+    "attentive1",
+    "attentive2"
+  ],
+  "CALME": [
+    "serenity1",
+    "calming1"
+  ],
+  "AFFECTION": [
+    "loving1",
+    "grateful1"
+  ],
+  "SURPRISE": [
+    "amazed1"
+  ],
+  "OUPS": [
+    "oops1"
+  ],
+  "PEUR": [
+    "scared1"
+  ],
+  "TIMIDITE": [
+    "shy1"
+  ],
+  "TRISTESSE": [
+    "sad1"
+  ],
+  "SOLITUDE": [
+    "lonely1"
+  ],
+  "COLERE": [
+    "furious1"
+  ],
+  "FRUSTRATION": [
+    "frustrated1"
+  ],
+  "DEGOUT": [
+    "disgusted1"
+  ],
+  "CONTRARIE": [
+    "displeased1"
+  ],
+  "COUCOU": [
+    "welcoming2"
+  ],
+  "PENSE": [
+    "thoughtful1"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "descente": {
+    "poses": 516,
+    "angle_mini_requis_par_branche_deg": [
+      10.31,
+      10.07,
+      10.37,
+      10.43,
+      10.42,
+      10.69
+    ]
+  },
+  "levee": {
+    "poses": 1833,
+    "angle_mini_requis_par_branche_deg": [
+      12.42,
+      11.36,
+      8.75,
+      8.67,
+      12.83,
+      12.21
+    ]
+  }
+}

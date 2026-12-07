@@ -1,0 +1,102 @@
+{
+  "branches": 35,
+  "paires_validees_hors_terminaisons": 595,
+  "jeu_entre_branches_borne_mm": 0.87,
+  "jeu_fixe_verifie_mm": 0.13,
+  "jeu_cellules_balayees_mm": 0.44,
+  "jr13": {
+    "jeu_maillages_mm": 3.12,
+    "par_piece_mm": {
+      "bearing_6012zz": 3.32,
+      "body_turning_3dprint": 3.56,
+      "contreplaque_henge_servo": 3.12,
+      "dc15_a01_horn_dummy": 3.81,
+      "henge": 3.26,
+      "henge_connectique": 4.82,
+      "hp_5w_gabarit": 3.55,
+      "mg90s_stewart_2": 3.5,
+      "mg90s_yaw": 3.2,
+      "mp01062_stewart_arm_3": 3.61,
+      "pi4_composants": 5.15,
+      "pi4_ports": 3.53,
+      "platine_henge_servo": 3.19,
+      "porte-fusible-lame-reserve": 3.97
+    },
+    "rayon_fil_mm": 1.4,
+    "approche_depart_mm": 11.29,
+    "approche_arrivee_mm": 13.06
+  },
+  "jr13_borne_cycle_mm": 3.11,
+  "grille_minimum_brut_mm": -2.81,
+  "jeu_gaine_vers_branches_mm": 5.13,
+  "cycle_corps_tete": {
+    "descente": {
+      "poses": 518,
+      "jeu_corps_tete_borne_mm": 40.77,
+      "perte_max_jeu_entre_fils_lacet_mm": 0.005,
+      "s3_coque_inferieure_mm": 3.0,
+      "voyant_plateau_mm": 3.5,
+      "s5_plateau_mm": 3.92,
+      "q2_coque_inferieure_mm": 3.35,
+      "q2_sortie_ext_trajet_libre_mm": 4.91,
+      "s6_haut_parleur_mm": 3.45,
+      "s6_contreplaque_mm": 3.47,
+      "s6_henge_mm": 3.16,
+      "s6_connectique_mm": 4.04
+    },
+    "levee": {
+      "poses": 1834,
+      "jeu_corps_tete_borne_mm": 40.77,
+      "perte_max_jeu_entre_fils_lacet_mm": 0.004,
+      "s3_coque_inferieure_mm": 3.0,
+      "voyant_plateau_mm": 3.5,
+      "s5_plateau_mm": 3.92,
+      "q2_coque_inferieure_mm": 3.35,
+      "q2_sortie_ext_trajet_libre_mm": 4.91,
+      "s6_haut_parleur_mm": 3.45,
+      "s6_contreplaque_mm": 3.47,
+      "s6_henge_mm": 3.16,
+      "s6_connectique_mm": 4.04
+    }
+  },
+  "raccord_ext": {
+    "distance_repere_mm": 6.357533326692046,
+    "jeu_jusqu_au_repere_mm": 3.18,
+    "longueur_de_raccord_mm": 8.2,
+    "jeu_autres_maillages_au_neutre_borne_mm": 4.47,
+    "jeu_autres_fils_au_neutre_borne_mm": 2.9,
+    "jeu_gaine_cycle_gestes_mm": 31.69,
+    "q2_vers_biellette_2_mm": {
+      "descente": 3.05,
+      "levee": 3.05
+    },
+    "boitier_vers_biellette_2_mm": {
+      "descente": 9.73,
+      "levee": 6.67
+    },
+    "jeu_mobiles_par_mouvement_mm": {
+      "descente": 3.05,
+      "levee": 3.05,
+      "oui+": 3.06,
+      "oui-": 3.05,
+      "non+": 3.06,
+      "non-": 3.06,
+      "curiosite+": 3.06,
+      "curiosite-": 3.06
+    }
+  },
+  "raccord_usb": {
+    "raccord_vers_fixes_mm": 3.26,
+    "raccord_vers_mobiles_mm": {
+      "descente": 3.05,
+      "levee": 3.05
+    },
+    "raccord_vers_gaine_mm": 65.79,
+    "toutes_branches_avec_raccords_mm": 0.87
+  },
+  "zone_terminaison_commune_mm": 12,
+  "pas_grille_obstacles_mm": 1.5,
+  "reprise_basse_commune_mm": 12,
+  "longueur_gaine_jusqua_bride_mm": 165,
+  "approche_max_connecteur_mm": 13.36
+}

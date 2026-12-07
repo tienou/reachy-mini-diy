@@ -1,0 +1,30 @@
+{
+  "debut_descente": 660,
+  "debut_reveil": 1176,
+  "reveil_corrige": {
+    "translation_mm": 0.058,
+    "orientation_deg": 0.11,
+    "maintien_conforme_s": 1.01,
+    "temps_s": 29.31,
+    "levee_verticale_mm": [
+      -0.01,
+      -0.039,
+      12.133
+    ]
+  },
+  "derive_premiers_5mm": 0.37,
+  "emprise_mm": [
+    200.84,
+    155.0,
+    225.62
+  ],
+  "zones_min": 4,
+  "retour_mm": 0.06,
+  "avertissements": 0,
+  "repos_sans_couple": {
+    "releves_a_1_hz": 120,
+    "releves_avec_contact": 120,
+    "releves_avec_quatre_zones": 120,
+    "zones_au_dernier_releve": 4
+  }
+}

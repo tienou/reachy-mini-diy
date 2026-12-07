@@ -1,0 +1,12 @@
+{
+  "descente": {
+    "pose": 0,
+    "intersection_noyau_mm3": 0.030262796663883765,
+    "intersection_ecrou_mm3": 0.5704802303940483
+  },
+  "levee": {
+    "pose": 564,
+    "intersection_noyau_mm3": 4.2996068189123635,
+    "intersection_ecrou_mm3": 5.984583567162949
+  }
+}

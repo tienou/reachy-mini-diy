@@ -1,0 +1,229 @@
+{
+  "intersection_ecrou_bras_mm3": 0.0,
+  "intersection_vis_bras_mm3": 0.0,
+  "depassement_vis_mm": 2.45,
+  "descente": {
+    "adaptateur/coque": {
+      "min_borne_mm": 2.904,
+      "min_observe_mm": 2.9342,
+      "pose": 1,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/coque": {
+      "min_borne_mm": 4.333,
+      "min_observe_mm": 4.3627,
+      "pose": 1,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/coque": {
+      "min_borne_mm": 4.781,
+      "min_observe_mm": 4.8113,
+      "pose": 1,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/coque": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "fixations_m2/coque": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "adaptateur/vis_couvercle_DHT": {
+      "min_borne_mm": 4.857,
+      "min_observe_mm": 4.887,
+      "pose": 1,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/vis_couvercle_DHT": {
+      "min_borne_mm": 6.641,
+      "min_observe_mm": 6.6708,
+      "pose": 1,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/vis_couvercle_DHT": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/vis_couvercle_DHT": null,
+    "fixations_m2/vis_couvercle_DHT": null,
+    "adaptateur/DHT22": {
+      "min_borne_mm": 3.068,
+      "min_observe_mm": 3.0975,
+      "pose": 240,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/DHT22": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/DHT22": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/DHT22": {
+      "min_borne_mm": 2.064,
+      "min_observe_mm": 2.0936,
+      "pose": 93,
+      "intersection_observee_mm3": 0.0
+    },
+    "fixations_m2/DHT22": {
+      "min_borne_mm": 0.75,
+      "min_observe_mm": 0.7802,
+      "pose": 83,
+      "intersection_observee_mm3": 0.0
+    },
+    "adaptateur/S3": {
+      "min_borne_mm": 6.986,
+      "min_observe_mm": 7.0164,
+      "pose": 240,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "fixations_m2/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    }
+  },
+  "levee": {
+    "adaptateur/coque": {
+      "min_borne_mm": 2.205,
+      "min_observe_mm": 2.2349,
+      "pose": 559,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/coque": {
+      "min_borne_mm": 3.632,
+      "min_observe_mm": 3.6623,
+      "pose": 559,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/coque": {
+      "min_borne_mm": 4.059,
+      "min_observe_mm": 4.0894,
+      "pose": 559,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/coque": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "fixations_m2/coque": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "adaptateur/vis_couvercle_DHT": {
+      "min_borne_mm": 4.122,
+      "min_observe_mm": 4.1524,
+      "pose": 559,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/vis_couvercle_DHT": {
+      "min_borne_mm": 5.919,
+      "min_observe_mm": 5.9492,
+      "pose": 559,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/vis_couvercle_DHT": {
+      "min_borne_mm": 7.593,
+      "min_observe_mm": 7.6228,
+      "pose": 559,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/vis_couvercle_DHT": null,
+    "fixations_m2/vis_couvercle_DHT": null,
+    "adaptateur/DHT22": {
+      "min_borne_mm": 3.186,
+      "min_observe_mm": 3.2162,
+      "pose": 2,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/DHT22": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/DHT22": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/DHT22": {
+      "min_borne_mm": 2.064,
+      "min_observe_mm": 2.0937,
+      "pose": 370,
+      "intersection_observee_mm3": 0.0
+    },
+    "fixations_m2/DHT22": {
+      "min_borne_mm": 0.75,
+      "min_observe_mm": 0.7799,
+      "pose": 386,
+      "intersection_observee_mm3": 0.0
+    },
+    "adaptateur/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "ecrou/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "vis/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "palonnier_fourni/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    },
+    "fixations_m2/S3": {
+      "min_borne_mm": 7.97,
+      "min_observe_mm": null,
+      "pose": null,
+      "intersection_observee_mm3": 0.0
+    }
+  }
+}

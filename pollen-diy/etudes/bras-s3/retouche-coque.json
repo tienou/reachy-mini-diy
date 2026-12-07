@@ -1,0 +1,13 @@
+{
+  "translation_locale_mm": [
+    -1.0,
+    7.0,
+    0.0
+  ],
+  "distance_capteur_paroi_native_mm": 0.8993542358140181,
+  "volume_capteur_dans_coque_mm3": 0.0,
+  "volume_couvercle_dans_coque_mm3": 2.7720254231510073e-05,
+  "volume_modifie_hors_poche_mm3": 0.0011193359740101307,
+  "volume_modifie_dans_peau_existante_hors_fentes_mm3": 0.0003493576770422225,
+  "pieces_coque": 1
+}

@@ -1,0 +1,162 @@
+{
+  "antenna_holder_l_3dprint-equipe.stl": {
+    "g": 7.48,
+    "mm": 1.0,
+    "sha256": "bb9929784af3443ccd3828dde6878b9f7913058f43a3bb72a9684f178553f78c"
+  },
+  "antenna_holder_r_3dprint-equipe.stl": {
+    "g": 7.48,
+    "mm": 1.0,
+    "sha256": "9ffd5d2c33941b566363643152e10dea1d4b10228b4b74593cc99982a13f2e4c"
+  },
+  "antenna_interface_3dprint.stl": {
+    "g": 1.05,
+    "mm": 1000.0,
+    "sha256": "662384ed2de2c37fff6d5bab1ba0ccb76ee03f5d1680043d255e33e879b481bb"
+  },
+  "body_down_3dprint-equipe.stl": {
+    "g": 121.6,
+    "mm": 1.0,
+    "sha256": "de4fd662ba1fdf07dbfda36c5c82ec937601c1296f3ad05b4d3b2f10950a2dba"
+  },
+  "body_foot_3dprint-equipe.stl": {
+    "g": 43.54,
+    "mm": 1.0,
+    "sha256": "0121e2fe4dcab40d88629f68f0435bb1a23833cd3d5027c87a6626b22d1ad1da"
+  },
+  "body_top_3dprint.stl": {
+    "g": 167.93,
+    "mm": 1.0,
+    "sha256": "270b40443acae19792834d54c33f80ef955b5f48917000fd2673fe74568cc2bb"
+  },
+  "body_turning_3dprint-equipe.stl": {
+    "g": 37.35,
+    "mm": 1.0,
+    "sha256": "413cf4816e88b06637c56141f11aa9d051e62449541c15424a078d7816d6f339"
+  },
+  "bride-cartouche-pd.stl": {
+    "g": 0.2,
+    "mm": 1.0,
+    "sha256": "d6d3ea2d3299379566508249656bd2ce849c92d9283a5a5aae0564f67d4f76b5"
+  },
+  "cartouche-usbc-pd.stl": {
+    "g": 1.29,
+    "mm": 1.0,
+    "sha256": "6b9269af4771bdf3c870e3b9eaf18208127467d4a0a39ccf7245bb6dbcc573a7"
+  },
+  "cassette_nfc.stl": {
+    "g": 2.07,
+    "mm": 1.0,
+    "sha256": "c47bdc0406e6b207d18d99ff58ae22a13b50f0c8c290e27ea53f9aedc7fa7659"
+  },
+  "chapeau_bride.stl": {
+    "g": 0.37,
+    "mm": 1.0,
+    "sha256": "667cc5ec332dcb26a874fadeb41565d3b5687a4bd5eaed8158022d184359780f"
+  },
+  "contreplaque_henge_servo-equipe.stl": {
+    "g": 53.6,
+    "mm": 1.0,
+    "sha256": "d9698a3403d78da49d3ff59885416b569a1d321021dab7d7114373b4e7c67a9f"
+  },
+  "cou_avec_selle.stl": {
+    "g": 27.43,
+    "mm": 1.0,
+    "sha256": "3162d0e8e2248ec3fd8afaac18813d5ffd6eadcdccf99f72b53876a0e97a03ed"
+  },
+  "couvercle_DHT.stl": {
+    "g": 1.47,
+    "mm": 1.0,
+    "sha256": "cfce76d6b785ee9ffee984bc1a7fa6440e1e7cda14153258c71daf19f4a0adc0"
+  },
+  "essai-facade-arriere.stl": {
+    "g": 2.01,
+    "mm": 1.0,
+    "sha256": "49578f70b9ff1bdf7156049de5990ed3e9996ba24e7213a87ada954ffdf64ff5"
+  },
+  "head_back_3dprint_repli.stl": {
+    "g": 122.02,
+    "mm": 1.0,
+    "sha256": "442d78a19e0ab651884e744fe62e0df8f7ceb5c51f648b9c5f512b2a4c78b1fe"
+  },
+  "head_front_3dprint_repli.stl": {
+    "g": 53.42,
+    "mm": 1.0,
+    "sha256": "4157e1ea04659ae5651911afad9f4512b2086c6bac1eb42276b92e79a5384176"
+  },
+  "head_mic_3dprint.stl": {
+    "g": 16.91,
+    "mm": 1.0,
+    "sha256": "e824ac25c663d2f03345f4929e55a92f4b4008400e8fd6a44186cd72830f4d85"
+  },
+  "insert-jack-35-m6.stl": {
+    "g": 0.1,
+    "mm": 1.0,
+    "sha256": "cab6e6a55a7c52ac673c2cc08e243448fd21147d009361333335bbc58a7d463c"
+  },
+  "jauge-phonocar-36x14.stl": {
+    "g": 0.36,
+    "mm": 1,
+    "sha256": "991bde987014f8f93bc17baf0cb7a3fa06d364060367c41ac41f96b77716e881"
+  },
+  "lens_cap_d30_3dprint.stl": {
+    "g": 2.41,
+    "mm": 1000.0,
+    "sha256": "564787bc9073bc68c1598b4674ce751e7a7ed883d305a5cb947d3398360d3737"
+  },
+  "lens_cap_d40_3dprint-equipe.stl": {
+    "g": 4.3,
+    "mm": 1.0,
+    "sha256": "b0b8c988897ae196b0661b554d77845612a21b275da4fa4b3a51fa88e52a3ef2"
+  },
+  "monture_lunettes_chanfreinee.stl": {
+    "g": 17.74,
+    "mm": 1.0,
+    "sha256": "013ab16cb7577dde8848ddca15bc12363c28fa7c1addf7fb0bae645fcc6f1be0"
+  },
+  "obturateur-jack-35.stl": {
+    "g": 0.16,
+    "mm": 1.0,
+    "sha256": "85603d03ba7a6ee0e386f0ca2223de1d9667ce58a2aa34e449319587ea75ee1e"
+  },
+  "obturateur-voyant.stl": {
+    "g": 0.07,
+    "mm": 1.0,
+    "sha256": "9fdcbfafe99e25debd15ea728abacb0cacbd5f03698dd9a18e314b9269e497d5"
+  },
+  "pastille_antenne_repli.stl": {
+    "g": 2.78,
+    "mm": 1.0,
+    "sha256": "675ec6c50902d2b39948b2c837df67b810a71e53fa18ccbe41f6bd386a457670"
+  },
+  "patte-hp-1.stl": {
+    "g": 0.07,
+    "mm": 1.0,
+    "sha256": "7925a38183a82fed50743ff19100335926f2bdc42872c1d306e65df5fdd5cd88"
+  },
+  "patte-hp-2.stl": {
+    "g": 0.07,
+    "mm": 1.0,
+    "sha256": "c20b94bb675246f0c2a1dff00e2b2b70c5a672d480da6295db1f72a069caf5ed"
+  },
+  "patte-hp-3.stl": {
+    "g": 0.07,
+    "mm": 1.0,
+    "sha256": "281dfddc8456b4faed716006e481b4167636c9700d9d8428b23dbaad4ad795c2"
+  },
+  "platine-amovible-fusible-F1.stl": {
+    "g": 1.4,
+    "mm": 1.0,
+    "sha256": "66676b90492b7420e2ae653b2a8306df55eaf187fe57b59c509543cf922675d4"
+  },
+  "platine-amovible-fusible-F2.stl": {
+    "g": 1.4,
+    "mm": 1.0,
+    "sha256": "0a00ec246da1bc56f748afffc88a284d0973f5d1672d9d0128871103d0524201"
+  },
+  "platine_henge_servo-equipe.stl": {
+    "g": 79.39,
+    "mm": 1.0,
+    "sha256": "038dfac445137e7ecc069c67d289ab8d4910964ae6478bf1ec26890fee9354a6"
+  }
+}

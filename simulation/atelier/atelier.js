@@ -12,7 +12,7 @@ function emotionPanel() {
   if (families.includes(selected)) family.value=selected;
   element("gestes-emotion").replaceChildren(...emotions.filter(e=>e.family===family.value).map(e=>{
     const b=document.createElement("button"); b.textContent=t(e.label);
-    b.disabled=etat?.mode!=="éveillé"; b.onclick=()=>commander(e.command); return b;
+    b.disabled=etat?.mode!=="éveillé"; b.onclick=()=>voixActive() ? parler(e) : commander(e.command); return b;
   }));
   emotionLang=activeLanguage;
 }
@@ -21,7 +21,7 @@ fetch("/emotions.json").then(r=>r.json()).then(list=>{emotions=list;emotionPanel
 function emotionSound(emotion,s) {
   if (soundMode!==s.mode) {
     activeSound?.pause(); activeSound=null; soundMode=s.mode;
-    if (emotion?.audio) {
+    if (emotion?.audio && !voixActive()) {
       const sound=activeSound=new Audio("/emotions/"+emotion.file+".ogg");
       (async()=>{
         const sink=element("audio-output").value;
@@ -51,6 +51,52 @@ async function commander(action) {
   } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); return false; }
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
+const groupesCouleurs = document.querySelectorAll("#couleurs-pieces fieldset");
+function afficherNuancier(groupe, s) {
+  const zone = groupe.dataset.zone;
+  const nuancier = groupe.querySelector(".nuancier");
+  if (!nuancier.children.length) {
+    for (const [id, [, hex]] of Object.entries(s.palette)) {
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = zone;
+      radio.value = id;
+      radio.style.setProperty("--teinte", hex);
+      radio.onchange = () => commander("TEINTE_" + zone + "_" + id);
+      nuancier.append(radio);
+    }
+  }
+  for (const radio of nuancier.children) {
+    const nom = t(s.palette[radio.value][0]);
+    radio.title = nom;
+    radio.setAttribute("aria-label", nom);
+    radio.checked = radio.value === s.couleurs[zone];
+    if (radio.checked && groupe.querySelector("output").textContent !== nom) groupe.querySelector("output").textContent = nom;
+  }
+}
+const choixCables = element("cables");
+choixCables.onchange = () => commander("CABLE_" + choixCables.value);
+let langueCables;
+function afficherChoixCables(etat) {
+  const catalogue = etat.catalogueCables;
+  if (!catalogue) return;
+  if (langueCables !== activeLanguage) {
+    choixCables.replaceChildren(new Option(t("Aucun câble"), "AUCUN"), new Option(t("Tous les câbles"), "TOUS"));
+    for (const [id, cable] of Object.entries(catalogue)) {
+      const nom = cable.nom ? t(cable.nom) : t(cable.de) + " → " + t(cable.vers);
+      choixCables.add(new Option(nom + (cable.option ? " (" + t("option") + ")" : ""), id));
+    }
+    const multiple = new Option(t("Sélection multiple"), "MULTIPLE");
+    multiple.disabled = multiple.hidden = true;
+    choixCables.add(multiple);
+    langueCables = activeLanguage;
+    choixCables.disabled = false;
+  }
+  const actifs = etat.cables;
+  choixCables.value = !actifs.length ? "AUCUN" : actifs.length === 1 ? actifs[0] :
+    actifs.length === Object.keys(catalogue).length ? "TOUS" : "MULTIPLE";
+}
+element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
 const cibleVue = element("robot");
 let anglesVue = [145,-12,0], gesteVue, envoiVue;
 const attentesVue = new Map();
@@ -97,14 +143,22 @@ function tournerVue(dx, dy, roulis) {
 }
 cibleVue.onpointerdown = e => {
   if (!e.isPrimary || (e.button !== 0 && e.button !== 2)) return;
-  gesteVue = {id:e.pointerId,x:e.clientX,y:e.clientY,roulis:e.button===2};
+  gesteVue = {id:e.pointerId,x:e.clientX,y:e.clientY,origineX:e.clientX,origineY:e.clientY,
+    glisse:false,roulis:e.button===2,fil:e.button===0 ? fenetreCables.cible(e) : null};
   cibleVue.setPointerCapture(e.pointerId);
 };
 cibleVue.onpointermove = e => {
-  if (e.pointerId !== gesteVue?.id) return;
+  if (e.pointerId !== gesteVue?.id) { if(e.pointerType==="mouse") fenetreCables.survol(e); return; }
+  if(!gesteVue.glisse && Math.hypot(e.clientX-gesteVue.origineX,e.clientY-gesteVue.origineY)<4) return;
+  gesteVue.glisse=true;
   tournerVue((e.clientX-gesteVue.x)*.5, (e.clientY-gesteVue.y)*.5, gesteVue.roulis || e.shiftKey);
   gesteVue.x = e.clientX; gesteVue.y = e.clientY;
 };
+cibleVue.onpointerup = e => {
+  if(e.pointerId===gesteVue?.id && !gesteVue.glisse && gesteVue.fil &&
+      Math.hypot(e.clientX-gesteVue.origineX,e.clientY-gesteVue.origineY)<4) commander("CABLE_"+gesteVue.fil);
+};
+cibleVue.onpointerleave = () => fenetreCables.survol(null);
 cibleVue.onlostpointercapture = () => { gesteVue = null; };
 cibleVue.oncontextmenu = e => e.preventDefault();
 cibleVue.onkeydown = e => {
@@ -172,39 +226,39 @@ element("audio-input").onchange = async () => {
 };
 window.addEventListener("pagehide",releaseAudio);
 window.addEventListener("keydown", e => {
-  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || !["1","2","3"].includes(e.key)) return;
+  if (e.target.closest?.("input,textarea,select,dialog") || e.repeat || e.altKey || e.ctrlKey || e.metaKey || !["1","2","3"].includes(e.key)) return;
   const b = actions[Number(e.key)-1];
   if (!b.disabled) b.click();
 });
-const decimal = n => n.toLocaleString(activeLanguage, {maximumFractionDigits:3});
 function afficher(s) {
   if (s.lang !== activeLanguage) setLanguage(s.lang);
   if (window.reachyDesktop) element("update").textContent = t(updateLabels[updateState]);
   const dort = ["endormissement","pose sur appui","endormi"].includes(s.mode);
+  if (typeof window.verifierConversation === "function") window.verifierConversation(s);
+  actions[1].hidden = dort || s.mode==="réveil";
+  actions[2].hidden = !actions[1].hidden;
   const emotion=emotions.find(e=>e.command===s.mode);
   element("mode").textContent = t(emotion?.label || modes[s.mode] || s.mode);
   if(emotionLang!==activeLanguage) emotionPanel();
   for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
   emotionSound(emotion,s);
+  afficherChoixCables(s);
+  if (s.couleurs) groupesCouleurs.forEach(groupe => afficherNuancier(groupe, s));
+  element("electronique").checked = !!s.electronique;
   actions[0].disabled = s.mode !== "éveillé";
-  actions[1].disabled = dort;
-  actions[2].disabled = !dort;
+  actions[1].disabled = s.mode !== "éveillé";
+  actions[2].disabled = s.mode !== "endormi";
   for (const b of vues) b.setAttribute("aria-pressed", String(b.dataset.vue === s.vue));
   const micro = element("micro");
   micro.disabled = !s.microPossible;
   micro.setAttribute("aria-pressed", String(s.micro));
   if (s.erreurMicro && capture) releaseAudio();
-  micro.textContent = s.micro ? t("Couper le micro") : (capture || s.microStarting) ? t("Annuler la demande") : s.microPossible ? t("Activer le micro") : t("Micro indisponible");
+  micro.textContent = s.micro ? t("Couper les commandes vocales") : (capture || s.microStarting) ? t("Annuler la demande") : s.microPossible ? t("Commandes vocales hors ligne") : t("Micro indisponible");
   element("audio-level").hidden = !capture?.stream;
   const aide = audioError || (s.erreurMicro && (t("Vérifie le micro et ses autorisations.") + " " + s.erreurMicro)) || (s.micro ? t("Dis « dis oui », « fais dodo » ou « réveille-toi ».") :
     s.microPossible ? "" : t("Sur ce système, utilise les boutons ou les touches 1, 2 et 3."));
   element("aide-micro").textContent = aide;
   element("aide-micro").hidden = !aide;
-  element("pitch").textContent = decimal(s.pose[0])+"°";
-  element("axes").textContent = s.pose.slice(1).map(n=>decimal(n)+"°").join(" / ");
-  element("appuis").textContent = decimal(s.chargesAppuisN.reduce((a,b)=>a+b,0))+" N";
-  element("servos").textContent = s.actifs+" / 9";
-  element("couple").textContent = decimal(s.couple)+" N·m";
   element("moteur").textContent = "MuJoCo "+s.version;
 }
 async function actualiser() {
@@ -214,7 +268,10 @@ async function actualiser() {
     const prochain = await r.json();
     if (!etat && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
     if (!etat && Number.isFinite(prochain.zoom)) afficherZoom(prochain.zoom);
+    const teintesChangees = prochain.couleurs && Object.keys(prochain.couleurs).some(zone =>
+      prochain.couleurs[zone] !== etat?.couleurs?.[zone]);
     etat = prochain;
+    if (teintesChangees) document.dispatchEvent(new Event("atelier-filaments"));
     afficher(etat);
     if (!enLigne) incident("");
     element("connexion").textContent = t("Simulation locale");
@@ -232,14 +289,9 @@ async function actualiser() {
 }
 async function scene() {
   try {
-    if (!document.hidden) {
-      const r = await fetch("/scene.jpg");
-      if (r.ok) {
-        const url = URL.createObjectURL(await r.blob()), robot = element("robot"), ancien = robot.src;
-        robot.src = url;
-        robot.hidden = false;
-        if (ancien.startsWith("blob:")) URL.revokeObjectURL(ancien);
-      }
+    if (!document.hidden && element("pieces").hidden) {
+      const r = await fetch("/vue-3d");
+      if (r.ok) await fenetreCables.afficher(await r.arrayBuffer());
     }
   } catch {
     // L'indicateur de connexion est géré par la requête de télémétrie.
@@ -249,6 +301,8 @@ const updateLabels = {update:"Mises à jour", checking:"Recherche…", upToDate:
   installing:"Redémarrage…", updateError:"Mise à jour indisponible"};
 let updateState = "update";
 if (window.reachyDesktop) {
+  element("ouvrir-stl").hidden = false;
+  element("ouvrir-stl").onclick = () => window.reachyDesktop.openPrintFiles();
   element("update").hidden = false;
   element("update").onclick = () => window.reachyDesktop.update();
   window.reachyDesktop.onStatus(key => {if (updateLabels[key]) updateState = key;});
@@ -351,6 +405,7 @@ function arreterCamera() {
   enAttente = false;
   if (fluxCamera) fluxCamera.getTracks().forEach(piste => piste.stop());
   video.srcObject = fluxCamera = null;
+  reglerVision();
   element("retour-camera").hidden = true;
   webcam.setAttribute("aria-pressed", "false");
   webcam.textContent = t("Activer la caméra");
@@ -380,6 +435,7 @@ async function demarrerCamera() {
     flux.getVideoTracks()[0].addEventListener("ended", () => {if (demande === demandeCamera) arreterCamera();}, {once:true});
     enAttente = false;
     element("retour-camera").hidden = false;
+    reglerVision();
     webcam.setAttribute("aria-pressed", "true");
     webcam.textContent = t("Couper la caméra");
     listerCameras();

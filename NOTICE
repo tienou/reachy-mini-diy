@@ -15,6 +15,7 @@ See simulation/atelier/pico/ for the MIT detector by Nenad Markus and license.
 The seven small Vosk speech models are distributed by Alpha Cephei under Apache-2.0;
 model IDs and hashes are in packaging/models.json. https://alphacephei.com/vosk/models
 Third-party runtime notices accompany the distributed application.
+Local speech detection uses Silero VAD v5 (MIT), @ricky0123/vad-web 0.0.31 (ISC), and ONNX Runtime Web 1.22.0 (MIT). Bundled models and runtime licenses are in simulation/atelier/vad.
 Bundled movement recordings and companion Ogg/Opus files (Apache-2.0):
 Pollen Robotics, reachy-mini-emotions-library, revision 1e0cb80386adcd85b79bebe2e1c4fa7959a1a3f6.
 https://huggingface.co/datasets/pollen-robotics/reachy-mini-emotions-library
@@ -22,4 +23,13 @@ Anne-Charlotte, new-emotions, pick-a-boo, revision f4ff49c51da612b1680816725dc0a
 https://huggingface.co/datasets/Anne-Charlotte/new-emotions
 stellaaaa, thinking-animations, head-down-antennae-think, revision a7fb5f0b7de631a68b1a982edcb54b9795cc5555.
 https://huggingface.co/datasets/stellaaaa/thinking-animations
+In simulation/atelier/conversation-reachy.mp4 both voices are synthetic: OpenAI Realtime (Marin) voices Reachy, and Microsoft Hortense Desktop (fr-FR) voices the other speaker. The video shows the simulated Pollen-derived prototype. The short robot sounds were synthesized for this project.
+
+The 24 short audio cues in simulation/atelier/emotions/accents are edited excerpts from the same Pollen Robotics dataset and revision above (Apache-2.0). Changes: mono, trimming, fades, equalization and gain adjustment. The filename of each cue identifies its source recording.
+The selection of gestures during conversation follows Pollen's play_emotion tool: https://github.com/pollen-robotics/reachy_mini_conversation_app/blob/main/src/reachy_mini_conversation_app/tools/play_emotion.py
+
 Motion playback is adapted to the Varshil mechanism. Localized labels and grouping are by this project.
+
+pollen-diy/maillages-pollen contains original Reachy Mini hardware meshes from Pollen Robotics, revision 77e6fbcb2c7e7486698359ff9f907721aee5cb08.
+pollen-diy/pieces contains modified head and body shells, sensor mounts and mechanical clearance models. Hardware and its derivatives: CC BY-NC-SA 4.0.
+pollen-diy/reachy_pollen*.xml and scene*.xml adapt the corresponding upstream MuJoCo descriptions. See pollen-diy/README.md for the source and modifications.

@@ -1,0 +1,243 @@
+{
+  "40": {
+    "phases": {
+      "descente": {
+        "poses": 518,
+        "deplacement_relatif_max_mm": 0.004,
+        "jeu_roulement_borne_mm": {
+          "F1": 3.708,
+          "F2": 3.708,
+          "PD": 3.177,
+          "Henge": 3.209,
+          "Q1": 3.471,
+          "Q2": 3.127
+        }
+      },
+      "levee": {
+        "poses": 1834,
+        "deplacement_relatif_max_mm": 0.003,
+        "jeu_roulement_borne_mm": {
+          "F1": 3.708,
+          "F2": 3.708,
+          "PD": 3.178,
+          "Henge": 3.21,
+          "Q1": 3.471,
+          "Q2": 3.128
+        }
+      }
+    },
+    "cylindre_plein_jeu_roulement_mm": {},
+    "jeu_pied_neutre_mm": {
+      "F1": 3.094,
+      "F2": 3.094,
+      "PD": 3.615,
+      "Henge": 8.0,
+      "Q1": 8.0,
+      "Q2": 3.615
+    },
+    "obstacles_a_moins_de_3_mm_au_neutre": {
+      "F1": {
+        "mg90s_yaw": 1.193
+      },
+      "F2": {
+        "mg90s_yaw": 1.193
+      },
+      "PD": {
+        "cartouche-usbc-pd": 1.583,
+        "bride-cartouche-pd": 0.47
+      },
+      "Henge": {
+        "pi4_gpio": 2.865,
+        "platine_henge_servo": 2.258
+      },
+      "Q1": {
+        "pi4_gpio": 2.151,
+        "platine_henge_servo": 1.406
+      },
+      "Q2": {
+        "pi4_composants": 0.591,
+        "pi4_pcb": 2.47
+      }
+    },
+    "autres_cables_a_moins_de_2_mm_au_neutre": {
+      "Q2 / bascule → Q1": 1.927,
+      "F1 / jack → Pi audio": 1.491,
+      "Q2 / jack → Pi audio": 1.87
+    },
+    "entre_quatre_fils_au_neutre_mm": {
+      "PD/Henge": 8.0,
+      "PD/Q1": 8.0,
+      "PD/Q2": 8.0,
+      "Henge/Q1": 1.125,
+      "Henge/Q2": 0.96,
+      "Q1/Q2": 1.115
+    }
+  },
+  "48": {
+    "phases": {
+      "descente": {
+        "poses": 518,
+        "deplacement_relatif_max_mm": 0.004,
+        "jeu_roulement_borne_mm": {
+          "F1": 3.078,
+          "F2": 3.078,
+          "PD": 4.411,
+          "Henge": 3.209,
+          "Q1": 3.531,
+          "Q2": 3.109
+        }
+      },
+      "levee": {
+        "poses": 1834,
+        "deplacement_relatif_max_mm": 0.003,
+        "jeu_roulement_borne_mm": {
+          "F1": 3.078,
+          "F2": 3.078,
+          "PD": 4.412,
+          "Henge": 3.21,
+          "Q1": 3.532,
+          "Q2": 3.11
+        }
+      }
+    },
+    "cylindre_plein_jeu_roulement_mm": {},
+    "jeu_pied_neutre_mm": {
+      "F1": 0.08,
+      "F2": 0.08,
+      "PD": 1.309,
+      "Henge": 8.0,
+      "Q1": 8.0,
+      "Q2": 1.308
+    },
+    "obstacles_a_moins_de_3_mm_au_neutre": {
+      "F1": {
+        "body_foot_3dprint": 0.08,
+        "body_turning_3dprint": 2.016,
+        "mg90s_yaw": 0.292
+      },
+      "F2": {
+        "body_foot_3dprint": 0.08,
+        "body_turning_3dprint": 2.016,
+        "mg90s_yaw": 0.292
+      },
+      "PD": {
+        "body_foot_3dprint": 1.309,
+        "cartouche-usbc-pd": 1.583,
+        "bride-cartouche-pd": 0.47
+      },
+      "Henge": {
+        "pi4_gpio": 0.779,
+        "platine_henge_servo": 2.258
+      },
+      "Q1": {
+        "pi4_gpio": 1.487,
+        "platine_henge_servo": 1.975
+      },
+      "Q2": {
+        "body_foot_3dprint": 1.308,
+        "pi4_composants": 0.715,
+        "platine_henge_servo": 0.345,
+        "pi4_pcb": 2.47
+      }
+    },
+    "autres_cables_a_moins_de_2_mm_au_neutre": {
+      "F2 / bascule → Q1": 1.67,
+      "F1 / jack → Pi audio": 0.473,
+      "F1 / JR 13 → lacet": 1.746
+    },
+    "entre_quatre_fils_au_neutre_mm": {
+      "PD/Henge": 8.0,
+      "PD/Q1": 8.0,
+      "PD/Q2": 8.0,
+      "Henge/Q1": 1.072,
+      "Henge/Q2": 0.96,
+      "Q1/Q2": 1.114
+    }
+  },
+  "46": {
+    "phases": {
+      "descente": {
+        "poses": 516,
+        "deplacement_relatif_max_mm": 0.004,
+        "jeu_roulement_borne_mm": {
+          "F1": 3.351,
+          "F2": 3.351,
+          "PD": 4.297,
+          "Henge": 3.209,
+          "Q1": 3.395,
+          "Q2": 3.127
+        }
+      },
+      "levee": {
+        "poses": 1833,
+        "deplacement_relatif_max_mm": 0.003,
+        "jeu_roulement_borne_mm": {
+          "F1": 3.351,
+          "F2": 3.351,
+          "PD": 4.297,
+          "Henge": 3.21,
+          "Q1": 3.396,
+          "Q2": 3.128
+        }
+      }
+    },
+    "cylindre_plein_jeu_roulement_mm": {
+      "F1": 1.901,
+      "F2": 1.901
+    },
+    "jeu_pied_neutre_mm": {
+      "F1": 1.897,
+      "F2": 1.897,
+      "PD": 2.888,
+      "Henge": 8.0,
+      "Q1": 8.0,
+      "Q2": 2.888
+    },
+    "obstacles_a_moins_de_3_mm_au_neutre": {
+      "F1": {
+        "body_foot_3dprint": 1.897,
+        "body_turning_3dprint": 2.766,
+        "mg90s_yaw": 1.59
+      },
+      "F2": {
+        "body_foot_3dprint": 1.897,
+        "body_turning_3dprint": 2.766,
+        "mg90s_yaw": 1.59
+      },
+      "PD": {
+        "body_foot_3dprint": 2.888,
+        "cartouche-usbc-pd": 1.583,
+        "bride-cartouche-pd": 0.47
+      },
+      "Henge": {
+        "pi4_gpio": 1.752,
+        "pi4_composants": 2.982,
+        "platine_henge_servo": 1.288
+      },
+      "Q1": {
+        "pi4_gpio": 1.487,
+        "platine_henge_servo": 1.975
+      },
+      "Q2": {
+        "body_foot_3dprint": 2.888,
+        "pi4_composants": 2.225,
+        "pi4_pcb": 2.47
+      }
+    },
+    "autres_cables_a_moins_de_2_mm_au_neutre": {
+      "F2 / bascule → Q1": 1.308,
+      "Q2 / bascule → Q1": 1.792,
+      "F1 / jack → Pi audio": 1.308,
+      "Q2 / jack → Pi audio": 1.661,
+      "F1 / JR 13 → lacet": 1.306
+    },
+    "entre_quatre_fils_au_neutre_mm": {
+      "PD/Henge": 8.0,
+      "PD/Q1": 8.0,
+      "PD/Q2": 8.0,
+      "Henge/Q1": 1.317,
+      "Henge/Q2": 0.96,
+      "Q1/Q2": 1.078
+    }
+  }
+}

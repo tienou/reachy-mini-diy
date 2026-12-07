@@ -1,0 +1,131 @@
+"""Vue en transparence et repères des composants du prototype Pollen DIY."""
+from functools import lru_cache
+
+import mujoco as mj
+import numpy as np
+from PIL import ImageDraw, ImageFont
+from gestes import HERE
+
+
+# La première géométrie porte le repère. Les suivantes complètent le même composant.
+MODULES = (
+    ("Raspberry Pi 4", "pi4_pcb pi4_ports pi4_fiches pi4_usbc pi4_gpio pi4_composants"),
+    ("Servo 2040", "servo2040_cablee fiches_jr fiche_usb_servo sortie_bornier_servo"),
+    ("Henge 5 V", "henge henge_connectique"), ("MakerMind 5 W", "hp_5w_gabarit"),
+    ("OV4689", "ov4689_camera"), ("reSpeaker Circular-4", "flex_circular4 nappe_flex"),
+    ("XIAO", "flex_xiao"), ("USB-C PD", "cartouche-usbc-pd"),
+    ("Q1 · 2814", "coupure-generale-2814"), ("Q2 · 2815", "coupure-servos-2815"),
+    ("F1 · PF5", "porte-fusible-lame-reserve"), ("F2 · PF5", "porte-fusible-servos-reserve"),
+    ("ON/OFF", "bascule-volume-reserve"),
+)
+OPTIONS = (("PN532", "lecteur_pn532"), ("NFC", "antenne_nfc coaxial_nfc"),
+           ("GY-521", "gy521 prise_gy521"), ("LD2450", "LD2450 prise_radar"),
+           ("LTR-303", "LTR-303 prise_LTR"), ("DHT22", "DHT22"),
+           ("Jack 3,5 mm", "jack-audio-volume-reserve"), ("LED", "voyant-3mm-reserve"))
+SERVOS = tuple((f"MG90S · {i}", f"mg90s_stewart_{i}") for i in range(1, 7)) + (
+    ("MG90S · yaw", "mg90s_yaw"), ("MG90S · L", "mg90s_antenna_left"),
+    ("MG90S · R", "mg90s_antenna_right"),
+)
+COULEURS = ("#68eee2", "#ffd273", "#a9c5ff")
+TRADUCTIONS = {
+    "fr": ("option", "pivot", "antenne G", "antenne D", "cou"),
+    "en": ("optional", "base", "left antenna", "right antenna", "neck"),
+    "de": ("optional", "Basis", "Antenne L", "Antenne R", "Hals"),
+    "es": ("opcional", "base", "antena I", "antena D", "cuello"),
+    "it": ("opzionale", "base", "antenna S", "antenna D", "collo"),
+    "pt": ("opcional", "base", "antena E", "antena D", "pescoço"),
+    "nl": ("optie", "basis", "antenne L", "antenne R", "nek"),
+}
+FONCTIONS = {
+    "OV4689": ("Caméra", "Camera", "Kamera", "Cámara", "Camera", "Câmara", "Camera"),
+    "MakerMind 5 W": ("HP", "Speaker", "Lautsprecher", "Altavoz", "Altoparlante", "Altifalante", "Speaker"),
+    "reSpeaker Circular-4": ("Micros", "Mics", "Mikros", "Micros", "Microfoni", "Micros", "Microfoons"),
+    "NFC": ("Antenne", "Antenna", "Antenne", "Antena", "Antenna", "Antena", "Antenne"),
+    "PN532": ("Lecteur", "Reader", "Leser", "Lector", "Lettore", "Leitor", "Lezer"),
+    "GY-521": ("IMU",)*7, "LD2450": ("Radar",)*7,
+    "LTR-303": ("Lumière", "Light", "Licht", "Luz", "Luce", "Luz", "Licht"),
+    "DHT22": ("T° / humidité", "Temp / humidity", "Temp / Feuchte", "T° / humedad", "T° / umidità", "T° / humidade", "Temp / vocht"),
+}
+LANGUES = ("fr", "en", "de", "es", "it", "pt", "nl")
+
+
+@lru_cache(maxsize=24)
+def police(taille):
+    return ImageFont.truetype(HERE / "atelier" / "polices" / "NotoSans-Regular.ttf", taille)
+
+
+class VueElectronique:
+    def __init__(self, modele):
+        self.reperes = []
+        self.couleurs = {}
+        self.sol = modele.geom("floor").id
+        for famille, composants in enumerate((MODULES, OPTIONS, SERVOS)):
+            couleur = COULEURS[famille]
+            rgb = [int(couleur[i:i+2],16)/255 for i in (1,3,5)]
+            for nom, pieces in composants:
+                ids = [modele.geom(piece).id for piece in pieces.split()]
+                self.reperes.append((nom, ids[0], famille))
+                for identifiant in ids:
+                    self.couleurs[identifiant] = rgb
+
+    def eclairer(self, scene):
+        for geom in scene.geoms[:scene.ngeom]:
+            if geom.objtype != mj.mjtObj.mjOBJ_GEOM or geom.objid == self.sol:
+                continue
+            rgb = self.couleurs.get(geom.objid)
+            if rgb is None:
+                geom.rgba[3] = min(geom.rgba[3], .10)
+            else:
+                geom.rgba[:] = (*rgb, 1)
+                geom.emission = .32
+
+    def annoter(self, image, scene, donnees, langue):
+        largeur, hauteur = image.size
+        camera = mj.mjv_averageCamera(*scene.camera)
+        droite = np.cross(camera.forward, camera.up)
+        focale = hauteur * camera.frustum_near / (camera.frustum_top - camera.frustum_bottom)
+        option, pivot, gauche, droite_nom, cou = TRADUCTIONS[langue]
+        points = []
+        for nom, identifiant, famille in self.reperes:
+            delta = donnees.geom_xpos[identifiant] - camera.pos
+            profondeur = np.dot(delta, camera.forward)
+            if profondeur <= camera.frustum_near:
+                continue
+            x = largeur/2 + focale*np.dot(delta, droite)/profondeur
+            y = hauteur/2 - focale*np.dot(delta, camera.up)/profondeur
+            if not (0 <= x < largeur and 0 <= y < hauteur):
+                continue
+            if nom in FONCTIONS:
+                nom = f"{FONCTIONS[nom][LANGUES.index(langue)]} {nom}"
+            if famille == 1:
+                nom = f"{nom} ({option})"
+            elif famille == 2:
+                code = nom.split()[-1]
+                fonction = {"yaw":pivot, "L":gauche, "R":droite_nom}.get(code, f"{cou} {code}")
+                nom = f"MG90S · {fonction}"
+            points.append((x, y, nom, COULEURS[famille]))
+
+        dessin = ImageDraw.Draw(image)
+        taille = max(10, min(24, largeur//68, hauteur//30))
+        fonte = police(taille)
+        pas = taille + 8
+        marge = max(4, largeur//90)
+        points.sort(key=lambda p:p[0])
+        milieu = (len(points)+1)//2
+        etiquettes = []
+        for a_gauche, colonne in ((True, points[:milieu]), (False, points[milieu:])):
+            colonne.sort(key=lambda p:p[1])
+            precedent = -pas
+            for i,(x,y,nom,couleur) in enumerate(colonne):
+                centre = min(max(y, precedent+pas, pas), hauteur-pas*(len(colonne)-i))
+                precedent = centre
+                largeur_nom = int(dessin.textlength(nom, font=fonte)) + 12
+                bord = marge if a_gauche else largeur-marge-largeur_nom
+                ancre = bord+largeur_nom if a_gauche else bord
+                dessin.line([(ancre,centre),(x,y)], fill=couleur, width=max(1,taille//9))
+                dessin.ellipse((x-3,y-3,x+3,y+3), fill=couleur)
+                etiquettes.append((bord,centre,largeur_nom,nom,couleur))
+        for bord, centre, longueur, nom, couleur in etiquettes:
+            dessin.rounded_rectangle((bord,centre-pas/2+1,bord+longueur,centre+pas/2-1),
+                                     radius=4, fill="#192e3c", outline=couleur)
+            dessin.text((bord+6,centre), nom, anchor="lm", fill="white", font=fonte)
