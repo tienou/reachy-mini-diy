@@ -18,14 +18,6 @@ La coque inférieure porte directement la tête en dodo. Le pied mesure **155 ×
 
 La [fiche de montage et de mesures](docs/fermeture-interieure.md) décrit les pièces compatibles et les contrôles numériques. Le [rapport sur le modèle de Pollen](docs/rapport-pollen.md) retrace les études précédentes.
 
-## Ancienne version à quatre bossages
-
-Conserver la [coque arrière à quatre bossages et deux butées](corps-interieur/tete-arriere-dodo-butees.stl). Imprimer un [porte-antenne droit](corps-interieur/porte-antenne-droit.stl), un [porte-antenne gauche](corps-interieur/porte-antenne-gauche.stl) et deux [brides identiques](corps-interieur/bride-antenne.stl). Prévoir quatre vis M2 × 12 à tête cylindrique et quatre écrous M2. La bride s’imprime face plane sur le plateau. Les côtés sont ceux du robot.
-
-1. Monter chaque porte-antenne sur l’interface de palonnier existante. Poser l’embout épais de la tige entière dans la mâchoire, contre la petite lèvre en bout. Poser la bride et serrer ses deux vis avec les écrous dans les logements hexagonaux.
-2. À la main, présenter la gauche puis la droite derrière la tête. Vérifier que les petits talons touchent les pions de la coque et que les tiges passent à deux profondeurs différentes. Au réveil la droite se relève en premier.
-3. Le simulateur mesure **155 × 155 × 322,4 mm** après deux minutes sur les quatre appuis, couple des neuf servos coupé. Les tiges sont à 22,8° et 25,3° de l’horizontale. Les butées correspondent à −76° côté droit et +73° côté gauche. Les masses des pièces et de la visserie sont estimées. Contrôler le calage des palonniers, le serrage et les jeux sur les impressions avant le premier mouvement motorisé.
-
 ## Construire
 
 ### Émotions et périphériques
