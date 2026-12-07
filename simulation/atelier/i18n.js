@@ -1,6 +1,12 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Couleur de la coque":["Shell colour","Gehäusefarbe","Color de la carcasa","Colore della scocca","Cor da carcaça","Kleur van de behuizing"],
+"Bleu glacier":["Glacier blue","Gletscherblau","Azul glaciar","Blu ghiaccio","Azul glacial","Gletsjerblauw"],
+"Vert pomme":["Apple green","Apfelgrün","Verde manzana","Verde mela","Verde-maçã","Appelgroen"],
+"Jaune soleil":["Sunshine yellow","Sonnengelb","Amarillo sol","Giallo sole","Amarelo-sol","Zonnegeel"],
+"Rouge corail":["Coral red","Korallenrot","Rojo coral","Rosso corallo","Vermelho-coral","Koraalrood"],
+"Blanc":["White","Weiß","Blanco","Bianco","Branco","Wit"],
 "Départ":["From","Von","Origen","Partenza","Origem","Van"],
 "Arrivée":["To","Nach","Destino","Arrivo","Destino","Naar"],
 "Antenne NFC":["NFC antenna","NFC-Antenne","Antena NFC","Antenna NFC","Antena NFC","NFC-antenne"],

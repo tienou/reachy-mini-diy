@@ -33,6 +33,21 @@ from coffre_voix import coffre
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
 
 
+# Teintes de coque inspirées de la photo de référence dans docs/.
+COULEURS_COQUE = {
+    "BLEU": ("Bleu glacier", "#92cecf"),
+    "VERT": ("Vert pomme", "#b4cc4b"),
+    "JAUNE": ("Jaune soleil", "#f7bf36"),
+    "ROUGE": ("Rouge corail", "#e66042"),
+    "BLANC": ("Blanc", "#ffffff"),
+}
+
+def teinter_coque(modele, couleur):
+    rgb = np.frombuffer(bytes.fromhex(COULEURS_COQUE[couleur][1][1:]), dtype=np.uint8) / 255.
+    for piece in ("head_front", "head_back", "head_mic", "body_top", "body_down"):
+        modele.material(piece + "_3dprint_material").rgba[:3] = rgb
+
+
 def orienter_scene(scene, centre, angles):
     """Orbite autour de la cible, y compris au-delà des pôles et en roulis."""
     az, el, roulis = np.radians(angles)
@@ -48,6 +63,7 @@ def orienter_scene(scene, centre, angles):
         oeil.forward[:] = avant
         oeil.up[:] = haut
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
+ACTIONS.update("COQUE_" + cle for cle in COULEURS_COQUE)
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 ACTIONS.update(("FAISCEAU_ON", "FAISCEAU_OFF"))
 ACTIONS.update(("S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"))
@@ -101,6 +117,17 @@ class Atelier:
             saved = self.preferences.read_text(encoding="utf-8").strip()
             if saved in COMMANDS:
                 self.lang = saved
+        dossier = self.preferences.parent if self.preferences else Path(os.getenv("APPDATA") or os.getenv("XDG_CONFIG_HOME") or Path.home()/".config")/"atelier-reachy"
+        self.fichier_couleur = dossier/"couleur-coque.txt"
+        self.couleur = "BLANC"
+        try:
+            choix = self.fichier_couleur.read_text(encoding="utf-8").strip()
+            if choix in COULEURS_COQUE:
+                self.couleur = choix
+        except FileNotFoundError:
+            pass
+        except (OSError, UnicodeError) as exc:
+            print(f"Lecture de la couleur de coque impossible : {exc}", file=sys.stderr)
         self.verrou_visage = threading.Lock()
         self.generation = 0
         self.eveille = True
@@ -147,6 +174,7 @@ class Atelier:
         electronique = False
         implantation = VueElectronique(apercu.modele)
         m, d = apercu.modele, apercu.donnees
+        teinter_coque(m, self.couleur)
         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
         camera(cam)
@@ -174,6 +202,14 @@ class Atelier:
                         selection.add(ident)
                     else:
                         selection.discard(ident)
+                elif demande and demande.startswith("COQUE_"):
+                    self.couleur = demande.removeprefix("COQUE_")
+                    teinter_coque(m, self.couleur)
+                    try:
+                        self.fichier_couleur.parent.mkdir(parents=True, exist_ok=True)
+                        self.fichier_couleur.write_text(self.couleur, encoding="utf-8")
+                    except OSError as exc:
+                        print(f"Sauvegarde de la couleur de coque impossible : {exc}", file=sys.stderr)
                 elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"):
                     electronique = demande == "ELECTRONIQUE_ON"
                 elif demande and demande.startswith("VIEW_"):
@@ -231,7 +267,7 @@ class Atelier:
                                                        noms, masque, self.image))
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
-                        pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
+                        couleur=self.couleur, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
                         cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, mode=mode,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
