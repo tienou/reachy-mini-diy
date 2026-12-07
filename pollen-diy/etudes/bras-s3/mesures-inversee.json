@@ -1,0 +1,558 @@
+{
+  "descente": {
+    "poses": 516,
+    "paires_proches": {
+      "adaptateur | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "palonnier_fourni | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 3,
+        "intersection_observee_mm3": 0.00187
+      },
+      "palonnier_fourni | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 3,
+        "intersection_observee_mm3": 6e-05
+      },
+      "ecrou_frein_m3 | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | mg90s_stewart_3": {
+        "min_borne_mm": 1.803,
+        "min_observe_mm": 1.8332,
+        "pose": 260,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | mg90s_stewart_3": {
+        "min_borne_mm": 1.77,
+        "min_observe_mm": 1.8,
+        "pose": 117,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | mg90s_stewart_4": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "palonnier_fourni | mg90s_stewart_4": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | mg90s_stewart_4": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | DHT22": {
+        "min_borne_mm": 2.856,
+        "min_observe_mm": 2.886,
+        "pose": 9,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | DHT22": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | couvercle_DHT": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 63,
+        "intersection_observee_mm3": 0.06371
+      },
+      "vis_m3x18 | couvercle_DHT": {
+        "min_borne_mm": 1.188,
+        "min_observe_mm": 1.2177,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | servo2040_cablee": {
+        "min_borne_mm": 1.382,
+        "min_observe_mm": 1.412,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | servo2040_cablee": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 0.0282
+      },
+      "adaptateur | sortie_bornier_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | sortie_bornier_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | platine_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 0.17487
+      },
+      "palonnier_fourni | platine_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | platine_henge_servo": {
+        "min_borne_mm": 2.018,
+        "min_observe_mm": 2.0481,
+        "pose": 120,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | platine_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | platine_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | contreplaque_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 240,
+        "intersection_observee_mm3": 0.00096
+      },
+      "palonnier_fourni | contreplaque_henge_servo": {
+        "min_borne_mm": 0.708,
+        "min_observe_mm": 0.7382,
+        "pose": 240,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | contreplaque_henge_servo": {
+        "min_borne_mm": 0.489,
+        "min_observe_mm": 0.5189,
+        "pose": 240,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | contreplaque_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | contreplaque_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | dc15_a01_horn_dummy_2/stewart_link_ball": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | dc15_a01_horn_dummy_2/stewart_link_ball": {
+        "min_borne_mm": 2.061,
+        "min_observe_mm": 2.0906,
+        "pose": 119,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 1.058,
+        "min_observe_mm": 1.0876,
+        "pose": 483,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 1.233,
+        "min_observe_mm": 1.2627,
+        "pose": 123,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 128,
+        "intersection_observee_mm3": 0.00018
+      },
+      "adaptateur | dc15_a01_horn_dummy_4/mp01062_stewart_arm_3": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 111,
+        "intersection_observee_mm3": 0.07823
+      },
+      "palonnier_fourni | dc15_a01_horn_dummy_4/mp01062_stewart_arm_3": {
+        "min_borne_mm": 0.522,
+        "min_observe_mm": 0.552,
+        "pose": 119,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | dc15_a01_horn_dummy_4/mp01062_stewart_arm_3": {
+        "min_borne_mm": 1.022,
+        "min_observe_mm": 1.0515,
+        "pose": 119,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | dc15_a01_horn_dummy_4/dc15_a01_horn_dummy": {
+        "min_borne_mm": 2.471,
+        "min_observe_mm": 2.5006,
+        "pose": 119,
+        "intersection_observee_mm3": 0.0
+      },
+      "palonnier_fourni | dc15_a01_horn_dummy_4/dc15_a01_horn_dummy": {
+        "min_borne_mm": 1.069,
+        "min_observe_mm": 1.0986,
+        "pose": 119,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | dc15_a01_horn_dummy_4/dc15_a01_horn_dummy": {
+        "min_borne_mm": 1.026,
+        "min_observe_mm": 1.0565,
+        "pose": 119,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "levee": {
+    "poses": 1833,
+    "paires_proches": {
+      "adaptateur | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "palonnier_fourni | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | body_down_3dprint/body_down_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 571,
+        "intersection_observee_mm3": 0.32593
+      },
+      "palonnier_fourni | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 571,
+        "intersection_observee_mm3": 0.4363
+      },
+      "ecrou_frein_m3 | body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | mg90s_stewart_3": {
+        "min_borne_mm": 1.803,
+        "min_observe_mm": 1.8332,
+        "pose": 1047,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | mg90s_stewart_3": {
+        "min_borne_mm": 1.77,
+        "min_observe_mm": 1.8,
+        "pose": 653,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | mg90s_stewart_4": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "palonnier_fourni | mg90s_stewart_4": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | mg90s_stewart_4": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | DHT22": {
+        "min_borne_mm": 2.856,
+        "min_observe_mm": 2.886,
+        "pose": 707,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | DHT22": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | couvercle_DHT": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 916,
+        "intersection_observee_mm3": 0.11566
+      },
+      "vis_m3x18 | couvercle_DHT": {
+        "min_borne_mm": 0.617,
+        "min_observe_mm": 0.6471,
+        "pose": 559,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | servo2040_cablee": {
+        "min_borne_mm": 1.341,
+        "min_observe_mm": 1.3705,
+        "pose": 559,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | servo2040_cablee": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 916,
+        "intersection_observee_mm3": 0.25584
+      },
+      "adaptateur | sortie_bornier_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | sortie_bornier_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | platine_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 27,
+        "intersection_observee_mm3": 0.01112
+      },
+      "palonnier_fourni | platine_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | platine_henge_servo": {
+        "min_borne_mm": 2.013,
+        "min_observe_mm": 2.0433,
+        "pose": 229,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | platine_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | platine_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | contreplaque_henge_servo": {
+        "min_borne_mm": 0.246,
+        "min_observe_mm": 0.2755,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "palonnier_fourni | contreplaque_henge_servo": {
+        "min_borne_mm": 0.995,
+        "min_observe_mm": 1.0248,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | contreplaque_henge_servo": {
+        "min_borne_mm": 0.656,
+        "min_observe_mm": 0.6856,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | contreplaque_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | contreplaque_henge_servo": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 2.97,
+        "min_observe_mm": null,
+        "pose": null,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 0.685,
+        "min_observe_mm": 0.7151,
+        "pose": 1498,
+        "intersection_observee_mm3": 0.0
+      },
+      "vis_m3x18 | stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 0.968,
+        "min_observe_mm": 0.9981,
+        "pose": 1488,
+        "intersection_observee_mm3": 0.0
+      },
+      "ecrou_frein_m3 | stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 916,
+        "intersection_observee_mm3": 0.07941
+      },
+      "adaptateur | dc15_a01_horn_dummy_4/mp01062_stewart_arm_3": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 228,
+        "intersection_observee_mm3": 0.0673
+      },
+      "palonnier_fourni | dc15_a01_horn_dummy_4/mp01062_stewart_arm_3": {
+        "min_borne_mm": 0.525,
+        "min_observe_mm": 0.5547,
+        "pose": 299,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | dc15_a01_horn_dummy_4/mp01062_stewart_arm_3": {
+        "min_borne_mm": 1.025,
+        "min_observe_mm": 1.0547,
+        "pose": 299,
+        "intersection_observee_mm3": 0.0
+      },
+      "adaptateur | dc15_a01_horn_dummy_4/dc15_a01_horn_dummy": {
+        "min_borne_mm": 2.47,
+        "min_observe_mm": 2.5,
+        "pose": 310,
+        "intersection_observee_mm3": 0.0
+      },
+      "palonnier_fourni | dc15_a01_horn_dummy_4/dc15_a01_horn_dummy": {
+        "min_borne_mm": 1.067,
+        "min_observe_mm": 1.0971,
+        "pose": 305,
+        "intersection_observee_mm3": 0.0
+      },
+      "fixations_m2 | dc15_a01_horn_dummy_4/dc15_a01_horn_dummy": {
+        "min_borne_mm": 1.021,
+        "min_observe_mm": 1.0507,
+        "pose": 303,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  }
+}

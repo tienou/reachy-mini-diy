@@ -1,0 +1,98 @@
+{
+  "descente/9/contreplaque": {
+    "min_borne_mm": 0.548,
+    "min_observe_mm": 0.5777,
+    "pose": 240,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/9/fil_dht22": {
+    "min_borne_mm": 0.75,
+    "min_observe_mm": 0.7802,
+    "pose": 83,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/7.5/contreplaque": {
+    "min_borne_mm": 0.702,
+    "min_observe_mm": 0.7319,
+    "pose": 124,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/7.5/fil_dht22": {
+    "min_borne_mm": 1.913,
+    "min_observe_mm": 1.9434,
+    "pose": 82,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/6.5/contreplaque": {
+    "min_borne_mm": 0.968,
+    "min_observe_mm": 0.9983,
+    "pose": 127,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/6.5/fil_dht22": {
+    "min_borne_mm": 2.791,
+    "min_observe_mm": 2.821,
+    "pose": 79,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/6/contreplaque": {
+    "min_borne_mm": 1.14,
+    "min_observe_mm": 1.1703,
+    "pose": 124,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/6/fil_dht22": {
+    "min_borne_mm": 3.251,
+    "min_observe_mm": 3.2813,
+    "pose": 76,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/9/contreplaque": {
+    "min_borne_mm": 0.55,
+    "min_observe_mm": 0.5802,
+    "pose": 6,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/9/fil_dht22": {
+    "min_borne_mm": 0.75,
+    "min_observe_mm": 0.7799,
+    "pose": 386,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/7.5/contreplaque": {
+    "min_borne_mm": 0.702,
+    "min_observe_mm": 0.7318,
+    "pose": 68,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/7.5/fil_dht22": {
+    "min_borne_mm": 1.913,
+    "min_observe_mm": 1.9434,
+    "pose": 389,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/6.5/contreplaque": {
+    "min_borne_mm": 0.968,
+    "min_observe_mm": 0.9983,
+    "pose": 48,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/6.5/fil_dht22": {
+    "min_borne_mm": 2.791,
+    "min_observe_mm": 2.821,
+    "pose": 394,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/6/contreplaque": {
+    "min_borne_mm": 1.14,
+    "min_observe_mm": 1.1703,
+    "pose": 66,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/6/fil_dht22": {
+    "min_borne_mm": 3.251,
+    "min_observe_mm": 3.2812,
+    "pose": 399,
+    "intersection_observee_mm3": 0.0
+  }
+}

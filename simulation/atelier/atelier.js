@@ -301,6 +301,8 @@ const updateLabels = {update:"Mises à jour", checking:"Recherche…", upToDate:
   installing:"Redémarrage…", updateError:"Mise à jour indisponible"};
 let updateState = "update";
 if (window.reachyDesktop) {
+  element("ouvrir-stl").hidden = false;
+  element("ouvrir-stl").onclick = () => window.reachyDesktop.openPrintFiles();
   element("update").hidden = false;
   element("update").onclick = () => window.reachyDesktop.update();
   window.reachyDesktop.onStatus(key => {if (updateLabels[key]) updateState = key;});

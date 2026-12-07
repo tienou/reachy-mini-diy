@@ -42,10 +42,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - os: ubuntu-22.04
+            platform: linux
+            arch: x64
+            engine: ./runtime/reachy-engine
           - os: windows-2022
             platform: win
             arch: x64
             engine: ./runtime/reachy-engine.exe
+          - os: macos-15
+            platform: mac
+            arch: arm64
+            engine: ./runtime/reachy-engine
+          - os: macos-15-intel
+            platform: mac
+            arch: x64
+            engine: ./runtime/reachy-engine
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +68,9 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Linux runtime and headless test libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y libportaudio2 libglfw3 libglu1-mesa libegl1 libgl1-mesa-dri xvfb xauth libfuse2
       - run: python -m pip install -r packaging/requirements.txt
       - run: npm ci --no-audit --fund=false
       - name: Install geometry test dependencies
@@ -76,6 +91,18 @@ jobs:
         run: npx --no-install electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Test the macOS disk image and its embedded engine
+        if: runner.os == 'macOS'
+        run: |
+          set -eu
+          mount="$RUNNER_TEMP/reachy-dmg"
+          mkdir "$mount"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" dist/*.dmg
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/Atelier Reachy.app"
+          test -s "$app/Contents/Resources/impression-mm/biellettes-aliexpress/gabarit-entraxe-85mm.stl"
+          test -x "$app/Contents/MacOS/Atelier Reachy"
+          REACHY_MODELS="$app/Contents/Resources/models" "$app/Contents/Resources/runtime/reachy-engine" --self-test
       - uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.platform }}-${{ matrix.arch }}
@@ -107,7 +134,7 @@ jobs:
         run: |
           version=v$(jq -r .version package.json)
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "$version" = "$GITHUB_REF_NAME"; fi
-          python packaging/zip_stl.py "assets/Reachy-Pollen-prototype-$version.zip"
+          git archive --format=zip --output="assets/Reachy-Pollen-prototype-$version.zip" HEAD impression-mm NOTICE LICENSE licenses/CC-BY-NC-SA-4.0.txt licenses/Varshil.md pollen-diy/etudes/bras-s3/montage-S3-60deg.png
           cd assets
           flags=()
           channel=latest
@@ -116,12 +143,8 @@ jobs:
             channel=beta
           fi
           test -s "$channel.yml"
-          # Le client Linux cherche son manifeste dans la dernière bêta GitHub.
-          # Relayer le dernier binaire Linux publié sans le reconstruire.
-          linux=v0.1.0-beta.7
-          gh release download "$linux" --repo "$GITHUB_REPOSITORY" --pattern "$channel-linux.yml"
-          sed -i -E "s@^( *- url: *|path: *)(Atelier-Reachy-.*AppImage)\$@\1../$linux/\2@" "$channel-linux.yml"
-          grep -Fq "../$linux/" "$channel-linux.yml"
-          test -s Atelier-Reachy-*-windows-x64.exe
-          sha256sum *.exe *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Bêta Windows x64. Les pièces à imprimer sont regroupées par couleur avec une estimation de PLA par bobine, supports compris."
+          test -s "$channel-linux.yml"
+          test -s Atelier-Reachy-*-mac-arm64.dmg
+          test -s Atelier-Reachy-*-mac-x64.dmg
+          sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64, Linux x86-64 et macOS Intel et Apple Silicon. Le bouton STL ouvre les pièces communes, l’adaptateur expérimental Pollen S3 et le gabarit pour chapes AliExpress K M3. Qualification mécanique et limites dans les notices. Bêta macOS non notariée."

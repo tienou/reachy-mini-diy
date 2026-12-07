@@ -1,0 +1,266 @@
+{
+  "descente/0/contreplaque": {
+    "min_borne_mm": 0.52,
+    "min_observe_mm": 0.55,
+    "pose": 93,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/0/fil_dht22": {
+    "min_borne_mm": 3.678,
+    "min_observe_mm": 3.7082,
+    "pose": 3,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/15/contreplaque": {
+    "min_borne_mm": 0.52,
+    "min_observe_mm": 0.55,
+    "pose": 120,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/15/fil_dht22": {
+    "min_borne_mm": 2.111,
+    "min_observe_mm": 2.141,
+    "pose": 3,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/30/contreplaque": {
+    "min_borne_mm": 0.52,
+    "min_observe_mm": 0.55,
+    "pose": 124,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/30/fil_dht22": {
+    "min_borne_mm": 1.096,
+    "min_observe_mm": 1.1261,
+    "pose": 3,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/45/contreplaque": {
+    "min_borne_mm": 0.529,
+    "min_observe_mm": 0.5591,
+    "pose": 240,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/45/fil_dht22": {
+    "min_borne_mm": 0.75,
+    "min_observe_mm": 0.7799,
+    "pose": 32,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/75/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 15,
+    "intersection_observee_mm3": 0.04076
+  },
+  "descente/75/fil_dht22": {
+    "min_borne_mm": 0.751,
+    "min_observe_mm": 0.7806,
+    "pose": 119,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/90/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 63,
+    "intersection_observee_mm3": 0.26033
+  },
+  "descente/90/fil_dht22": {
+    "min_borne_mm": 0.752,
+    "min_observe_mm": 0.7819,
+    "pose": 124,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/105/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 63,
+    "intersection_observee_mm3": 0.44426
+  },
+  "descente/105/fil_dht22": {
+    "min_borne_mm": 0.952,
+    "min_observe_mm": 0.9819,
+    "pose": 240,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/120/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 55,
+    "intersection_observee_mm3": 0.03669
+  },
+  "descente/120/fil_dht22": {
+    "min_borne_mm": 1.704,
+    "min_observe_mm": 1.7335,
+    "pose": 240,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/135/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 257,
+    "intersection_observee_mm3": 0.49087
+  },
+  "descente/135/fil_dht22": {
+    "min_borne_mm": 2.546,
+    "min_observe_mm": 2.5759,
+    "pose": 240,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/150/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 257,
+    "intersection_observee_mm3": 0.10113
+  },
+  "descente/150/fil_dht22": {
+    "min_borne_mm": 3.681,
+    "min_observe_mm": 3.7111,
+    "pose": 240,
+    "intersection_observee_mm3": 0.0
+  },
+  "descente/165/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 257,
+    "intersection_observee_mm3": 0.03645
+  },
+  "descente/165/fil_dht22": {
+    "min_borne_mm": 4.723,
+    "min_observe_mm": 4.7526,
+    "pose": 240,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/0/contreplaque": {
+    "min_borne_mm": 0.52,
+    "min_observe_mm": 0.55,
+    "pose": 370,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/0/fil_dht22": {
+    "min_borne_mm": 3.52,
+    "min_observe_mm": 3.5504,
+    "pose": 556,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/15/contreplaque": {
+    "min_borne_mm": 0.52,
+    "min_observe_mm": 0.55,
+    "pose": 144,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/15/fil_dht22": {
+    "min_borne_mm": 2.02,
+    "min_observe_mm": 2.0504,
+    "pose": 556,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/30/contreplaque": {
+    "min_borne_mm": 0.52,
+    "min_observe_mm": 0.55,
+    "pose": 77,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/30/fil_dht22": {
+    "min_borne_mm": 1.021,
+    "min_observe_mm": 1.0511,
+    "pose": 556,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/45/contreplaque": {
+    "min_borne_mm": 0.532,
+    "min_observe_mm": 0.5619,
+    "pose": 6,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/45/fil_dht22": {
+    "min_borne_mm": 0.75,
+    "min_observe_mm": 0.7799,
+    "pose": 764,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/75/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 916,
+    "intersection_observee_mm3": 0.00041
+  },
+  "levee/75/fil_dht22": {
+    "min_borne_mm": 0.75,
+    "min_observe_mm": 0.7799,
+    "pose": 309,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/90/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 916,
+    "intersection_observee_mm3": 1.35453
+  },
+  "levee/90/fil_dht22": {
+    "min_borne_mm": 0.75,
+    "min_observe_mm": 0.7799,
+    "pose": 73,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/105/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 342,
+    "intersection_observee_mm3": 0.0837
+  },
+  "levee/105/fil_dht22": {
+    "min_borne_mm": 1.052,
+    "min_observe_mm": 1.0816,
+    "pose": 6,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/120/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 228,
+    "intersection_observee_mm3": 0.77972
+  },
+  "levee/120/fil_dht22": {
+    "min_borne_mm": 1.804,
+    "min_observe_mm": 1.8345,
+    "pose": 6,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/135/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 228,
+    "intersection_observee_mm3": 0.00309
+  },
+  "levee/135/fil_dht22": {
+    "min_borne_mm": 2.696,
+    "min_observe_mm": 2.7258,
+    "pose": 6,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/150/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 228,
+    "intersection_observee_mm3": 0.00475
+  },
+  "levee/150/fil_dht22": {
+    "min_borne_mm": 3.883,
+    "min_observe_mm": 3.913,
+    "pose": 6,
+    "intersection_observee_mm3": 0.0
+  },
+  "levee/165/contreplaque": {
+    "min_borne_mm": 0,
+    "min_observe_mm": 0.0,
+    "pose": 27,
+    "intersection_observee_mm3": 0.00029
+  },
+  "levee/165/fil_dht22": {
+    "min_borne_mm": 4.803,
+    "min_observe_mm": 4.8333,
+    "pose": 6,
+    "intersection_observee_mm3": 0.0
+  }
+}

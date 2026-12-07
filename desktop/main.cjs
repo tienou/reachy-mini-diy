@@ -1,4 +1,4 @@
-const {app, BrowserWindow, session, ipcMain, dialog, systemPreferences} = require("electron");
+const {app, BrowserWindow, session, ipcMain, shell, dialog, systemPreferences} = require("electron");
 const {autoUpdater} = require("electron-updater");
 const {spawn} = require("node:child_process");
 const readline = require("node:readline");
@@ -67,6 +67,11 @@ async function launch() {
     return process.platform !== "darwin" || await systemPreferences.askForMediaAccess("microphone");
   });
   const update = onUpdateClick(autoUpdater, status);
+  ipcMain.handle("open-print-files", async e => {
+    if (e.senderFrame !== window3d.webContents.mainFrame) return;
+    const message = await shell.openPath(path.join(process.resourcesPath, "impression-mm"));
+    if (message) dialog.showErrorBox("STL", message);
+  });
   ipcMain.handle("update", e => {
     if (e.senderFrame === window3d.webContents.mainFrame) return update();
   });

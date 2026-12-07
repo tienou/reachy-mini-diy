@@ -1,0 +1,94 @@
+{
+  "inversee": {
+    "depassement_filet_mm": 0.75,
+    "volume_vis_dans_adaptateur_mm3": 0.0,
+    "volume_ecrou_dans_bille_mm3": 0.0
+  },
+  "inversee-fraisee": {
+    "depassement_filet_mm": 2.25,
+    "volume_vis_dans_adaptateur_mm3": 0.0,
+    "volume_ecrou_dans_bille_mm3": 0.0
+  },
+  "descente": {
+    "enveloppe_exterieure": {
+      "min_borne_mm": 0,
+      "min_observe_mm": 0.0,
+      "pose": 257,
+      "intersection_observee_mm3": 0.00013
+    },
+    "noyau_commun": {
+      "min_borne_mm": 0.11,
+      "min_observe_mm": 0.1401,
+      "pose": 123,
+      "intersection_observee_mm3": 0.0
+    },
+    "temoins_coque": {
+      "0": {
+        "inversee": {
+          "jeu_vis_coque_mm": 0.0,
+          "intersection_vis_coque_mm3": 0.001591
+        },
+        "inversee-fraisee": {
+          "jeu_vis_coque_mm": 0.2612,
+          "intersection_vis_coque_mm3": 0.0
+        }
+      },
+      "515": {
+        "inversee": {
+          "jeu_vis_coque_mm": 10.6792,
+          "intersection_vis_coque_mm3": 0.0
+        },
+        "inversee-fraisee": {
+          "jeu_vis_coque_mm": 11.6347,
+          "intersection_vis_coque_mm3": 0.0
+        }
+      }
+    }
+  },
+  "levee": {
+    "enveloppe_exterieure": {
+      "min_borne_mm": 0,
+      "min_observe_mm": 0.0,
+      "pose": 916,
+      "intersection_observee_mm3": 0.23506
+    },
+    "noyau_commun": {
+      "min_borne_mm": 0,
+      "min_observe_mm": 0.0,
+      "pose": 916,
+      "intersection_observee_mm3": 0.01179
+    },
+    "temoins_coque": {
+      "0": {
+        "inversee": {
+          "jeu_vis_coque_mm": 10.6792,
+          "intersection_vis_coque_mm3": 0.0
+        },
+        "inversee-fraisee": {
+          "jeu_vis_coque_mm": 11.6347,
+          "intersection_vis_coque_mm3": 0.0
+        }
+      },
+      "564": {
+        "inversee": {
+          "jeu_vis_coque_mm": 0.0,
+          "intersection_vis_coque_mm3": 0.595521
+        },
+        "inversee-fraisee": {
+          "jeu_vis_coque_mm": 0.0,
+          "intersection_vis_coque_mm3": 0.117298
+        }
+      },
+      "1832": {
+        "inversee": {
+          "jeu_vis_coque_mm": 2.2663,
+          "intersection_vis_coque_mm3": 0.0
+        },
+        "inversee-fraisee": {
+          "jeu_vis_coque_mm": 2.5917,
+          "intersection_vis_coque_mm3": 0.0
+        }
+      }
+    }
+  }
+}
