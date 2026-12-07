@@ -10,4 +10,4 @@ Le gabarit sert à régler l’entraxe. Il ne valide ni le dégagement des yeux 
 
 ### Débattement à vérifier sur la pièce reçue
 
-Le cycle de référence exige au minimum **10,69° à la descente** et **12,83° au réveil** aux billes inférieures (maximum des six branches). Sur S3 seule, ces valeurs sont 10,37° et 8,75°. Il s’agit de l’inclinaison de la tige hors du plan perpendiculaire à la vis. La liberté réelle dépend aussi des deux yeux, des rondelles et de la visserie. [Résultats branche par branche](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.27/pollen-diy/etudes/bras-s3/debattement-chapes.json)
+Le cycle de référence exige au minimum **10,69° à la descente** et **12,83° au réveil** aux billes inférieures (maximum des six branches). Sur S3 seule, ces valeurs sont 10,37° et 8,75°. Il s’agit de l’inclinaison de la tige hors du plan perpendiculaire à la vis. La liberté réelle dépend aussi des deux yeux, des rondelles et de la visserie. [Résultats branche par branche](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/pollen-diy/etudes/bras-s3/debattement-chapes.json)

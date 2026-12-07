@@ -511,10 +511,12 @@ def main():
         from speech_languages import interpret
         assert apercu.modele.nu == 9
         pieces = inventaire(HERE.parent/"pollen-diy")
-        assert len(pieces) == 32 and all(path.stat().st_size > 84 for path in pieces)
+        assert len(pieces) == 31 and all(path.stat().st_size > 84 for path in pieces)
         catalogue = montage(HERE.parent/"pollen-diy", list(pieces.items()), apercu.modele, apercu.donnees)
         assert sum(len(piece["poses"]) for piece in catalogue) == 30
-        assert sum(not piece["poses"] for piece in catalogue) == 4
+        assert {piece["nom"] for piece in catalogue if not piece["poses"]} == {
+            "obturateur-jack-35.stl", "obturateur-voyant.stl", "essai-facade-arriere.stl"
+        }
         for language, words in COMMANDS.items():
             assert [interpret(group[0], language) for group in words] == ["OUI", "DODO", "REVEIL"]
             rec = vosk.KaldiRecognizer(vosk.Model(str(model_path(language))),16000)
