@@ -102,3 +102,9 @@ Le cycle dynamique de référence a été relancé sur la scène révisée et se
 Sur les 516 poses de la descente et les 1 833 du réveil, ramener les fixations de ±9 mm à ±6 mm donne 3,28 mm avec le fil DHT22 et seulement 1,17 mm avec la contre-plaque. Cette piste demande également un palonnier dont les trous correspondent. À ±9 mm, une embase à 0° donne 3,55 mm ou plus côté fil mais seulement 0,55 mm côté contre-plaque. Plusieurs orientations essayées touchent la plaque. Le STL distribué conserve donc l’embase à 60° et ±9 mm. Une correction commune demanderait une retouche locale de la contre-plaque et un guidage différent du fil, à contrôler aussi avec les composants portés par la plaque.
 
 [Balayage des entraxes](etude-recentrage-m2.json) · [Balayage des orientations](etude-orientation-m2.json).
+
+### Encoche et détours du fil, avec les fixations conservées à ±9 mm et 60°
+
+Une encoche calculée sur le volume balayé des fixations, majoré de 3,2 mm, retire 214 mm³ de la contre-plaque (24 804 mm³). Le maillage reste d’un seul tenant. Le minimum mesuré est de 3,17 mm à la descente et de 3,14 mm au réveil. La rigidité locale et l’épaisseur résiduelle des points de fixation restent à qualifier.
+
+Pour le DHT22, décaler progressivement le milieu du trajet de 5 mm vers −X donne 4,98 mm côté M2, mais le fil touche le boîtier du MG90S S3 et la contre-plaque au neutre. Un décalage de 5 mm vers −Z donne 4,90 mm côté M2 mais touche la platine électronique. Les deux essais gardent les extrémités du fil fixes. Aucun de ces détours n’est repris dans les pièces à imprimer.

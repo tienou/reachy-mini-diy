@@ -7,3 +7,7 @@ Le dessin du vendeur pour la variante **K 3mm L15mm M3** donne un alésage de bi
 3. Régler une biellette à la main. Le montage final demande aussi de vérifier la portée latérale de chaque bille, son inclinaison maximale et le passage de la visserie aux deux extrémités.
 
 Le gabarit sert à régler l’entraxe. Il ne valide ni le dégagement des yeux ni le choix des entretoises sur le robot. La vis fraisée et les jeux de la branche nº 3 publiés pour Pollen concernent la bille de Pollen. Garder les chapes jusqu’à l’essai de montage.
+
+### Débattement à vérifier sur la pièce reçue
+
+Le cycle de référence exige au minimum **10,69° à la descente** et **12,83° au réveil** aux billes inférieures (maximum des six branches). Sur S3 seule, ces valeurs sont 10,37° et 8,75°. Il s’agit de l’inclinaison de la tige hors du plan perpendiculaire à la vis. La liberté réelle dépend aussi des deux yeux, des rondelles et de la visserie. [Résultats branche par branche](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.27/pollen-diy/etudes/bras-s3/debattement-chapes.json)
