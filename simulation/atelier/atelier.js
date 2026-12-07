@@ -51,17 +51,18 @@ async function commander(action) {
   } catch { incident(t("Commande non reçue. Vérifie que le simulateur est ouvert.")); return false; }
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
-const nuancier = document.querySelector("#couleur-coque .nuancier");
-function afficherCouleur(s) {
-  if (!s.palette) return;
+const groupesCouleurs = document.querySelectorAll("#couleurs-pieces fieldset");
+function afficherNuancier(groupe, s) {
+  const zone = groupe.dataset.zone;
+  const nuancier = groupe.querySelector(".nuancier");
   if (!nuancier.children.length) {
     for (const [id, [, hex]] of Object.entries(s.palette)) {
       const radio = document.createElement("input");
       radio.type = "radio";
-      radio.name = "coque";
+      radio.name = zone;
       radio.value = id;
       radio.style.setProperty("--teinte", hex);
-      radio.onchange = () => commander("COQUE_" + id);
+      radio.onchange = () => commander("TEINTE_" + zone + "_" + id);
       nuancier.append(radio);
     }
   }
@@ -69,8 +70,8 @@ function afficherCouleur(s) {
     const nom = t(s.palette[radio.value][0]);
     radio.title = nom;
     radio.setAttribute("aria-label", nom);
-    radio.checked = radio.value === s.couleur;
-    if (radio.checked) element("nom-couleur").textContent = nom;
+    radio.checked = radio.value === s.couleurs[zone];
+    if (radio.checked && groupe.querySelector("output").textContent !== nom) groupe.querySelector("output").textContent = nom;
   }
 }
 const choixCables = element("cables");
@@ -242,7 +243,7 @@ function afficher(s) {
   for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
   emotionSound(emotion,s);
   afficherChoixCables(s);
-  afficherCouleur(s);
+  if (s.couleurs) groupesCouleurs.forEach(groupe => afficherNuancier(groupe, s));
   element("electronique").checked = !!s.electronique;
   actions[0].disabled = s.mode !== "éveillé";
   actions[1].disabled = s.mode !== "éveillé";

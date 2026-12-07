@@ -124,4 +124,4 @@ jobs:
           grep -Fq "../$linux/" "$channel-linux.yml"
           test -s Atelier-Reachy-*-windows-x64.exe
           sha256sum *.exe *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Bêta Windows x64. Les réglages de l’Atelier permettent de choisir la couleur de la coque en 3D parmi cinq teintes. Le choix est mémorisé au prochain démarrage."
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Bêta Windows x64. La tête, le corps et chacun des deux moyeux d’antenne disposent de cinq couleurs indépendantes dans la vue 3D. La combinaison est mémorisée."

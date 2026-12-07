@@ -42,10 +42,24 @@ COULEURS_COQUE = {
     "BLANC": ("Blanc", "#ffffff"),
 }
 
-def teinter_coque(modele, couleur):
+ZONES_COULEUR = ("TETE", "CORPS", "MOYEU_G", "MOYEU_D")
+
+
+def teinter_piece(modele, zone, couleur):
     rgb = np.frombuffer(bytes.fromhex(COULEURS_COQUE[couleur][1][1:]), dtype=np.uint8) / 255.
-    for piece in ("head_front", "head_back", "head_mic", "body_top", "body_down"):
-        modele.material(piece + "_3dprint_material").rgba[:3] = rgb
+    if zone in ("TETE", "CORPS"):
+        pieces = ("head_front", "head_back", "head_mic") if zone == "TETE" else ("body_top", "body_down")
+        for piece in pieces:
+            modele.material(piece + "_3dprint_material").rgba[:3] = rgb
+    else:
+        # Les deux pastilles partagent un matériau. Teinter seulement la géométrie
+        # de la pastille portée par l'articulation choisie.
+        joint = modele.joint("left_antenna" if zone == "MOYEU_G" else "right_antenna")
+        pastille = modele.mesh("antenna_body_3dprint").id
+        (ident,) = np.flatnonzero((modele.geom_bodyid == joint.bodyid[0]) &
+                                  (modele.geom_type == mj.mjtGeom.mjGEOM_MESH) &
+                                  (modele.geom_dataid == pastille))
+        modele.geom_rgba[ident, :3] = rgb
 
 
 def orienter_scene(scene, centre, angles):
@@ -64,6 +78,7 @@ def orienter_scene(scene, centre, angles):
         oeil.up[:] = haut
 ACTIONS = {"OUI", "DODO", "REVEIL", "MICRO_ON", "MICRO_OFF", *VUES, *EMOTIONS}
 ACTIONS.update("COQUE_" + cle for cle in COULEURS_COQUE)
+ACTIONS.update(f"TEINTE_{zone}_{cle}" for zone in ZONES_COULEUR for cle in COULEURS_COQUE)
 ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 ACTIONS.update(("FAISCEAU_ON", "FAISCEAU_OFF"))
 ACTIONS.update(("S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"))
@@ -118,15 +133,22 @@ class Atelier:
             if saved in COMMANDS:
                 self.lang = saved
         dossier = self.preferences.parent if self.preferences else Path(os.getenv("APPDATA") or os.getenv("XDG_CONFIG_HOME") or Path.home()/".config")/"atelier-reachy"
-        self.fichier_couleur = dossier/"couleur-coque.txt"
-        self.couleur = "BLANC"
+        self.fichier_couleur = dossier/"couleurs-pieces.json"
+        self.couleurs = dict.fromkeys(ZONES_COULEUR, "BLANC")
         try:
-            choix = self.fichier_couleur.read_text(encoding="utf-8").strip()
-            if choix in COULEURS_COQUE:
-                self.couleur = choix
+            if self.fichier_couleur.exists():
+                choix = json.loads(self.fichier_couleur.read_text(encoding="utf-8"))
+                if isinstance(choix, dict):
+                    for zone in ZONES_COULEUR:
+                        if isinstance(choix.get(zone), str) and choix[zone] in COULEURS_COQUE:
+                            self.couleurs[zone] = choix[zone]
+            else:
+                ancienne = (dossier/"couleur-coque.txt").read_text(encoding="utf-8").strip()
+                if ancienne in COULEURS_COQUE:
+                    self.couleurs.update(TETE=ancienne, CORPS=ancienne)
         except FileNotFoundError:
             pass
-        except (OSError, UnicodeError) as exc:
+        except (OSError, ValueError) as exc:
             print(f"Lecture de la couleur de coque impossible : {exc}", file=sys.stderr)
         self.verrou_visage = threading.Lock()
         self.generation = 0
@@ -174,7 +196,8 @@ class Atelier:
         electronique = False
         implantation = VueElectronique(apercu.modele)
         m, d = apercu.modele, apercu.donnees
-        teinter_coque(m, self.couleur)
+        for zone, couleur in self.couleurs.items():
+            teinter_piece(m, zone, couleur)
         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
         camera(cam)
@@ -202,12 +225,17 @@ class Atelier:
                         selection.add(ident)
                     else:
                         selection.discard(ident)
-                elif demande and demande.startswith("COQUE_"):
-                    self.couleur = demande.removeprefix("COQUE_")
-                    teinter_coque(m, self.couleur)
+                elif demande and demande.startswith(("COQUE_", "TEINTE_")):
+                    cible, couleur = demande.rsplit("_", 1)
+                    zones = ("TETE", "CORPS") if cible == "COQUE" else (cible.removeprefix("TEINTE_"),)
+                    for zone in zones:
+                        self.couleurs[zone] = couleur
+                        teinter_piece(m, zone, couleur)
                     try:
                         self.fichier_couleur.parent.mkdir(parents=True, exist_ok=True)
-                        self.fichier_couleur.write_text(self.couleur, encoding="utf-8")
+                        temporaire = self.fichier_couleur.with_suffix(f".{os.getpid()}.tmp")
+                        temporaire.write_text(json.dumps(self.couleurs), encoding="utf-8")
+                        temporaire.replace(self.fichier_couleur)
                     except OSError as exc:
                         print(f"Sauvegarde de la couleur de coque impossible : {exc}", file=sys.stderr)
                 elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"):
@@ -267,7 +295,7 @@ class Atelier:
                                                        noms, masque, self.image))
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
-                        couleur=self.couleur, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
+                        couleur=self.couleurs["CORPS"], couleurs=self.couleurs, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
                         cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, mode=mode,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,

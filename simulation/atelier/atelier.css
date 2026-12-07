@@ -160,10 +160,10 @@ dd { margin: 0; white-space: nowrap; font: 600 14px var(--mono) }
   .controls { gap: 5px }.action { min-height: 45px; padding: 5px 8px }
 }
 
-#couleur-coque { margin:0; padding:0; min-width:0; border:0 }
-#couleur-coque legend { padding:0; font-weight:600 }
+#couleurs-pieces fieldset { margin:6px 0; padding:0; min-width:0; border:0 }
+#couleurs-pieces legend { padding:0; font-weight:600 }
 .nuancier { display:inline-flex; gap:5px; align-items:center; flex-wrap:wrap; margin:4px 8px 4px 0; vertical-align:middle }
-#couleur-coque .nuancier input { appearance:none; cursor:pointer; display:grid; place-items:center; width:30px; height:30px; padding:0; margin:0; border-radius:50%; border:1px solid #536565; background:var(--teinte) }
+#couleurs-pieces .nuancier input { appearance:none; cursor:pointer; display:grid; place-items:center; width:30px; height:30px; padding:0; margin:0; border-radius:50%; border:1px solid #536565; background:var(--teinte) }
 .nuancier input:checked::after { content:""; width:6px; height:11px; border:solid #19272a; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg) }
 .nuancier input:focus-visible { outline:2px solid #185782; outline-offset:2px }
-#nom-couleur { display:inline-block; font-size:13px }
+#couleurs-pieces output { display:inline-block; font-size:13px }

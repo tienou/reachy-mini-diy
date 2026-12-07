@@ -1,7 +1,11 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
-"Couleur de la coque":["Shell colour","Gehäusefarbe","Color de la carcasa","Colore della scocca","Cor da carcaça","Kleur van de behuizing"],
+"Couleurs des pièces":["Part colours","Bauteilfarben","Colores de las piezas","Colori dei pezzi","Cores das peças","Kleuren van onderdelen"],
+"Tête":["Head","Kopf","Cabeza","Testa","Cabeça","Hoofd"],
+"Corps":["Body","Körper","Cuerpo","Corpo","Corpo","Romp"],
+"Moyeu gauche":["Left antenna hub","Linke Antennennabe","Buje izquierdo de la antena","Mozzo sinistro dell’antenna","Cubo esquerdo da antena","Linker antennenaaf"],
+"Moyeu droit":["Right antenna hub","Rechte Antennennabe","Buje derecho de la antena","Mozzo destro dell’antenna","Cubo direito da antena","Rechter antennenaaf"],
 "Bleu glacier":["Glacier blue","Gletscherblau","Azul glaciar","Blu ghiaccio","Azul glacial","Gletsjerblauw"],
 "Vert pomme":["Apple green","Apfelgrün","Verde manzana","Verde mela","Verde-maçã","Appelgroen"],
 "Jaune soleil":["Sunshine yellow","Sonnengelb","Amarillo sol","Giallo sole","Amarelo-sol","Zonnegeel"],
