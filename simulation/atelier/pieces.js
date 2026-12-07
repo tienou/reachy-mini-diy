@@ -192,7 +192,7 @@
     isolate.disabled=!part;
     if(!part) isolated=false;
     isolate.setAttribute("aria-pressed",String(isolated));
-    status.textContent=part?t(filament(part).nom)+" · "+part.item.nom+" · "+part.size.map(n=>n.toLocaleString(activeLanguage,{maximumFractionDigits:1})).join(" × ")+" mm":"";
+    status.textContent=part?t(filament(part).nom)+" · "+grammes(part.item.grammesPLA)+" · "+part.item.nom+" · "+part.size.map(n=>n.toLocaleString(activeLanguage,{maximumFractionDigits:1})).join(" × ")+" mm":"";
     draw();
   }
   async function load() {
@@ -210,11 +210,36 @@
     const teinte = filament(part);
     return teinte === libre ? title(part) : title(part)+" · "+t(teinte.nom);
   }
+  function grammes(poids) {
+    return Number.isFinite(poids) ? poids.toLocaleString(activeLanguage,{maximumFractionDigits:2})+" g" : t("Poids à mesurer");
+  }
+  function poidsTotal(parts) {
+    if(parts.some(p=>!Number.isFinite(p.item.grammesPLA))) return null;
+    return parts.reduce((s,p)=>s+Math.round(p.item.grammesPLA*100),0)/100;
+  }
   function fillOptions() {
-    const group=(key)=>{const g=document.createElement("optgroup");g.label=t(key);select.append(g);return g;};
     select.replaceChildren(new Option(t("Toutes les pièces"),""));
-    const mounted=group("Pièces du robot"),extras=group("Gabarits et obturateurs");
-    instances.forEach((p,i)=>(p.item.poses.length?mounted:extras).append(new Option(label(p),String(i))));
+    const parCouleur=new Map();
+    for (const part of instances) {
+      const nom=filament(part).nom;
+      if(!parCouleur.has(nom)) parCouleur.set(nom,[]);
+      parCouleur.get(nom).push(part);
+    }
+    const bilan=panel.querySelector("#bilan-pla dl");
+    bilan.replaceChildren();
+    const noms=[...parCouleur.keys()].sort((a,b)=>
+      Number(a===libre.nom)-Number(b===libre.nom) || t(a).localeCompare(t(b),activeLanguage));
+    for(const nom of noms) {
+      const parts=parCouleur.get(nom), poids=grammes(poidsTotal(parts));
+      const groupe=document.createElement("optgroup");
+      groupe.label=t(nom)+" · "+poids;
+      for (const part of parts) groupe.append(new Option(title(part),String(instances.indexOf(part))));
+      select.append(groupe);
+      const couleur=document.createElement("dt"), masse=document.createElement("dd");
+      couleur.textContent=t(nom); masse.textContent=poids;
+      bilan.append(couleur,masse);
+    }
+    panel.querySelector("#total-pla").textContent=grammes(poidsTotal(instances));
   }
   function actualiserLegendes() {
     if(instances.length){fillOptions();choose(selected);}

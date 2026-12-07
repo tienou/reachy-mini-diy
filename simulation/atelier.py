@@ -1,5 +1,6 @@
 """Interface locale de Reachy. Lancer avec python simulation/atelier.py."""
 import argparse
+import hashlib
 import io
 import json
 import math
@@ -187,8 +188,13 @@ class Atelier:
         neutre = mj.MjData(apercu.modele)
         neutre.qpos[:] = apercu.levee[-1]
         mj.mj_kinematics(apercu.modele, neutre)
-        self.catalogue = json.dumps(montage(HERE.parent/"pollen-diy", self.pieces,
-                                            apercu.modele, neutre)).encode()
+        catalogue = montage(HERE.parent/"pollen-diy", self.pieces, apercu.modele, neutre)
+        mesures = json.loads((HERE/"atelier"/"masses-pla.json").read_text(encoding="utf-8"))
+        for piece, (fichier, echelle) in zip(catalogue, self.pieces, strict=True):
+            mesure = mesures.get(fichier.name)
+            if mesure and mesure["mm"] == echelle and mesure["sha256"] == hashlib.sha256(fichier.read_bytes()).hexdigest():
+                piece["grammesPLA"] = mesure["g"]
+        self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
         self.choix_cables = {"CABLE_" + ident for ident in (*cablage.catalogue, "TOUS", "AUCUN")}

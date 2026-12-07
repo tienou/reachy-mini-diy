@@ -150,6 +150,10 @@ dd { margin: 0; white-space: nowrap; font: 600 14px var(--mono) }
 #ecartement { width:clamp(60px,10vw,145px); }
 #piece-choisie { max-width:min(54vw,270px); }
 #info-pieces { font-size:.84rem; }
+#bilan-pla { flex-basis:100%; font-size:.88rem; }
+#bilan-pla summary { cursor:pointer; font-weight:600; }
+#bilan-pla dl { display:grid; grid-template-columns:max-content auto; gap:.2rem 1rem; margin:.4rem 0; }
+#bilan-pla dd { margin:0; font-variant-numeric:tabular-nums; }
 .scene:has(#pieces:not([hidden])) > :not(#pieces) { visibility:hidden; }
 #film { display:block; max-width:84vw; max-height:76vh; }
 #cinema form { margin-top:.5rem; text-align:right; }

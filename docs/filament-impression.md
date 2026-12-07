@@ -1,5 +1,7 @@
 # Combien de PLA pour Reachy ?
 
+Dans l’Atelier Windows bêta 26, **Pièces à imprimer → PLA par couleur** calcule les besoins d’après les STL de la version installée et les couleurs choisies. Pour son lot complet de 34 exemplaires, le tranchage donne **781,37 g**, supports compris. Les mesures ci-dessous concernent le lot du 6 décembre.
+
 **Réserver 930 g de PLA de 1,75 mm, soit environ 312 m.** Une bobine pleine de 1 kg couvre les pièces du robot, les options, les deux gabarits et une marge de 20 %. Si la couleur importe peu, plusieurs restes de bobines conviennent aussi. Avec une bobine entamée, déduire le poids de la bobine vide pour connaître le PLA disponible.
 
 ## Consommation par montage

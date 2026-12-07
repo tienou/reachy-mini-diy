@@ -1,6 +1,9 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"PLA par couleur":["PLA by colour","PLA nach Farbe","PLA por color","PLA per colore","PLA por cor","PLA per kleur"],
+"Poids à mesurer":["Weight pending","Gewicht ausstehend","Peso pendiente","Peso da misurare","Peso a medir","Gewicht nog te meten"],
+"Lot complet, options et gabarits compris. Supports inclus, sans marge. Kobra S1 · couche 0,20 mm · remplissage 15 %.":["Full set including options and templates. Includes supports, no extra allowance. Kobra S1 · 0.20 mm layers · 15% infill.","Komplettsatz mit Optionen und Schablonen. Inklusive Stützmaterial, ohne Reserve. Kobra S1 · 0,20 mm Schichthöhe · 15 % Füllung.","Lote completo con opciones y plantillas. Incluye soportes, sin margen. Kobra S1 · capa de 0,20 mm · relleno del 15 %.","Set completo con opzioni e dime. Supporti inclusi, senza margine. Kobra S1 · strati da 0,20 mm · riempimento 15%.","Conjunto completo com opções e gabaritos. Inclui suportes, sem margem. Kobra S1 · camada de 0,20 mm · preenchimento de 15%.","Volledige set met opties en mallen. Inclusief steunen, zonder reserve. Kobra S1 · laaghoogte 0,20 mm · vulling 15%."],
 "Filament au choix":["Any filament colour","Filamentfarbe frei wählbar","Color de filamento libre","Colore del filamento a scelta","Cor de filamento à escolha","Filamentkleur naar keuze"],
 "Noir":["Black","Schwarz","Negro","Nero","Preto","Zwart"],
 "Couleurs des pièces":["Part colours","Bauteilfarben","Colores de las piezas","Colori dei pezzi","Cores das peças","Kleuren van onderdelen"],

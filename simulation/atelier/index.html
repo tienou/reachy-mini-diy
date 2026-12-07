@@ -11,6 +11,8 @@
 <label><span>Écartement</span><input id="ecartement" type="range" min="0" max="100" value="65"><output for="ecartement">65 %</output></label>
 <div><select id="piece-choisie" aria-label="Pièces à imprimer"></select><button id="isoler-piece" aria-pressed="false" disabled>Isoler</button></div>
 <output id="info-pieces" role="status"></output>
+<details id="bilan-pla"><summary><span>PLA par couleur</span> · <span id="total-pla"></span></summary>
+<dl></dl><small>Lot complet, options et gabarits compris. Supports inclus, sans marge. Kobra S1 · couche 0,20 mm · remplissage 15 %.</small></details>
 </div></section>
 <img id="robot" alt="Reachy dans le simulateur 3D" aria-describedby="aide-orbite" draggable="false" tabindex="0" hidden><div class="scene-top"><span class="vis"><i></i> VUE 3D</span><strong id="mode" role="status">Chargement…</strong></div>
 <canvas id="noms-cables" aria-hidden="true"></canvas>

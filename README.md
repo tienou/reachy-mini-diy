@@ -40,21 +40,13 @@ La coque inférieure porte directement la tête en dodo. Le pied mesure **155 ×
 
 La [fiche de montage et de mesures](docs/fermeture-interieure.md) décrit les pièces compatibles et les contrôles numériques. Le [rapport sur le modèle de Pollen](docs/rapport-pollen.md) retrace les études précédentes.
 
-## Ancienne version à quatre bossages
-
-Conserver la [coque arrière à quatre bossages et deux butées](corps-interieur/tete-arriere-dodo-butees.stl). Imprimer un [porte-antenne droit](corps-interieur/porte-antenne-droit.stl), un [porte-antenne gauche](corps-interieur/porte-antenne-gauche.stl) et deux [brides identiques](corps-interieur/bride-antenne.stl). Prévoir quatre vis M2 × 12 à tête cylindrique et quatre écrous M2. La bride s’imprime face plane sur le plateau. Les côtés sont ceux du robot.
-
-1. Monter chaque porte-antenne sur l’interface de palonnier existante. Poser l’embout épais de la tige entière dans la mâchoire, contre la petite lèvre en bout. Poser la bride et serrer ses deux vis avec les écrous dans les logements hexagonaux.
-2. À la main, présenter la gauche puis la droite derrière la tête. Vérifier que les petits talons touchent les pions de la coque et que les tiges passent à deux profondeurs différentes. Au réveil la droite se relève en premier.
-3. Le simulateur mesure **155 × 155 × 322,4 mm** après deux minutes sur les quatre appuis, couple des neuf servos coupé. Les tiges sont à 22,8° et 25,3° de l’horizontale. Les butées correspondent à −76° côté droit et +73° côté gauche. Les masses des pièces et de la visserie sont estimées. Contrôler le calage des palonniers, le serrage et les jeux sur les impressions avant le premier mouvement motorisé.
-
 ## Construire
 
 ### Émotions et périphériques
 
 Le panneau **Émotions** permet de choisir une famille puis un mouvement. Les vingt trajectoires sont embarquées et dix-huit ont un son associé. **Activer la caméra** ouvre le choix de source avant le démarrage de la capture. L’édition de bureau mémorise séparément la caméra, le micro et la sortie son. **Par défaut** suit le réglage du système.
 
-Dans **Réglages → Pièces à imprimer**, la vue 3D montre le robot en éclaté. Le curseur règle l’écartement depuis la pose assemblée. Clique sur une pièce pour lire son nom de STL et ses dimensions, ou utilise la liste puis **Isoler**. Les gabarits et les obturateurs apparaissent à côté du robot.
+Dans **Réglages → Pièces à imprimer**, la vue 3D montre le robot en éclaté. Le curseur règle l’écartement depuis la pose assemblée. Clique sur une pièce pour lire son nom de STL et ses dimensions, ou utilise la liste puis **Isoler**. Les gabarits et les obturateurs apparaissent à côté du robot. Ouvre **PLA par couleur** pour lire le poids de chaque groupe avec tes teintes actuelles. La liste regroupe les exemplaires par filament, y compris les deux moyeux si leur couleur diffère.
 
 Le [guide du Raspberry Pi 4](pi4/README.md) décrit le réveil vocal local, la visée avec les microphones et la caméra, et le calibrage des MG90S.
 
