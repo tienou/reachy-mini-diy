@@ -268,7 +268,10 @@ async function actualiser() {
     const prochain = await r.json();
     if (!etat && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
     if (!etat && Number.isFinite(prochain.zoom)) afficherZoom(prochain.zoom);
+    const teintesChangees = prochain.couleurs && Object.keys(prochain.couleurs).some(zone =>
+      prochain.couleurs[zone] !== etat?.couleurs?.[zone]);
     etat = prochain;
+    if (teintesChangees) document.dispatchEvent(new Event("atelier-filaments"));
     afficher(etat);
     if (!enLigne) incident("");
     element("connexion").textContent = t("Simulation locale");

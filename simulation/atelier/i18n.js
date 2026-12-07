@@ -1,6 +1,8 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Filament au choix":["Any filament colour","Filamentfarbe frei wählbar","Color de filamento libre","Colore del filamento a scelta","Cor de filamento à escolha","Filamentkleur naar keuze"],
+"Noir":["Black","Schwarz","Negro","Nero","Preto","Zwart"],
 "Couleurs des pièces":["Part colours","Bauteilfarben","Colores de las piezas","Colori dei pezzi","Cores das peças","Kleuren van onderdelen"],
 "Tête":["Head","Kopf","Cabeza","Testa","Cabeça","Hoofd"],
 "Corps":["Body","Körper","Cuerpo","Corpo","Corpo","Romp"],

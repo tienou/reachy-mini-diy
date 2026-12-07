@@ -25,7 +25,14 @@
     cartouche:[-75,22,-74], "bride-cartouche":[-72,30,-55], "insert-jack":[-80,-42,-60]
   };
   const bilateral = /^(antenna_|pastille|lens_cap|platine-amovible|patte-hp)/;
-  const colors = [[.22,.55,.63],[.28,.47,.74],[.85,.56,.27],[.42,.65,.49],[.65,.50,.70],[.51,.60,.67]];
+  const libre = {nom:"Filament au choix", rgb:[.66,.68,.69]};
+  const noir = {nom:"Noir", rgb:[.12,.12,.12]};
+  function filament(part) {
+    const teinte = etat?.palette?.[etat.couleurs?.[part.zone]];
+    if (!teinte) return part.item.nom.startsWith("monture") ? noir : libre;
+    const [nom, hex] = teinte;
+    return {nom, rgb:[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)};
+  }
   const names = {
     antenna_holder_l:"Support d’antenne G", antenna_holder_r:"Support d’antenne D", antenna_interface:"Interface d’antenne",
     body_down:"Coque inférieure", body_foot:"Pied", body_top:"Coque supérieure", body_turning:"Plateau tournant",
@@ -38,6 +45,8 @@
     "patte-hp":"Patte de haut-parleur", "platine-amovible":"Platine de fusible", platine_henge:"Platine Henge / Servo"
   };
   function title(part) {
+    if (part.zone === "MOYEU_G") return t("Moyeu gauche");
+    if (part.zone === "MOYEU_D") return t("Moyeu droit");
     const file = part.item.nom;
     const key = Object.keys(names).find(prefix => file.startsWith(prefix));
     const suffix = /(?:patte-hp-|platine-amovible-fusible-)([\w]+)\.stl$/.exec(file);
@@ -102,7 +111,7 @@
       const base=item.poses.length?[0,0,0]:[30-centre[0],275-centre[1],130-sideIndex*42-centre[2]];
       const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
       const copy=poses.length>1?" · "+(poses.indexOf(pose)+1):"";
-      instances.push({buffer,count:count*3,bounds,base,delta,item,copy,centre,size:rawHi.map((v,k)=>v-rawLo[k]),color:item.nom.startsWith("monture")?[.26,.34,.43]:colors[index%colors.length]});
+      instances.push({buffer,count:count*3,bounds,base,delta,item,copy,centre,zone:pose.zone,size:rawHi.map((v,k)=>v-rawLo[k])});
     }
   }
   function drawNames(parts, axes, mid, pixels, w, h, ratio) {
@@ -126,7 +135,7 @@
       shown.forEach(({part,x,y},i)=>{
         const cy=Math.min(h-10-20*(shown.length-i-1),Math.max(last+20,y,10));
         last=cy;
-        const name=title(part), width=Math.min(w*.41,ink.measureText(name).width+12);
+        const name=label(part), width=Math.min(w*.41,ink.measureText(name).width+12);
         const left=side?w-width-4:4, edge=side?left:left+width;
         ink.strokeStyle=part===selected?"#935306":"#445d68";
         ink.beginPath();ink.moveTo(x,y);ink.lineTo(edge,cy);ink.stroke();
@@ -168,7 +177,7 @@
       gl.bindBuffer(gl.ARRAY_BUFFER,part.buffer);
       gl.vertexAttribPointer(locations.p,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(locations.n,3,gl.FLOAT,false,24,12);
       gl.uniform3fv(locations.delta,part.shift);
-      gl.uniform3fv(locations.couleur,pick?[(instances.indexOf(part)+1)/255,0,0]:part===selected?[.99,.64,.19]:part.color);
+      gl.uniform3fv(locations.couleur,pick?[(instances.indexOf(part)+1)/255,0,0]:filament(part).rgb);
       gl.drawArrays(gl.TRIANGLES,0,part.count);
     }
     if(pick){
@@ -183,7 +192,7 @@
     isolate.disabled=!part;
     if(!part) isolated=false;
     isolate.setAttribute("aria-pressed",String(isolated));
-    status.textContent=part?part.item.nom+" · "+part.size.map(n=>n.toLocaleString(activeLanguage,{maximumFractionDigits:1})).join(" × ")+" mm":"";
+    status.textContent=part?t(filament(part).nom)+" · "+part.item.nom+" · "+part.size.map(n=>n.toLocaleString(activeLanguage,{maximumFractionDigits:1})).join(" × ")+" mm":"";
     draw();
   }
   async function load() {
@@ -197,13 +206,21 @@
     fillOptions();
     choose(null);
   }
+  function label(part) {
+    const teinte = filament(part);
+    return teinte === libre ? title(part) : title(part)+" · "+t(teinte.nom);
+  }
   function fillOptions() {
     const group=(key)=>{const g=document.createElement("optgroup");g.label=t(key);select.append(g);return g;};
     select.replaceChildren(new Option(t("Toutes les pièces"),""));
     const mounted=group("Pièces du robot"),extras=group("Gabarits et obturateurs");
-    instances.forEach((p,i)=>(p.item.poses.length?mounted:extras).append(new Option(title(p),String(i))));
+    instances.forEach((p,i)=>(p.item.poses.length?mounted:extras).append(new Option(label(p),String(i))));
   }
-  document.addEventListener("atelier-langue",()=>{if(instances.length){fillOptions();choose(selected);}});
+  function actualiserLegendes() {
+    if(instances.length){fillOptions();choose(selected);}
+  }
+  document.addEventListener("atelier-langue",actualiserLegendes);
+  document.addEventListener("atelier-filaments",actualiserLegendes);
   const close=()=>{panel.hidden=true;toggle.checked=false;toggle.setAttribute("aria-expanded","false");toggle.focus();};
   toggle.onchange=async()=>{
     if(!toggle.checked){close();return;}

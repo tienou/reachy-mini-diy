@@ -44,7 +44,15 @@ def montage(cad, pieces, modele, donnees):
             rotation = np.empty(9)
             mj.mju_quat2Mat(rotation, np.fromstring(geom.get("quat","1 0 0 0"), sep=" "))
             origine = parent.xpos + base @ np.fromstring(geom.get("pos","0 0 0"), sep=" ")
-            poses[fichier].append({"rotation": (base @ rotation.reshape(3, 3)).tolist(),
-                                   "position": (1000*origine).tolist()})
+            pose = {"rotation": (base @ rotation.reshape(3, 3)).tolist(),
+                    "position": (1000*origine).tolist()}
+            mesh = geom.get("mesh")
+            if mesh in ("head_back_3dprint", "head_front_3dprint", "head_mic_3dprint"):
+                pose["zone"] = "TETE"
+            elif mesh in ("body_top_3dprint", "body_down_3dprint"):
+                pose["zone"] = "CORPS"
+            elif mesh == "antenna_body_3dprint":
+                pose["zone"] = {"left_antenna": "MOYEU_G", "right_antenna": "MOYEU_D"}[body.find("joint").get("name")]
+            poses[fichier].append(pose)
     return [{"nom": p.name, "mm": echelle, "poses": poses[p],
              "quantite": max(1,len(poses[p]))} for p,echelle in pieces]

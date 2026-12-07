@@ -9,12 +9,62 @@ from emotions import CATALOGUE
 from passages_cables import Cablage
 
 
+def modele_atelier(scene):
+    spec = mj.MjSpec.from_file(str(scene))
+    coque = spec.mesh("head_back_3dprint")
+    # Avec des UV, le moteur OpenGL respecte les normales fournies plutôt que
+    # de remplacer certains sommets par la normale plate du triangle.
+    with (scene.parent / coque.file).open("rb") as stl:
+        stl.seek(80)
+        triangles = int.from_bytes(stl.read(4), "little")
+    coque.usertexcoord = [0., 0.]
+    coque.userfacetexcoord = np.zeros(3 * triangles, dtype=np.int32)
+    modele = spec.compile()
+    modele.light_specular[:] = .04
+    modele.light_diffuse[:] = .40
+    modele.vis.headlight.diffuse[:] = .48
+    # La vue d'inspection reste lisible de près sans l'ombre crénelée des tiges.
+    modele.light_castshadow[:] = False
+    return modele
+
+
+def lisser_autour_des_moyeux(modele, donnees):
+    coque = modele.mesh("head_back_3dprint")
+    (geom,) = np.flatnonzero((modele.geom_type == mj.mjtGeom.mjGEOM_MESH) &
+                             (modele.geom_dataid == coque.id))
+    axes = donnees.geom_xmat[geom].reshape(3, 3)
+    depart = int(coque.vertadr[0])
+    sommets = modele.mesh_vert[depart:depart + coque.vertnum[0]] @ axes.T + donnees.geom_xpos[geom]
+    debut = modele.mesh_normaladr[coque.id]
+    normales = modele.mesh_normal[debut:debut + len(sommets)]
+    for cote in ("left_antenna", "right_antenna"):
+        corps = modele.joint(cote).bodyid[0]
+        pivot = donnees.xmat[corps].reshape(3, 3)
+        locaux = (sommets - donnees.xpos[corps]) @ pivot
+        distance = np.linalg.norm(locaux, axis=1)
+        # Prolonger la courbure extérieure jusqu'au bord du perçage en
+        # échantillonnant le flanc voisin dans un rayon de 16 à 32 mm.
+        voisins = (distance > .016) & (distance < .032) & (normales @ (-pivot[:, 2] @ axes) > .45)
+        points, directions = sommets[voisins], normales[voisins]
+        if not len(points):
+            continue
+        pourtour = (distance < .020) & (np.linalg.norm(locaux[:, :2], axis=1) > .008)
+        for i in np.flatnonzero(pourtour):
+            ecarts = (points - sommets[i]) / .009
+            cible = np.exp(-np.sum(ecarts**2, axis=1)) @ directions
+            cible /= max(np.linalg.norm(cible), 1e-12)
+            poids = np.clip((.020 - distance[i]) / .005, 0., 1.)
+            normale = normales[i] * (1 - poids) + cible * poids
+            normales[i] = normale / max(np.linalg.norm(normale), 1e-12)
+
+
 class ApercuPollen:
     def __init__(self, durees_cycle=(5.,5.)):
         self.durees_cycle = durees_cycle
-        self.modele = mj.MjModel.from_xml_path(str(HERE.parent/'pollen-diy'/'scene-fixations-options.xml'))
+        self.modele = modele_atelier(HERE.parent/'pollen-diy'/'scene-fixations-options.xml')
         self.donnees = mj.MjData(self.modele)
         mj.mj_kinematics(self.modele, self.donnees)
+        lisser_autour_des_moyeux(self.modele, self.donnees)
         self.cablage = Cablage(self.modele, self.donnees)
         with np.load(HERE/'cycle_pollen.npz', allow_pickle=False) as archive:
             self.descente = archive['descente']
