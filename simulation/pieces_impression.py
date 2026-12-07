@@ -21,3 +21,30 @@ def inventaire(cad):
     for path in ("pieces/platine/cou_avec_selle.stl","pieces/fixations/obturateur-jack-35.stl","pieces/fixations/obturateur-voyant.stl","pieces/fixations/essai-facade-arriere.stl","pieces/fixations/jauge-phonocar-36x14.stl"):
         candidats[cad / path] = 1.
     return candidats
+
+
+def montage(cad, pieces, modele, donnees):
+    """Positions d'assemblage au neutre, dans le repère du robot en mm."""
+    import mujoco as mj
+    import numpy as np
+
+    xml = ET.parse(cad / "reachy_pollen_fixations-options.xml")
+    fichiers = {a.get("name"): (cad/a.get("file")).resolve()
+                for a in xml.findall("asset/mesh[@file]")}
+    # Le STL imprimé réunit le cou et la selle que MuJoCo représente séparément.
+    fichiers["neck_reference_3dprint"] = cad/"pieces/platine/cou_avec_selle.stl"
+    poses = {p: [] for p, _ in pieces}
+    for body in xml.findall(".//worldbody//body"):
+        for geom in body.findall("geom[@mesh]"):
+            fichier = fichiers.get(geom.get("mesh"))
+            if fichier not in poses:
+                continue
+            parent = donnees.body(modele.body(body.get("name")).id)
+            base = parent.xmat.reshape(3, 3)
+            rotation = np.empty(9)
+            mj.mju_quat2Mat(rotation, np.fromstring(geom.get("quat","1 0 0 0"), sep=" "))
+            origine = parent.xpos + base @ np.fromstring(geom.get("pos","0 0 0"), sep=" ")
+            poses[fichier].append({"rotation": (base @ rotation.reshape(3, 3)).tolist(),
+                                   "position": (1000*origine).tolist()})
+    return [{"nom": p.name, "mm": echelle, "poses": poses[p],
+             "quantite": max(1,len(poses[p]))} for p,echelle in pieces]

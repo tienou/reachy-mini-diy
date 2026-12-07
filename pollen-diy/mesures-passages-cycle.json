@@ -3,7 +3,7 @@
   "paires_validees_hors_terminaisons": 595,
   "jeu_entre_branches_borne_mm": 0.87,
   "jeu_fixe_verifie_mm": 0.34,
-  "jeu_cellules_balayees_mm": 0.56,
+  "jeu_cellules_balayees_mm": 0.44,
   "jr13": {
     "jeu_maillages_mm": 3.12,
     "par_piece_mm": {
@@ -28,18 +28,50 @@
     "approche_arrivee_mm": 13.06
   },
   "jr13_borne_cycle_mm": 3.11,
-  "grille_minimum_brut_mm": -0.45,
+  "grille_minimum_brut_mm": -1.23,
   "jeu_gaine_vers_branches_mm": 5.13,
   "cycle_corps_tete": {
     "descente": {
       "poses": 518,
       "jeu_corps_tete_borne_mm": 40.77,
-      "perte_max_jeu_entre_fils_lacet_mm": 0.005
+      "perte_max_jeu_entre_fils_lacet_mm": 0.005,
+      "s5_plateau_mm": 3.92,
+      "q2_coque_inferieure_mm": 3.35,
+      "q2_sortie_ext_trajet_libre_mm": 3.4,
+      "s6_haut_parleur_mm": 3.45,
+      "s6_contreplaque_mm": 3.47,
+      "s6_henge_mm": 3.16,
+      "s6_connectique_mm": 4.04
     },
     "levee": {
       "poses": 1834,
       "jeu_corps_tete_borne_mm": 40.77,
-      "perte_max_jeu_entre_fils_lacet_mm": 0.004
+      "perte_max_jeu_entre_fils_lacet_mm": 0.004,
+      "s5_plateau_mm": 3.92,
+      "q2_coque_inferieure_mm": 3.35,
+      "q2_sortie_ext_trajet_libre_mm": 3.4,
+      "s6_haut_parleur_mm": 3.45,
+      "s6_contreplaque_mm": 3.47,
+      "s6_henge_mm": 3.16,
+      "s6_connectique_mm": 4.04
+    }
+  },
+  "raccord_ext": {
+    "distance_repere_mm": 6.357533326692046,
+    "jeu_jusqu_au_repere_mm": 1.22,
+    "longueur_de_raccord_mm": 10.21,
+    "jeu_autres_maillages_au_neutre_borne_mm": 6.0,
+    "jeu_autres_fils_au_neutre_borne_mm": 2.47,
+    "jeu_gaine_cycle_gestes_mm": 31.38,
+    "jeu_mobiles_par_mouvement_mm": {
+      "descente": 3.0,
+      "levee": 1.04,
+      "oui+": 3.06,
+      "oui-": 3.05,
+      "non+": 3.06,
+      "non-": 3.06,
+      "curiosite+": 3.06,
+      "curiosite-": 3.06
     }
   },
   "zone_terminaison_commune_mm": 12,

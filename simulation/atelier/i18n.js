@@ -1,6 +1,13 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Vue éclatée":["Exploded view","Explosionsansicht","Vista explosionada","Vista esplosa","Vista explodida","Explosietekening"],
+"Écartement":["Spacing","Abstand","Separación","Distanza","Espaçamento","Afstand"],
+"Revenir au robot":["Back to robot","Zurück zum Roboter","Volver al robot","Torna al robot","Voltar ao robô","Terug naar de robot"],
+"Isoler":["Isolate","Isolieren","Aislar","Isola","Isolar","Isoleer"],
+"Pièces du robot":["Robot parts","Roboterteile","Piezas del robot","Parti del robot","Peças do robô","Robotonderdelen"],
+"Gabarits et obturateurs":["Templates and plugs","Schablonen und Stopfen","Plantillas y tapones","Dime e tappi","Gabaritos e tampões","Mallen en afsluitdoppen"],
+"WebGL indisponible":["WebGL unavailable","WebGL nicht verfügbar","WebGL no disponible","WebGL non disponibile","WebGL indisponível","WebGL niet beschikbaar"],
 "Pièces à imprimer":["Printable parts","Druckteile","Piezas para imprimir","Parti da stampare","Peças para imprimir","Te printen onderdelen"],
 "Toutes les pièces":["All parts","Alle Teile","Todas las piezas","Tutte le parti","Todas as peças","Alle onderdelen"],
 "Afficher l’électronique":["Show electronics","Elektronik anzeigen","Mostrar la electrónica","Mostra l’elettronica","Mostrar a eletrónica","Elektronica tonen"],

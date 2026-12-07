@@ -8,6 +8,8 @@ from cao import M, boite, cyl, exporter, tube, union
 from construire import ICI
 from platine import repere
 from distribution import distribution
+from clips_mg90s import guides_montes
+from retenues_cablage import retenues_montees
 from verifier import geometrie, mj, monde, solide
 
 DOSSIER = ICI / "pieces" / "fixations"
@@ -244,7 +246,103 @@ def cablage(m):
         m.ancrer(hote,local,bouts,[m.forme(n) for n in ("pi4_pcb","pi4_fiches","pi4_usbc","henge","servo2040_cablee","hp_5w_gabarit")])
     pontet("body_down_3dprint","puissance",[-47.,46.,39.],-42)
     pontet("body_down_3dprint","usb",[43.,-35.,44.],55)
-    pontet("contreplaque_henge_servo","fils haut-parleur",[20.,-29.,87.],25)
+    # La paire HP suit X à Y=-33,58, Z=102,01. Le collier entoure le fil
+    # par le côté. Laisser 2 mm entre la traverse et l'enveloppe du fil.
+    centre = np.array([20.17, -25.38, 102.01])
+    def placer(piece):
+        return piece.rotate([90, 0, 0]).translate(centre)
+    lumiere = placer(boite([-2.2,-3.3,-.4], [2.2,3.3,2.15]))
+    guide = placer(boite([-4.4,-2.4,0], [4.4,2.4,4.8])) - lumiere
+    pieds = [centre + [x,-1.,0.] for x in (-3.3,3.3)]
+    hote = "contreplaque_henge_servo"
+    m.ancrer(hote,guide,pieds,[m.forme(n) for n in ("pi4_pcb","henge","servo2040_cablee","hp_5w_gabarit")])
+    m.vides.setdefault(hote, []).append(lumiere)
+
+
+def clips_servos(m):
+    traces = json.loads((ICI / "passages-branches.json").read_text(encoding="utf-8"))
+    for _, support, clip in guides_montes(traces):
+        m.ajouts.setdefault(support, []).append(clip)
+
+
+def enveloppe_arrondie(trajet, rayon):
+    boule = M.sphere(rayon, 36)
+    sections = [boule.translate(p) for p in trajet]
+    return union(M.batch_hull([a, b]) for a, b in zip(sections, sections[1:]))
+
+
+def passage_q2(m, traces):
+    """Réserver le passage de la paire EXT dans les nervures intérieures de la coque."""
+    q2 = next(t for t in traces if t["de"] == "Q2" and t["vers"] == "bornier")
+    hote = "body_down_3dprint"
+    gorge = enveloppe_arrondie(q2["points_mm"][183:278], 6.28)
+    if (gorge ^ union(m.ajouts[hote])).volume() > .01:
+        raise ValueError("Le passage EXT empiète sur une fixation ajoutée")
+    m.vides.setdefault(hote, []).append(gorge)
+
+
+def passage_s6(m, traces):
+    """Dégager le cordon S6 et relier les deux rives de la gorge par une nervure."""
+    hote = "contreplaque_henge_servo"
+    s6 = next(t for t in traces if t["de"] == "JR 11" and t["vers"] == "S6")
+    # Coordonnées en mm, repère neutre du montage. Les extrémités entrent dans les deux rives.
+    trajet_nervure = (
+        (12.0, 29.0, 98.0),
+        (14.001, 29.03, 98.765),
+        (17.0, 29.97, 99.97),
+        (21.0, 30.0, 99.999),
+        (24.0, 30.031, 99.234),
+        (26.0, 31.031, 98.001),
+        (26.999, 32.001, 97.296),
+        (28.703, 34.0, 97.001),
+        (28.999, 36.0, 97.03),
+        (29.031, 38.0, 97.766),
+        (29.296, 39.0, 98.265),
+        (30.736, 41.0, 99.704),
+        (31.265, 42.0, 99.969),
+        (34.999, 46.0, 99.703),
+        (36.703, 48.0, 97.999),
+        (37.0, 50.703, 95.0),
+        (37.0, 51.0, 88.0),
+    )
+
+    gorge = enveloppe_arrondie(s6["points_mm"][:50], 4.95)
+    nervure = enveloppe_arrondie(trajet_nervure, 2.45)
+    m.vides.setdefault(hote, []).append(gorge)
+    plaque = union([m.forme(hote), *m.ajouts[hote]]) - union(m.vides[hote])
+    rives = [p for p in plaque.decompose() if p.volume() > 1.]
+    # La nouvelle gorge laisse le voile continu. Vérifier les deux pieds de la
+    # nervure, y compris si un autre trajet a partagé le voile en deux rives.
+    ancrage = plaque ^ (nervure - gorge)
+    pieds = [M.sphere(8, 24).translate(trajet_nervure[i]) for i in (0, -1)]
+    if not rives or any((rive ^ nervure).volume() < 10 for rive in rives):
+        raise ValueError("Rive insuffisamment reliée à la nervure S6")
+    if min((ancrage ^ pied).volume() for pied in pieds) < 10:
+        raise ValueError("Pied de nervure S6 insuffisamment ancré")
+    if len([p for p in (plaque + (nervure - gorge)).decompose() if p.volume() > .01]) != 1:
+        raise ValueError("Contre-plaque S6 discontinue")
+    m.ajouts[hote].append(nervure)
+
+
+def retenues_electriques(m):
+    traces = json.loads((ICI / "passages-branches.json").read_text(encoding="utf-8"))
+    passage_q2(m, traces)
+    passage_s6(m, traces)
+    # Imprimer au choix la contre-plaque équipée du guide radar ou la même pièce sans lui.
+    radar = None
+    for de, vers, hote, centre, (guide, fente, collier) in retenues_montees(traces):
+        if vers == "radar":
+            radar = hote, guide
+        else:
+            m.ajouts.setdefault(hote, []).append(guide)
+    hote, guide = radar
+    g = m.ids[hote]
+    parent = m.m.geom_bodyid[g]
+    r = m.d.xmat[parent].reshape(3,3).T
+    piece = union([m.forme(hote), *m.ajouts.get(hote,[])]) - union(m.vides.get(hote,[]))
+    exporter(DOSSIER / "contreplaque-sans-retenue-radar.stl",
+             piece.transform(np.c_[r,-1000*r@m.d.xpos[parent]]))
+    m.ajouts.setdefault(hote, []).append(guide)
 
 
 def jack_audio(m):
@@ -286,7 +384,7 @@ def voyant(m):
 
 def produire():
     m=Montage()
-    for etape in (carte_pi,cartes,moteurs,camera,cablage,jack_audio,voyant,distribution):
+    for etape in (carte_pi,cartes,moteurs,camera,cablage,jack_audio,voyant,distribution,clips_servos,retenues_electriques):
         etape(m)
         print(etape.__name__,flush=True)
     m.finir()

@@ -57,7 +57,7 @@ def verifier_routes(traces,fixe,mobile):
     for t in traces:
         t["jeu_fixe_verifie_mm"] = t["jeu_cellules_fixes_mm"]
         t.pop("controle_maillages",None)
-        if t["de"] in ("JR 3", "JR 13") or t["jeu_cellules_fixes_mm"] <= 0:
+        if t["de"] in ("Q2", "JR 3", "JR 9", "JR 11", "JR 13") or t["jeu_cellules_fixes_mm"] <= 0:
             mesure = mesurer_sur_maillages(modele,neutre,t)
             t["controle_maillages"] = mesure
             t["jeu_fixe_verifie_mm"] = mesure["jeu_maillages_mm"]
@@ -74,11 +74,11 @@ def cycle_corps_tete(traces,modele):
     base,B=repere("body_down_3dprint")
     corps=[t for t in traces if t["de"]!="jonction tête"]
     tete=[t for t in traces if t["de"]=="jonction tête"]
-    corps_pts=np.concatenate([t["points_mm"] for t in corps])
+    corps_pts=np.concatenate([t["points_mm"] + t.get("raccord_ext_mm", []) for t in corps])
     tete_pts=(np.concatenate([t["points_mm"] for t in tete])-origine)@R
     arbre=cKDTree(corps_pts)
     def enveloppe(lignes):
-        return max(t["rayon_enveloppe_mm"]+np.linalg.norm(np.diff(t["points_mm"],axis=0),axis=1).max()/2 for t in lignes)
+        return max(t["rayon_enveloppe_mm"]+np.linalg.norm(np.diff(t["points_mm"] + t.get("raccord_ext_mm", []),axis=0),axis=1).max()/2 for t in lignes)
     reserve=enveloppe(corps)+enveloppe(tete)
     rayon=np.linalg.norm((corps_pts-base)[:,:2],axis=1).max()
     resultats={}
@@ -117,9 +117,26 @@ if __name__=="__main__":
     d=mj.MjData(m);mj.mj_forward(m,d)
     verifier_routes(traces,espace(m,d),balayage(m,d))
     from balayage_gaine import mesurer_jeux, nuages
-    mesurer_jeux(traces,nuages(m))
+    nuages_gaine = nuages(m)
+    mesurer_jeux(traces,nuages_gaine)
+    from raccord_ext import verifier_raccord
+    raccord_ext = verifier_raccord(traces, m, nuages_gaine)
     jeux=minimums(traces)
     dyn=cycle_corps_tete(traces,m)
+    par_servo = {t["vers"]: t["controle_maillages"]["par_piece_mm"]
+                 for t in traces if t["vers"] in ("S5", "S6")}
+    q2 = next(t for t in traces if t["de"] == "Q2" and t["vers"] == "bornier")
+    for phase in dyn.values():
+        # Le plateau appartient au pied, le Henge et son connecteur au torse comme S6.
+        derive = phase["perte_max_jeu_entre_fils_lacet_mm"]
+        phase["s5_plateau_mm"] = float(np.floor((par_servo["S5"]["body_turning_3dprint"]-derive)*100)/100)
+        q2_coque = q2["controle_maillages"]["par_piece_mm"]["body_down_3dprint"]
+        phase["q2_coque_inferieure_mm"] = float(np.floor((q2_coque-derive)*100)/100)
+        phase["q2_sortie_ext_trajet_libre_mm"] = q2["controle_maillages"]["par_piece_mm"]["sortie_bornier_servo"]
+        phase["s6_haut_parleur_mm"] = float(np.floor((par_servo["S6"]["hp_5w_gabarit"]-derive)*100)/100)
+        phase["s6_contreplaque_mm"] = par_servo["S6"]["contreplaque_henge_servo"]
+        phase["s6_henge_mm"] = par_servo["S6"]["henge"]
+        phase["s6_connectique_mm"] = par_servo["S6"]["henge_connectique"]
     gaine=min(t["jeu_gaine_cycle_gestes_mm"] for t in traces)
     jr = next(t for t in traces if t['de']=='JR 13')
     jr_cycle = jr['jeu_fixe_verifie_mm'] - max(v['perte_max_jeu_entre_fils_lacet_mm'] for v in dyn.values())
@@ -128,11 +145,27 @@ if __name__=="__main__":
         donnees={"branches":len(traces),"paires_validees_hors_terminaisons":len(traces)*(len(traces)-1)//2,
                  **jeux,"jr13":jr["controle_maillages"],"jr13_borne_cycle_mm":float(np.floor(jr_cycle*100)/100),
                  "grille_minimum_brut_mm":min(t["jeu_cellules_fixes_mm"] for t in traces),
-                 "jeu_gaine_vers_branches_mm":gaine,"cycle_corps_tete":dyn,
+                 "jeu_gaine_vers_branches_mm":gaine,"cycle_corps_tete":dyn,"raccord_ext":raccord_ext,
                  "zone_terminaison_commune_mm":12,"pas_grille_obstacles_mm":PAS,
                  "reprise_basse_commune_mm":12,"longueur_gaine_jusqua_bride_mm":165,
                  "approche_max_connecteur_mm":max(max(t["approche_depart_mm"],t["approche_arrivee_mm"]) for t in traces)}
         options.bilan.write_text(json.dumps(donnees,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if options.rapport: options.rapport.write_text(json.dumps(traces,ensure_ascii=False)+"\n",encoding="utf-8")
-    raise SystemExit(jr_cycle<3 or any(v<=0 for v in jeux.values()) or gaine<3 or any(
-        x["jeu_corps_tete_borne_mm"]<=0 or x["perte_max_jeu_entre_fils_lacet_mm"]>=jeux["jeu_entre_branches_borne_mm"] for x in dyn.values()))
+    seuils_cycle = {
+        "q2_coque_inferieure_mm": 3.35, "s6_contreplaque_mm": 3.37,
+        "q2_sortie_ext_trajet_libre_mm": 3., "s6_haut_parleur_mm": 3.,
+        "s5_plateau_mm": 3.92, "s6_henge_mm": 3.16, "s6_connectique_mm": 4.04,
+    }
+    for nom, phase in dyn.items():
+        for cle, seuil in seuils_cycle.items():
+            if phase[cle] < seuil:
+                raise SystemExit(f"{nom}, {cle} : {phase[cle]} mm pour {seuil} mm requis")
+    if (raccord_ext["jeu_jusqu_au_repere_mm"] < 1.22 or min(raccord_ext["jeu_mobiles_par_mouvement_mm"].values()) < 1.04
+        or raccord_ext["jeu_autres_maillages_au_neutre_borne_mm"] < 3 or raccord_ext["jeu_autres_fils_au_neutre_borne_mm"] < 1.04
+        or raccord_ext["jeu_gaine_cycle_gestes_mm"] < 5.13):
+        raise SystemExit(f"Jeu insuffisant sur le raccord EXT : {raccord_ext}")
+    raise SystemExit(jr_cycle < 3.11 or any(v <= 0 for v in jeux.values()) or gaine < 5.13
+                     or jeux["jeu_entre_branches_borne_mm"] < .66 or any(
+                         x["jeu_corps_tete_borne_mm"] <= 0 or
+                         x["perte_max_jeu_entre_fils_lacet_mm"] >= jeux["jeu_entre_branches_borne_mm"]
+                         for x in dyn.values()))

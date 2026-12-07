@@ -233,7 +233,7 @@ async function actualiser() {
 }
 async function scene() {
   try {
-    if (!document.hidden) {
+    if (!document.hidden && element("pieces").hidden) {
       const r = await fetch("/scene.jpg");
       if (r.ok) {
         const url = URL.createObjectURL(await r.blob()), robot = element("robot"), ancien = robot.src;

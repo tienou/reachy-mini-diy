@@ -54,7 +54,7 @@ Conserver la [coque arrière à quatre bossages et deux butées](corps-interieur
 
 Le panneau **Émotions** permet de choisir une famille puis un mouvement. Les vingt trajectoires sont embarquées et dix-huit ont un son associé. **Activer la caméra** ouvre le choix de source avant le démarrage de la capture. L’édition de bureau mémorise séparément la caméra, le micro et la sortie son. **Par défaut** suit le réglage du système.
 
-Le panneau **Pièces à imprimer** dans les réglages affiche séparément les STL du prototype Pollen, y compris les fixations, les gabarits et les options. Choisir une pièce pour la faire tourner et lire ses dimensions.
+Dans **Réglages → Pièces à imprimer**, la vue 3D montre le robot en éclaté. Le curseur règle l’écartement depuis la pose assemblée. Clique sur une pièce pour lire son nom de STL et ses dimensions, ou utilise la liste puis **Isoler**. Les gabarits et les obturateurs apparaissent à côté du robot.
 
 Le [guide du Raspberry Pi 4](pi4/README.md) décrit le réveil vocal local, la visée avec les microphones et la caméra, et le calibrage des MG90S.
 

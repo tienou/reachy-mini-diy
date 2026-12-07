@@ -24,7 +24,7 @@ def mesurer(pas=8):
             ajouts[i]=local
             continue
         if n not in ("platine_henge_servo","contreplaque_henge_servo","body_foot_3dprint",
-                     "body_down_3dprint","lens_cap_d40_3dprint","antenna_holder_l_3dprint","antenna_holder_r_3dprint"):
+                     "body_down_3dprint","body_top_3dprint","lens_cap_d40_3dprint","antenna_holder_l_3dprint","antenna_holder_r_3dprint"):
             continue
         r=d.geom_xmat[i].reshape(3,3).T
         natif=source.forme(n).transform(np.c_[r,-1000*r@d.geom_xpos[i]])

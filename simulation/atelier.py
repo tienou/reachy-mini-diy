@@ -25,7 +25,7 @@ from emotions import EMOTIONS, CATALOGUE
 from apercu_pollen import ApercuPollen
 from pilote_local import PiloteLocal
 from vue_electronique import VueElectronique
-from pieces_impression import inventaire
+from pieces_impression import inventaire, montage
 from conversation import repliquer, ErreurVoix
 from coffre_voix import coffre
 
@@ -83,6 +83,7 @@ for row in CATALOGUE:
 class Atelier:
     def __init__(self):
         self.commandes = queue.Queue(maxsize=32)
+        self.pieces = sorted(inventaire(HERE.parent/"pollen-diy").items(), key=lambda item: item[0].name)
         self.image = b""
         self.etat = b"{}"
         self.micro = None
@@ -130,6 +131,11 @@ class Atelier:
 
     def animer(self, pret):
         apercu = ApercuPollen()
+        neutre = mj.MjData(apercu.modele)
+        neutre.qpos[:] = apercu.levee[-1]
+        mj.mj_kinematics(apercu.modele, neutre)
+        self.catalogue = json.dumps(montage(HERE.parent/"pollen-diy", self.pieces,
+                                            apercu.modele, neutre)).encode()
         pilote = PiloteLocal(apercu)
         faisceau = False
         electronique = False
@@ -226,9 +232,7 @@ class Atelier:
 
 def gestionnaire(atelier):
     parole = threading.Lock()
-    pieces = sorted(inventaire(HERE.parent/"pollen-diy").items(), key=lambda item:item[0].name)
-    catalogue = json.dumps([{"nom":p.name,"mm":scale,"quantite":2 if p.stem in
-        ("antenna_interface_3dprint","pastille_antenne_repli") else 1} for p,scale in pieces]).encode()
+    pieces = atelier.pieces
     class Page(BaseHTTPRequestHandler):
         def repondre(self, code, contenu=b"", type_mime="text/plain"):
             self.send_response(code)
@@ -247,7 +251,7 @@ def gestionnaire(atelier):
                 fichier, mime = FICHIERS[route]
                 self.repondre(200, (HERE/"atelier"/fichier).read_bytes(), mime)
             elif route == "/pieces.json":
-                self.repondre(200, catalogue, "application/json")
+                self.repondre(200, atelier.catalogue, "application/json")
             elif match := re.fullmatch(r"/piece/(\d{1,3})\.stl", route):
                 i = int(match[1])
                 if i >= len(pieces):
@@ -403,6 +407,9 @@ def main():
         assert apercu.modele.nu == 9
         pieces = inventaire(HERE.parent/"pollen-diy")
         assert len(pieces) == 32 and all(path.stat().st_size > 84 for path in pieces)
+        catalogue = montage(HERE.parent/"pollen-diy", list(pieces.items()), apercu.modele, apercu.donnees)
+        assert sum(len(piece["poses"]) for piece in catalogue) == 30
+        assert sum(not piece["poses"] for piece in catalogue) == 4
         for language, words in COMMANDS.items():
             assert [interpret(group[0], language) for group in words] == ["OUI", "DODO", "REVEIL"]
             rec = vosk.KaldiRecognizer(vosk.Model(str(model_path(language))),16000)

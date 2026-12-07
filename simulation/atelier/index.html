@@ -4,6 +4,14 @@
 <body>
 <header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i></span>Atelier Reachy</div><span class="connection"><i id="led"></i><span id="connexion">Connexion…</span></span></header>
 <main><section class="scene" aria-label="Simulation 3D">
+<section id="pieces" aria-labelledby="titre-pieces" hidden>
+<div class="barre-eclate"><h2 id="titre-pieces">Vue éclatée</h2><button id="fermer-pieces">Revenir au robot</button></div>
+<canvas id="eclate" tabindex="0" aria-label="Vue éclatée"></canvas>
+<div class="commandes-eclate">
+<label><span>Écartement</span><input id="ecartement" type="range" min="0" max="100" value="65"><output for="ecartement">65 %</output></label>
+<div><select id="piece-choisie" aria-label="Pièces à imprimer"></select><button id="isoler-piece" aria-pressed="false" disabled>Isoler</button></div>
+<output id="info-pieces" role="status"></output>
+</div></section>
 <img id="robot" alt="Reachy dans le simulateur 3D" aria-describedby="aide-orbite" draggable="false" tabindex="0" hidden><div class="scene-top"><span class="vis"><i></i> VUE 3D</span><strong id="mode" role="status">Chargement…</strong></div>
 <small id="aide-orbite">Glisse pour tourner · Maj + glisser pour le roulis</small>
 <div class="zoom" role="group" aria-label="Zoom"><button id="zoom-moins" aria-label="Dézoomer">−</button><button id="zoom-reset" aria-label="Rétablir le zoom à 100 %">100 %</button><button id="zoom-plus" aria-label="Zoomer">+</button></div>
@@ -52,14 +60,11 @@
 <details class="tiroir" id="reglages-atelier"><summary>Réglages de l’Atelier</summary><div class="rubrique">
 <label id="option-faisceau"><input id="faisceau" type="checkbox"> <span>Afficher le faisceau Ø9 mm</span></label>
 <label id="option-electronique"><input id="electronique" type="checkbox"> <span>Afficher l’électronique</span></label>
-<button id="ouvrir-pieces">Pièces à imprimer</button>
+<button id="ouvrir-pieces" aria-controls="pieces" aria-expanded="false">Pièces à imprimer</button>
 <label for="language">Langue</label> <select id="language"><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option></select> <button id="update" hidden>Mises à jour</button>
 <details id="tech"><summary><span class="scope" aria-hidden="true">∿</span><span>Tableau technique</span><span id="moteur">MuJoCo</span></summary>
 <dl><div><dt>Tangage</dt><dd id="pitch">—</dd></div><div><dt>Roulis / lacet</dt><dd id="axes">—</dd></div><div><dt>Charge sur le bord du corps</dt><dd id="appuis">—</dd></div><div><dt>Servos actifs</dt><dd id="servos">—</dd></div><div><dt>Couple maximal instantané</dt><dd id="couple">—</dd></div></dl></details>
 </div></details>
 <p id="incident" role="alert" hidden></p></aside></main>
 <dialog id="cinema" aria-label="Conversation de démonstration"><video id="film" controls playsinline preload="none"></video><form method="dialog"><button>Fermer</button></form></dialog>
-<dialog id="pieces" aria-labelledby="titre-pieces"><div class="barre-pieces"><h2 id="titre-pieces">Pièces à imprimer</h2><form method="dialog"><button>Fermer</button></form></div>
-<p id="info-pieces" role="status"></p><div id="grille-pieces"></div>
-<section id="detail-piece" hidden><button id="retour-pieces">Toutes les pièces</button><h3></h3><canvas tabindex="0" aria-label="Vue 3D"></canvas><p></p></section></dialog>
 <script src="/pieces.js" defer></script><script src="/vad/ort.wasm.min.js" defer></script><script src="/vad/bundle.min.js" defer></script><script src="/conversation.js" defer></script></body></html>

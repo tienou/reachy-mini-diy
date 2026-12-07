@@ -36,7 +36,9 @@ def construire(sortie):
     fichiers.update([MODEL, CAD / "scene-fixations-options.xml", CAD / "mesures-fixations.json",
                      CAD / "montage-fixations.md", CAD / "mesures-passages-cycle.json", CAD / "mesures-emboitement.json", CAD / "schema-cablage.svg",
                      CAD / "mesures-faisceau-fixations.json", CAD / "passages-branches.json", CAD / "mesures-fixations-mg90s.json",
-                     CAD / "plan-passages.svg", CAD / "platine-phonocar.png", CAD / "repli-dodo.md", CAD / "README.md",
+                     CAD / "plan-passages.svg", CAD / "platine-phonocar.png", CAD / "guides-contreplaque.png",
+                     CAD / "clips-cordons-mg90s.png", CAD / "mesures-retenues-cablage.json", CAD / "mesures-clips-mg90s.json", CAD / "revue-guidage-cables.md",
+                     CAD / "repli-dodo.md", CAD / "README.md",
                      CAD / "comparaison-fermeture.png", CAD / "repli-expressions.png",
                      ROOT / "NOTICE", ROOT / "LICENSE", ROOT / "licenses/CC-BY-NC-SA-4.0.txt", ROOT / "licenses/Varshil.md"])
     sortie.parent.mkdir(parents=True, exist_ok=True)
@@ -47,8 +49,15 @@ def construire(sortie):
         archive.write(CAD / "schema-cablage.svg", "schema-cablage.svg")
         archive.write(CAD / "plan-passages.svg", "plan-passages.svg")
         archive.write(CAD / "platine-phonocar.png", "platine-phonocar.png")
+        archive.write(CAD / "guides-contreplaque.png", "guides-contreplaque.png")
+        archive.write(CAD / "clips-cordons-mg90s.png", "clips-cordons-mg90s.png")
+        archive.write(CAD / "revue-guidage-cables.md", "revue-guidage-cables.md")
+        archive.write(CAD / "mesures-clips-mg90s.json", "mesures-clips-mg90s.json")
+        archive.write(CAD / "mesures-retenues-cablage.json", "mesures-retenues-cablage.json")
         for path in sorted(fichiers):
             archive.write(path, "assemblage/" + path.relative_to(ROOT).as_posix())
+        variante = CAD / "pieces/fixations/contreplaque-sans-retenue-radar.stl"
+        archive.write(variante, "variantes-mm/" + variante.name)
         for path, scale in sorted(candidats.items()):
             archive.writestr("impression-mm/" + path.name, en_mm(path, scale))
     with ZipFile(temporaire) as archive:

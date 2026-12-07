@@ -165,21 +165,27 @@ def plan(mesures):
     pages = [("Alimentations et coupures",0,11),("Données, son et capteurs du corps",11,19),
              ("Liaisons des servos et caméra",19,28),("Départs dans la tête",28,len(mesures))]
     palette=("#006e82","#a14300","#4d5bb0","#21824d","#a13965","#5e5e30")
-    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1580" viewBox="0 0 1140 1580">',
-         '<rect width="1140" height="1580" fill="#fff"/><g font-family="Segoe UI,Arial" fill="#173442">',
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1790" viewBox="0 0 1140 1790">',
+         '<rect width="1140" height="1790" fill="#fff"/><g font-family="Segoe UI,Arial" fill="#173442">',
          '<text x="24" y="46" font-size="32">Passages de câbles au neutre</text>',
-         '<text x="25" y="76" font-size="16">Vue de dessus · avant à droite (+X). Les coupes ci-dessous montrent les hauteurs de passage.</text>']
+         '<text x="25" y="76" font-size="16">Vue de dessus · avant à droite (+X). Les cercles blancs repèrent les retenues d’alimentation moteurs, USB et radar.</text>']
+    from retenues_cablage import EMPLACEMENTS
+    points_retenus = {(de,vers): i for de,vers,_,i,_,_ in EMPLACEMENTS}
     for index,(titre,debut,fin) in enumerate(pages):
         dx=24+(index%2)*560;dy=117+(index//2)*485
         svg.append(f'<g transform="translate({dx},{dy})"><text font-size="20" font-weight="bold">{titre}</text>')
         svg.append('<circle cx="125" cy="158" r="118" fill="#f3f5f5" stroke="#adb9bb"/>')
         for numero,route in enumerate(mesures[debut:fin]):
-            couleur=palette[numero%len(palette)];pts=route["points_mm"]
+            couleur=palette[numero%len(palette)];pts=route["points_mm"] + route.get("raccord_ext_mm", [])
             label=escape(route["de"]+" → "+route["vers"])
             if pts:
                 coords=" ".join(f"{125+x*1.52:.1f},{158-y*1.52:.1f}" for x,y,z in pts)
                 tirets = 'stroke-dasharray="4 3"' if not route.get("espacement_branches_sur_grille") else ""
                 svg.append(f'<polyline {tirets} points="{coords}" fill="none" stroke="{couleur}" stroke-width="2.5"><title>{label}</title></polyline>')
+                sommet = points_retenus.get((route["de"],route["vers"]))
+                if sommet is not None:
+                    x,y,_ = pts[sommet]
+                    svg.append(f'<circle cx="{125+x*1.52:.1f}" cy="{158-y*1.52:.1f}" r="5" stroke="#1b2224" stroke-width="2" fill="white"><title>Retenue {label}</title></circle>')
             yy=43+numero*24
             svg.append(f'<path d="M253 {yy}h18" stroke="{couleur}" stroke-width="3"/><text x="277" y="{yy+4}" font-size="15">{label}</text>')
         svg.append('</g>')
@@ -191,7 +197,7 @@ def plan(mesures):
         svg.append('<path d="M66 113h160m-142 15V37" fill="none" stroke="#aab7bf"/><text x="229" y="118" font-size="12">X</text><text x="72" y="34" font-size="12">Z</text>')
         rang=0
         for t in mesures:
-            p=np.asarray(t["points_mm"])
+            p=np.asarray(t["points_mm"] + t.get("raccord_ext_mm", []))
             for a,b in zip(p[:-1],p[1:]):
                 if (a[1]>y)==(b[1]>y):continue
                 q=a+(y-a[1])/(b[1]-a[1])*(b-a)
@@ -213,6 +219,25 @@ def plan(mesures):
     svg.append('<text x="365" y="1415">1 · Sortir de JR 13 par la contre-plaque vers le flanc Y positif.</text>')
     svg.append('<text x="365" y="1460">2 · Descendre dans le dégagement de la platine Henge / Servo.</text>')
     svg.append('<text x="365" y="1505">3 · Revenir vers le centre par la lumière du plateau tournant.</text>')
+    q2 = next(t for t in mesures if t["de"] == "Q2" and t["vers"] == "bornier")
+    if q2.get("raccord_ext_mm"):
+        from raccord_ext import jusqu_au_repere
+        raccord = np.asarray([q2["points_mm"][-1], *q2["raccord_ext_mm"]])
+        borne = np.asarray(SORTIES["bornier"])
+        def projeter(point):
+            return 255+12*(point[0]-borne[0]), 1585-12*(point[2]-borne[2])
+        svg.append('<text x="24" y="1565" font-weight="bold" font-size="21">Q2 vers EXT · détail de l’arrivée, profil X/Z</text>')
+        for ligne, couleur in ((q2["points_mm"][-7:], "#006e82"), (raccord, "#a14300")):
+            profil = " ".join("%.1f,%.1f" % projeter(v) for v in ligne)
+            svg.append(f'<polyline points="{profil}" fill="none" stroke="{couleur}" stroke-width="4"/>')
+        repere = jusqu_au_repere(raccord, borne)[-1]
+        for lettre, point in zip("ABC", (raccord[0], repere, borne)):
+            x,y = projeter(point)
+            svg.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#173442"/><text x="{x-18}" y="{y-4}">{lettre}</text>')
+        svg.append('<text x="365" y="1615">A · Fin du trajet libre de la paire Ø5,6 mm.</text>')
+        svg.append('<text x="365" y="1650">B · Repère de comparaison à 6,36 mm de l’entrée du bornier.</text>')
+        svg.append('<text x="365" y="1685">C · Entrée électrique EXT sur la Servo 2040.</text>')
+        svg.append('<text x="365" y="1730">Le trait représente l’axe de la paire. Les jeux se mesurent en 3D.</text>')
     svg.append('</g></svg>')
     (ICI/"plan-passages.svg").write_text("\n".join(svg),encoding="utf-8")
 

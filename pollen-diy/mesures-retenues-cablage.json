@@ -1,0 +1,60 @@
+{
+  "descente": {
+    "poses": 518,
+    "retenues": {
+      "F2 sortie → Q2": {
+        "jeu_aux_autres_pieces_mm": 1.87,
+        "piece_proche": "mg90s_stewart_2",
+        "jeu_autres_branches_neutre_mm": 0.75,
+        "jeu_gaine_cycle_et_gestes_mm": 15.24
+      },
+      "Q2 → bornier": {
+        "jeu_aux_autres_pieces_mm": 4.0,
+        "piece_proche": null,
+        "jeu_autres_branches_neutre_mm": 4.08,
+        "jeu_gaine_cycle_et_gestes_mm": 4.74
+      },
+      "Pi USB → USB Servo": {
+        "jeu_aux_autres_pieces_mm": 2.2,
+        "piece_proche": "hp_5w_gabarit",
+        "jeu_autres_branches_neutre_mm": 6.0,
+        "jeu_gaine_cycle_et_gestes_mm": 23.91
+      },
+      "GPIO → radar": {
+        "jeu_aux_autres_pieces_mm": 4.0,
+        "piece_proche": null,
+        "jeu_autres_branches_neutre_mm": 0.74,
+        "jeu_gaine_cycle_et_gestes_mm": 60.44
+      }
+    }
+  },
+  "levee": {
+    "poses": 1834,
+    "retenues": {
+      "F2 sortie → Q2": {
+        "jeu_aux_autres_pieces_mm": 1.87,
+        "piece_proche": "mg90s_stewart_2",
+        "jeu_autres_branches_neutre_mm": 0.75,
+        "jeu_gaine_cycle_et_gestes_mm": 15.24
+      },
+      "Q2 → bornier": {
+        "jeu_aux_autres_pieces_mm": 4.0,
+        "piece_proche": null,
+        "jeu_autres_branches_neutre_mm": 4.08,
+        "jeu_gaine_cycle_et_gestes_mm": 4.74
+      },
+      "Pi USB → USB Servo": {
+        "jeu_aux_autres_pieces_mm": 2.2,
+        "piece_proche": "hp_5w_gabarit",
+        "jeu_autres_branches_neutre_mm": 6.0,
+        "jeu_gaine_cycle_et_gestes_mm": 23.91
+      },
+      "GPIO → radar": {
+        "jeu_aux_autres_pieces_mm": 4.0,
+        "piece_proche": null,
+        "jeu_autres_branches_neutre_mm": 0.74,
+        "jeu_gaine_cycle_et_gestes_mm": 60.44
+      }
+    }
+  }
+}
