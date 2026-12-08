@@ -16,13 +16,17 @@ def qualification(variante="captif-coque"):
     pcs = pieces(variante)
     b = m.body("dc15_a01_horn_dummy_3").id
     coque = lire_stl(sortie/"body_top_3dprint.stl")
-    capteur = lire_stl(sortie/"DHT22-options.stl")
-    rot = Rotation.from_euler("z",150,degrees=True).as_matrix()
-    bb = capteur.transform(np.c_[rot.T,np.zeros(3)]).bounding_box()
-    origine = rot@np.array([bb[0]-.25,(bb[1]+bb[4])/2,105.0])
-    tetes = union([tube(origine+rot@[-3.4,y,0],origine+rot@[-1.8,y,0],2.0) for y in (-12,12)])
-    # Déport du dernier tronçon de fil du DHT. Les derniers 25 mm du tracé
-    # accompagnent la cassette ; le rayon est l'enveloppe publiée dans la variante.
+    if variante == VARIANTE_S3:
+        from capteurs import vis_dht22
+        tetes = vis_dht22()
+        chemin = ICI.parents[2] / "impression-mm/passage-dht22/fil-dht22.json"
+        fil_avant = json.loads(chemin.read_text("utf8"))
+    else:
+        capteur = lire_stl(sortie/"DHT22-options.stl")
+        rot = Rotation.from_euler("z",150,degrees=True).as_matrix()
+        bb = capteur.transform(np.c_[rot.T,np.zeros(3)]).bounding_box()
+        origine = rot@np.array([bb[0]-.25,(bb[1]+bb[4])/2,105.0])
+        tetes = union([tube(origine+rot@[-3.4,y,0],origine+rot@[-1.8,y,0],2.0) for y in (-12,12)])
     fils = {}
     routes = json.loads((BASE/"passages-branches.json").read_text("utf8"))
     for route in routes:
@@ -32,7 +36,10 @@ def qualification(variante="captif-coque"):
         points = points[np.r_[True,np.linalg.norm(np.diff(points,axis=0),axis=1)>.0001]]
         longueur = np.r_[0,np.cumsum(np.linalg.norm(np.diff(points,axis=0),axis=1))]
         if route["vers"]=="DHT22":
-            points += np.clip(1-(longueur[-1]-longueur)/25,0,1)[:,None]*(rot@DELTA)
+            if variante == VARIANTE_S3:
+                points = np.array(fil_avant["points_avec_extremites_mm"])
+            else:
+                points += np.clip(1-(longueur[-1]-longueur)/25,0,1)[:,None]*(rot@DELTA)
             trace = dict(de=route["de"],vers=route["vers"],points_avec_extremites_mm=np.round(points,5).tolist())
             (sortie/"fil-dht22.json").write_text(json.dumps(trace,indent=2)+"\n",encoding="utf-8")
         rayon = route["rayon_enveloppe_mm"]
