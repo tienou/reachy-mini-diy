@@ -105,6 +105,17 @@ Sur les 516 poses de la descente et les 1 833 du réveil, ramener les fixations 
 
 ### Encoche et détours du fil, avec les fixations conservées à ±9 mm et 60°
 
+**Résultat de la révision 2.** Les essais exploratoires ci-dessous ont servi à sélectionner l’encoche et un autre passage, plus bas, pour le fil. Le [rapport de la révision 2](../../../impression-mm/passage-dht22/README.md) présente la rigidité comparée et les jeux mesurés. Les deux contre-plaques du dossier d’impression intègrent désormais l’encoche. Le [plan à l’échelle 1](../../../impression-mm/passage-dht22/plan-dht22.svg) indique le trajet qualifié pour la cassette DHT22 déportée.
+
+Pour rejouer ce contrôle à partir du dépôt, extraire l’[assemblage S3 d’origine de la bêta 28](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Reachy-assemblage-S3-v0.1.0-beta.28.zip) dans `build/essai-bras-s3-captif-60deg/`. Depuis la racine, avec les dépendances CAO du projet, lancer les commandes suivantes. Le premier appel reconstitue le cycle de référence si nécessaire. Les résultats sont écrits dans `build/controle-encoche/`.
+
+```text
+python pollen-diy/etudes/bras-s3/assembler_encoche.py
+python pollen-diy/etudes/bras-s3/controle_fil_encoche.py impression-mm/passage-dht22/fil-dht22.json
+python pollen-diy/etudes/bras-s3/rigidite_encoche.py 0.7
+python pollen-diy/etudes/bras-s3/rigidite_encoche.py 0.7 --sans-radar
+```
+
 Une encoche calculée sur le volume balayé des fixations, majoré de 3,2 mm, retire 214 mm³ de la contre-plaque (24 804 mm³). Le maillage reste d’un seul tenant. Le minimum mesuré est de 3,17 mm à la descente et de 3,14 mm au réveil. La rigidité locale et l’épaisseur résiduelle des points de fixation restent à qualifier.
 
 Pour le DHT22, décaler progressivement le milieu du trajet de 5 mm vers −X donne 4,98 mm côté M2, mais le fil touche le boîtier du MG90S S3 et la contre-plaque au neutre. Un décalage de 5 mm vers −Z donne 4,90 mm côté M2 mais touche la platine électronique. Les deux essais gardent les extrémités du fil fixes. Aucun de ces détours n’est repris dans les pièces à imprimer.

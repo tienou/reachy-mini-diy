@@ -2,7 +2,7 @@
 
 Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer. Faites-lui dire oui, parlez-lui ou demandez-lui de dormir. Vous pouvez ensuite ouvrir le robot en 3D, suivre un câble et voir quelle bobine de PLA utiliser pour chaque pièce. Ce projet familial indépendant s’inspire du Reachy Mini de Pollen Robotics et du montage DIY de Varshil Gandhi.
 
-**[Télécharger l’Atelier pour Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-windows-x64.exe)** · **[Télécharger les STL du prototype](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Reachy-Pollen-prototype-v0.1.0-beta.28.zip)** · [Notes de la bêta 28](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.28)
+**[Télécharger l’Atelier pour Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-windows-x64.exe)** · **[Télécharger les STL du prototype · révision 2](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Reachy-Pollen-prototype-v0.1.0-beta.28-rev2.zip)** · [Notes de la bêta 28](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.28)
 
 **Impression sur coque Pollen.** Le bouton **STL** de l’Atelier ouvre les [pièces communes](impression-mm/communes/), l’[adaptateur Pollen S3](impression-mm/biellettes-pollen/) et le [gabarit pour chapes AliExpress K M3](impression-mm/biellettes-aliexpress/). Les deux variantes restent expérimentales. Les 3 mm visés autour de la visserie M2 restent à obtenir sur le montage distribué.
 

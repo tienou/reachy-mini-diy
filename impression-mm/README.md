@@ -1,6 +1,6 @@
 # Imprimer le prototype à coque Pollen
 
-Dans l’Atelier installé, le bouton **STL** ouvre ce même dossier. Les dimensions des STL sont en millimètres ; importer à 100 % dans le trancheur.
+Les STL sont en millimètres. Importer à 100 % dans le trancheur. Pour la bêta 28, utiliser cette **révision 2** si vous montez le bras Pollen S3. Elle remplace les deux contre-plaques du ZIP initial et fournit le [plan du fil DHT22 à l’échelle 1](passage-dht22/plan-dht22.svg). Le bouton **STL** de l’Atelier bêta 28 installé ouvre les pièces d’origine.
 
 | Dossier | Utilisation |
 | --- | --- |
