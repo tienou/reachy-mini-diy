@@ -1,0 +1,4005 @@
+{
+  "classement": [
+    {
+      "cout": 12.378898620605469,
+      "sens": -1,
+      "zone": 4,
+      "centre": [
+        28.0417722503397,
+        30.866183408876225,
+        111.28198778812674
+      ],
+      "q": [
+        0.5632299947556398,
+        0.777795714521729,
+        0.27785463599215593,
+        0.024547927343494008
+      ],
+      "score": 14.116538605968099,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 9.021899020046755,
+        "hp_5w_gabarit": 0.4143994197505467,
+        "bague_hp_essai": 2.146419559553997,
+        "contreplaque_henge_servo": 8.160649705641177,
+        "dc15_a01_horn_dummy/stewart_link_ball": 1.0695643665556331,
+        "S1_adaptateur": 3.4057326049633216,
+        "S1_ecrou_m3": 1.5993118973539107,
+        "S1_vis_m3x14_5": 0.7410304757579174,
+        "stewart_link_rod/stewart_link_rod": 9.75844442858331
+      }
+    },
+    {
+      "cout": 9.937442779541016,
+      "sens": 1,
+      "zone": 8,
+      "centre": [
+        29.853701681948394,
+        38.06533983784493,
+        111.65356286629448
+      ],
+      "q": [
+        0.7231502935116786,
+        -0.18812344515702475,
+        0.2660793595143429,
+        -0.6089868609556877
+      ],
+      "score": 16.10656850030029,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 3.5949629972701445,
+        "mg90s_stewart_1": 2.2614922416208993,
+        "mg90s_stewart_2": 5.8589964080369175,
+        "LD2450": 2.961706918203151,
+        "prise_radar": 2.9423383447586375,
+        "contreplaque_henge_servo": 10.462030677079628,
+        "dc15_a01_horn_dummy/stewart_link_ball": 0.9798830049554863,
+        "S1_adaptateur": 4.496665091310945,
+        "S1_ecrou_m3": 1.2858455603795542,
+        "S1_vis_m3x14_5": 0.13838126288292196,
+        "stewart_link_rod/stewart_link_rod": 2.6915944721232865,
+        "S2_adaptateur": 0.9774724582422789,
+        "xl_330/head_back_3dprint": 0.49412321339730036,
+        "xl_330/head_front_3dprint": 7.892322543244395
+      }
+    },
+    {
+      "cout": 10.075176239013672,
+      "sens": -1,
+      "zone": 8,
+      "centre": [
+        29.80017704392243,
+        34.936185179459464,
+        115.26540269629423
+      ],
+      "q": [
+        0.8381137806556351,
+        -0.00996304262218085,
+        0.2809444589807344,
+        -0.4674785978254502
+      ],
+      "score": 16.301149352998316,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 8.433786907681483,
+        "mg90s_stewart_1": 6.912006880031839,
+        "mg90s_stewart_2": 6.394134755556985,
+        "LD2450": 3.9282614113984486,
+        "prise_radar": 6.4333704080140315,
+        "contreplaque_henge_servo": 8.227458781523163,
+        "stewart_link_rod/stewart_link_rod": 3.5489380817456206,
+        "S2_adaptateur": 4.775964156395429,
+        "S2_palonnier_fourni": 3.6025453569472474,
+        "S2_fixations_m2": 4.239711222267563,
+        "stewart_link_rod_2/stewart_link_rod": 1.6450267683305437,
+        "xl_330/head_front_3dprint": 7.420148981081262
+      }
+    },
+    {
+      "cout": 10.27912712097168,
+      "sens": 1,
+      "zone": 10,
+      "centre": [
+        -47.789445980503785,
+        -0.4989548511426536,
+        113.61205912201817
+      ],
+      "q": [
+        0.4910843010662207,
+        0.5421344828648106,
+        -0.43331309336780316,
+        -0.5264657394847565
+      ],
+      "score": 16.490826561617357,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 8.64701940325477,
+        "mg90s_stewart_4": 1.458807544073734,
+        "LTR-303": 7.566379056829799,
+        "contreplaque_henge_servo": 10.345114877915556,
+        "S3_adaptateur": 1.876412639055679,
+        "stewart_link_rod_3/stewart_link_rod": 5.178974226403458,
+        "S4_adaptateur": 6.58372231492161,
+        "S4_ecrou_bas_m3": 1.8068210494104506,
+        "S4_vis_m3x13_5": 1.2382408205984907,
+        "stewart_link_rod_4/stewart_link_rod": 2.435024220677053,
+        "xl_330/stewart_link_ball__2": 4.077747877707753
+      }
+    },
+    {
+      "cout": 10.745734214782715,
+      "sens": 1,
+      "zone": 9,
+      "centre": [
+        -47.17752019285003,
+        -2.142795369843709,
+        112.03681136191344
+      ],
+      "q": [
+        -0.4770862986352287,
+        -0.5255768351553048,
+        0.45351562763629705,
+        0.5389631058730519
+      ],
+      "score": 17.452395028871685,
+      "conflits": {
+        "body_down_3dprint/body_down_3dprint": 0.07627975352945393,
+        "body_down_3dprint/body_top_3dprint": 9.210775029729396,
+        "mg90s_stewart_4": 1.9829373535624393,
+        "LTR-303": 6.398562946352112,
+        "fil_option_dht22": 1.167778553260962,
+        "contreplaque_henge_servo": 10.265541908821806,
+        "S3_adaptateur": 2.516863899186192,
+        "S3_ecrou_frein_m3": 0.38289599130495144,
+        "stewart_link_rod_3/stewart_link_rod": 6.0783716507985925,
+        "S4_adaptateur": 7.100432786603847,
+        "S4_ecrou_bas_m3": 2.9827979008653323,
+        "S4_vis_m3x13_5": 2.75613444528939,
+        "stewart_link_rod_4/stewart_link_rod": 5.130193830506707,
+        "xl_330/stewart_link_ball__2": 3.840876617271138
+      }
+    },
+    {
+      "cout": 13.567874908447266,
+      "sens": -1,
+      "zone": 9,
+      "centre": [
+        5.260154861704003,
+        42.07818655173168,
+        109.73389926083271
+      ],
+      "q": [
+        0.03408863198338905,
+        0.967264508041836,
+        0.20541257185639136,
+        -0.14506209696343536
+      ],
+      "score": 18.018722193798812,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 3.6567030895808097,
+        "mg90s_stewart_1": 1.606899182437403,
+        "hp_5w_gabarit": 5.40430056687935,
+        "contreplaque_henge_servo": 11.291384432031629,
+        "S1_adaptateur": 1.738528249240095,
+        "S1_palonnier_fourni": 0.1798056774144019,
+        "S1_fixations_m2": 1.0448925322833853,
+        "stewart_link_rod/stewart_link_rod": 7.010344100156465,
+        "S2_adaptateur": 3.7167800192554203,
+        "S2_ecrou_frein_m3": 5.051638359415615,
+        "S2_vis_m3x16": 4.625854364201834,
+        "stewart_link_rod_2/stewart_link_rod": 9.340838232881662,
+        "stewart_link_rod_3/stewart_link_rod": 1.393179208948449
+      }
+    },
+    {
+      "cout": 10.86301040649414,
+      "sens": 1,
+      "zone": 4,
+      "centre": [
+        16.225949909639432,
+        40.34095007079526,
+        106.0218109123324
+      ],
+      "q": [
+        -0.6506105609705622,
+        0.20763537393483256,
+        -0.25212635758700735,
+        0.6855842393567847
+      ],
+      "score": 18.51096490137638,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 7.029746753279319,
+        "mg90s_stewart_1": 5.570387880202188,
+        "mg90s_stewart_2": 6.343064727544322,
+        "contreplaque_henge_servo": 11.336900488061964,
+        "S1_adaptateur": 1.4225729373510219,
+        "stewart_link_rod/stewart_link_rod": 2.0283563015617982,
+        "S2_adaptateur": 5.529177437969997,
+        "S2_palonnier_fourni": 2.675071171565484,
+        "S2_fixations_m2": 2.4469817771991407,
+        "S2_ecrou_frein_m3": 4.922389777537893,
+        "S2_vis_m3x16": 5.074347671131618,
+        "stewart_link_rod_2/stewart_link_rod": 0.35857445543589916,
+        "xl_330/neck_reference_3dprint": 0.07279123649390451,
+        "xl_330/head_front_3dprint": 4.973507495618914
+      }
+    },
+    {
+      "cout": 13.588529586791992,
+      "sens": -1,
+      "zone": 5,
+      "centre": [
+        3.164171585858356,
+        43.44804184773056,
+        109.81396387799897
+      ],
+      "q": [
+        -0.089983299337256,
+        0.9697912073280879,
+        0.17339938094223492,
+        -0.14608447801994862
+      ],
+      "score": 19.2224671141844,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 7.986036639671697,
+        "mg90s_stewart_1": 3.834262482241498,
+        "hp_5w_gabarit": 8.4940249159001,
+        "contreplaque_henge_servo": 10.7919224679816,
+        "stewart_link_rod/stewart_link_rod": 1.8428032139528883,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 4.0681945272666376,
+        "S2_adaptateur": 6.149992993708368,
+        "S2_ecrou_frein_m3": 6.4220859233817,
+        "S2_vis_m3x16": 6.0384118155986535,
+        "stewart_link_rod_2/stewart_link_rod": 9.332709461445395,
+        "stewart_link_rod_3/stewart_link_rod": 5.29409427720813
+      }
+    },
+    {
+      "cout": 12.236077308654785,
+      "sens": -1,
+      "zone": 6,
+      "centre": [
+        -56.298681941449,
+        -2.3104462017820264,
+        110.13500999227406
+      ],
+      "q": [
+        0.543621272652737,
+        0.5710988332497042,
+        0.420370980803499,
+        0.44901032624935194
+      ],
+      "score": 19.478087196308863,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 7.824493988154302,
+        "mg90s_stewart_3": 4.506202332802243,
+        "mg90s_stewart_4": 2.551607131447507,
+        "LTR-303": 8.023847206831478,
+        "fil_option_dht22": 2.2122528939251738,
+        "contreplaque_henge_servo": 12.813705804864252,
+        "stewart_link_rod_3/stewart_link_rod": 8.15997147126128,
+        "S4_adaptateur": 0.4994037823632902,
+        "S4_vis_m3x13_5": 0.08485105194840559,
+        "stewart_link_rod_4/stewart_link_rod": 8.007846764573372,
+        "xl_330/neck_reference_3dprint": 0.8523291672004611
+      }
+    },
+    {
+      "cout": 11.586050033569336,
+      "sens": -1,
+      "zone": 10,
+      "centre": [
+        -45.21499949223818,
+        6.954788896089241,
+        113.62785127405965
+      ],
+      "q": [
+        0.40674494812834866,
+        0.650965744261972,
+        -0.31809882437833986,
+        -0.5564308446686272
+      ],
+      "score": 20.935035567787857,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 9.157815362601134,
+        "mg90s_stewart_3": 5.123446638797912,
+        "mg90s_stewart_4": 7.646860502186131,
+        "hp_5w_gabarit": 2.798060617409778,
+        "contreplaque_henge_servo": 12.553929538952058,
+        "S3_adaptateur": 0.7007228796742746,
+        "S3_palonnier_fourni": 0.7195978294307159,
+        "S3_fixations_m2": 0.6064945067759862,
+        "stewart_link_rod_3/stewart_link_rod": 7.432581983227157,
+        "S4_adaptateur": 6.92105443479171,
+        "S4_palonnier_fourni": 3.0958405476669655,
+        "S4_fixations_m2": 1.5485405237173844,
+        "stewart_link_rod_4/stewart_link_rod": 6.921684617536519,
+        "xl_330/stewart_link_ball__2": 4.615920257530611
+      }
+    },
+    {
+      "cout": 11.863759994506836,
+      "sens": -1,
+      "zone": 11,
+      "centre": [
+        46.060220927378,
+        3.008590991448816,
+        135.59016985159144
+      ],
+      "q": [
+        0.5360492176071703,
+        -0.478168150064951,
+        0.5183350894969401,
+        -0.46404223036530007
+      ],
+      "score": 22.2183427887679,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 8.92778591432634,
+        "LD2450": 14.08157548063039,
+        "prise_radar": 11.475490391646169,
+        "stewart_link_rod/stewart_link_rod": 10.397764777423154,
+        "stewart_link_rod_6/stewart_link_rod": 10.03930173241428,
+        "xl_330/big_lens_d40": 3.7658379103619395,
+        "xl_330/small_lens_d30": 1.187078868002503,
+        "xl_330/glasses_dolder_3dprint": 4.892395810743762,
+        "xl_330/head_front_3dprint": 3.0391633489307077
+      }
+    },
+    {
+      "cout": 12.667490005493164,
+      "sens": 1,
+      "zone": 5,
+      "centre": [
+        -8.876440204042735,
+        68.95488725070281,
+        69.35741453693963
+      ],
+      "q": [
+        0.5083645748611488,
+        0.47744465246079515,
+        -0.5052362291472826,
+        0.5082798595457707
+      ],
+      "score": 22.47526872089626,
+      "conflits": {
+        "body_down_3dprint/body_down_3dprint": 10.405869246367354,
+        "body_down_3dprint/body_top_3dprint": 11.284757100618828,
+        "mg90s_stewart_2": 6.616638238557993,
+        "contreplaque_henge_servo": 10.951900956137974,
+        "platine_henge_servo": 10.355064068863662,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 4.580340178720834,
+        "S2_adaptateur": 8.442997100654138,
+        "S2_palonnier_fourni": 6.287524312710961,
+        "S2_fixations_m2": 5.976338369139658,
+        "S2_ecrou_frein_m3": 7.2760276358906655,
+        "S2_vis_m3x16": 6.639194128357348,
+        "stewart_link_rod_2/stewart_link_rod": 4.437612166292524
+      }
+    },
+    {
+      "cout": 11.604039192199707,
+      "sens": 1,
+      "zone": 11,
+      "centre": [
+        46.64210176023059,
+        -3.2886373720293225,
+        134.75194376067213
+      ],
+      "q": [
+        0.5318281264687836,
+        -0.5109037298983511,
+        0.5008331646272065,
+        -0.45310303892398895
+      ],
+      "score": 22.997638218449886,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 7.97248177633319,
+        "LD2450": 15.299983681944886,
+        "prise_radar": 11.104216794780054,
+        "couvercle_DHT": 2.5776452185733034,
+        "stewart_link_rod/stewart_link_rod": 10.258955093716722,
+        "stewart_link_rod_6/stewart_link_rod": 10.313582029553716,
+        "xl_330/big_lens_d40": 2.367050080181578,
+        "xl_330/glasses_dolder_3dprint": 2.8461620720483203,
+        "xl_330/head_front_3dprint": 1.4070443904099195
+      }
+    },
+    {
+      "cout": 12.939661979675293,
+      "sens": 1,
+      "zone": 6,
+      "centre": [
+        -8.727895366761318,
+        -68.74763435009758,
+        78.48672788520189
+      ],
+      "q": [
+        0.491037378449902,
+        0.5193542465031071,
+        0.4848223336052404,
+        -0.5040840846940188
+      ],
+      "score": 24.23867468881258,
+      "conflits": {
+        "body_down_3dprint/body_down_3dprint": 10.214134180536945,
+        "body_down_3dprint/body_top_3dprint": 11.355896625801803,
+        "mg90s_stewart_5": 6.562599618286497,
+        "fil_option_dht22": 6.877194556579189,
+        "contreplaque_henge_servo": 11.74209654595945,
+        "platine_henge_servo": 10.413626487497266,
+        "dc15_a01_horn_dummy_5/stewart_link_ball": 5.685825827926175,
+        "S5_adaptateur": 9.22584838124638,
+        "S5_palonnier_fourni": 6.296203593132007,
+        "S5_fixations_m2": 5.897640375979307,
+        "S5_ecrou_frein_m3": 7.276027635890669,
+        "S5_vis_m3x16": 6.862097835238113,
+        "stewart_link_rod_5/stewart_link_rod": 5.7289595263689606
+      }
+    },
+    {
+      "cout": 11.998703002929688,
+      "sens": -1,
+      "zone": 7,
+      "centre": [
+        53.133940299444696,
+        3.5963035984473173,
+        88.59510124333683
+      ],
+      "q": [
+        0.527796121777231,
+        0.45865545746122455,
+        -0.4817560420889152,
+        0.5281832457478869
+      ],
+      "score": 24.364187958162546,
+      "conflits": {
+        "body_down_3dprint/body_down_3dprint": 8.273187093530339,
+        "body_down_3dprint/body_top_3dprint": 12.763575454392596,
+        "pi4_ports": 2.95938949250687,
+        "pi4_fiches": 2.517990536897736,
+        "LD2450": 6.491398620535488,
+        "pi4_pcb": 1.2811946779960495,
+        "platine_henge_servo": 6.900409150220039,
+        "dc15_a01_horn_dummy/stewart_link_ball": 6.401392475512244,
+        "S1_adaptateur": 0.01216481267652858,
+        "S1_vis_m3x14_5": 6.360950582188511,
+        "stewart_link_rod/stewart_link_rod": 6.689957151915995,
+        "dc15_a01_horn_dummy_6/stewart_link_ball": 7.757026486894331,
+        "S6_adaptateur": 5.205964292950202,
+        "S6_ecrou_frein_m3": 5.37430557273366,
+        "S6_vis_m3x16": 6.8736839062160815,
+        "stewart_link_rod_6/stewart_link_rod": 7.688123377480492,
+        "xl_330/neck_reference_3dprint": 1.3071720475035358,
+        "xl_330/head_front_3dprint": 1.8138851325989085
+      }
+    },
+    {
+      "cout": 11.396116256713867,
+      "sens": 1,
+      "zone": 7,
+      "centre": [
+        27.243826200342486,
+        -45.72775657761866,
+        108.31401556651404
+      ],
+      "q": [
+        0.7336930175378837,
+        0.19422217468378128,
+        -0.14502469786749328,
+        -0.6347756610690896
+      ],
+      "score": 24.919801320630782,
+      "conflits": {
+        "body_down_3dprint/body_top_3dprint": 3.5702206786695356,
+        "mg90s_stewart_5": 5.419725469069114,
+        "mg90s_stewart_6": 3.8591260531578517,
+        "DHT22": 1.1249431245885357,
+        "couvercle_DHT": 5.780057424158435,
+        "fil_option_dht22": 6.1545269056261995,
+        "contreplaque_henge_servo": 13.806815591008379,
+        "S5_adaptateur": 7.327180615174472,
+        "S5_palonnier_fourni": 1.809150805684182,
+        "S5_fixations_m2": 2.510515024322337,
+        "S5_ecrou_frein_m3": 4.360672300158758,
+        "S5_vis_m3x16": 3.0895955492655247,
+        "stewart_link_rod_5/stewart_link_rod": 4.955094824372711,
+        "S6_adaptateur": 4.844259140822283,
+        "S6_palonnier_fourni": 1.9435270435420744,
+        "S6_fixations_m2": 2.123795392503386,
+        "S6_ecrou_frein_m3": 1.9766702085593593,
+        "S6_vis_m3x16": 0.6559581574775772,
+        "stewart_link_rod_6/stewart_link_rod": 6.666482504130094,
+        "xl_330/neck_reference_3dprint": 1.330991263718547,
+        "xl_330/head_back_3dprint": 1.2391392454624648,
+        "xl_330/head_front_3dprint": 8.059767092048205
+      }
+    },
+    {
+      "cout": 14.720573425292969,
+      "sens": 1,
+      "zone": 0,
+      "centre": [
+        6.078850482767614,
+        60.11252249944333,
+        39.21942837510571
+      ],
+      "q": [
+        0.6601569152945815,
+        -0.05379050303901436,
+        -0.012179532984810832,
+        0.7491001855211521
+      ],
+      "score": 29.092723479838497,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 1.2510585304097714,
+        "body_foot_3dprint/body_turning_3dprint": 6.501753938098007,
+        "bearing_6012zz": 2.5956881295210192,
+        "body_down_3dprint/body_down_3dprint": 12.051172408809345,
+        "body_down_3dprint/body_top_3dprint": 0.9295031454272755,
+        "mg90s_stewart_1": 4.188198850605239,
+        "mg90s_stewart_2": 10.866559151195471,
+        "pi4_usbc": 2.472861613714441,
+        "henge": 1.0139455970250606,
+        "henge_connectique": 2.836013018476054,
+        "pi4_pcb": 0.11854127177784424,
+        "contreplaque_henge_servo": 4.255907312107679,
+        "platine_henge_servo": 16.330699833112956,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 7.855451814728896,
+        "S2_adaptateur": 10.040425641280441,
+        "S2_ecrou_frein_m3": 7.276027635890669,
+        "S2_vis_m3x16": 7.499456474824884,
+        "stewart_link_rod_2/stewart_link_rod": 8.266932689041138
+      }
+    },
+    {
+      "cout": 12.388887405395508,
+      "sens": -1,
+      "zone": 1,
+      "centre": [
+        -47.484422705401556,
+        3.6847855060999235,
+        53.705997693573615
+      ],
+      "q": [
+        0.7466952486590299,
+        -0.653107291109484,
+        0.05402288867480055,
+        -0.11392365614257485
+      ],
+      "score": 30.528799969137324,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 1.2119919499347165,
+        "body_down_3dprint/body_down_3dprint": 12.64819952229605,
+        "mg90s_stewart_3": 3.6213257070923226,
+        "mg90s_stewart_4": 1.3403003640522528,
+        "pi4_gpio": 10.357765665581821,
+        "pi4_composants": 5.925321282053158,
+        "pi4_pcb": 14.074896064164108,
+        "coupure-generale-2814": 6.515308528375796,
+        "fil_option_dht22": 6.929929225149415,
+        "contreplaque_henge_servo": 1.11890390487941,
+        "platine_henge_servo": 17.525043746185638,
+        "S2_vis_m3x16": 0.9393502344146274,
+        "stewart_link_rod_2/stewart_link_rod": 1.9317637185255154,
+        "dc15_a01_horn_dummy_3/stewart_link_ball": 5.914862043608597,
+        "S3_adaptateur": 4.9480939435148175,
+        "S3_vis_m3x18": 4.349060371209086,
+        "S3_ecrou_frein_m3": 2.541874774412836,
+        "stewart_link_rod_3/stewart_link_rod": 6.470644145813891
+      }
+    },
+    {
+      "cout": 12.388887405395508,
+      "sens": -1,
+      "zone": 2,
+      "centre": [
+        -47.484422705401556,
+        3.6847855060999235,
+        53.705997693573615
+      ],
+      "q": [
+        0.7466952486590299,
+        -0.653107291109484,
+        0.05402288867480055,
+        -0.11392365614257485
+      ],
+      "score": 30.528799969137324,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 1.2119919499347165,
+        "body_down_3dprint/body_down_3dprint": 12.64819952229605,
+        "mg90s_stewart_3": 3.6213257070923226,
+        "mg90s_stewart_4": 1.3403003640522528,
+        "pi4_gpio": 10.357765665581821,
+        "pi4_composants": 5.925321282053158,
+        "pi4_pcb": 14.074896064164108,
+        "coupure-generale-2814": 6.515308528375796,
+        "fil_option_dht22": 6.929929225149415,
+        "contreplaque_henge_servo": 1.11890390487941,
+        "platine_henge_servo": 17.525043746185638,
+        "S2_vis_m3x16": 0.9393502344146274,
+        "stewart_link_rod_2/stewart_link_rod": 1.9317637185255154,
+        "dc15_a01_horn_dummy_3/stewart_link_ball": 5.914862043608597,
+        "S3_adaptateur": 4.9480939435148175,
+        "S3_vis_m3x18": 4.349060371209086,
+        "S3_ecrou_frein_m3": 2.541874774412836,
+        "stewart_link_rod_3/stewart_link_rod": 6.470644145813891
+      }
+    },
+    {
+      "cout": 13.102426528930664,
+      "sens": 1,
+      "zone": 2,
+      "centre": [
+        -39.37137964809553,
+        0.30019747824079657,
+        56.73656163823971
+      ],
+      "q": [
+        -0.6791152141951498,
+        0.7307692040237701,
+        0.04887980719052025,
+        0.04888415641247104
+      ],
+      "score": 33.33830182966402,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 1.4348612052313199,
+        "body_down_3dprint/body_down_3dprint": 11.612327782688887,
+        "body_down_3dprint/body_top_3dprint": 0.7463179452041349,
+        "mg90s_stewart_3": 9.449836774317813,
+        "mg90s_stewart_4": 7.417027436914562,
+        "pi4_gpio": 10.07673816640199,
+        "pi4_composants": 9.098632414210016,
+        "henge": 8.252948904165416,
+        "pi4_pcb": 13.239063986620417,
+        "coupure-generale-2814": 7.018881071596494,
+        "fil_option_dht22": 6.76034064995758,
+        "contreplaque_henge_servo": 7.17906019787514,
+        "platine_henge_servo": 18.43471115085317,
+        "dc15_a01_horn_dummy_3/stewart_link_ball": 1.6176471167533957,
+        "S3_adaptateur": 6.211186809272094,
+        "S3_vis_m3x18": 0.27663320754808973,
+        "S3_ecrou_frein_m3": 1.3017752572172037,
+        "stewart_link_rod_3/stewart_link_rod": 4.068598913262732
+      }
+    },
+    {
+      "cout": 12.253335952758789,
+      "sens": 1,
+      "zone": 1,
+      "centre": [
+        -41.86707614627957,
+        32.86230294407598,
+        39.57855954372904
+      ],
+      "q": [
+        0.03517200402856197,
+        0.7219727186812993,
+        0.5593894284332266,
+        -0.4057114627043415
+      ],
+      "score": 33.42046641841018,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 7.289844708536975,
+        "body_foot_3dprint/body_turning_3dprint": 7.580467248051949,
+        "bearing_6012zz": 8.398531336980739,
+        "body_down_3dprint/body_down_3dprint": 17.25591227273978,
+        "body_down_3dprint/body_top_3dprint": 6.50965477144378,
+        "mg90s_stewart_3": 1.695304533072575,
+        "pi4_usbc": 13.517870407300364,
+        "pi4_pcb": 9.615793654721948,
+        "contreplaque_henge_servo": 9.321184355353047,
+        "platine_henge_servo": 11.40699129458321,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 2.646780956031535,
+        "S2_adaptateur": 1.2678204134270203,
+        "S2_ecrou_frein_m3": 1.6327437987947369,
+        "S2_vis_m3x16": 3.0381427695361864,
+        "stewart_link_rod_2/stewart_link_rod": 4.951703799143413,
+        "dc15_a01_horn_dummy_3/stewart_link_ball": 2.7217191060584796,
+        "S3_adaptateur": 8.652990561494962,
+        "S3_vis_m3x18": 5.615017021123084,
+        "S3_ecrou_frein_m3": 5.766957500417954,
+        "stewart_link_rod_3/stewart_link_rod": 5.819187371774916
+      }
+    },
+    {
+      "cout": 12.902534484863281,
+      "sens": -1,
+      "zone": 0,
+      "centre": [
+        8.707591923318168,
+        49.73681766591774,
+        43.10615733911286
+      ],
+      "q": [
+        0.015014485254531511,
+        0.961530305922802,
+        -0.22043644092708123,
+        0.1632231954593025
+      ],
+      "score": 34.63065785252827,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 7.179152325486557,
+        "body_foot_3dprint/body_turning_3dprint": 10.406608865324605,
+        "bearing_6012zz": 10.303145818093592,
+        "body_down_3dprint/body_down_3dprint": 13.163605772359052,
+        "mg90s_stewart_1": 8.302756661432438,
+        "pi4_ports": 3.024324618426658,
+        "pi4_usbc": 1.5117754420599059,
+        "pi4_composants": 1.3690507703111787,
+        "henge": 4.035068742673728,
+        "henge_connectique": 5.394681519267576,
+        "pi4_pcb": 7.611328463017026,
+        "contreplaque_henge_servo": 6.258972903966006,
+        "platine_henge_servo": 17.745729942708888,
+        "S1_adaptateur": 7.309041376901876,
+        "stewart_link_rod/stewart_link_rod": 2.063413997947321,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 7.965387742153926,
+        "S2_adaptateur": 6.760354734028661,
+        "S2_ecrou_frein_m3": 5.729568963083487,
+        "S2_vis_m3x16": 6.947301598413879,
+        "stewart_link_rod_2/stewart_link_rod": 7.6264623241718805
+      }
+    },
+    {
+      "cout": 13.662840843200684,
+      "sens": -1,
+      "zone": 3,
+      "centre": [
+        50.392113578874664,
+        -26.03779210824,
+        43.13023231326535
+      ],
+      "q": [
+        -0.5205367299797368,
+        0.5105440050774038,
+        0.5402831635165731,
+        -0.42009574485115936
+      ],
+      "score": 35.86484199845696,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 2.1372750804683163,
+        "body_foot_3dprint/body_turning_3dprint": 9.147170413414573,
+        "bearing_6012zz": 10.84090770800632,
+        "body_down_3dprint/body_down_3dprint": 13.33290121186028,
+        "mg90s_stewart_5": 2.9181917248022087,
+        "mg90s_stewart_6": 9.70049227385441,
+        "pi4_ports": 5.019213403138346,
+        "pi4_fiches": 15.905474812960662,
+        "henge": 2.4770918126795824,
+        "pi4_pcb": 2.604031741538235,
+        "coupure-servos-2815": 10.672457364864197,
+        "contreplaque_henge_servo": 7.370364771054415,
+        "platine_henge_servo": 14.58252611164466,
+        "dc15_a01_horn_dummy/stewart_link_ball": 8.373578252829182,
+        "S1_adaptateur": 2.1117905757775373,
+        "S1_vis_m3x14_5": 7.046469912465856,
+        "stewart_link_rod/stewart_link_rod": 7.386413648810549,
+        "dc15_a01_horn_dummy_6/stewart_link_ball": 7.475002107082055,
+        "S6_adaptateur": 9.681430931998888,
+        "S6_ecrou_frein_m3": 1.1792734813552335,
+        "S6_vis_m3x16": 6.596894660954211,
+        "stewart_link_rod_6/stewart_link_rod": 9.769107877576115
+      }
+    },
+    {
+      "cout": 12.969592094421387,
+      "sens": 1,
+      "zone": 3,
+      "centre": [
+        48.53910360723894,
+        -7.549294043312941,
+        31.99027297722865
+      ],
+      "q": [
+        0.44937807296803844,
+        0.5507392827460466,
+        0.44495315147683434,
+        0.5447589218789682
+      ],
+      "score": 37.56026779945384,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 7.87011212436102,
+        "body_foot_3dprint/body_turning_3dprint": 8.31951435301645,
+        "bearing_6012zz": 9.904375883232506,
+        "body_down_3dprint/body_down_3dprint": 19.10691916529934,
+        "body_down_3dprint/body_top_3dprint": 0.8628763481313184,
+        "pi4_ports": 0.7197742861938887,
+        "pi4_fiches": 10.146461915853823,
+        "coupure-servos-2815": 13.063409684588068,
+        "contreplaque_henge_servo": 7.2409728196740595,
+        "platine_henge_servo": 9.401832418814962,
+        "dc15_a01_horn_dummy/stewart_link_ball": 6.5062915926631355,
+        "S1_adaptateur": 5.088029480170633,
+        "S1_ecrou_m3": 3.019712145414059,
+        "S1_vis_m3x14_5": 4.779558899868492,
+        "stewart_link_rod/stewart_link_rod": 7.021310825583299,
+        "dc15_a01_horn_dummy_6/stewart_link_ball": 8.836120119989019,
+        "S6_adaptateur": 8.904839151158978,
+        "S6_ecrou_frein_m3": 7.070588627698415,
+        "S6_vis_m3x16": 7.930574998450917,
+        "stewart_link_rod_6/stewart_link_rod": 7.9846304444584515
+      }
+    }
+  ],
+  "classement-libre": [
+    {
+      "cout": 2.3057923316955566,
+      "sens": 1,
+      "zone": 5,
+      "centre": [
+        -29.258210899359185,
+        2.294848672113662,
+        76.54246243155606
+      ],
+      "q": [
+        0.5756362210939313,
+        0.52156291905923,
+        0.44847569156289374,
+        0.44213642295596745
+      ],
+      "score": 4.955743010704509,
+      "conflits": {
+        "henge": 4.053555950381431,
+        "hp_5w_gabarit": 26.775590972040224,
+        "bague_hp_essai": 10.41664087507109,
+        "contreplaque_henge_servo": 8.124180306968036,
+        "platine_henge_servo": 8.791630726067194,
+        "stewart_link_rod_2/stewart_link_rod": 2.8788120825262054,
+        "stewart_link_rod_3/stewart_link_rod": 0.08454448623412647,
+        "stewart_link_rod_4/stewart_link_rod": 0.501312983550557
+      }
+    },
+    {
+      "cout": 2.3057923316955566,
+      "sens": 1,
+      "zone": 6,
+      "centre": [
+        -29.258210899359185,
+        2.294848672113662,
+        76.54246243155606
+      ],
+      "q": [
+        0.5756362210939313,
+        0.52156291905923,
+        0.44847569156289374,
+        0.44213642295596745
+      ],
+      "score": 4.955743010704509,
+      "conflits": {
+        "henge": 4.053555950381431,
+        "hp_5w_gabarit": 26.775590972040224,
+        "bague_hp_essai": 10.41664087507109,
+        "contreplaque_henge_servo": 8.124180306968036,
+        "platine_henge_servo": 8.791630726067194,
+        "stewart_link_rod_2/stewart_link_rod": 2.8788120825262054,
+        "stewart_link_rod_3/stewart_link_rod": 0.08454448623412647,
+        "stewart_link_rod_4/stewart_link_rod": 0.501312983550557
+      }
+    },
+    {
+      "cout": 5.291687965393066,
+      "sens": 1,
+      "zone": 9,
+      "centre": [
+        -7.702545256071055,
+        8.188403657111824,
+        98.51778745898939
+      ],
+      "q": [
+        0.9280559972732946,
+        -0.054157083124701084,
+        -0.0384532472851058,
+        0.3664702225907659
+      ],
+      "score": 7.40333720494926,
+      "conflits": {
+        "henge": 3.138488887989175,
+        "henge_connectique": 1.7653220740884872,
+        "hp_5w_gabarit": 29.917006532980217,
+        "bague_hp_essai": 9.12908840959941,
+        "contreplaque_henge_servo": 13.834216883616156,
+        "platine_henge_servo": 8.307321517574305,
+        "stewart_link_rod/stewart_link_rod": 4.192821096966498,
+        "S3_adaptateur": 3.639131447428166,
+        "S3_palonnier_fourni": 1.8100893447633615,
+        "S3_fixations_m2": 3.3334821222445528,
+        "stewart_link_rod_3/stewart_link_rod": 2.643590648278847,
+        "stewart_link_rod_4/stewart_link_rod": 2.2285036559648583,
+        "stewart_link_rod_6/stewart_link_rod": 4.002871622132396
+      }
+    },
+    {
+      "cout": 4.851977348327637,
+      "sens": -1,
+      "zone": 9,
+      "centre": [
+        -8.574555360251754,
+        4.241318210071375,
+        86.49365012420267
+      ],
+      "q": [
+        0.061910546465122604,
+        -0.0895240454510907,
+        0.9450508221714767,
+        -0.3082717519259216
+      ],
+      "score": 7.5876806118362925,
+      "conflits": {
+        "henge": 2.6215311642131334,
+        "henge_connectique": 1.070542162895457,
+        "hp_5w_gabarit": 31.26290966155171,
+        "bague_hp_essai": 9.211040260009524,
+        "contreplaque_henge_servo": 13.661847330249918,
+        "platine_henge_servo": 8.147391170997594,
+        "S1_adaptateur": 0.06346108892185098,
+        "stewart_link_rod/stewart_link_rod": 4.210415937569544,
+        "S2_adaptateur": 2.114562061995761,
+        "S2_palonnier_fourni": 1.7519029046400691,
+        "S2_fixations_m2": 1.61050383308668,
+        "stewart_link_rod_2/stewart_link_rod": 1.697709058276536,
+        "S3_adaptateur": 2.983254073923372,
+        "S3_palonnier_fourni": 1.5873848224623461,
+        "S3_fixations_m2": 2.2538666404741488,
+        "S4_adaptateur": 1.8804642827402753,
+        "stewart_link_rod_4/stewart_link_rod": 3.4623318593806722,
+        "stewart_link_rod_5/stewart_link_rod": 0.8359423949763971
+      }
+    },
+    {
+      "cout": 4.739065170288086,
+      "sens": -1,
+      "zone": 10,
+      "centre": [
+        -12.824916666569024,
+        -3.9534093637859264,
+        88.1034805514859
+      ],
+      "q": [
+        -0.0012447439680715294,
+        0.10670622597454744,
+        -0.23985206878006476,
+        0.9649265345365137
+      ],
+      "score": 7.794305112261728,
+      "conflits": {
+        "henge": 2.705157497017461,
+        "henge_connectique": 1.1234563792255732,
+        "hp_5w_gabarit": 30.94803229897563,
+        "bague_hp_essai": 10.127829478843658,
+        "contreplaque_henge_servo": 12.410219833195974,
+        "platine_henge_servo": 7.199226443836718,
+        "S3_adaptateur": 1.5081755239727523,
+        "S3_palonnier_fourni": 0.6899425684110634,
+        "S3_fixations_m2": 0.7254708052675483,
+        "stewart_link_rod_3/stewart_link_rod": 1.5284774827443626,
+        "stewart_link_rod_5/stewart_link_rod": 2.0347848728905964,
+        "stewart_link_rod_6/stewart_link_rod": 5.853972586355541
+      }
+    },
+    {
+      "cout": 5.5439558029174805,
+      "sens": 1,
+      "zone": 10,
+      "centre": [
+        -8.397842508162222,
+        9.635089791989998,
+        99.08560176867982
+      ],
+      "q": [
+        0.9261608593718039,
+        -0.043425309220989396,
+        -0.0331766326528797,
+        0.37314824953704273
+      ],
+      "score": 7.939989760795056,
+      "conflits": {
+        "henge": 2.5645436364093053,
+        "henge_connectique": 1.25246180902818,
+        "hp_5w_gabarit": 29.532002980972287,
+        "bague_hp_essai": 8.954970645301836,
+        "contreplaque_henge_servo": 14.194970780846923,
+        "platine_henge_servo": 8.383888023933237,
+        "stewart_link_rod/stewart_link_rod": 4.6694437049403135,
+        "S3_adaptateur": 4.632607879752758,
+        "S3_palonnier_fourni": 1.6276291181864635,
+        "S3_fixations_m2": 4.384887139614772,
+        "stewart_link_rod_3/stewart_link_rod": 3.706833419830097,
+        "stewart_link_rod_4/stewart_link_rod": 2.1006011306186845,
+        "stewart_link_rod_6/stewart_link_rod": 1.987468781854201,
+        "xl_330/neck_reference_3dprint": 0.3280738452214145
+      }
+    },
+    {
+      "cout": 5.1960906982421875,
+      "sens": -1,
+      "zone": 6,
+      "centre": [
+        -29.474019734595416,
+        -4.5805791751264175,
+        74.11017865465136
+      ],
+      "q": [
+        0.4920661002818625,
+        0.5064132076343567,
+        0.521415537941808,
+        0.4791058890054859
+      ],
+      "score": 8.620506967253014,
+      "conflits": {
+        "henge": 6.745378119425142,
+        "pi4_pcb": 0.33573167881384824,
+        "coupure-generale-2814": 1.2771268009261492,
+        "fil_option_dht22": 2.0560992072390696,
+        "hp_5w_gabarit": 25.589974331104546,
+        "bague_hp_essai": 10.314265933427762,
+        "contreplaque_henge_servo": 8.724477818879828,
+        "platine_henge_servo": 10.910633234159558,
+        "stewart_link_rod_3/stewart_link_rod": 2.304860752442212,
+        "stewart_link_rod_4/stewart_link_rod": 1.5540178677620227,
+        "stewart_link_rod_5/stewart_link_rod": 1.3528593052904931
+      }
+    },
+    {
+      "cout": 5.270408630371094,
+      "sens": -1,
+      "zone": 5,
+      "centre": [
+        -29.139006344849427,
+        -4.512892397964112,
+        73.83965129041668
+      ],
+      "q": [
+        0.4927650191661538,
+        0.4963562355766805,
+        0.5225364813428859,
+        0.4876153698932412
+      ],
+      "score": 8.92158049906213,
+      "conflits": {
+        "henge": 7.053954907017502,
+        "pi4_pcb": 0.5053477069120484,
+        "coupure-generale-2814": 1.0620371065346765,
+        "fil_option_dht22": 1.9667809008840718,
+        "hp_5w_gabarit": 25.565228792316642,
+        "bague_hp_essai": 10.21917972067517,
+        "contreplaque_henge_servo": 8.865062199953197,
+        "platine_henge_servo": 10.90944349459593,
+        "stewart_link_rod_3/stewart_link_rod": 1.9788729964340415,
+        "stewart_link_rod_4/stewart_link_rod": 2.0062218836198085,
+        "stewart_link_rod_5/stewart_link_rod": 0.9903310989697554
+      }
+    },
+    {
+      "cout": 6.47833251953125,
+      "sens": 1,
+      "zone": 8,
+      "centre": [
+        -9.292699949809439,
+        -0.15410772788563776,
+        84.98733318213782
+      ],
+      "q": [
+        0.05916421568958062,
+        0.0019572395419015154,
+        0.9493572076161408,
+        -0.3085719642846641
+      ],
+      "score": 9.983308992233397,
+      "conflits": {
+        "henge": 2.0326438913518325,
+        "henge_connectique": 0.004880363497378859,
+        "hp_5w_gabarit": 31.11021285501159,
+        "bague_hp_essai": 10.01138536995506,
+        "contreplaque_henge_servo": 13.825373461781071,
+        "platine_henge_servo": 8.397238920025595,
+        "S1_adaptateur": 0.058679131875365,
+        "stewart_link_rod/stewart_link_rod": 7.227545728137892,
+        "S3_adaptateur": 1.2889386692733524,
+        "S3_fixations_m2": 0.6451900113030815,
+        "S4_adaptateur": 1.9826244732061176,
+        "stewart_link_rod_4/stewart_link_rod": 7.416689906275515,
+        "stewart_link_rod_5/stewart_link_rod": 0.7313002080618225
+      }
+    },
+    {
+      "cout": 6.45323371887207,
+      "sens": 1,
+      "zone": 7,
+      "centre": [
+        -9.5906621121481,
+        -0.0196804467894669,
+        84.71844356111643
+      ],
+      "q": [
+        0.060988936714038024,
+        -0.0025962520336818566,
+        0.948162753854738,
+        -0.31186696086066557
+      ],
+      "score": 10.076342802163056,
+      "conflits": {
+        "henge": 2.413517808270016,
+        "henge_connectique": 0.2120546534384271,
+        "hp_5w_gabarit": 31.029553489581872,
+        "bague_hp_essai": 9.98679626994753,
+        "contreplaque_henge_servo": 13.876249707838902,
+        "platine_henge_servo": 8.420893323448512,
+        "stewart_link_rod/stewart_link_rod": 6.986683325322309,
+        "S3_adaptateur": 1.4398293608349284,
+        "S3_fixations_m2": 0.7982859703718392,
+        "S4_adaptateur": 2.1273024907900817,
+        "S4_fixations_m2": 0.21868754074377872,
+        "stewart_link_rod_4/stewart_link_rod": 7.398634237446238,
+        "stewart_link_rod_5/stewart_link_rod": 0.7192426520891959
+      }
+    },
+    {
+      "cout": 5.780683517456055,
+      "sens": 1,
+      "zone": 11,
+      "centre": [
+        -5.396899795738506,
+        -5.21932492428881,
+        86.14159046021967
+      ],
+      "q": [
+        0.0579569614642719,
+        0.059485695676840575,
+        0.02952110611985657,
+        0.9961078992363886
+      ],
+      "score": 10.126202853262091,
+      "conflits": {
+        "henge": 3.6754554637645893,
+        "henge_connectique": 1.2139192265320176,
+        "hp_5w_gabarit": 30.55225806577368,
+        "bague_hp_essai": 10.538863153019031,
+        "contreplaque_henge_servo": 12.69267609040312,
+        "platine_henge_servo": 6.865628783135639,
+        "stewart_link_rod/stewart_link_rod": 4.6455109529636065,
+        "S3_adaptateur": 1.856049769656428,
+        "S3_palonnier_fourni": 0.6165433196601002,
+        "S3_fixations_m2": 1.7562920952544958,
+        "stewart_link_rod_3/stewart_link_rod": 4.080193692769007,
+        "S4_adaptateur": 0.011406713534685142,
+        "stewart_link_rod_4/stewart_link_rod": 3.8522857981023786,
+        "stewart_link_rod_6/stewart_link_rod": 6.6986032448128,
+        "xl_330/neck_reference_3dprint": 0.15706979336065752
+      }
+    },
+    {
+      "cout": 6.402112007141113,
+      "sens": 1,
+      "zone": 4,
+      "centre": [
+        -9.443897949998473,
+        0.938733723116405,
+        85.43232530859166
+      ],
+      "q": [
+        0.08735523005427953,
+        -0.008234533649909236,
+        0.9486426797286958,
+        -0.30393802400307146
+      ],
+      "score": 10.33435583465533,
+      "conflits": {
+        "henge": 3.9624247535032744,
+        "henge_connectique": 0.549978181597373,
+        "hp_5w_gabarit": 31.16189059389285,
+        "bague_hp_essai": 9.670093688315658,
+        "contreplaque_henge_servo": 13.647602094572315,
+        "platine_henge_servo": 8.118437864548367,
+        "S1_adaptateur": 0.9680835791564464,
+        "S1_fixations_m2": 0.7048276574112995,
+        "stewart_link_rod/stewart_link_rod": 6.744783770848612,
+        "S3_adaptateur": 1.9409918370993313,
+        "S3_palonnier_fourni": 0.28827454806392394,
+        "S3_fixations_m2": 1.2976667326152673,
+        "S4_adaptateur": 1.2385792997384653,
+        "stewart_link_rod_4/stewart_link_rod": 7.26554847346943,
+        "stewart_link_rod_5/stewart_link_rod": 0.6122358430457431
+      }
+    },
+    {
+      "cout": 7.073088645935059,
+      "sens": -1,
+      "zone": 8,
+      "centre": [
+        1.1569002995837172,
+        -2.8387971896897843,
+        83.11549968405033
+      ],
+      "q": [
+        -0.07656956623074242,
+        -0.022019365494123026,
+        0.7347527148977879,
+        0.6736398867501849
+      ],
+      "score": 11.198246305577914,
+      "conflits": {
+        "henge_connectique": 0.36242741789111177,
+        "hp_5w_gabarit": 28.628065302030752,
+        "bague_hp_essai": 12.40760723271191,
+        "contreplaque_henge_servo": 15.719920836071532,
+        "stewart_link_rod/stewart_link_rod": 1.648160170254836,
+        "stewart_link_rod_2/stewart_link_rod": 7.196090052123441,
+        "S5_adaptateur": 4.763815486220195,
+        "S5_palonnier_fourni": 0.7209647032256221,
+        "S5_fixations_m2": 1.1060596968232457,
+        "stewart_link_rod_5/stewart_link_rod": 5.941653061871017,
+        "S6_adaptateur": 2.2985969850314465,
+        "S6_palonnier_fourni": 1.066805661827452,
+        "S6_fixations_m2": 1.8091230420109032,
+        "stewart_link_rod_6/stewart_link_rod": 6.437605834841326
+      }
+    },
+    {
+      "cout": 7.073088645935059,
+      "sens": -1,
+      "zone": 11,
+      "centre": [
+        1.1569002995837172,
+        -2.8387971896897843,
+        83.11549968405033
+      ],
+      "q": [
+        -0.07656956623074242,
+        -0.022019365494123026,
+        0.7347527148977879,
+        0.6736398867501849
+      ],
+      "score": 11.198246305577914,
+      "conflits": {
+        "henge_connectique": 0.36242741789111177,
+        "hp_5w_gabarit": 28.628065302030752,
+        "bague_hp_essai": 12.40760723271191,
+        "contreplaque_henge_servo": 15.719920836071532,
+        "stewart_link_rod/stewart_link_rod": 1.648160170254836,
+        "stewart_link_rod_2/stewart_link_rod": 7.196090052123441,
+        "S5_adaptateur": 4.763815486220195,
+        "S5_palonnier_fourni": 0.7209647032256221,
+        "S5_fixations_m2": 1.1060596968232457,
+        "stewart_link_rod_5/stewart_link_rod": 5.941653061871017,
+        "S6_adaptateur": 2.2985969850314465,
+        "S6_palonnier_fourni": 1.066805661827452,
+        "S6_fixations_m2": 1.8091230420109032,
+        "stewart_link_rod_6/stewart_link_rod": 6.437605834841326
+      }
+    },
+    {
+      "cout": 7.16915225982666,
+      "sens": -1,
+      "zone": 4,
+      "centre": [
+        2.829561687894113,
+        -2.8796529285933063,
+        83.87192726994559
+      ],
+      "q": [
+        -0.04705982040406501,
+        0.023577248584589948,
+        0.7307438516708835,
+        0.680619504494192
+      ],
+      "score": 12.498126434190969,
+      "conflits": {
+        "mg90s_stewart_6": 0.8188410710901275,
+        "henge": 1.605806927250267,
+        "henge_connectique": 0.9683214705739176,
+        "hp_5w_gabarit": 28.57383264278726,
+        "bague_hp_essai": 12.115303705272353,
+        "contreplaque_henge_servo": 15.817488403728861,
+        "S1_adaptateur": 0.4418281581284753,
+        "S1_fixations_m2": 0.40668170418720795,
+        "stewart_link_rod/stewart_link_rod": 3.3334251186555353,
+        "stewart_link_rod_2/stewart_link_rod": 7.402554807079314,
+        "S5_adaptateur": 3.5829451852946166,
+        "S5_palonnier_fourni": 0.1807636134531041,
+        "S5_fixations_m2": 0.1046530332353992,
+        "stewart_link_rod_5/stewart_link_rod": 6.3941675657644295,
+        "S6_adaptateur": 3.789116061530299,
+        "S6_palonnier_fourni": 2.372278962131712,
+        "S6_fixations_m2": 2.905311676333334,
+        "stewart_link_rod_6/stewart_link_rod": 7.483324099666106
+      }
+    },
+    {
+      "cout": 7.16915225982666,
+      "sens": -1,
+      "zone": 7,
+      "centre": [
+        2.829561687894113,
+        -2.8796529285933063,
+        83.87192726994559
+      ],
+      "q": [
+        -0.04705982040406501,
+        0.023577248584589948,
+        0.7307438516708835,
+        0.680619504494192
+      ],
+      "score": 12.498126434190969,
+      "conflits": {
+        "mg90s_stewart_6": 0.8188410710901275,
+        "henge": 1.605806927250267,
+        "henge_connectique": 0.9683214705739176,
+        "hp_5w_gabarit": 28.57383264278726,
+        "bague_hp_essai": 12.115303705272353,
+        "contreplaque_henge_servo": 15.817488403728861,
+        "S1_adaptateur": 0.4418281581284753,
+        "S1_fixations_m2": 0.40668170418720795,
+        "stewart_link_rod/stewart_link_rod": 3.3334251186555353,
+        "stewart_link_rod_2/stewart_link_rod": 7.402554807079314,
+        "S5_adaptateur": 3.5829451852946166,
+        "S5_palonnier_fourni": 0.1807636134531041,
+        "S5_fixations_m2": 0.1046530332353992,
+        "stewart_link_rod_5/stewart_link_rod": 6.3941675657644295,
+        "S6_adaptateur": 3.789116061530299,
+        "S6_palonnier_fourni": 2.372278962131712,
+        "S6_fixations_m2": 2.905311676333334,
+        "stewart_link_rod_6/stewart_link_rod": 7.483324099666106
+      }
+    },
+    {
+      "cout": 9.522333145141602,
+      "sens": -1,
+      "zone": 1,
+      "centre": [
+        -45.96471835618205,
+        -5.187261627280383,
+        57.44833076143597
+      ],
+      "q": [
+        0.7421081875946572,
+        -0.6601123600517597,
+        0.0722846395335571,
+        -0.09111553599344535
+      ],
+      "score": 18.25357935034178,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 1.387044376201732,
+        "body_down_3dprint/body_down_3dprint": 11.796974510346397,
+        "mg90s_stewart_3": 7.291173221785147,
+        "mg90s_stewart_4": 6.872362469945962,
+        "pi4_gpio": 2.780621074383552,
+        "pi4_composants": 0.42716417714516064,
+        "henge": 2.3550169404188868,
+        "pi4_pcb": 7.646293236365528,
+        "coupure-generale-2814": 3.9974605981759552,
+        "fil_option_dht22": 6.110102759786572,
+        "contreplaque_henge_servo": 4.953219601244237,
+        "platine_henge_servo": 18.96487648576289,
+        "S3_adaptateur": 0.6813346968421112,
+        "dc15_a01_horn_dummy_4/stewart_link_ball": 0.0436431196482614,
+        "S4_adaptateur": 1.0247843222041775,
+        "stewart_link_rod_4/stewart_link_rod": 1.3910648300454231
+      }
+    },
+    {
+      "cout": 9.522333145141602,
+      "sens": -1,
+      "zone": 2,
+      "centre": [
+        -45.96471835618205,
+        -5.187261627280383,
+        57.44833076143597
+      ],
+      "q": [
+        0.7421081875946572,
+        -0.6601123600517597,
+        0.0722846395335571,
+        -0.09111553599344535
+      ],
+      "score": 18.25357935034178,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 1.387044376201732,
+        "body_down_3dprint/body_down_3dprint": 11.796974510346397,
+        "mg90s_stewart_3": 7.291173221785147,
+        "mg90s_stewart_4": 6.872362469945962,
+        "pi4_gpio": 2.780621074383552,
+        "pi4_composants": 0.42716417714516064,
+        "henge": 2.3550169404188868,
+        "pi4_pcb": 7.646293236365528,
+        "coupure-generale-2814": 3.9974605981759552,
+        "fil_option_dht22": 6.110102759786572,
+        "contreplaque_henge_servo": 4.953219601244237,
+        "platine_henge_servo": 18.96487648576289,
+        "S3_adaptateur": 0.6813346968421112,
+        "dc15_a01_horn_dummy_4/stewart_link_ball": 0.0436431196482614,
+        "S4_adaptateur": 1.0247843222041775,
+        "stewart_link_rod_4/stewart_link_rod": 1.3910648300454231
+      }
+    },
+    {
+      "cout": 10.699641227722168,
+      "sens": 1,
+      "zone": 2,
+      "centre": [
+        -39.976575784565625,
+        -4.63622953762807,
+        58.08425246918278
+      ],
+      "q": [
+        -0.6786823976917639,
+        0.7270409431669554,
+        -0.034456894627499554,
+        0.0980530082908827
+      ],
+      "score": 20.869510391162894,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 4.943987684882547,
+        "bearing_6012zz": 1.0072286802823385,
+        "body_down_3dprint/body_down_3dprint": 12.207311043144863,
+        "mg90s_stewart_3": 8.162469123606732,
+        "mg90s_stewart_4": 6.851941123869368,
+        "pi4_gpio": 5.262721661811396,
+        "pi4_composants": 1.2020878580787497,
+        "henge": 7.648090174914998,
+        "pi4_pcb": 8.829102832075138,
+        "coupure-generale-2814": 7.21904612135477,
+        "fil_option_dht22": 7.357132966518662,
+        "contreplaque_henge_servo": 5.889710664865743,
+        "platine_henge_servo": 18.493390193399488,
+        "S3_adaptateur": 1.4938752962773671
+      }
+    },
+    {
+      "cout": 10.13642692565918,
+      "sens": 1,
+      "zone": 1,
+      "centre": [
+        -47.289809588362075,
+        1.1541610545388399,
+        59.31516568449048
+      ],
+      "q": [
+        -0.5405429784617967,
+        0.791311971355484,
+        -0.1828308735694656,
+        0.21957122783956304
+      ],
+      "score": 20.902225681134198,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 7.666205943661657,
+        "bearing_6012zz": 6.186376995239938,
+        "body_down_3dprint/body_down_3dprint": 10.391852073353197,
+        "mg90s_stewart_3": 5.688372485428008,
+        "mg90s_stewart_4": 6.9185837192054525,
+        "pi4_gpio": 3.406889080680809,
+        "henge": 5.120954374172495,
+        "pi4_pcb": 9.463914967616704,
+        "fil_option_dht22": 3.003326390780866,
+        "hp_5w_gabarit": 4.538812466836992,
+        "bague_hp_essai": 7.460925674558597,
+        "contreplaque_henge_servo": 4.121673289601233,
+        "platine_henge_servo": 18.486152388475233,
+        "dc15_a01_horn_dummy_3/stewart_link_ball": 1.954823107422656,
+        "S3_adaptateur": 4.639149379534006,
+        "S3_palonnier_fourni": 2.9976479595087704,
+        "S3_fixations_m2": 3.867874939555727,
+        "S3_ecrou_frein_m3": 1.5574308345624697,
+        "stewart_link_rod_3/stewart_link_rod": 4.776331662669788,
+        "S4_adaptateur": 7.358620168667304,
+        "S4_palonnier_fourni": 0.6929160198170403,
+        "S4_fixations_m2": 1.8951766296314356
+      }
+    },
+    {
+      "cout": 12.037909507751465,
+      "sens": 1,
+      "zone": 3,
+      "centre": [
+        18.144070661067587,
+        -56.418799866107996,
+        33.33058690368064
+      ],
+      "q": [
+        -0.003945376227546579,
+        0.5656983839675193,
+        0.7942285449129755,
+        -0.22174487779513194
+      ],
+      "score": 23.586482321618433,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 7.252015618992768,
+        "body_foot_3dprint/body_turning_3dprint": 7.682994555319439,
+        "bearing_6012zz": 13.014306541206059,
+        "body_down_3dprint/body_down_3dprint": 14.068900306211448,
+        "mg90s_stewart_5": 6.407173100396442,
+        "mg90s_stewart_6": 2.832029950834965,
+        "pi4_fiches": 8.405982652819052,
+        "contreplaque_henge_servo": 4.526595749774107,
+        "platine_henge_servo": 16.999731331685634,
+        "dc15_a01_horn_dummy_5/stewart_link_ball": 0.009477457890553875,
+        "S5_adaptateur": 8.07777407556369,
+        "S5_ecrou_frein_m3": 5.876261749514596,
+        "S5_vis_m3x16": 5.385629821137774,
+        "stewart_link_rod_5/stewart_link_rod": 0.3006376318380881
+      }
+    },
+    {
+      "cout": 12.104146957397461,
+      "sens": -1,
+      "zone": 0,
+      "centre": [
+        12.746568085275605,
+        47.68167803964636,
+        43.92435273902605
+      ],
+      "q": [
+        0.0968040774548597,
+        0.9472611349982576,
+        -0.2505436907357912,
+        0.1747946559320808
+      ],
+      "score": 27.169369926782363,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 4.433285215889714,
+        "body_foot_3dprint/body_turning_3dprint": 10.4960261773796,
+        "bearing_6012zz": 10.645965985128619,
+        "body_down_3dprint/body_down_3dprint": 12.421583586364676,
+        "mg90s_stewart_1": 7.9597658946495695,
+        "pi4_ports": 7.389019098330333,
+        "henge": 7.421986185934422,
+        "henge_connectique": 6.312986356285077,
+        "pi4_pcb": 8.868186921216093,
+        "contreplaque_henge_servo": 7.276018458017093,
+        "platine_henge_servo": 18.900258566729807,
+        "S1_adaptateur": 9.478685539609208,
+        "stewart_link_rod/stewart_link_rod": 6.7566556669105555,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 7.521242020002857,
+        "S2_adaptateur": 5.7356983325606326,
+        "S2_ecrou_frein_m3": 3.7851470388913846,
+        "S2_vis_m3x16": 6.246729214095561,
+        "stewart_link_rod_2/stewart_link_rod": 7.425256270232433
+      }
+    },
+    {
+      "cout": 12.572802543640137,
+      "sens": -1,
+      "zone": 3,
+      "centre": [
+        26.12624941471,
+        -46.08696563137689,
+        44.07338749666005
+      ],
+      "q": [
+        0.8760566799520468,
+        0.2031440097070254,
+        0.15406901110202026,
+        -0.40929200413591593
+      ],
+      "score": 29.189274361319676,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 4.677855583443298,
+        "body_foot_3dprint/body_turning_3dprint": 10.274633200786887,
+        "bearing_6012zz": 11.451562870176755,
+        "body_down_3dprint/body_down_3dprint": 14.578862214850995,
+        "mg90s_stewart_6": 5.584265221622543,
+        "pi4_ports": 8.697699215595428,
+        "pi4_fiches": 11.418753593525874,
+        "henge": 3.8037757097358154,
+        "henge_connectique": 1.5990604883064266,
+        "pi4_pcb": 6.92276649559066,
+        "contreplaque_henge_servo": 7.733477407620377,
+        "platine_henge_servo": 19.542874424655945,
+        "dc15_a01_horn_dummy_5/stewart_link_ball": 8.054852020023262,
+        "S5_adaptateur": 5.876624716812763,
+        "S5_ecrou_frein_m3": 4.3271839184412855,
+        "S5_vis_m3x16": 6.908168267415492,
+        "stewart_link_rod_5/stewart_link_rod": 7.832740596918605,
+        "S6_adaptateur": 6.6736085660191415,
+        "S6_palonnier_fourni": 1.2806689932827557,
+        "S6_fixations_m2": 1.790352881357703
+      }
+    },
+    {
+      "cout": 12.809304237365723,
+      "sens": 1,
+      "zone": 0,
+      "centre": [
+        -12.350427395192801,
+        36.53078629035524,
+        39.874403077601734
+      ],
+      "q": [
+        0.023776385870371956,
+        0.9997160409966656,
+        -8.219077907117598e-06,
+        -0.0015876968674933846
+      ],
+      "score": 30.72975990756604,
+      "conflits": {
+        "body_foot_3dprint/body_foot_3dprint": 5.424401683291798,
+        "body_foot_3dprint/body_turning_3dprint": 17.49967644739764,
+        "bearing_6012zz": 13.363179085304143,
+        "body_down_3dprint/body_down_3dprint": 11.759370705744606,
+        "pi4_ports": 4.970684017654046,
+        "pi4_usbc": 9.705828747865091,
+        "pi4_composants": 7.917557428993728,
+        "pi4_pcb": 1.8364171979577302,
+        "platine_henge_servo": 18.28479985587126,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 8.041965819017811,
+        "S2_adaptateur": 7.330280081411722,
+        "S2_ecrou_frein_m3": 7.133261072158849,
+        "S2_vis_m3x16": 7.618903185506106,
+        "stewart_link_rod_2/stewart_link_rod": 7.649170029100107
+      }
+    }
+  ],
+  "classement-baie": [
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 0,
+      "centre": [
+        -9.236459752279453,
+        -4.506051589984619,
+        59.96833717358828
+      ],
+      "q": [
+        0.21429038905586636,
+        0.9463891928300913,
+        0.20710956293305088,
+        0.12463046896475438
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 13.631649783732948,
+        "pi4_fiches": 2.9875456856950526,
+        "pi4_gpio": 14.06295792766691,
+        "pi4_composants": 13.87579204963282,
+        "henge": 27.946119734524174,
+        "henge_connectique": 22.0547421846486,
+        "pi4_pcb": 16.139543911520594,
+        "contreplaque_henge_servo": 1.238949342354966,
+        "platine_henge_servo": 14.464556672175618
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 1,
+      "centre": [
+        -9.236459752279453,
+        -4.506051589984619,
+        59.96833717358828
+      ],
+      "q": [
+        0.21429038905586636,
+        0.9463891928300913,
+        0.20710956293305088,
+        0.12463046896475438
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 13.631649783732948,
+        "pi4_fiches": 2.9875456856950526,
+        "pi4_gpio": 14.06295792766691,
+        "pi4_composants": 13.87579204963282,
+        "henge": 27.946119734524174,
+        "henge_connectique": 22.0547421846486,
+        "pi4_pcb": 16.139543911520594,
+        "contreplaque_henge_servo": 1.238949342354966,
+        "platine_henge_servo": 14.464556672175618
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 2,
+      "centre": [
+        -6.979310001389533,
+        -7.590239088219855,
+        59.65716316234159
+      ],
+      "q": [
+        0.24864998964231383,
+        0.9274083059493085,
+        0.2671747560222381,
+        0.08188202764690686
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 16.118427516078068,
+        "pi4_fiches": 7.487718988993162,
+        "pi4_gpio": 14.312398034875292,
+        "pi4_composants": 12.556596610080714,
+        "henge": 26.986993285572087,
+        "henge_connectique": 21.22986610407671,
+        "pi4_pcb": 16.06077789740188,
+        "hp_5w_gabarit": 1.2402451509026544,
+        "bague_hp_essai": 3.1627307851412096,
+        "platine_henge_servo": 14.962635756424625
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 3,
+      "centre": [
+        -6.979310001389533,
+        -7.590239088219855,
+        59.65716316234159
+      ],
+      "q": [
+        0.24864998964231383,
+        0.9274083059493085,
+        0.2671747560222381,
+        0.08188202764690686
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 16.118427516078068,
+        "pi4_fiches": 7.487718988993162,
+        "pi4_gpio": 14.312398034875292,
+        "pi4_composants": 12.556596610080714,
+        "henge": 26.986993285572087,
+        "henge_connectique": 21.22986610407671,
+        "pi4_pcb": 16.06077789740188,
+        "hp_5w_gabarit": 1.2402451509026544,
+        "bague_hp_essai": 3.1627307851412096,
+        "platine_henge_servo": 14.962635756424625
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 4,
+      "centre": [
+        -9.538973183232223,
+        -1.783681330697354,
+        72.32681908950838
+      ],
+      "q": [
+        0.4438857880418141,
+        -0.06704225780503191,
+        0.8846223839647164,
+        0.1261506267581862
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 17.933764372679438,
+        "pi4_gpio": 5.569061388766646,
+        "pi4_composants": 11.858021903307034,
+        "henge": 26.24228492684217,
+        "henge_connectique": 24.57084540028258,
+        "pi4_pcb": 11.725450206976364,
+        "hp_5w_gabarit": 26.706709371448284,
+        "bague_hp_essai": 6.0915766141523395,
+        "contreplaque_henge_servo": 10.01528915122689,
+        "platine_henge_servo": 9.959031589098407
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 6,
+      "centre": [
+        -9.225599880523959,
+        4.212509211270399,
+        45.59967207646912
+      ],
+      "q": [
+        -0.005059173926689261,
+        -0.03971065055415564,
+        -0.12621699723034474,
+        0.991194601782062
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 19.193092828545478,
+        "pi4_fiches": 0.05143101639829384,
+        "pi4_gpio": 13.68850417333753,
+        "pi4_composants": 22.64117215918665,
+        "henge": 19.774778903532415,
+        "henge_connectique": 16.410343193960664,
+        "pi4_pcb": 19.732344567331644,
+        "fil_option_dht22": 5.26650842496683,
+        "platine_henge_servo": 15.027642140269956
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 7,
+      "centre": [
+        1.7988458952604454,
+        -4.733735088630333,
+        78.06419670304881
+      ],
+      "q": [
+        0.011438690816127342,
+        0.8735148189892559,
+        -0.07606659004031698,
+        -0.4806816943032249
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 18.489810419321373,
+        "pi4_fiches": 2.656000538669315,
+        "pi4_composants": 12.238546796116811,
+        "henge": 26.04639028514655,
+        "henge_connectique": 23.608055631515825,
+        "pi4_pcb": 12.511791608063492,
+        "hp_5w_gabarit": 26.3499953335106,
+        "bague_hp_essai": 5.815697113251081,
+        "contreplaque_henge_servo": 9.3466397744445,
+        "platine_henge_servo": 10.223947854913096
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 10,
+      "centre": [
+        -0.06193038095515524,
+        2.2827166464573416,
+        92.20965915795539
+      ],
+      "q": [
+        -0.08289684299264638,
+        0.7089945204705562,
+        -0.6976092339452138,
+        -0.06161363549532332
+      ],
+      "score": 0.0,
+      "conflits": {
+        "henge": 17.89277595059465,
+        "henge_connectique": 14.282423062707842,
+        "hp_5w_gabarit": 27.335883564017678,
+        "bague_hp_essai": 8.026808563539014,
+        "contreplaque_henge_servo": 12.117725665056556
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 11,
+      "centre": [
+        -0.06193038095515524,
+        2.2827166464573416,
+        92.20965915795539
+      ],
+      "q": [
+        -0.08289684299264638,
+        0.7089945204705562,
+        -0.6976092339452138,
+        -0.06161363549532332
+      ],
+      "score": 0.0,
+      "conflits": {
+        "henge": 17.89277595059465,
+        "henge_connectique": 14.282423062707842,
+        "hp_5w_gabarit": 27.335883564017678,
+        "bague_hp_essai": 8.026808563539014,
+        "contreplaque_henge_servo": 12.117725665056556
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": 1,
+      "zone": 4,
+      "centre": [
+        -6.7384717092659985,
+        -2.097005159930845,
+        47.680677911140734
+      ],
+      "q": [
+        -0.12366204209550753,
+        -0.008255393693559638,
+        -0.07398974759174315,
+        0.9895276979807304
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 20.640513604412615,
+        "pi4_fiches": 5.213075577931186,
+        "pi4_gpio": 8.379573244332054,
+        "pi4_composants": 21.19091371183118,
+        "henge": 22.052573768704526,
+        "henge_connectique": 17.87615547411173,
+        "pi4_pcb": 19.48934467505116,
+        "platine_henge_servo": 15.204308752277148
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": 1,
+      "zone": 5,
+      "centre": [
+        -0.21790924322308314,
+        -6.596450746156057,
+        79.41947015824618
+      ],
+      "q": [
+        0.11867799220776562,
+        0.8526198724968692,
+        0.006107492764934411,
+        -0.5088394498474764
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 18.10717722643766,
+        "pi4_gpio": 0.5369799637804622,
+        "pi4_composants": 11.620929177790602,
+        "henge": 25.984597158202952,
+        "henge_connectique": 24.74989042155736,
+        "pi4_pcb": 12.039580979216268,
+        "hp_5w_gabarit": 26.711830010799776,
+        "bague_hp_essai": 6.261049916969959,
+        "contreplaque_henge_servo": 7.705967259769153,
+        "platine_henge_servo": 9.410701121788222
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": 1,
+      "zone": 11,
+      "centre": [
+        -7.0603129576140295,
+        5.261546750556709,
+        81.17579168189589
+      ],
+      "q": [
+        0.3589139611923659,
+        -0.1377548262880372,
+        0.9137829897040153,
+        0.13116792299624577
+      ],
+      "score": 0.0,
+      "conflits": {
+        "pi4_ports": 11.579487656852548,
+        "pi4_composants": 0.20440702696154922,
+        "henge": 24.193373176110782,
+        "henge_connectique": 18.90396538206869,
+        "pi4_pcb": 9.452168381907581,
+        "hp_5w_gabarit": 27.72498852810614,
+        "bague_hp_essai": 7.952375242248371,
+        "contreplaque_henge_servo": 11.908260830665728,
+        "platine_henge_servo": 8.799183341997706
+      }
+    },
+    {
+      "cout": 0.6618736386299133,
+      "sens": -1,
+      "zone": 8,
+      "centre": [
+        -1.2025131592931206,
+        -4.329633769293065,
+        93.834752286822
+      ],
+      "q": [
+        0.7126324379158332,
+        0.02614344147071254,
+        0.011246613316939926,
+        -0.7009600863009984
+      ],
+      "score": 0.0,
+      "conflits": {
+        "henge": 13.429792807619776,
+        "henge_connectique": 11.698150083051372,
+        "hp_5w_gabarit": 27.329065950005262,
+        "bague_hp_essai": 8.32438508107341,
+        "contreplaque_henge_servo": 13.221980016485622
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": 1,
+      "zone": 6,
+      "centre": [
+        -0.818400265181435,
+        4.741871302158906,
+        45.70482842234554
+      ],
+      "q": [
+        -0.06181111776351191,
+        -0.007104802591376675,
+        0.9760923054069212,
+        0.20826117935507
+      ],
+      "score": 0.014386353702075994,
+      "conflits": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": 0.012844958662567851,
+        "pi4_ports": 22.316910489931406,
+        "pi4_fiches": 12.74283572169197,
+        "pi4_gpio": 7.119486238128815,
+        "pi4_composants": 22.641684402070016,
+        "henge": 19.129620340309547,
+        "henge_connectique": 16.281451771599944,
+        "pi4_pcb": 19.358092167014316,
+        "platine_henge_servo": 14.568339246602433
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": -1,
+      "zone": 5,
+      "centre": [
+        2.3868873686548486,
+        2.3616352464165455,
+        45.481549549802494
+      ],
+      "q": [
+        -0.012470492918216478,
+        -0.030415490149391728,
+        -0.19516825830510676,
+        0.9802187183050016
+      ],
+      "score": 0.24325373686267518,
+      "conflits": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": 0.2171908364845314,
+        "pi4_ports": 23.81900340892326,
+        "pi4_fiches": 12.463776955238561,
+        "pi4_gpio": 9.397441632728977,
+        "pi4_composants": 22.4257324327178,
+        "henge": 18.347832888935415,
+        "henge_connectique": 15.194445493200831,
+        "pi4_pcb": 19.546223868392275,
+        "fil_option_dht22": 1.1359671375590306,
+        "platine_henge_servo": 14.064224125749774
+      }
+    },
+    {
+      "cout": 0.0,
+      "sens": 1,
+      "zone": 7,
+      "centre": [
+        5.312220858892742,
+        -6.095562385252898,
+        44.97062946212439
+      ],
+      "q": [
+        0.038160078026063554,
+        -0.010177487244832133,
+        0.055778729094762045,
+        0.9976617465749598
+      ],
+      "score": 0.38519449141528633,
+      "conflits": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": 0.3439236530493628,
+        "pi4_ports": 25.269903668191358,
+        "pi4_fiches": 15.855049022385789,
+        "pi4_gpio": 14.454709747163328,
+        "pi4_composants": 20.145337639216287,
+        "henge": 18.02541318438043,
+        "henge_connectique": 14.60175668768499,
+        "pi4_pcb": 18.803246735893982,
+        "hp_5w_gabarit": 0.1503953411713419,
+        "platine_henge_servo": 12.873032016384345
+      }
+    },
+    {
+      "cout": 0.9011450409889221,
+      "sens": -1,
+      "zone": 9,
+      "centre": [
+        -2.4830185725072287,
+        -4.542357323629031,
+        92.52886078270464
+      ],
+      "q": [
+        -0.707019499702098,
+        -0.00027575251742714165,
+        -0.00024311988725895088,
+        0.707193956347383
+      ],
+      "score": 0.3854396322701375,
+      "conflits": {
+        "henge": 15.89700257141096,
+        "henge_connectique": 13.053647594180632,
+        "hp_5w_gabarit": 27.45532126159154,
+        "bague_hp_essai": 8.854587807432535,
+        "contreplaque_henge_servo": 13.299416259225016,
+        "S3_adaptateur": 0.34414252881262275
+      }
+    },
+    {
+      "cout": 0.24125756323337555,
+      "sens": 1,
+      "zone": 0,
+      "centre": [
+        -6.742300755362602,
+        5.355153820009242,
+        65.90343506112112
+      ],
+      "q": [
+        0.9548627412157981,
+        -0.23373049114543717,
+        0.18248278626386025,
+        -0.017528139209365284
+      ],
+      "score": 1.1661890553468097,
+      "conflits": {
+        "bearing_6012zz": 1.041240227988223,
+        "pi4_ports": 10.019710314145629,
+        "pi4_gpio": 7.484971870238374,
+        "pi4_composants": 11.060900734940594,
+        "henge": 30.93941942958694,
+        "henge_connectique": 24.575003452771725,
+        "pi4_pcb": 13.722725383318881,
+        "contreplaque_henge_servo": 6.624277818251258,
+        "platine_henge_servo": 11.79300632058202
+      }
+    },
+    {
+      "cout": 0.24503162503242493,
+      "sens": 1,
+      "zone": 2,
+      "centre": [
+        -3.4973260239749435,
+        2.5817193327315575,
+        62.14839950699329
+      ],
+      "q": [
+        0.9546617598326628,
+        -0.2091856321957305,
+        0.20231446663016586,
+        0.06269890101291749
+      ],
+      "score": 1.5397211953147054,
+      "conflits": {
+        "bearing_6012zz": 1.0144704302550198,
+        "pi4_ports": 10.930979762048752,
+        "pi4_gpio": 12.073647007901723,
+        "pi4_composants": 17.408012404211288,
+        "henge": 29.244978019213534,
+        "henge_connectique": 23.505442732041036,
+        "pi4_pcb": 16.277729700245764,
+        "fil_option_dht22": 2.4853027318592105,
+        "contreplaque_henge_servo": 2.5548020342974898,
+        "platine_henge_servo": 12.985117510282931,
+        "S6_adaptateur": 1.1316816575207966,
+        "S6_fixations_m2": 0.5767117033258633,
+        "stewart_link_rod_6/stewart_link_rod": 0.6774656905142264
+      }
+    },
+    {
+      "cout": 0.7866363525390625,
+      "sens": 1,
+      "zone": 1,
+      "centre": [
+        -8.783897710967125,
+        -7.374939021289523,
+        64.62167436204616
+      ],
+      "q": [
+        -0.1282874045446333,
+        0.98735003154776,
+        -0.02191832304636598,
+        0.09056403343863267
+      ],
+      "score": 1.7881877713515528,
+      "conflits": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": 0.36069347848077493,
+        "body_foot_3dprint/body_turning_3dprint": 1.3491011073882153,
+        "bearing_6012zz": 1.3709375741764291,
+        "mg90s_stewart_4": 0.053716913162914715,
+        "pi4_ports": 4.886943716121717,
+        "pi4_gpio": 1.8818079330145552,
+        "pi4_composants": 13.993361686057847,
+        "henge": 30.348074176889856,
+        "henge_connectique": 23.619796288137398,
+        "pi4_pcb": 9.89603371153724,
+        "fil_option_dht22": 2.524770275389411,
+        "platine_henge_servo": 12.763175979660003,
+        "S3_adaptateur": 0.34263590325102955
+      }
+    },
+    {
+      "cout": 0.31725192070007324,
+      "sens": 1,
+      "zone": 3,
+      "centre": [
+        -3.2176049401439237,
+        2.126307683206611,
+        61.590928174492845
+      ],
+      "q": [
+        0.9544310096934194,
+        -0.21184715255535155,
+        0.20104505136884274,
+        0.061344266316330075
+      ],
+      "score": 1.82167060391162,
+      "conflits": {
+        "body_foot_3dprint/body_turning_3dprint": 0.4199272277841182,
+        "bearing_6012zz": 1.1970542604689485,
+        "pi4_ports": 11.020398179902172,
+        "pi4_gpio": 12.269285713755593,
+        "pi4_composants": 17.965572381711226,
+        "henge": 28.919443980408104,
+        "henge_connectique": 23.238738901821286,
+        "pi4_pcb": 16.408457909611883,
+        "fil_option_dht22": 2.544090253219282,
+        "contreplaque_henge_servo": 1.7568399506043824,
+        "platine_henge_servo": 13.19242282825271,
+        "S6_adaptateur": 1.316981161780508,
+        "S6_fixations_m2": 0.6450115718710459,
+        "stewart_link_rod_6/stewart_link_rod": 0.6267711291879792
+      }
+    },
+    {
+      "cout": 2.084493398666382,
+      "sens": 1,
+      "zone": 9,
+      "centre": [
+        -13.905674415965326,
+        -6.595535317722684,
+        92.49561151376719
+      ],
+      "q": [
+        0.215370906553786,
+        0.6903662771569157,
+        0.6641405356921776,
+        -0.18954451937528718
+      ],
+      "score": 2.7903020292847023,
+      "conflits": {
+        "henge": 19.00308748500206,
+        "henge_connectique": 16.344589844087213,
+        "hp_5w_gabarit": 27.503317479730462,
+        "bague_hp_essai": 7.880541097140659,
+        "contreplaque_henge_servo": 13.51931132883888,
+        "stewart_link_rod/stewart_link_rod": 2.172897690497808,
+        "S3_adaptateur": 0.3558563552880689,
+        "S3_palonnier_fourni": 0.014406144557901346,
+        "S4_adaptateur": 0.9171972017436203,
+        "S4_fixations_m2": 0.4994602704660549,
+        "xl_330/neck_reference_3dprint": 1.185218494003999
+      }
+    },
+    {
+      "cout": 2.3977980613708496,
+      "sens": 1,
+      "zone": 10,
+      "centre": [
+        -14.797883736413176,
+        4.755205834124515,
+        84.3297459508237
+      ],
+      "q": [
+        0.21475709234832177,
+        -0.03488060348335056,
+        0.966948932084928,
+        -0.13293794614988094
+      ],
+      "score": 2.962781385525131,
+      "conflits": {
+        "henge": 16.90943742361671,
+        "henge_connectique": 12.055647717591274,
+        "hp_5w_gabarit": 29.290436187290464,
+        "bague_hp_essai": 9.040293335761792,
+        "contreplaque_henge_servo": 10.96917586274595,
+        "platine_henge_servo": 7.181779753910272,
+        "stewart_link_rod_3/stewart_link_rod": 1.3050775377851047,
+        "S4_adaptateur": 0.46004034971543506,
+        "stewart_link_rod_4/stewart_link_rod": 2.4562207491295234
+      }
+    },
+    {
+      "cout": 1.2418330907821655,
+      "sens": 1,
+      "zone": 8,
+      "centre": [
+        -11.091852142780272,
+        -10.68095635342873,
+        95.36381818453235
+      ],
+      "q": [
+        0.17568952433711651,
+        0.8361966310819889,
+        0.48272286074806026,
+        -0.1920599513603465
+      ],
+      "score": 2.9773801474160555,
+      "conflits": {
+        "henge": 16.63467859500614,
+        "henge_connectique": 15.257732803632702,
+        "hp_5w_gabarit": 27.949179277264165,
+        "bague_hp_essai": 8.85518626177858,
+        "contreplaque_henge_servo": 13.349962541858078,
+        "platine_henge_servo": 5.194333614976008,
+        "stewart_link_rod_3/stewart_link_rod": 0.5970164684420185,
+        "S4_adaptateur": 0.6699292300116073,
+        "stewart_link_rod_6/stewart_link_rod": 0.2905283573130899,
+        "xl_330/neck_reference_3dprint": 2.4915029113607585
+      }
+    }
+  ],
+  "classement-pi": [
+    {
+      "cout": 10.230572284380536,
+      "sens": 0,
+      "zone": 10,
+      "centre": [
+        -18.986899634496634,
+        -25.43846100458191,
+        56.60057353873898
+      ],
+      "q": [
+        -0.1673793780673229,
+        0.2215911476734294,
+        0.37644828282681264,
+        0.8838372007487084
+      ],
+      "score": 11.777294598546124,
+      "conflits": {
+        "Servo 2040 centrale": 5.5982341805919855,
+        "body_down_3dprint/body_top_3dprint": 3.1184050935098027,
+        "LTR-303": 0.405426886612513,
+        "S1_adaptateur": 2.5961064070204958,
+        "S1_palonnier_fourni": 0.402387741922126,
+        "S1_fixations_m2": 1.8967487555977696,
+        "stewart_link_rod/stewart_link_rod": 7.5258518495144955,
+        "stewart_link_rod_2/stewart_link_rod": 1.2778856852025837,
+        "stewart_link_rod_4/stewart_link_rod": 7.530814783348465,
+        "stewart_link_rod_5/stewart_link_rod": 2.5428368023664825,
+        "stewart_link_rod_6/stewart_link_rod": 2.492633607627107
+      }
+    },
+    {
+      "cout": 9.360197700337075,
+      "sens": 0,
+      "zone": 8,
+      "centre": [
+        17.75482151304676,
+        -5.790616094513947,
+        129.8784894381098
+      ],
+      "q": [
+        -0.26000477603450967,
+        0.9311036134372271,
+        0.2390578451951934,
+        -0.0910764740973991
+      ],
+      "score": 13.319004025400119,
+      "conflits": {
+        "Servo 2040 centrale": 5.437029776390972,
+        "body_down_3dprint/body_top_3dprint": 4.913607763745277,
+        "mg90s_stewart_1": 2.5564637175178344,
+        "S1_adaptateur": 4.223406421931374,
+        "S1_palonnier_fourni": 1.5884361431103384,
+        "S1_fixations_m2": 1.8068616408462643,
+        "stewart_link_rod/stewart_link_rod": 8.285948761288687,
+        "stewart_link_rod_2/stewart_link_rod": 6.255163383734882,
+        "S3_adaptateur": 0.562315527900985,
+        "S4_adaptateur": 2.920034605090029,
+        "S4_palonnier_fourni": 0.30298920667523355,
+        "S4_fixations_m2": 1.4679075548461273,
+        "stewart_link_rod_5/stewart_link_rod": 1.6219626978505948
+      }
+    },
+    {
+      "cout": 9.426085943367196,
+      "sens": 0,
+      "zone": 9,
+      "centre": [
+        17.597242305703364,
+        -5.250862948069621,
+        130.14551675598318
+      ],
+      "q": [
+        -0.2756269385613496,
+        0.9286391256405173,
+        0.23409643545813547,
+        -0.08281318720293676
+      ],
+      "score": 13.569695649099444,
+      "conflits": {
+        "Servo 2040 centrale": 5.47163793048453,
+        "body_down_3dprint/body_top_3dprint": 5.248800360273954,
+        "mg90s_stewart_1": 2.4367169573009964,
+        "S1_adaptateur": 4.054121945706662,
+        "S1_palonnier_fourni": 1.4351242497643302,
+        "S1_fixations_m2": 1.650831296935603,
+        "stewart_link_rod/stewart_link_rod": 8.286563565318733,
+        "stewart_link_rod_2/stewart_link_rod": 6.250138455896538,
+        "S3_adaptateur": 1.0074670394531675,
+        "S3_fixations_m2": 0.2263918336742301,
+        "S4_adaptateur": 2.9662335236179773,
+        "S4_palonnier_fourni": 0.4005043979437404,
+        "S4_fixations_m2": 1.5706778070068166,
+        "stewart_link_rod_5/stewart_link_rod": 3.0208913347953157
+      }
+    },
+    {
+      "cout": 9.55670224905171,
+      "sens": 0,
+      "zone": 4,
+      "centre": [
+        16.51550813557442,
+        -8.137397690983335,
+        129.21834570086293
+      ],
+      "q": [
+        -0.270403110116748,
+        0.9250296551169302,
+        0.25107188379487144,
+        -0.09036152035649565
+      ],
+      "score": 13.676993682804643,
+      "conflits": {
+        "Servo 2040 centrale": 5.526218313316746,
+        "body_down_3dprint/body_top_3dprint": 3.070567951665377,
+        "mg90s_stewart_1": 2.227155753194458,
+        "S1_adaptateur": 4.104825555432444,
+        "S1_palonnier_fourni": 1.457994262233553,
+        "S1_fixations_m2": 1.7041684517711322,
+        "stewart_link_rod/stewart_link_rod": 8.229931102345247,
+        "stewart_link_rod_2/stewart_link_rod": 6.265516855953324,
+        "S3_adaptateur": 0.0348276819839608,
+        "S4_adaptateur": 4.768366100808849,
+        "S4_palonnier_fourni": 2.437671768884522,
+        "S4_fixations_m2": 3.5674713969057863,
+        "stewart_link_rod_5/stewart_link_rod": 1.9974729759995526
+      }
+    },
+    {
+      "cout": 9.55670224905171,
+      "sens": 0,
+      "zone": 5,
+      "centre": [
+        16.51550813557442,
+        -8.137397690983335,
+        129.21834570086293
+      ],
+      "q": [
+        -0.270403110116748,
+        0.9250296551169302,
+        0.25107188379487144,
+        -0.09036152035649565
+      ],
+      "score": 13.676993682804643,
+      "conflits": {
+        "Servo 2040 centrale": 5.526218313316746,
+        "body_down_3dprint/body_top_3dprint": 3.070567951665377,
+        "mg90s_stewart_1": 2.227155753194458,
+        "S1_adaptateur": 4.104825555432444,
+        "S1_palonnier_fourni": 1.457994262233553,
+        "S1_fixations_m2": 1.7041684517711322,
+        "stewart_link_rod/stewart_link_rod": 8.229931102345247,
+        "stewart_link_rod_2/stewart_link_rod": 6.265516855953324,
+        "S3_adaptateur": 0.0348276819839608,
+        "S4_adaptateur": 4.768366100808849,
+        "S4_palonnier_fourni": 2.437671768884522,
+        "S4_fixations_m2": 3.5674713969057863,
+        "stewart_link_rod_5/stewart_link_rod": 1.9974729759995526
+      }
+    },
+    {
+      "cout": 9.090617996546307,
+      "sens": 0,
+      "zone": 6,
+      "centre": [
+        -47.28767172327053,
+        -4.250545900347348,
+        110.78370721669697
+      ],
+      "q": [
+        0.9354001836532129,
+        -0.1987365945864823,
+        0.27292856650880004,
+        -0.10507264143037104
+      ],
+      "score": 14.898184165209532,
+      "conflits": {
+        "Servo 2040 centrale": 7.686435229884845,
+        "body_down_3dprint/body_down_3dprint": 8.99819449476729,
+        "mg90s_stewart_3": 3.146028455112667,
+        "mg90s_stewart_4": 1.7217321870204683,
+        "coupure-generale-2814": 1.2783181571743394,
+        "stewart_link_rod/stewart_link_rod": 4.123316467643463,
+        "S3_adaptateur": 6.208650962650676,
+        "S3_palonnier_fourni": 2.991278964674456,
+        "S3_fixations_m2": 3.7074467982293227,
+        "stewart_link_rod_5/stewart_link_rod": 6.585097005179504,
+        "stewart_link_rod_6/stewart_link_rod": 2.7200818646816454
+      }
+    },
+    {
+      "cout": 10.432668995639848,
+      "sens": 0,
+      "zone": 11,
+      "centre": [
+        -1.148277865261246,
+        2.1595725721155237,
+        135.37789675668137
+      ],
+      "q": [
+        0.5577898448934386,
+        0.8188634731843258,
+        -0.03045017071706044,
+        0.131931377320024
+      ],
+      "score": 15.154502069933468,
+      "conflits": {
+        "Servo 2040 centrale": 3.4359945030417443,
+        "body_down_3dprint/body_top_3dprint": 2.1604939377780683,
+        "DHT22": 0.5671159319609984,
+        "couvercle_DHT": 2.99134805913832,
+        "S1_adaptateur": 0.15949940232673754,
+        "stewart_link_rod/stewart_link_rod": 5.618550913689235,
+        "S2_adaptateur": 3.555677153820755,
+        "S2_palonnier_fourni": 1.1775567733934964,
+        "S2_fixations_m2": 3.594742852477095,
+        "stewart_link_rod_2/stewart_link_rod": 2.8195350212610344,
+        "S3_adaptateur": 4.742232334540539,
+        "S3_palonnier_fourni": 2.191317578591152,
+        "S3_fixations_m2": 4.612082279609498,
+        "stewart_link_rod_5/stewart_link_rod": 1.2206723437074594,
+        "dc15_a01_horn_dummy_6/stewart_link_ball": 3.080484306594894,
+        "S6_adaptateur": 2.984028919953018,
+        "S6_ecrou_frein_m3": 1.4807511756543392,
+        "S6_vis_m3x16": 1.2708169297023761,
+        "stewart_link_rod_6/stewart_link_rod": 8.4240660891648
+      }
+    },
+    {
+      "cout": 10.238621309385195,
+      "sens": 0,
+      "zone": 7,
+      "centre": [
+        23.262518884246248,
+        0.02622407328068377,
+        43.7883805683205
+      ],
+      "q": [
+        -0.1711775317616876,
+        -0.0756050896548481,
+        0.9823335726555069,
+        -0.0016956037646229307
+      ],
+      "score": 15.833905003644503,
+      "conflits": {
+        "Servo 2040 centrale": 1.153342638979026,
+        "body_down_3dprint/body_top_3dprint": 2.7761203197403868,
+        "mg90s_stewart_4": 0.6979255813128282,
+        "mg90s_stewart_5": 1.4445563317873638,
+        "mg90s_stewart_6": 3.484355434478205,
+        "couvercle_DHT": 4.194237134549663,
+        "S1_vis_m3x14_5": 0.9212880535526766,
+        "S3_adaptateur": 2.590475686120249,
+        "S3_palonnier_fourni": 0.15941004392533475,
+        "S3_fixations_m2": 2.0404505810165077,
+        "S4_adaptateur": 5.883972974933385,
+        "S4_palonnier_fourni": 3.937131228677956,
+        "S4_fixations_m2": 5.275455298758274,
+        "S5_adaptateur": 3.1312743124339226,
+        "S5_palonnier_fourni": 1.3287505386850413,
+        "S5_fixations_m2": 1.3311502984616839,
+        "stewart_link_rod_5/stewart_link_rod": 5.422540855663666,
+        "dc15_a01_horn_dummy_6/stewart_link_ball": 2.05156660568726,
+        "S6_adaptateur": 1.1772960898499212,
+        "S6_palonnier_fourni": 1.0596467341590317,
+        "S6_fixations_m2": 0.6543282330570679,
+        "S6_vis_m3x16": 4.139519238156369,
+        "stewart_link_rod_6/stewart_link_rod": 8.260115801755541
+      }
+    },
+    {
+      "cout": 10.029267783767668,
+      "sens": 0,
+      "zone": 0,
+      "centre": [
+        21.92525429551437,
+        -13.36338334717792,
+        88.25812290405177
+      ],
+      "q": [
+        -0.7020054511572614,
+        0.7121532009797475,
+        -0.004252019404598239,
+        0.0028434505045966826
+      ],
+      "score": 16.936885244397352,
+      "conflits": {
+        "Servo 2040 centrale": 10.058387072632982,
+        "body_foot_3dprint/dc15_a01_horn_dummy": 6.852315835138674,
+        "body_foot_3dprint/body_turning_3dprint": 2.2591904605827944,
+        "bearing_6012zz": 1.4080485969071919,
+        "body_down_3dprint/body_down_3dprint": 9.87943634777084,
+        "S1_adaptateur": 5.274745856785005,
+        "dc15_a01_horn_dummy_5/stewart_link_ball": 2.042245401366002,
+        "S5_adaptateur": 7.642063441495726,
+        "S5_ecrou_frein_m3": 3.842215155641839,
+        "S5_vis_m3x16": 2.1232824308461424,
+        "stewart_link_rod_5/stewart_link_rod": 5.297155430055273,
+        "S6_adaptateur": 0.64173206881396
+      }
+    },
+    {
+      "cout": 10.350226323804986,
+      "sens": 0,
+      "zone": 2,
+      "centre": [
+        3.7198936525059834,
+        -18.110670980248436,
+        -5.173231244650935
+      ],
+      "q": [
+        -0.017066703812572612,
+        -0.010886932192960235,
+        -0.0001360258818917363,
+        0.9997950709147146
+      ],
+      "score": 17.60670024259262,
+      "conflits": {
+        "Servo 2040 centrale": 11.183143035545019,
+        "body_foot_3dprint/dc15_a01_horn_dummy": 6.806978382623604,
+        "body_foot_3dprint/body_turning_3dprint": 11.607934281114844,
+        "bearing_6012zz": 3.4336861105396537,
+        "body_down_3dprint/body_down_3dprint": 9.306576695002848,
+        "mg90s_stewart_6": 0.10935657488555162,
+        "coupure-servos-2815": 2.1516640064376125,
+        "S5_vis_m3x16": 0.006115766641320519,
+        "dc15_a01_horn_dummy_6/stewart_link_ball": 0.5527200923249764,
+        "S6_adaptateur": 3.0675791926220843,
+        "stewart_link_rod_6/stewart_link_rod": 1.7639622079106247
+      }
+    },
+    {
+      "cout": 10.09217480681979,
+      "sens": 0,
+      "zone": 1,
+      "centre": [
+        -0.5514132807264964,
+        22.040095088910853,
+        86.37876769593043
+      ],
+      "q": [
+        0.993582856640039,
+        0.10618765749046696,
+        0.03893661933744892,
+        0.0011081797136474139
+      ],
+      "score": 18.293955682188617,
+      "conflits": {
+        "Servo 2040 centrale": 6.93163628328967,
+        "body_foot_3dprint/dc15_a01_horn_dummy": 10.295224274740729,
+        "body_foot_3dprint/body_turning_3dprint": 4.7591298897013425,
+        "bearing_6012zz": 0.8391254811895679,
+        "body_down_3dprint/body_down_3dprint": 7.499797509804816,
+        "coupure-servos-2815": 5.782750661141202,
+        "dc15_a01_horn_dummy/stewart_link_ball": 0.6661096563618609,
+        "S1_adaptateur": 8.54508578108854,
+        "stewart_link_rod/stewart_link_rod": 1.499389257813703,
+        "dc15_a01_horn_dummy_2/stewart_link_ball": 5.084132210993409,
+        "S2_adaptateur": 4.509014181826701,
+        "S2_vis_m3x16": 4.838923542859014,
+        "stewart_link_rod_2/stewart_link_rod": 5.405776331255188
+      }
+    },
+    {
+      "cout": 10.294808909591772,
+      "sens": 0,
+      "zone": 3,
+      "centre": [
+        19.66405801753476,
+        -8.162625018235161,
+        86.49980820651632
+      ],
+      "q": [
+        0.7426109762606565,
+        -0.6674638172252065,
+        0.05439869773975593,
+        -0.00785953666378915
+      ],
+      "score": 19.37177753824458,
+      "conflits": {
+        "Servo 2040 centrale": 9.491135666685638,
+        "body_foot_3dprint/dc15_a01_horn_dummy": 10.411364612479547,
+        "body_foot_3dprint/body_turning_3dprint": 8.651887588145982,
+        "bearing_6012zz": 2.1690842322845456,
+        "body_down_3dprint/body_down_3dprint": 12.717941623973642,
+        "mg90s_stewart_6": 0.5377241345028669,
+        "coupure-servos-2815": 0.8546007814991645,
+        "S1_adaptateur": 0.9297045672944337,
+        "S5_adaptateur": 2.052980076796197,
+        "dc15_a01_horn_dummy_6/stewart_link_ball": 0.9025569321110885,
+        "S6_adaptateur": 3.8247597231268964,
+        "stewart_link_rod_6/stewart_link_rod": 2.9048926800244628
+      }
+    }
+  ],
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.111,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      225.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "detail-carte": {
+    "servo2040_cablee": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 2.32389
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.791,
+          "min_observe_mm": 3.8213,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.906,
+          "min_observe_mm": 2.9364,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 72.01885
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 4.291,
+          "min_observe_mm": 4.3212,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 257,
+          "intersection_observee_mm3": 278.96823
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 2.32389
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.791,
+          "min_observe_mm": 3.8213,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.906,
+          "min_observe_mm": 2.9364,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 72.01885
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 284.6855
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 2.32389
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.791,
+          "min_observe_mm": 3.8213,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.906,
+          "min_observe_mm": 2.9364,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 72.01885
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 3.938,
+          "min_observe_mm": 3.9685,
+          "pose": 564,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 216.05742
+        }
+      }
+    },
+    "fiches_jr": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0.588,
+          "min_observe_mm": 0.618,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0.69,
+          "min_observe_mm": 0.7205,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 3.95169
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0.588,
+          "min_observe_mm": 0.618,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0.588,
+          "min_observe_mm": 0.618,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0.183,
+          "min_observe_mm": 0.2131,
+          "pose": 564,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 0.05626
+        }
+      }
+    },
+    "sortie_fils_jr": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 48.93244
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 7,
+          "intersection_observee_mm3": 0.02722
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.255,
+          "min_observe_mm": 4.285,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 48.93244
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 48.93244
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 576,
+          "intersection_observee_mm3": 0.41844
+        }
+      }
+    },
+    "sortie_bornier_servo": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 163.86997
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 163.86997
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 163.86997
+        }
+      }
+    },
+    "fiche_usb_servo": {
+      "descente": {
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.381,
+          "min_observe_mm": 3.4111,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 1.38,
+          "min_observe_mm": 1.41,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 1.516,
+          "min_observe_mm": 1.5457,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 2.725,
+          "min_observe_mm": 2.7549,
+          "pose": 119,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.381,
+          "min_observe_mm": 3.4111,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 1.38,
+          "min_observe_mm": 1.41,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 1.516,
+          "min_observe_mm": 1.5457,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.381,
+          "min_observe_mm": 3.4111,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 1.38,
+          "min_observe_mm": 1.41,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 1.516,
+          "min_observe_mm": 1.5457,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 1.13,
+          "min_observe_mm": 1.1603,
+          "pose": 401,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "depart_usb": {
+      "descente": {
+        "hp_5w_gabarit": {
+          "min_borne_mm": 2.586,
+          "min_observe_mm": 2.6156,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 0.854,
+          "min_observe_mm": 0.8836,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 19.08577
+        }
+      },
+      "repos": {
+        "hp_5w_gabarit": {
+          "min_borne_mm": 2.586,
+          "min_observe_mm": 2.6156,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 0.854,
+          "min_observe_mm": 0.8836,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 19.08577
+        }
+      },
+      "reveil": {
+        "hp_5w_gabarit": {
+          "min_borne_mm": 2.586,
+          "min_observe_mm": 2.6156,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 0.854,
+          "min_observe_mm": 0.8836,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 19.08577
+        }
+      }
+    },
+    "vis_carte_S4": {
+      "descente": {
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 5.19586
+        }
+      },
+      "repos": {},
+      "reveil": {
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 0.47458
+        }
+      }
+    },
+    "cadre_carte_essai": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 2.841,
+          "min_observe_mm": 2.8708,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.907,
+          "min_observe_mm": 3.9374,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.945,
+          "min_observe_mm": 2.9746,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 43.95239
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 21.45041
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 2.841,
+          "min_observe_mm": 2.8708,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.907,
+          "min_observe_mm": 3.9374,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.945,
+          "min_observe_mm": 2.9746,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 43.95239
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 19.90101
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 2.841,
+          "min_observe_mm": 2.8708,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 3.907,
+          "min_observe_mm": 3.9374,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.945,
+          "min_observe_mm": 2.9746,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 43.95239
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 8.28852
+        }
+      }
+    },
+    "circuit_nu": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 1.377,
+          "min_observe_mm": 1.4073,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 4.219,
+          "min_observe_mm": 4.2485,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.906,
+          "min_observe_mm": 2.9364,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 10.93986
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 257,
+          "intersection_observee_mm3": 37.19655
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 1.377,
+          "min_observe_mm": 1.4073,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 4.219,
+          "min_observe_mm": 4.2485,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.906,
+          "min_observe_mm": 2.9364,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 10.93986
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 37.95892
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 1.377,
+          "min_observe_mm": 1.4073,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 4.219,
+          "min_observe_mm": 4.2485,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.906,
+          "min_observe_mm": 2.9364,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "contreplaque_henge_servo": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 10.93986
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 36.05934
+        }
+      }
+    }
+  },
+  "jeux": {
+    "descente": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 215.1263
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 2.586,
+        "min_observe_mm": 2.6156,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 0.854,
+        "min_observe_mm": 0.8836,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "contreplaque_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 135.05701
+      },
+      "dc15_a01_horn_dummy/stewart_link_ball": {
+        "min_borne_mm": 1.932,
+        "min_observe_mm": 1.9616,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 7,
+        "intersection_observee_mm3": 0.02722
+      },
+      "S1_ecrou_m3": {
+        "min_borne_mm": 1.401,
+        "min_observe_mm": 1.4314,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_vis_m3x14_5": {
+        "min_borne_mm": 2.26,
+        "min_observe_mm": 2.2897,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 278.96823
+      },
+      "stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 1.504,
+        "min_observe_mm": 1.5339,
+        "pose": 123,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 215.1263
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 2.586,
+        "min_observe_mm": 2.6156,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 0.854,
+        "min_observe_mm": 0.8836,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "contreplaque_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 135.05701
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 60,
+        "intersection_observee_mm3": 304.58651
+      }
+    },
+    "reveil": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 215.1263
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 2.586,
+        "min_observe_mm": 2.6156,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 0.854,
+        "min_observe_mm": 0.8836,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "contreplaque_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 135.05701
+      },
+      "dc15_a01_horn_dummy/stewart_link_ball": {
+        "min_borne_mm": 1.369,
+        "min_observe_mm": 1.399,
+        "pose": 564,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 576,
+        "intersection_observee_mm3": 0.41844
+      },
+      "S1_ecrou_m3": {
+        "min_borne_mm": 1.051,
+        "min_observe_mm": 1.0814,
+        "pose": 564,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_vis_m3x14_5": {
+        "min_borne_mm": 1.916,
+        "min_observe_mm": 1.9464,
+        "pose": 564,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 224.82051
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 2.949,
+        "min_observe_mm": 2.9788,
+        "pose": 368,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "centre/cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.111,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      225.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "centre/jeux": {
+    "descente": {
+      "pi4_ports": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1191.57227
+      },
+      "pi4_fiches": {
+        "min_borne_mm": 0.012,
+        "min_observe_mm": 0.0425,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "pi4_gpio": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1342.99948
+      },
+      "pi4_composants": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1275.80353
+      },
+      "henge": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 15468.25109
+      },
+      "henge_connectique": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 6885.83039
+      },
+      "pi4_pcb": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 2253.00806
+      },
+      "contreplaque_henge_servo": {
+        "min_borne_mm": 1.761,
+        "min_observe_mm": 1.791,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "platine_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1495.05782
+      }
+    },
+    "repos": {
+      "pi4_ports": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1191.57227
+      },
+      "pi4_fiches": {
+        "min_borne_mm": 0.012,
+        "min_observe_mm": 0.0425,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "pi4_gpio": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1342.99948
+      },
+      "pi4_composants": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1275.80353
+      },
+      "henge": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 15468.25109
+      },
+      "henge_connectique": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 6885.83039
+      },
+      "pi4_pcb": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 2253.00806
+      },
+      "contreplaque_henge_servo": {
+        "min_borne_mm": 1.761,
+        "min_observe_mm": 1.791,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "platine_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1495.05782
+      }
+    },
+    "reveil": {
+      "pi4_ports": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1191.57227
+      },
+      "pi4_fiches": {
+        "min_borne_mm": 0.012,
+        "min_observe_mm": 0.0425,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "pi4_gpio": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1342.99948
+      },
+      "pi4_composants": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1275.80353
+      },
+      "henge": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 15468.25109
+      },
+      "henge_connectique": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 6885.83039
+      },
+      "pi4_pcb": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 2253.00806
+      },
+      "contreplaque_henge_servo": {
+        "min_borne_mm": 1.761,
+        "min_observe_mm": 1.791,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "platine_henge_servo": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 1495.05782
+      }
+    }
+  },
+  "centre/marges": {
+    "descente": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 18.785,
+        "min_observe_mm": 18.815,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "fil_option_dht22": {
+        "min_borne_mm": 10.269,
+        "min_observe_mm": 10.2994,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 5.632,
+        "min_observe_mm": 5.6624,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 3.898,
+        "min_observe_mm": 3.9282,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 15.859,
+        "min_observe_mm": 15.889,
+        "pose": 122,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 15.543,
+        "min_observe_mm": 15.5726,
+        "pose": 397,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 18.785,
+        "min_observe_mm": 18.815,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "fil_option_dht22": {
+        "min_borne_mm": 10.269,
+        "min_observe_mm": 10.2994,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 5.632,
+        "min_observe_mm": 5.6624,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 3.898,
+        "min_observe_mm": 3.9282,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 16.044,
+        "min_observe_mm": 16.0739,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 15.543,
+        "min_observe_mm": 15.5726,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 18.785,
+        "min_observe_mm": 18.815,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "fil_option_dht22": {
+        "min_borne_mm": 10.269,
+        "min_observe_mm": 10.2994,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 5.632,
+        "min_observe_mm": 5.6624,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 3.898,
+        "min_observe_mm": 3.9282,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 15.859,
+        "min_observe_mm": 15.8887,
+        "pose": 127,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 15.573,
+        "min_observe_mm": 15.603,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "jeux-pi": {
+    "servo_mm": 0.0,
+    "obstacles": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 0.00069
+        },
+        "LTR-303": {
+          "min_borne_mm": 2.595,
+          "min_observe_mm": 2.6246,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0.404,
+          "min_observe_mm": 0.4339,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 2.598,
+          "min_observe_mm": 2.6276,
+          "pose": 30,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 1.103,
+          "min_observe_mm": 1.1332,
+          "pose": 30,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 257,
+          "intersection_observee_mm3": 33.55533
+        },
+        "S2_adaptateur": {
+          "min_borne_mm": 3.064,
+          "min_observe_mm": 3.0935,
+          "pose": 95,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_fixations_m2": {
+          "min_borne_mm": 3.064,
+          "min_observe_mm": 3.0936,
+          "pose": 3,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 1.698,
+          "min_observe_mm": 1.7284,
+          "pose": 397,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_4/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 257,
+          "intersection_observee_mm3": 31.99414
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 0.457,
+          "min_observe_mm": 0.487,
+          "pose": 434,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_6/stewart_link_rod": {
+          "min_borne_mm": 0.507,
+          "min_observe_mm": 0.5374,
+          "pose": 426,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 0.00069
+        },
+        "LTR-303": {
+          "min_borne_mm": 2.595,
+          "min_observe_mm": 2.6246,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0.404,
+          "min_observe_mm": 0.4341,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 2.598,
+          "min_observe_mm": 2.6276,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 1.103,
+          "min_observe_mm": 1.1334,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 90.79912
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 1.698,
+          "min_observe_mm": 1.7284,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_4/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 32.34677
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 0.457,
+          "min_observe_mm": 0.4871,
+          "pose": 44,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_6/stewart_link_rod": {
+          "min_borne_mm": 0.508,
+          "min_observe_mm": 0.5376,
+          "pose": 29,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 0.00069
+        },
+        "LTR-303": {
+          "min_borne_mm": 2.595,
+          "min_observe_mm": 2.6246,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0.404,
+          "min_observe_mm": 0.4339,
+          "pose": 649,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 2.598,
+          "min_observe_mm": 2.6276,
+          "pose": 177,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 1.103,
+          "min_observe_mm": 1.1332,
+          "pose": 137,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 114,
+          "intersection_observee_mm3": 2.61099
+        },
+        "S2_adaptateur": {
+          "min_borne_mm": 3.064,
+          "min_observe_mm": 3.0935,
+          "pose": 536,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_fixations_m2": {
+          "min_borne_mm": 3.069,
+          "min_observe_mm": 3.0991,
+          "pose": 1046,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 1.722,
+          "min_observe_mm": 1.7521,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_4/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 31.89319
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 0.453,
+          "min_observe_mm": 0.4829,
+          "pose": 19,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_6/stewart_link_rod": {
+          "min_borne_mm": 0.511,
+          "min_observe_mm": 0.5407,
+          "pose": 6,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    }
+  }
+}

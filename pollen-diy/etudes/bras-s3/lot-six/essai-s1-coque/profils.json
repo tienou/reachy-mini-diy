@@ -1,0 +1,191 @@
+{
+  "retenu": {
+    "stations": [
+      -16,
+      4,
+      -16,
+      0
+    ],
+    "cout": 9.263503255073665,
+    "deficits": {
+      "servo2040_cablee": 5.979588138294034,
+      "fiches_jr": 5.1700644662836215,
+      "fiche_usb_servo": 6.6042860398407,
+      "vis_carte_S4": 5.936022547284479,
+      "cadre_carte_essai": 3.6214269281688862,
+      "platine_henge_servo": 5.928827070540354
+    },
+    "liaisons_mm3": [
+      31.379535792858412,
+      40.86125676455278
+    ],
+    "volume_mm3": 1159.020456479813,
+    "solides": 1
+  },
+  "candidats": [
+    {
+      "stations": [
+        -16,
+        4,
+        -16,
+        0
+      ],
+      "cout": 9.263503255073665,
+      "deficits": {
+        "servo2040_cablee": 5.979588138294034,
+        "fiches_jr": 5.1700644662836215,
+        "fiche_usb_servo": 6.6042860398407,
+        "vis_carte_S4": 5.936022547284479,
+        "cadre_carte_essai": 3.6214269281688862,
+        "platine_henge_servo": 5.928827070540354
+      },
+      "liaisons_mm3": [
+        31.379535792858412,
+        40.86125676455278
+      ],
+      "volume_mm3": 1159.020456479813,
+      "solides": 1
+    },
+    {
+      "stations": [
+        -16,
+        4,
+        -8,
+        -4
+      ],
+      "cout": 9.658632606108833,
+      "deficits": {
+        "servo2040_cablee": 5.9809122893643245,
+        "fiches_jr": 5.170064466283621,
+        "fiche_usb_servo": 6.023093999930201,
+        "vis_carte_S4": 5.9360225472844785,
+        "cadre_carte_essai": 3.6214269281688862,
+        "platine_henge_servo": 6.963065729283622
+      },
+      "liaisons_mm3": [
+        31.379535792858416,
+        44.34561856571069
+      ],
+      "volume_mm3": 1275.6975395123745,
+      "solides": 1
+    },
+    {
+      "stations": [
+        -8,
+        12,
+        -12,
+        -4
+      ],
+      "cout": 10.590528579835805,
+      "deficits": {
+        "servo2040_cablee": 5.986833775614921,
+        "fiches_jr": 5.533500276026967,
+        "fiche_usb_servo": 6.016425744854214,
+        "vis_carte_S4": 3.7260188868705755,
+        "cadre_carte_essai": 1.8640324069073622,
+        "platine_henge_servo": 8.092947863531373
+      },
+      "liaisons_mm3": [
+        28.136482901424625,
+        45.69757022920764
+      ],
+      "volume_mm3": 1511.3440006073758,
+      "solides": 1
+    },
+    {
+      "stations": [
+        -12,
+        8,
+        -4,
+        -8
+      ],
+      "cout": 9.930371796925215,
+      "deficits": {
+        "servo2040_cablee": 6.396274318465777,
+        "fiches_jr": 5.323884358213711,
+        "fiche_usb_servo": 5.658992632680842,
+        "vis_carte_S4": 5.345640143500585,
+        "cadre_carte_essai": 6.71751693852904,
+        "body_down_3dprint/body_top_3dprint": 3.272117346331499,
+        "contreplaque_henge_servo": 1.1784379318036358,
+        "platine_henge_servo": 6.267822060427093
+      },
+      "liaisons_mm3": [
+        29.789745011307392,
+        43.46559967373132
+      ],
+      "volume_mm3": 1514.7793356013885,
+      "solides": 1
+    },
+    {
+      "stations": [
+        -8,
+        4,
+        -16,
+        0
+      ],
+      "cout": 9.477220769201484,
+      "deficits": {
+        "servo2040_cablee": 6.629771552843886,
+        "fiches_jr": 5.654436920188056,
+        "fiche_usb_servo": 6.604286039840701,
+        "vis_carte_S4": 6.614432516532286,
+        "cadre_carte_essai": 4.200265133609277,
+        "platine_henge_servo": 5.889923041455765
+      },
+      "liaisons_mm3": [
+        29.8420499501743,
+        40.86125676455278
+      ],
+      "volume_mm3": 1121.8108261012035,
+      "solides": 1
+    },
+    {
+      "stations": [
+        -8,
+        12,
+        -16,
+        4
+      ],
+      "cout": 10.304755402176129,
+      "deficits": {
+        "servo2040_cablee": 5.986833775614921,
+        "fiches_jr": 5.533500276026967,
+        "fiche_usb_servo": 7.80097446177904,
+        "vis_carte_S4": 3.726018886870576,
+        "cadre_carte_essai": 0.5525944556134568,
+        "platine_henge_servo": 7.697339899058642
+      },
+      "liaisons_mm3": [
+        28.136482901424625,
+        42.52398626969111
+      ],
+      "volume_mm3": 1358.5767351356549,
+      "solides": 1
+    },
+    {
+      "stations": [
+        -16,
+        4,
+        -16,
+        12
+      ],
+      "cout": 11.32750552823167,
+      "deficits": {
+        "servo2040_cablee": 5.979588138294033,
+        "fiches_jr": 5.1700644662836215,
+        "fiche_usb_servo": 8.823484136423055,
+        "vis_carte_S4": 5.9360225472844785,
+        "cadre_carte_essai": 3.6214269281688862,
+        "platine_henge_servo": 1.7696811811536177
+      },
+      "liaisons_mm3": [
+        31.379535792858412,
+        46.95519812047396
+      ],
+      "volume_mm3": 1400.565764144789,
+      "solides": 1
+    }
+  ],
+  "entraxes_mm": 40.0
+}

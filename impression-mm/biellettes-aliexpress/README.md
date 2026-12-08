@@ -11,3 +11,9 @@ Le gabarit sert à régler l’entraxe. Il ne valide ni le dégagement des yeux 
 ### Débattement à vérifier sur la pièce reçue
 
 Le cycle de référence exige au minimum **10,69° à la descente** et **12,83° au réveil** aux billes inférieures (maximum des six branches). Sur S3 seule, ces valeurs sont 10,37° et 8,75°. Il s’agit de l’inclinaison de la tige hors du plan perpendiculaire à la vis. La liberté réelle dépend aussi des deux yeux, des rondelles et de la visserie. [Résultats branche par branche](https://github.com/tienou/reachy-mini-diy/blob/v0.1.0-beta.28/pollen-diy/etudes/bras-s3/debattement-chapes.json)
+
+### Cordon DHT22 commun aux deux montages
+
+Avec six bielles à entraxe de 85 mm, le fil Ø2,4 mm garde au moins **3,368 mm en S4 à la descente et au repos** et **3,846 mm en S5 au réveil**. Le minimum avec les tiges M3 dépasse 10 mm. Le premier trajet de la bêta 29 donnait respectivement 0,60 et 2,58 mm.
+
+Le calcul utilise douze cylindres à bouts plats de Ø10 × 15 mm, avec le centre de bille à 5 mm de l’extrémité. Il couvre 66 481 pas de descente et repos et 14 657 pas de réveil, avec les inerties et les articulations du modèle de référence. La tête reste posée, servos coupés, pendant les 120 relevés en dodo. L’écart final au neutre est de 0,058 mm et 0,11°. Mesurer les chapes livrées, leur visserie et leur débattement pour vérifier que le montage réel entre dans ces hypothèses. [Plan du fil](../passage-dht22/plan-dht22.svg) · [Détail des mesures](../passage-dht22/mesures.json)

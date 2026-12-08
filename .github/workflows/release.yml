@@ -142,5 +142,7 @@ jobs:
             notes="Windows x64, Linux x86-64 et macOS Intel et Apple Silicon. Le bouton STL ouvre les pièces communes et les variantes de biellettes. Bêta macOS non notariée."
           fi
           shopt -s nullglob
+          test -s ../impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S6-40mm.stl
+          notes="$notes Le ZIP et le dossier STL de l’Atelier comprennent les coques du compartiment de 28 mm, les adaptateurs S1 à S6 et les mesures de jeu en dodo et au réveil."
           sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
           gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "$notes"

@@ -1,0 +1,153 @@
+{
+  "descente": {
+    "body_down_3dprint/body_top_3dprint": {
+      "min_borne_mm": 3.387,
+      "min_observe_mm": 3.417,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "DHT22": {
+      "min_borne_mm": 3.402,
+      "min_observe_mm": 3.4316,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "couvercle_DHT": {
+      "min_borne_mm": 3.447,
+      "min_observe_mm": 3.4768,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "servo2040_cablee": {
+      "min_borne_mm": 3.401,
+      "min_observe_mm": 3.4308,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "makermind": {
+      "min_borne_mm": 3.49,
+      "min_observe_mm": 3.5205,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "pi-axial": {
+      "min_borne_mm": 4.998,
+      "min_observe_mm": 5.0278,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "couvercle_etage": {
+      "min_borne_mm": 3.566,
+      "min_observe_mm": 3.5957,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "stewart_link_rod_5/stewart_link_rod": {
+      "min_borne_mm": 3.847,
+      "min_observe_mm": 3.8771,
+      "pose": 402,
+      "intersection_observee_mm3": 0.0
+    }
+  },
+  "repos": {
+    "body_down_3dprint/body_top_3dprint": {
+      "min_borne_mm": 3.387,
+      "min_observe_mm": 3.417,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "DHT22": {
+      "min_borne_mm": 3.402,
+      "min_observe_mm": 3.4316,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "couvercle_DHT": {
+      "min_borne_mm": 3.447,
+      "min_observe_mm": 3.4768,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "servo2040_cablee": {
+      "min_borne_mm": 3.401,
+      "min_observe_mm": 3.4308,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "makermind": {
+      "min_borne_mm": 3.49,
+      "min_observe_mm": 3.5205,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "pi-axial": {
+      "min_borne_mm": 4.998,
+      "min_observe_mm": 5.0278,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "couvercle_etage": {
+      "min_borne_mm": 3.566,
+      "min_observe_mm": 3.5957,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "stewart_link_rod_5/stewart_link_rod": {
+      "min_borne_mm": 3.847,
+      "min_observe_mm": 3.8771,
+      "pose": 6,
+      "intersection_observee_mm3": 0.0
+    }
+  },
+  "reveil": {
+    "body_down_3dprint/body_top_3dprint": {
+      "min_borne_mm": 3.387,
+      "min_observe_mm": 3.417,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "DHT22": {
+      "min_borne_mm": 3.402,
+      "min_observe_mm": 3.4316,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "couvercle_DHT": {
+      "min_borne_mm": 3.447,
+      "min_observe_mm": 3.4768,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "servo2040_cablee": {
+      "min_borne_mm": 3.401,
+      "min_observe_mm": 3.4308,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "makermind": {
+      "min_borne_mm": 3.49,
+      "min_observe_mm": 3.5205,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "pi-axial": {
+      "min_borne_mm": 4.998,
+      "min_observe_mm": 5.0278,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "couvercle_etage": {
+      "min_borne_mm": 3.566,
+      "min_observe_mm": 3.5957,
+      "pose": 0,
+      "intersection_observee_mm3": 0.0
+    },
+    "stewart_link_rod_5/stewart_link_rod": {
+      "min_borne_mm": 3.867,
+      "min_observe_mm": 3.8971,
+      "pose": 2,
+      "intersection_observee_mm3": 0.0
+    }
+  },
+  "henge_equipe_mm": 42.164763481925334
+}

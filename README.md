@@ -2,10 +2,9 @@
 
 Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer. Faites-lui dire oui, parlez-lui ou demandez-lui de dormir. Vous pouvez ensuite ouvrir le robot en 3D, suivre un câble et voir quelle bobine de PLA utiliser pour chaque pièce. Ce projet familial indépendant s’inspire du Reachy Mini de Pollen Robotics et du montage DIY de Varshil Gandhi.
 
-**[Télécharger l’Atelier pour Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-windows-x64.exe)** · **[Télécharger les STL du prototype · révision 2](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Reachy-Pollen-prototype-v0.1.0-beta.28-rev2.zip)** · [Notes de la bêta 28](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.28)
+**[Atelier Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Atelier-Reachy-0.1.0-beta.30-windows-x64.exe)** · **[ZIP des STL](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Reachy-Pollen-prototype-v0.1.0-beta.30.zip)** · [Notes de la bêta 30](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.30)
 
-**Impression sur coque Pollen.** Le bouton **STL** de l’Atelier ouvre les [pièces communes](impression-mm/communes/), l’[adaptateur Pollen S3](impression-mm/biellettes-pollen/) et le [gabarit pour chapes AliExpress K M3](impression-mm/biellettes-aliexpress/). Les deux variantes restent expérimentales. Les 3 mm visés autour de la visserie M2 restent à obtenir sur le montage distribué.
-
+**Six biellettes Pollen avec les MG90S.** Le bouton **STL** donne accès aux [coques rehaussées de 28 mm et aux six adaptateurs](impression-mm/biellettes-pollen/compartiment-28mm/). Le Pi 4 et le Henge se logent sous le mécanisme. Le guide indique les jeux en dodo et au réveil, la quincaillerie et les limites du prototype.
 
 ![Le prototype dans le simulateur, tête levée et antennes verticales à gauche, puis tête posée et antennes repliées à droite.](docs/atelier-eveil-dodo.jpg)
 
@@ -13,9 +12,9 @@ Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer
 
 | Système | Version disponible | Installation |
 | --- | --- | --- |
-| Windows x64 | [Bêta 28](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.28) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
-| Linux x86-64 | [Bêta 28 · AppImage](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-linux-x86_64.AppImage) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
-| macOS | [Bêta 28 · Apple Silicon](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-mac-arm64.dmg) · [Intel](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.28/Atelier-Reachy-0.1.0-beta.28-mac-x64.dmg) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
+| Windows x64 | [Bêta 30](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.30) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
+| Linux x86-64 | [Bêta 30 · AppImage](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Atelier-Reachy-0.1.0-beta.30-linux-x86_64.AppImage) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
+| macOS | [Bêta 30 · Apple Silicon](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Atelier-Reachy-0.1.0-beta.30-mac-arm64.dmg) · [Intel](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Atelier-Reachy-0.1.0-beta.30-mac-x64.dmg) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
 
 **Premier essai sous Windows.** Activez le micro et dites « Réveille-toi », puis « Fais dodo ». La tête se redresse au réveil et vient se poser sur le corps pour dormir. Activez la webcam pour essayer le suivi du visage. La souris permet de tourner autour du robot et la molette règle le zoom.
 

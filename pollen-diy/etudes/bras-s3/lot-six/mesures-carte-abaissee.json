@@ -1,0 +1,4402 @@
+{
+  "conclusion": "Implantation d'étude. Le circuit nu rencontre la coque et la branche S1.",
+  "montage": {
+    "cout": 10.44952232837677,
+    "delta": [
+      12.642934810340082,
+      -8.831591662621516,
+      -4.229526859035148
+    ],
+    "q": [
+      0.08555156843915675,
+      0.5481095983833996,
+      -0.6337429642893203,
+      -0.5390979989866168
+    ],
+    "canaux": [
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        4
+      ]
+    ],
+    "sens": -1,
+    "courbe": -1,
+    "priorite": 5
+  },
+  "centre_mm": [
+    41.17982063809725,
+    43.5160085477399,
+    105.38049775932431
+  ],
+  "recherche": {
+    "variantes_controlees": 56,
+    "nombre_sans_deficit_aux_poses_temoin": 0,
+    "descente_verticale": [
+      {
+        "dz_mm": 0,
+        "mesures": {
+          "servo2040_cablee": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 1.5615353013895221
+            },
+            "tete_au_repos": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 63.957511539344914
+            }
+          },
+          "fiches_jr": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 1.1113439182158635
+            },
+            "tete_au_repos": {
+              "jeu_mm": 29.6256729774822,
+              "intersection_mm3": 0.0
+            }
+          }
+        }
+      },
+      {
+        "dz_mm": -2,
+        "mesures": {
+          "servo2040_cablee": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 52.03130345244305
+            },
+            "tete_au_repos": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 0.06145104148797534
+            }
+          },
+          "fiches_jr": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 13.463065715325733
+            },
+            "tete_au_repos": {
+              "jeu_mm": 31.605326858466317,
+              "intersection_mm3": 0.0
+            }
+          }
+        }
+      },
+      {
+        "dz_mm": -4,
+        "mesures": {
+          "servo2040_cablee": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 105.27459517982714
+            },
+            "tete_au_repos": {
+              "jeu_mm": 1.8015236594986965,
+              "intersection_mm3": 0.0
+            }
+          },
+          "fiches_jr": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 25.07597712436238
+            },
+            "tete_au_repos": {
+              "jeu_mm": 33.586989456692784,
+              "intersection_mm3": 0.0
+            }
+          }
+        }
+      },
+      {
+        "dz_mm": -6,
+        "mesures": {
+          "servo2040_cablee": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 253.36694652967145
+            },
+            "tete_au_repos": {
+              "jeu_mm": 3.7268176613302635,
+              "intersection_mm3": 0.0
+            }
+          },
+          "fiches_jr": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 73.64901682861539
+            },
+            "tete_au_repos": {
+              "jeu_mm": 35.0,
+              "intersection_mm3": 0.0
+            }
+          }
+        }
+      },
+      {
+        "dz_mm": -10,
+        "mesures": {
+          "servo2040_cablee": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 821.6501893051086
+            },
+            "tete_au_repos": {
+              "jeu_mm": 7.585544499527742,
+              "intersection_mm3": 0.0
+            }
+          },
+          "fiches_jr": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 255.4191218611947
+            },
+            "tete_au_repos": {
+              "jeu_mm": 35.0,
+              "intersection_mm3": 0.0
+            }
+          }
+        }
+      },
+      {
+        "dz_mm": -15,
+        "mesures": {
+          "servo2040_cablee": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 1549.2344267351154
+            },
+            "tete_au_repos": {
+              "jeu_mm": 12.45056382850094,
+              "intersection_mm3": 0.0
+            }
+          },
+          "fiches_jr": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 427.65646380538624
+            },
+            "tete_au_repos": {
+              "jeu_mm": 35.0,
+              "intersection_mm3": 0.0
+            }
+          }
+        }
+      },
+      {
+        "dz_mm": -22,
+        "mesures": {
+          "servo2040_cablee": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 2480.4873111487464
+            },
+            "tete_au_repos": {
+              "jeu_mm": 19.261590889063427,
+              "intersection_mm3": 0.0
+            }
+          },
+          "fiches_jr": {
+            "servo_S2": {
+              "jeu_mm": 0.0,
+              "intersection_mm3": 298.70025685124875
+            },
+            "tete_au_repos": {
+              "jeu_mm": 35.0,
+              "intersection_mm3": 0.0
+            }
+          }
+        }
+      }
+    ],
+    "essais": [
+      {
+        "delta_mm": [
+          2.4414152053621496,
+          -0.6594079301447151,
+          -1.0900421978560044
+        ],
+        "quaternion_xyzw": [
+          0.21673994551467995,
+          0.6511948056981983,
+          -0.7157215091825941,
+          -0.12927429111532324
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 5.805456067043032,
+          "mg90s_stewart_1": 3.043292170469527,
+          "mg90s_stewart_2": 6.849886071098573,
+          "S1_adaptateur": 2.0745618702574227,
+          "stewart_link_rod/stewart_link_rod": 4.224360081074895,
+          "S2_adaptateur": 5.4276021100555845,
+          "S2_palonnier_fourni": 1.7972805913717878,
+          "S2_fixations_m2": 1.3108212309285037,
+          "S2_ecrou_frein_m3": 1.0807182512162088,
+          "S2_vis_m3x16": 0.34455771983112715,
+          "stewart_link_rod_2/stewart_link_rod": 0.6282062856821451,
+          "xl_330/head_front_3dprint": 4.0195288533612095
+        }
+      },
+      {
+        "delta_mm": [
+          2.6045719918337182,
+          -0.6646229975988773,
+          -1.272711720356266
+        ],
+        "quaternion_xyzw": [
+          0.1986489738728734,
+          0.6835165527788885,
+          -0.6810668360946361,
+          -0.1717313949997537
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 5.6987583906442625,
+          "mg90s_stewart_1": 4.701968413513109,
+          "mg90s_stewart_2": 6.0605362803772085,
+          "prise_radar": 4.765014118519369,
+          "S1_adaptateur": 5.383863854449826,
+          "stewart_link_rod/stewart_link_rod": 1.5431733379563435,
+          "S2_adaptateur": 6.197132138880018,
+          "S2_palonnier_fourni": 1.6346967642607952,
+          "S2_fixations_m2": 1.207282219494996,
+          "stewart_link_rod_2/stewart_link_rod": 0.8356024082843678,
+          "xl_330/head_back_3dprint": 0.4339840753415438,
+          "xl_330/head_front_3dprint": 5.126076343496242
+        }
+      },
+      {
+        "delta_mm": [
+          1.4489096420044774,
+          -1.8559138591233482,
+          -1.0280028087099042
+        ],
+        "quaternion_xyzw": [
+          0.22850576400477093,
+          0.6720581968179289,
+          -0.6945781963890327,
+          -0.11697873741577287
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 3.0945339952030797,
+          "mg90s_stewart_1": 3.1246992748925635,
+          "mg90s_stewart_2": 7.090185356142756,
+          "bague_hp_essai": 0.06056033512783543,
+          "S1_adaptateur": 3.79745444099622,
+          "stewart_link_rod/stewart_link_rod": 6.259241728684063,
+          "S2_adaptateur": 4.7897915304499135,
+          "S2_palonnier_fourni": 3.0359411475414664,
+          "S2_fixations_m2": 2.625630806309373,
+          "S2_ecrou_frein_m3": 1.8449864736607722,
+          "S2_vis_m3x16": 0.6970958164058483,
+          "xl_330/head_front_3dprint": 4.53309196481771
+        }
+      },
+      {
+        "delta_mm": [
+          1.7541765481695328,
+          -1.655507896817025,
+          -1.1669391595522498
+        ],
+        "quaternion_xyzw": [
+          0.21347124430039266,
+          0.6345887951119537,
+          -0.7344203556567267,
+          -0.11114778527819762
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 4.873967503336674,
+          "mg90s_stewart_1": 2.9850439055647686,
+          "mg90s_stewart_2": 7.154841502520551,
+          "prise_radar": 1.1456265535348904,
+          "hp_5w_gabarit": 0.49673883840586974,
+          "bague_hp_essai": 2.232853323530753,
+          "S1_adaptateur": 1.6380661623340864,
+          "stewart_link_rod/stewart_link_rod": 6.547025392825741,
+          "S2_adaptateur": 4.422322567232223,
+          "S2_palonnier_fourni": 0.5921208264268074,
+          "S2_fixations_m2": 0.7029979433232456,
+          "S2_ecrou_frein_m3": 1.4832648796411758,
+          "S2_vis_m3x16": 0.23713263161449127,
+          "stewart_link_rod_2/stewart_link_rod": 2.0431398874825817,
+          "xl_330/head_front_3dprint": 4.43439987498514
+        }
+      },
+      {
+        "delta_mm": [
+          -0.1651310570031799,
+          0.35953034561362335,
+          -1.0175089399995991
+        ],
+        "quaternion_xyzw": [
+          0.2399656883835699,
+          0.6481381865528657,
+          -0.71701039768282,
+          -0.09071631135185448
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 6.064079988128361,
+          "mg90s_stewart_1": 2.5016633288731844,
+          "mg90s_stewart_2": 7.246874306032714,
+          "prise_radar": 0.960895341462507,
+          "bague_hp_essai": 0.15061372211360613,
+          "S1_adaptateur": 0.2228792036036915,
+          "stewart_link_rod/stewart_link_rod": 4.795506860430443,
+          "S2_adaptateur": 5.153699838104339,
+          "S2_palonnier_fourni": 2.579179454746509,
+          "S2_fixations_m2": 2.0768116788275632,
+          "S2_ecrou_frein_m3": 2.4494986944490598,
+          "S2_vis_m3x16": 1.2674406772206326,
+          "stewart_link_rod_2/stewart_link_rod": 0.2177312914666074,
+          "xl_330/head_front_3dprint": 4.519958237015097
+        }
+      },
+      {
+        "delta_mm": [
+          1.6221197329929535,
+          -1.1531089521499471,
+          -1.8926165543886853
+        ],
+        "quaternion_xyzw": [
+          0.20012082545437254,
+          0.6371226574877837,
+          -0.7355998135847638,
+          -0.11366304935741244
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 5.886921253332735,
+          "mg90s_stewart_1": 4.115031700635636,
+          "mg90s_stewart_2": 7.31060498427137,
+          "hp_5w_gabarit": 0.42485313011880876,
+          "bague_hp_essai": 2.1856655340542446,
+          "S1_adaptateur": 1.971349155180486,
+          "stewart_link_rod/stewart_link_rod": 5.296299492234322,
+          "S2_adaptateur": 4.925549852867779,
+          "S2_palonnier_fourni": 1.3665963000785724,
+          "S2_fixations_m2": 1.3322729827545066,
+          "S2_ecrou_frein_m3": 1.877916345558068,
+          "S2_vis_m3x16": 0.622041874985432,
+          "stewart_link_rod_2/stewart_link_rod": 2.242550140286724,
+          "xl_330/head_front_3dprint": 3.1650741731735166
+        }
+      },
+      {
+        "delta_mm": [
+          0.18134642582120053,
+          -0.03908627943683348,
+          -1.0000922389586464
+        ],
+        "quaternion_xyzw": [
+          0.24939059892081344,
+          0.6149709283232521,
+          -0.7442068881037247,
+          -0.07596837622409756
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 6.22710732336487,
+          "mg90s_stewart_1": 2.354992306062191,
+          "mg90s_stewart_2": 7.601604047654913,
+          "prise_radar": 0.2936875214629544,
+          "hp_5w_gabarit": 0.217462572132348,
+          "bague_hp_essai": 1.9899919888637996,
+          "stewart_link_rod/stewart_link_rod": 5.891606049634309,
+          "S2_adaptateur": 5.383338140044145,
+          "S2_palonnier_fourni": 1.7072783802970264,
+          "S2_fixations_m2": 1.6068286651138677,
+          "S2_ecrou_frein_m3": 1.1126262403705591,
+          "stewart_link_rod_2/stewart_link_rod": 2.0298238129286235,
+          "xl_330/head_front_3dprint": 4.325110630061988
+        }
+      },
+      {
+        "delta_mm": [
+          -0.21364505990204982,
+          0.617985466167585,
+          -1.3714456354973756
+        ],
+        "quaternion_xyzw": [
+          0.23468653042025836,
+          0.6087264935461201,
+          -0.7552426365208179,
+          -0.06310981282994312
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 6.255810943008611,
+          "mg90s_stewart_1": 2.471464302734483,
+          "mg90s_stewart_2": 7.697590929057609,
+          "hp_5w_gabarit": 1.6822235939134629,
+          "bague_hp_essai": 1.2196176499003943,
+          "stewart_link_rod/stewart_link_rod": 5.399194602358423,
+          "S2_adaptateur": 5.3065060487648665,
+          "S2_palonnier_fourni": 1.6738369436739267,
+          "S2_fixations_m2": 1.5076139116728062,
+          "S2_ecrou_frein_m3": 1.113295950395147,
+          "stewart_link_rod_2/stewart_link_rod": 2.131899369234432,
+          "xl_330/head_front_3dprint": 3.6783932460629587
+        }
+      },
+      {
+        "delta_mm": [
+          0.6012909860283733,
+          -0.5120239974866326,
+          -1.0597915925359218
+        ],
+        "quaternion_xyzw": [
+          0.21918968374136039,
+          0.6734369573850852,
+          -0.696524090943787,
+          -0.11529413560200041
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 4.261587151152102,
+          "mg90s_stewart_1": 2.7832431242607654,
+          "mg90s_stewart_2": 6.90919571513122,
+          "prise_radar": 6.491789223472709,
+          "S1_adaptateur": 3.0983350655474484,
+          "stewart_link_rod/stewart_link_rod": 4.2002848872952905,
+          "S2_adaptateur": 6.478994272958428,
+          "S2_palonnier_fourni": 2.7252095330051898,
+          "S2_fixations_m2": 2.3510006152118006,
+          "S2_ecrou_frein_m3": 2.5767697239442144,
+          "S2_vis_m3x16": 2.024021841972101,
+          "stewart_link_rod_2/stewart_link_rod": 1.2993594665694184,
+          "xl_330/head_front_3dprint": 4.627078479310736
+        }
+      },
+      {
+        "delta_mm": [
+          4.111591382337145,
+          -0.09341682920449082,
+          -1.1809367279237037
+        ],
+        "quaternion_xyzw": [
+          0.20454813737993108,
+          0.7163506552769551,
+          -0.6454867814484864,
+          -0.16837046401893696
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 5.90640874279811,
+          "mg90s_stewart_1": 6.089857929266442,
+          "mg90s_stewart_2": 6.572748322525469,
+          "LD2450": 0.6194174687267462,
+          "prise_radar": 4.402883602201581,
+          "S1_adaptateur": 7.101727054818781,
+          "S1_palonnier_fourni": 1.2578780573227297,
+          "S1_fixations_m2": 0.8772378672823642,
+          "stewart_link_rod/stewart_link_rod": 0.598741852926572,
+          "S2_adaptateur": 5.442801233298027,
+          "S2_palonnier_fourni": 3.884206233281405,
+          "S2_fixations_m2": 3.399910128933941,
+          "xl_330/head_front_3dprint": 3.5238283517467894
+        }
+      },
+      {
+        "delta_mm": [
+          -0.01965723206309749,
+          -1.074534769018891,
+          -1.504022765233776
+        ],
+        "quaternion_xyzw": [
+          0.21458849389945786,
+          0.6510917269953751,
+          -0.7233910141261838,
+          -0.08207790205429093
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 4.178129689794639,
+          "mg90s_stewart_1": 3.110532198755376,
+          "mg90s_stewart_2": 7.419752250682681,
+          "prise_radar": 4.274731070606062,
+          "hp_5w_gabarit": 0.39689821583343665,
+          "bague_hp_essai": 2.188999592584427,
+          "S1_adaptateur": 1.5550964454026102,
+          "stewart_link_rod/stewart_link_rod": 5.278920983782413,
+          "S2_adaptateur": 5.909032848755722,
+          "S2_palonnier_fourni": 1.634253557821242,
+          "S2_fixations_m2": 1.688880977988909,
+          "S2_ecrou_frein_m3": 2.394593309133194,
+          "S2_vis_m3x16": 0.7933689979541079,
+          "stewart_link_rod_2/stewart_link_rod": 2.4118544164559217,
+          "xl_330/head_front_3dprint": 4.237695964169657
+        }
+      },
+      {
+        "delta_mm": [
+          2.6769386604993195,
+          -2.3336471400036376,
+          -1.436610041039226
+        ],
+        "quaternion_xyzw": [
+          0.2325628808037424,
+          0.6638601268857073,
+          -0.7026348922976737,
+          -0.10727742786529473
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 3.8742870820890416,
+          "mg90s_stewart_1": 4.399448109910114,
+          "mg90s_stewart_2": 7.555892303637936,
+          "prise_radar": 6.870772664990973,
+          "bague_hp_essai": 0.4192068702120384,
+          "S1_adaptateur": 2.949490319387724,
+          "stewart_link_rod/stewart_link_rod": 5.9115566800223345,
+          "S2_adaptateur": 5.609879893971501,
+          "S2_palonnier_fourni": 3.66343770636628,
+          "S2_fixations_m2": 3.07713159082353,
+          "S2_ecrou_frein_m3": 0.20487158108213777,
+          "stewart_link_rod_2/stewart_link_rod": 0.1763991661065054,
+          "xl_330/head_front_3dprint": 2.9748406762761954
+        }
+      },
+      {
+        "delta_mm": [
+          -1.130728775692622,
+          -0.7480573282366544,
+          -1.0253191232120014
+        ],
+        "quaternion_xyzw": [
+          0.25739783662925736,
+          0.6617709959480514,
+          -0.699032877536868,
+          -0.08460814820706351
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 4.458313710185736,
+          "mg90s_stewart_1": 2.591699536898967,
+          "mg90s_stewart_2": 7.43186149839079,
+          "prise_radar": 7.338561744990065,
+          "bague_hp_essai": 0.33513790510520813,
+          "S1_adaptateur": 0.4852166722533813,
+          "stewart_link_rod/stewart_link_rod": 6.089078847236179,
+          "S2_adaptateur": 5.947049249090017,
+          "S2_palonnier_fourni": 3.6715329866292317,
+          "S2_fixations_m2": 3.1148208493589893,
+          "S2_ecrou_frein_m3": 1.498839910028028,
+          "S2_vis_m3x16": 0.24862278980920793,
+          "stewart_link_rod_2/stewart_link_rod": 0.5687694200443474,
+          "xl_330/head_front_3dprint": 5.29726439918714
+        }
+      },
+      {
+        "delta_mm": [
+          4.114812702978222,
+          -0.31962984895514385,
+          -1.030842273530698
+        ],
+        "quaternion_xyzw": [
+          0.2046823699844887,
+          0.6371821111589185,
+          -0.7304766977637646,
+          -0.1360436645373178
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 9.170064657062964,
+          "mg90s_stewart_1": 2.8150793974122417,
+          "mg90s_stewart_2": 6.619772776665333,
+          "bague_hp_essai": 0.9212714148521943,
+          "S1_adaptateur": 2.7304095987346284,
+          "stewart_link_rod/stewart_link_rod": 5.8676925082480675,
+          "S2_adaptateur": 3.8196072646619434,
+          "S2_palonnier_fourni": 0.8442617420639804,
+          "S2_fixations_m2": 0.41436233784448806,
+          "stewart_link_rod_2/stewart_link_rod": 0.6997489931632508,
+          "xl_330/head_front_3dprint": 3.457539007197256
+        }
+      },
+      {
+        "delta_mm": [
+          4.341474293002079,
+          -1.591605835175246,
+          -1.000976811857843
+        ],
+        "quaternion_xyzw": [
+          0.2315724986527541,
+          0.6562177830266696,
+          -0.7092773295343663,
+          -0.11259693120099291
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 8.716201341653498,
+          "mg90s_stewart_1": 3.460814843164579,
+          "mg90s_stewart_2": 7.382825420736067,
+          "prise_radar": 0.9201042904370751,
+          "bague_hp_essai": 1.2986529444655464,
+          "S1_adaptateur": 3.36553790518665,
+          "stewart_link_rod/stewart_link_rod": 5.616024056300947,
+          "S2_adaptateur": 4.630039357886448,
+          "S2_palonnier_fourni": 3.1272011263734134,
+          "S2_fixations_m2": 2.753794124286884,
+          "xl_330/head_front_3dprint": 2.858526058202362
+        }
+      },
+      {
+        "delta_mm": [
+          2.5022363321285357,
+          -1.6331581679138567,
+          -3.1233905218954052
+        ],
+        "quaternion_xyzw": [
+          0.21363967951501917,
+          0.6814075862814015,
+          -0.6780644006279818,
+          -0.17398407196031007
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 5.3583961149818125,
+          "mg90s_stewart_1": 6.924101709858942,
+          "mg90s_stewart_2": 7.474075590870342,
+          "LD2450": 0.5743435619140169,
+          "prise_radar": 6.455969807946497,
+          "S1_adaptateur": 6.577455193437229,
+          "S1_palonnier_fourni": 1.2190172044378889,
+          "S1_fixations_m2": 1.011547158432239,
+          "stewart_link_rod/stewart_link_rod": 3.71527747395196,
+          "S2_adaptateur": 7.047627238110341,
+          "S2_palonnier_fourni": 4.676242347085196,
+          "S2_fixations_m2": 4.075461885186924,
+          "stewart_link_rod_2/stewart_link_rod": 0.17590354775446748,
+          "xl_330/head_front_3dprint": 2.063899890571199
+        }
+      },
+      {
+        "delta_mm": [
+          1.3777634669457162,
+          -1.1775359439217,
+          -3.275037075573487
+        ],
+        "quaternion_xyzw": [
+          0.1931846512811341,
+          0.6837047035063372,
+          -0.6897973909096398,
+          -0.13930946991124427
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 3.2838279466281475,
+          "mg90s_stewart_1": 6.853283837223216,
+          "mg90s_stewart_2": 7.611443915221649,
+          "prise_radar": 6.069358379628634,
+          "S1_adaptateur": 6.829196766765946,
+          "S1_palonnier_fourni": 0.76591336470642,
+          "S1_fixations_m2": 0.35109944474859,
+          "stewart_link_rod/stewart_link_rod": 3.6139878266047165,
+          "S2_adaptateur": 6.064998137944519,
+          "S2_palonnier_fourni": 4.619784030812054,
+          "S2_fixations_m2": 3.8392180847627335,
+          "S2_ecrou_frein_m3": 2.7348876197324103,
+          "S2_vis_m3x16": 1.4338543561155528,
+          "stewart_link_rod_2/stewart_link_rod": 0.25459260704410225,
+          "xl_330/head_front_3dprint": 2.027018089450385
+        }
+      },
+      {
+        "delta_mm": [
+          4.844227718784949,
+          -0.8473395350465247,
+          -1.0197091343652174
+        ],
+        "quaternion_xyzw": [
+          0.20692526159968508,
+          0.6715156272906297,
+          -0.6968906302930057,
+          -0.14349964399325604
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 9.080815299527266,
+          "mg90s_stewart_1": 3.8469465628227146,
+          "mg90s_stewart_2": 6.63469354003361,
+          "S1_adaptateur": 5.274247846139797,
+          "stewart_link_rod/stewart_link_rod": 4.569385946607116,
+          "S2_adaptateur": 4.90436033380441,
+          "S2_palonnier_fourni": 2.1377267562995,
+          "S2_fixations_m2": 2.440575968579135,
+          "stewart_link_rod_2/stewart_link_rod": 0.1415783760084941,
+          "xl_330/head_front_3dprint": 3.65850892784002
+        }
+      },
+      {
+        "delta_mm": [
+          4.36691466841642,
+          -1.647560404891877,
+          -1.0323678297042633
+        ],
+        "quaternion_xyzw": [
+          0.22360007710548765,
+          0.6811620145963823,
+          -0.6856088484444771,
+          -0.12634010576240615
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 8.540245274584292,
+          "mg90s_stewart_1": 4.093296004036083,
+          "mg90s_stewart_2": 7.151769177357039,
+          "prise_radar": 5.395852010447822,
+          "bague_hp_essai": 0.07946149256634527,
+          "S1_adaptateur": 5.716140036471739,
+          "stewart_link_rod/stewart_link_rod": 5.523093066402732,
+          "S2_adaptateur": 4.09332481345803,
+          "S2_palonnier_fourni": 4.038923158264158,
+          "S2_fixations_m2": 3.1166852230550925,
+          "xl_330/head_front_3dprint": 2.9845029577305096
+        }
+      },
+      {
+        "delta_mm": [
+          -2.2397147120650485,
+          -0.7434819504742307,
+          -3.45111157549944
+        ],
+        "quaternion_xyzw": [
+          0.19917033429432504,
+          0.682827126070281,
+          -0.6925369921626742,
+          -0.12029467289104627
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 2.4245992334299946,
+          "mg90s_stewart_1": 6.486470238317599,
+          "mg90s_stewart_2": 7.701443525861011,
+          "prise_radar": 6.759181979610058,
+          "bague_hp_essai": 1.003492319650622,
+          "S1_adaptateur": 5.783855077276141,
+          "S1_palonnier_fourni": 0.43675970479372905,
+          "S1_fixations_m2": 0.23282183306656679,
+          "stewart_link_rod/stewart_link_rod": 2.552761813228706,
+          "S2_adaptateur": 6.993726956483148,
+          "S2_palonnier_fourni": 4.0792587986397475,
+          "S2_fixations_m2": 3.9399480421109807,
+          "S2_ecrou_frein_m3": 4.94957742314846,
+          "S2_vis_m3x16": 4.150961412032377,
+          "stewart_link_rod_2/stewart_link_rod": 3.0281676059940974,
+          "S3_vis_m3x18": 0.49527050229954384,
+          "stewart_link_rod_3/stewart_link_rod": 0.04077987296220442,
+          "xl_330/head_front_3dprint": 2.212571721116516
+        }
+      },
+      {
+        "delta_mm": [
+          -0.1507181334146102,
+          -2.977340152596334,
+          -1.422012547871491
+        ],
+        "quaternion_xyzw": [
+          0.18966181506051064,
+          0.717575412784915,
+          -0.6575029869837182,
+          -0.1296292597448596
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 9.154798442901313,
+          "mg90s_stewart_1": 5.003055169533309,
+          "mg90s_stewart_2": 6.540777239987943,
+          "bague_hp_essai": 0.1739360360440898,
+          "S1_adaptateur": 6.805653531454054,
+          "S1_palonnier_fourni": 0.8043165454803436,
+          "S1_fixations_m2": 0.5671372588732817,
+          "stewart_link_rod/stewart_link_rod": 3.8171855757386224,
+          "S2_adaptateur": 6.111535796461388,
+          "S2_palonnier_fourni": 4.142166570864533,
+          "S2_fixations_m2": 3.5916987403653153,
+          "S2_ecrou_frein_m3": 3.338170415151701,
+          "S2_vis_m3x16": 1.7780445508518283,
+          "stewart_link_rod_2/stewart_link_rod": 1.3321312812366113,
+          "xl_330/neck_reference_3dprint": 0.34792373144449273,
+          "xl_330/head_back_3dprint": 0.19623762420965463,
+          "xl_330/head_front_3dprint": 5.48518744843294
+        }
+      },
+      {
+        "delta_mm": [
+          1.8138210954163543,
+          -0.9158978748014144,
+          -2.992865856209377
+        ],
+        "quaternion_xyzw": [
+          0.14560933999802633,
+          0.6711092114123322,
+          -0.7102804105784235,
+          -0.1546353284712234
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_down_3dprint": 0.540321925259843,
+          "body_down_3dprint/body_top_3dprint": 10.504035121964034,
+          "mg90s_stewart_1": 6.924115971654437,
+          "mg90s_stewart_2": 6.935205339842676,
+          "bague_hp_essai": 1.0483523521449438,
+          "S1_adaptateur": 6.50390513934199,
+          "S1_palonnier_fourni": 0.3978910947274472,
+          "S1_fixations_m2": 0.20464079974711602,
+          "stewart_link_rod/stewart_link_rod": 2.754295070003615,
+          "S2_adaptateur": 5.4816654851646724,
+          "S2_palonnier_fourni": 1.9545232138337416,
+          "S2_fixations_m2": 1.4261203076885682,
+          "S2_ecrou_frein_m3": 2.4120742880276063,
+          "S2_vis_m3x16": 1.0644121392967767,
+          "stewart_link_rod_2/stewart_link_rod": 2.981732547868497,
+          "xl_330/head_back_3dprint": 0.7160795409143432,
+          "xl_330/head_front_3dprint": 3.980407343406835
+        }
+      },
+      {
+        "delta_mm": [
+          2.088509274656807,
+          -0.26526156382330573,
+          -2.0744261587335817
+        ],
+        "quaternion_xyzw": [
+          0.1644921846078063,
+          0.7025033108223168,
+          -0.6683455458310004,
+          -0.18095759407799672
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_down_3dprint": 1.2097720750932863,
+          "body_down_3dprint/body_top_3dprint": 10.54253231180337,
+          "mg90s_stewart_1": 6.852861887674697,
+          "mg90s_stewart_2": 6.255574307678048,
+          "S1_adaptateur": 6.867713160370657,
+          "S1_palonnier_fourni": 1.6736985470164045,
+          "S1_fixations_m2": 1.2995010727128458,
+          "stewart_link_rod/stewart_link_rod": 1.1831981728663923,
+          "S2_adaptateur": 6.474061355170255,
+          "S2_palonnier_fourni": 2.4767394186043292,
+          "S2_fixations_m2": 2.1321372150321727,
+          "S2_ecrou_frein_m3": 0.8444957781570555,
+          "S2_vis_m3x16": 1.1093527461277097,
+          "stewart_link_rod_2/stewart_link_rod": 1.6763186034628577,
+          "xl_330/neck_reference_3dprint": 0.040760601384222994,
+          "xl_330/head_back_3dprint": 1.4100689010620178,
+          "xl_330/head_front_3dprint": 5.365615744205638
+        }
+      },
+      {
+        "delta_mm": [
+          14.257495191162239,
+          -5.070277106412895,
+          -6.188710197907677
+        ],
+        "quaternion_xyzw": [
+          0.049620421971289075,
+          0.5683550110805156,
+          -0.6938187870238697,
+          -0.43946090369427016
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_down_3dprint": 0.8041275582484868,
+          "body_down_3dprint/body_top_3dprint": 11.86505212907846,
+          "mg90s_stewart_1": 9.046411637563741,
+          "mg90s_stewart_2": 1.0559628009700264,
+          "S1_adaptateur": 7.669357875825236,
+          "S1_palonnier_fourni": 3.00567532392111,
+          "S1_fixations_m2": 3.1965984820624618,
+          "S1_ecrou_m3": 3.8248363972614223,
+          "S1_vis_m3x14_5": 3.873984791430494,
+          "stewart_link_rod/stewart_link_rod": 7.712747405038181
+        }
+      },
+      {
+        "delta_mm": [
+          4.385075073699853,
+          -1.654972131120152,
+          -1.0623502110065541
+        ],
+        "quaternion_xyzw": [
+          0.3055403641665459,
+          0.7697113307762322,
+          -0.5587173644850317,
+          -0.04499399696133046
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 8.084451455245784,
+          "mg90s_stewart_1": 7.433019103133724,
+          "mg90s_stewart_2": 11.499786940413177,
+          "LD2450": 6.121827009325045,
+          "prise_radar": 8.711818541798614,
+          "S1_adaptateur": 5.726425197481856,
+          "S1_palonnier_fourni": 2.171360357801807,
+          "S1_fixations_m2": 3.023500062297176,
+          "stewart_link_rod/stewart_link_rod": 0.008947766945272217,
+          "S2_adaptateur": 2.797970839516307,
+          "S2_palonnier_fourni": 5.953532920055832,
+          "S2_fixations_m2": 5.526116638238525
+        }
+      },
+      {
+        "delta_mm": [
+          6.1938163949264515,
+          0.14123817340978728,
+          -1.030842273530698
+        ],
+        "quaternion_xyzw": [
+          0.18381750044703046,
+          0.23176431570073402,
+          -0.8676182380433698,
+          -0.3996686396400082
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 16.303747142782296,
+          "stewart_link_rod/stewart_link_rod": 8.132738159424918,
+          "stewart_link_rod_2/stewart_link_rod": 1.1783947076311094
+        }
+      },
+      {
+        "delta_mm": [
+          4.645079911171033,
+          -7.610796345232435,
+          -9.976730702880438
+        ],
+        "quaternion_xyzw": [
+          0.22267002702651234,
+          0.46300772765023834,
+          -0.7634742863566173,
+          -0.3913424552389234
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 10.281843365642297,
+          "mg90s_stewart_1": 6.4466092092213,
+          "mg90s_stewart_2": 9.33338292026981,
+          "LD2450": 3.057591979678338,
+          "hp_5w_gabarit": 6.879506967017156,
+          "bague_hp_essai": 8.684625761979596,
+          "dc15_a01_horn_dummy/stewart_link_ball": 6.490694520521411,
+          "S1_adaptateur": 9.95543041056781,
+          "S1_palonnier_fourni": 5.650149578180351,
+          "S1_fixations_m2": 5.606821822820244,
+          "S1_ecrou_m3": 1.3269786243805712,
+          "S1_vis_m3x14_5": 2.788934088314529,
+          "stewart_link_rod/stewart_link_rod": 8.770519895310496,
+          "S2_adaptateur": 5.867031897009837,
+          "S2_palonnier_fourni": 2.568928904599918,
+          "S2_fixations_m2": 3.053547987417442,
+          "stewart_link_rod_2/stewart_link_rod": 3.7659775746223305
+        }
+      },
+      {
+        "delta_mm": [
+          12.642934810340082,
+          -8.831591662621516,
+          -4.229526859035148
+        ],
+        "quaternion_xyzw": [
+          0.08555156843915675,
+          0.5481095983833996,
+          -0.6337429642893203,
+          -0.5390979989866168
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 12.39580885267713,
+          "mg90s_stewart_1": 6.9732068906978615,
+          "hp_5w_gabarit": 5.833379424784433,
+          "bague_hp_essai": 7.7758325739054515,
+          "dc15_a01_horn_dummy/stewart_link_ball": 8.968152174012616,
+          "S1_adaptateur": 11.829921954687926,
+          "S1_palonnier_fourni": 5.309406933902585,
+          "S1_fixations_m2": 5.254203407128568,
+          "S1_ecrou_m3": 5.738495029049089,
+          "S1_vis_m3x14_5": 7.306287709093063,
+          "stewart_link_rod/stewart_link_rod": 8.311477349408648
+        }
+      },
+      {
+        "delta_mm": [
+          4.569423905471072,
+          -1.6165956183260746,
+          -1.030842273530698
+        ],
+        "quaternion_xyzw": [
+          0.4318818638797998,
+          0.6767863967219643,
+          -0.5779423396740314,
+          -0.14635874034685012
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 13.316073103202921,
+          "mg90s_stewart_1": 5.720021553594956,
+          "mg90s_stewart_2": 11.349359782665157,
+          "LD2450": 3.4461363758466415,
+          "prise_radar": 2.7110974619255863,
+          "S1_adaptateur": 2.9800178246056896,
+          "S1_palonnier_fourni": 2.4373550118137235,
+          "S1_fixations_m2": 3.4615184717224294,
+          "stewart_link_rod/stewart_link_rod": 5.623252940998784,
+          "S2_adaptateur": 2.6599016275736695,
+          "S2_palonnier_fourni": 4.220722449886474,
+          "S2_fixations_m2": 5.028836270558286,
+          "xl_330/small_lens_d30": 3.501801264871109,
+          "xl_330/glasses_dolder_3dprint": 5.659545011313485,
+          "xl_330/head_front_3dprint": 6.824755502416686
+        }
+      },
+      {
+        "delta_mm": [
+          -4.4033423856538185,
+          -5.285113214481376,
+          -17.23528687576637
+        ],
+        "quaternion_xyzw": [
+          0.22612071669931844,
+          0.6037793374498331,
+          -0.7546869232542112,
+          -0.12152193636179139
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 0,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 2.6450293298423833,
+          "mg90s_stewart_1": 12.276323774754095,
+          "mg90s_stewart_2": 12.839465218897908,
+          "henge": 8.263460874116847,
+          "henge_connectique": 8.500969833347128,
+          "prise_radar": 1.2552448361743633,
+          "hp_5w_gabarit": 6.177293697468737,
+          "bague_hp_essai": 8.222848343917882,
+          "S1_adaptateur": 9.134490914881454,
+          "S1_palonnier_fourni": 8.846450310313235,
+          "S1_fixations_m2": 7.233273258509726,
+          "stewart_link_rod/stewart_link_rod": 8.173231565597007,
+          "S2_adaptateur": 9.480524226905828,
+          "S2_palonnier_fourni": 9.326616376708703,
+          "S2_fixations_m2": 7.715110957521178,
+          "stewart_link_rod_2/stewart_link_rod": 6.432618218953906,
+          "dc15_a01_horn_dummy_3/stewart_link_ball": 3.3619917565898447,
+          "S3_vis_m3x18": 5.09084960313908,
+          "stewart_link_rod_3/stewart_link_rod": 4.59158968336067
+        }
+      },
+      {
+        "delta_mm": [
+          -8.290275497146071,
+          -7.443138549923217,
+          -2.2614059209229556
+        ],
+        "quaternion_xyzw": [
+          0.7142370374391109,
+          -0.12907138500796572,
+          0.23551580247301002,
+          -0.6463268048811079
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 7.035105651016524,
+          "mg90s_stewart_1": 4.507217245160826,
+          "mg90s_stewart_2": 7.637492756078009,
+          "S1_adaptateur": 1.1457374995908842,
+          "S2_adaptateur": 2.5099875847700868,
+          "S2_palonnier_fourni": 1.2242324255615495,
+          "S2_fixations_m2": 1.2157834847372793,
+          "S2_ecrou_frein_m3": 4.341835433019167,
+          "S2_vis_m3x16": 4.916672218420694,
+          "xl_330/head_front_3dprint": 4.811191243925983
+        }
+      },
+      {
+        "delta_mm": [
+          -12.584185901029068,
+          -9.497017932540741,
+          -3.82145808771953
+        ],
+        "quaternion_xyzw": [
+          0.6786556333845772,
+          -0.15891950306224525,
+          0.2792903596413637,
+          -0.6604301763496464
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 6.659649455062839,
+          "mg90s_stewart_1": 4.55454179154794,
+          "mg90s_stewart_2": 7.53341426113373,
+          "S1_adaptateur": 2.410815445150741,
+          "stewart_link_rod/stewart_link_rod": 0.7664259351918297,
+          "S2_adaptateur": 5.208320068053554,
+          "S2_palonnier_fourni": 2.7897021255862042,
+          "S2_fixations_m2": 3.0507037273769746,
+          "S2_ecrou_frein_m3": 3.115341188488587,
+          "S2_vis_m3x16": 4.422109716109111,
+          "xl_330/head_front_3dprint": 5.390646460095152
+        }
+      },
+      {
+        "delta_mm": [
+          5.904852174944233,
+          0.020180432880595928,
+          -1.3711729840180193
+        ],
+        "quaternion_xyzw": [
+          0.7191555022220316,
+          -0.2126074513567861,
+          -0.09598878469726926,
+          0.6545224124991372
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 8.863322705373525,
+          "mg90s_stewart_1": 5.5218159960497095,
+          "mg90s_stewart_2": 7.7324201176996485,
+          "stewart_link_rod/stewart_link_rod": 2.6545661715380118,
+          "stewart_link_rod_2/stewart_link_rod": 4.516899294110467,
+          "xl_330/head_front_3dprint": 4.611628797022516
+        }
+      },
+      {
+        "delta_mm": [
+          12.608147139606215,
+          -12.608269584551694,
+          -1.0744502645296143
+        ],
+        "quaternion_xyzw": [
+          0.8388539562727481,
+          -0.4479469981733371,
+          -0.06312482486459764,
+          0.30279165008115505
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 10.634835223978765,
+          "mg90s_stewart_1": 0.8623792998306761,
+          "mg90s_stewart_2": 0.007762144065403209,
+          "hp_5w_gabarit": 3.007308645154696,
+          "bague_hp_essai": 2.0602367657831557,
+          "S1_adaptateur": 3.59697920520465,
+          "S1_ecrou_m3": 2.712467186157987,
+          "S1_vis_m3x14_5": 1.792740305965187,
+          "stewart_link_rod/stewart_link_rod": 10.410772073666008,
+          "stewart_link_rod_2/stewart_link_rod": 1.458825286805651
+        }
+      },
+      {
+        "delta_mm": [
+          0.5382623565768163,
+          1.292879118766363,
+          -1.7357115515912636
+        ],
+        "quaternion_xyzw": [
+          0.8621644495376666,
+          -0.09747285233571319,
+          -0.16675738289186484,
+          0.4683625521559216
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 9.163630924162325,
+          "mg90s_stewart_1": 5.8447450954770375,
+          "mg90s_stewart_2": 1.280771802773899,
+          "hp_5w_gabarit": 2.382491729585004,
+          "stewart_link_rod/stewart_link_rod": 6.007544378311126,
+          "stewart_link_rod_2/stewart_link_rod": 8.0339330305078,
+          "xl_330/neck_reference_3dprint": 7.791496464426103,
+          "xl_330/head_back_3dprint": 6.620823708960629,
+          "xl_330/stewart_link_ball__2": 0.05933206693095494,
+          "xl_330/head_front_3dprint": 8.18994771060859
+        }
+      },
+      {
+        "delta_mm": [
+          -5.565643297880025,
+          -13.493716124021308,
+          -3.1175017578199196
+        ],
+        "quaternion_xyzw": [
+          -0.08203465336926535,
+          -0.689710451396341,
+          -0.6892134969101913,
+          -0.20628757732366207
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 6.5041372015832675,
+          "mg90s_stewart_1": 5.304802968842139,
+          "mg90s_stewart_2": 5.423356893855402,
+          "S1_adaptateur": 1.4518842280388742,
+          "dc15_a01_horn_dummy_2/stewart_link_ball": 2.076998666661137,
+          "S2_adaptateur": 8.74962898613296,
+          "S2_palonnier_fourni": 4.221360612572154,
+          "S2_fixations_m2": 4.411668478717338,
+          "S2_ecrou_frein_m3": 3.80685076440722,
+          "S2_vis_m3x16": 2.071509173311872,
+          "stewart_link_rod_2/stewart_link_rod": 5.601270367069221,
+          "dc15_a01_horn_dummy_3/stewart_link_ball": 1.398633492018675,
+          "S3_vis_m3x18": 3.1257059391064423,
+          "stewart_link_rod_3/stewart_link_rod": 2.448607825467768,
+          "xl_330/head_front_3dprint": 3.1398185092649684
+        }
+      },
+      {
+        "delta_mm": [
+          7.664115936957332,
+          0.004685608315512554,
+          -1.7626128385928217
+        ],
+        "quaternion_xyzw": [
+          0.749357075223419,
+          -0.21389008147909364,
+          -0.1710197844469161,
+          0.6028824430891981
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 12.074632917832483,
+          "mg90s_stewart_1": 2.806544203106477,
+          "mg90s_stewart_2": 2.2039982448306237,
+          "LD2450": 0.8775035226865162,
+          "stewart_link_rod/stewart_link_rod": 3.8041546380258877,
+          "stewart_link_rod_2/stewart_link_rod": 2.630605622732829,
+          "xl_330/head_front_3dprint": 2.621916945359791
+        }
+      },
+      {
+        "delta_mm": [
+          11.839271845585754,
+          -0.3065391689648968,
+          -1.030842273530698
+        ],
+        "quaternion_xyzw": [
+          0.7325191754784869,
+          -0.4838449044006421,
+          -0.16951844659336635,
+          0.447854063626114
+        ],
+        "canaux": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 15.508663218514737,
+          "mg90s_stewart_1": 2.242396828268798,
+          "mg90s_stewart_2": 0.25899646768358897,
+          "LD2450": 1.097266348626396,
+          "stewart_link_rod/stewart_link_rod": 8.047374672170667
+        }
+      },
+      {
+        "delta_mm": [
+          -0.6893017500292324,
+          -11.229332094908534,
+          -3.4594562633311416
+        ],
+        "quaternion_xyzw": [
+          0.5462248599207497,
+          -0.16080544689960619,
+          0.42051134718765126,
+          -0.7063640828484997
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_down_3dprint": 4.721578757060113,
+          "body_down_3dprint/body_top_3dprint": 13.700613150053098,
+          "mg90s_stewart_1": 6.031541345945468,
+          "mg90s_stewart_2": 8.028480136789337,
+          "S1_adaptateur": 5.2364521364397785,
+          "S1_ecrou_m3": 0.0019279810255250496,
+          "stewart_link_rod/stewart_link_rod": 6.614102111603156,
+          "xl_330/head_front_3dprint": 1.2362308596739875
+        }
+      },
+      {
+        "delta_mm": [
+          3.604856254047803,
+          -11.94910543200191,
+          -1.6130765125308277
+        ],
+        "quaternion_xyzw": [
+          -0.285346731341149,
+          -0.5745172228856037,
+          -0.6866626679903346,
+          -0.342054942822248
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 11.671668784545364,
+          "mg90s_stewart_1": 4.6465382601954754,
+          "mg90s_stewart_2": 4.175962832629001,
+          "LD2450": 4.282595829485231,
+          "dc15_a01_horn_dummy/stewart_link_ball": 7.68000551713547,
+          "S1_adaptateur": 9.990122297217892,
+          "S1_ecrou_m3": 6.707624090383662,
+          "S1_vis_m3x14_5": 7.212406761137945,
+          "stewart_link_rod/stewart_link_rod": 9.961922877271832,
+          "xl_330/head_front_3dprint": 2.751124889283425
+        }
+      },
+      {
+        "delta_mm": [
+          7.454839232452034,
+          -2.4973328378225768,
+          -2.6416574780697952
+        ],
+        "quaternion_xyzw": [
+          0.6720757965651061,
+          -0.4508974562461488,
+          0.1191925961546432,
+          0.5751510520237675
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 7.762647446988058,
+          "mg90s_stewart_1": 10.219607521619283,
+          "mg90s_stewart_2": 12.766503881643438,
+          "LD2450": 2.5053402435538117,
+          "prise_radar": 6.81844057794293,
+          "stewart_link_rod/stewart_link_rod": 7.378220378326269,
+          "S2_ecrou_frein_m3": 1.0362368913974862,
+          "S2_vis_m3x16": 1.2282239053069135,
+          "stewart_link_rod_2/stewart_link_rod": 1.730125320874842,
+          "xl_330/stewart_link_ball__2": 2.509011484633307,
+          "xl_330/head_front_3dprint": 5.111021714053903
+        }
+      },
+      {
+        "delta_mm": [
+          -10.339831638330866,
+          -13.508107355669726,
+          -16.99305598668495
+        ],
+        "quaternion_xyzw": [
+          -0.4251500808423394,
+          -0.7555447624439394,
+          -0.47203780783832205,
+          -0.1599369521857741
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 10.591584263325101,
+          "mg90s_stewart_1": 2.625451780652006,
+          "mg90s_stewart_2": 9.350861555560474,
+          "pi4_ports": 5.557777619077784,
+          "henge": 9.428621250598853,
+          "henge_connectique": 2.711057449311193,
+          "pi4_pcb": 4.218572370626477,
+          "hp_5w_gabarit": 1.685871533181869,
+          "bague_hp_essai": 3.9495832744055583,
+          "platine_henge_servo": 5.528649005944578,
+          "S1_adaptateur": 9.53927310608967,
+          "S1_palonnier_fourni": 6.664276120982009,
+          "S1_fixations_m2": 6.6557994208243985,
+          "stewart_link_rod/stewart_link_rod": 9.540634587979516,
+          "S2_adaptateur": 9.672305437055808,
+          "S2_palonnier_fourni": 9.31305944928223,
+          "S2_fixations_m2": 7.7849420268808895,
+          "stewart_link_rod_2/stewart_link_rod": 0.07925368455803383
+        }
+      },
+      {
+        "delta_mm": [
+          -9.866669710052129,
+          -94.28410586868102,
+          -3.935906115879021
+        ],
+        "quaternion_xyzw": [
+          -0.5958283935867593,
+          -0.1665354283980232,
+          -0.23926943150276264,
+          -0.748334561297588
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 7.204486129544334,
+          "mg90s_stewart_5": 6.631605978388086,
+          "mg90s_stewart_6": 5.381801604134957,
+          "couvercle_DHT": 2.804409818085402,
+          "fil_option_dht22": 8.031567029840444,
+          "dc15_a01_horn_dummy_4/stewart_link_ball": 2.435880142397597,
+          "S4_vis_m3x13_5": 4.0802598274556985,
+          "stewart_link_rod_4/stewart_link_rod": 3.3447982535007696,
+          "S5_adaptateur": 2.8346582367339126,
+          "S5_fixations_m2": 0.3761384413370865,
+          "S5_ecrou_frein_m3": 4.416797901564698,
+          "S5_vis_m3x16": 4.726945614567926,
+          "stewart_link_rod_5/stewart_link_rod": 2.9039540293345345,
+          "S6_adaptateur": 2.279814657797756,
+          "S6_fixations_m2": 0.788406049903045,
+          "stewart_link_rod_6/stewart_link_rod": 2.234955696132981,
+          "xl_330/neck_reference_3dprint": 0.2029142750744084,
+          "xl_330/head_back_3dprint": 3.6006194152653275,
+          "xl_330/head_front_3dprint": 5.750054501816079
+        }
+      },
+      {
+        "delta_mm": [
+          2.145410780706996,
+          -101.9387561052907,
+          -4.581307397717907
+        ],
+        "quaternion_xyzw": [
+          -0.2119759155281708,
+          0.6719521215094849,
+          0.6776659405865657,
+          -0.21051230511260277
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 7.469794013359035,
+          "mg90s_stewart_5": 7.788507935915794,
+          "mg90s_stewart_6": 7.752457707490448,
+          "LD2450": 3.6368817471358215,
+          "DHT22": 0.672133245317351,
+          "couvercle_DHT": 6.386238309824315,
+          "fil_option_dht22": 8.570196319153112,
+          "stewart_link_rod_4/stewart_link_rod": 2.903439763208315,
+          "stewart_link_rod_5/stewart_link_rod": 5.612122577885241,
+          "S6_adaptateur": 1.3054527079432583,
+          "S6_ecrou_frein_m3": 1.5015913378871806,
+          "S6_vis_m3x16": 0.5076623315551818,
+          "stewart_link_rod_6/stewart_link_rod": 7.186750791852944,
+          "xl_330/neck_reference_3dprint": 1.552020648711249,
+          "xl_330/head_back_3dprint": 0.5047650670774404,
+          "xl_330/head_front_3dprint": 5.939450187821063
+        }
+      },
+      {
+        "delta_mm": [
+          -11.241179857801086,
+          -91.5659630294294,
+          -3.8538348772165847
+        ],
+        "quaternion_xyzw": [
+          -0.6164521275321915,
+          -0.23005366886658934,
+          -0.24444469258491422,
+          -0.7122561871750384
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 7.400156591669189,
+          "mg90s_stewart_5": 6.153804296325317,
+          "mg90s_stewart_6": 2.816833996908974,
+          "couvercle_DHT": 4.356333463847795,
+          "fil_option_dht22": 7.126480867380738,
+          "dc15_a01_horn_dummy_4/stewart_link_ball": 1.3550784453627678,
+          "S4_vis_m3x13_5": 3.027612469868423,
+          "stewart_link_rod_4/stewart_link_rod": 1.7526566546688152,
+          "S5_adaptateur": 3.1206820089265874,
+          "S5_palonnier_fourni": 1.3683298939385895,
+          "S5_fixations_m2": 1.3255796885690565,
+          "S5_ecrou_frein_m3": 3.3372455941619052,
+          "S5_vis_m3x16": 4.169445384789794,
+          "stewart_link_rod_5/stewart_link_rod": 1.8799551672820938,
+          "S6_adaptateur": 6.047333117587559,
+          "S6_palonnier_fourni": 2.2968573133526577,
+          "S6_fixations_m2": 1.8066135018768659,
+          "stewart_link_rod_6/stewart_link_rod": 8.144489748363936,
+          "xl_330/neck_reference_3dprint": 1.2487843016856084,
+          "xl_330/head_back_3dprint": 1.2442454791380797,
+          "xl_330/head_front_3dprint": 6.646538135198686
+        }
+      },
+      {
+        "delta_mm": [
+          6.160768710007993,
+          -98.25324459855045,
+          -5.695643994115031
+        ],
+        "quaternion_xyzw": [
+          -0.17228039791749625,
+          0.6714695014885438,
+          0.6952502946361175,
+          -0.18993472792648444
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_down_3dprint": 3.248075222750228,
+          "body_down_3dprint/body_top_3dprint": 7.824662211571452,
+          "mg90s_stewart_5": 8.135403955232674,
+          "mg90s_stewart_6": 8.257722893767157,
+          "LD2450": 0.42265368679570114,
+          "DHT22": 2.001394016173469,
+          "couvercle_DHT": 8.7555911053738,
+          "fil_option_dht22": 8.58449975609486,
+          "S5_fixations_m2": 1.3347769168772803,
+          "stewart_link_rod_5/stewart_link_rod": 6.9614352058435465,
+          "S6_adaptateur": 0.7282310587753908,
+          "S6_fixations_m2": 1.3083821034014411,
+          "S6_ecrou_frein_m3": 1.7270041395059776,
+          "S6_vis_m3x16": 2.313729748591879,
+          "stewart_link_rod_6/stewart_link_rod": 6.121278809370199,
+          "xl_330/neck_reference_3dprint": 2.231059163463633,
+          "xl_330/head_front_3dprint": 6.074979004855297
+        }
+      },
+      {
+        "delta_mm": [
+          0.09609170134469025,
+          -93.9991136556238,
+          -2.9333600837934313
+        ],
+        "quaternion_xyzw": [
+          -0.5283887505700903,
+          -0.10759042621801135,
+          -0.30108332241968677,
+          -0.786497591488956
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_down_3dprint": 0.4502288336213045,
+          "body_down_3dprint/body_top_3dprint": 10.53899629635428,
+          "mg90s_stewart_5": 6.513977666838752,
+          "mg90s_stewart_6": 5.185923825097934,
+          "LD2450": 4.7993951860837845,
+          "DHT22": 5.314705467159493,
+          "couvercle_DHT": 10.728631821160752,
+          "fil_option_dht22": 8.425091995496741,
+          "stewart_link_rod_6/stewart_link_rod": 4.550664020848613,
+          "xl_330/head_front_3dprint": 5.138960440080423
+        }
+      },
+      {
+        "delta_mm": [
+          3.731605889566346,
+          -93.62554796013896,
+          -7.228013948366353
+        ],
+        "quaternion_xyzw": [
+          -0.4814737001400153,
+          -0.14509915338739648,
+          -0.2668674559715977,
+          -0.8221381104796145
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 9.559343858641528,
+          "mg90s_stewart_5": 4.676987225360101,
+          "mg90s_stewart_6": 5.825849252174882,
+          "LD2450": 1.779685107387697,
+          "DHT22": 4.591933672740087,
+          "couvercle_DHT": 10.597170324064065,
+          "fil_option_dht22": 8.597012697455103,
+          "stewart_link_rod_4/stewart_link_rod": 1.342570221302001,
+          "stewart_link_rod_6/stewart_link_rod": 5.887519292021805,
+          "xl_330/neck_reference_3dprint": 3.9990161431060827,
+          "xl_330/head_back_3dprint": 5.561619379731935,
+          "xl_330/head_front_3dprint": 2.5030731407193496
+        }
+      },
+      {
+        "delta_mm": [
+          -4.284602039912837,
+          -105.36131387121424,
+          -4.7046487431553174
+        ],
+        "quaternion_xyzw": [
+          -0.2373212938101521,
+          0.6745825448601555,
+          0.6738560230145635,
+          -0.18583609423701336
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 10.160582502802253,
+          "mg90s_stewart_5": 8.018598222551287,
+          "mg90s_stewart_6": 7.36852843141285,
+          "DHT22": 1.9672258078897282,
+          "couvercle_DHT": 7.461921336492759,
+          "fil_option_dht22": 8.707365466633123,
+          "dc15_a01_horn_dummy_4/stewart_link_ball": 0.7307749959372742,
+          "S4_vis_m3x13_5": 2.4544304099913994,
+          "stewart_link_rod_4/stewart_link_rod": 8.142870849877944,
+          "stewart_link_rod_5/stewart_link_rod": 7.662015752609905,
+          "S6_adaptateur": 0.22164969647991395,
+          "stewart_link_rod_6/stewart_link_rod": 4.999668088613952,
+          "xl_330/neck_reference_3dprint": 0.4162907667775064,
+          "xl_330/stewart_link_ball__2": 0.46422586388350373,
+          "xl_330/head_front_3dprint": 5.085878671091251
+        }
+      },
+      {
+        "delta_mm": [
+          -5.051327407520436,
+          -103.41245803655214,
+          -6.329097005861854
+        ],
+        "quaternion_xyzw": [
+          -0.22432473051861002,
+          0.6073385950323332,
+          0.7354985954682103,
+          -0.19964984930170754
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 9.450413932697556,
+          "mg90s_stewart_5": 8.579012950721514,
+          "mg90s_stewart_6": 7.079722126220641,
+          "DHT22": 1.8725233319851198,
+          "couvercle_DHT": 6.770933591476983,
+          "fil_option_dht22": 8.564722873299296,
+          "dc15_a01_horn_dummy_4/stewart_link_ball": 0.35555511726567346,
+          "S4_vis_m3x13_5": 1.8970026476669837,
+          "stewart_link_rod_4/stewart_link_rod": 5.986391892813369,
+          "S5_adaptateur": 1.6603333596308045,
+          "S5_palonnier_fourni": 2.697311523324851,
+          "S5_fixations_m2": 2.8935481946512636,
+          "S5_ecrou_frein_m3": 0.9444691662002445,
+          "S5_vis_m3x16": 0.7355500798263885,
+          "stewart_link_rod_5/stewart_link_rod": 6.8653401152160285,
+          "S6_adaptateur": 5.446982534777126,
+          "S6_palonnier_fourni": 1.6470577294120274,
+          "S6_fixations_m2": 1.513900307029316,
+          "stewart_link_rod_6/stewart_link_rod": 6.807586827174044,
+          "xl_330/neck_reference_3dprint": 3.319923990338279,
+          "xl_330/head_back_3dprint": 0.10730893836546374,
+          "xl_330/head_front_3dprint": 7.824658022423039
+        }
+      },
+      {
+        "delta_mm": [
+          -26.445353685639503,
+          2.6408183516828387,
+          -4.972250379696561
+        ],
+        "quaternion_xyzw": [
+          0.0635184981917489,
+          0.5016575655285814,
+          0.8608471520142564,
+          0.05698480678519192
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 12.455678964138214,
+          "mg90s_stewart_2": 3.137323953274473,
+          "dc15_a01_horn_dummy_2/stewart_link_ball": 3.2247405365577815,
+          "S2_adaptateur": 7.266994627505698,
+          "S2_ecrou_frein_m3": 7.238002815167826,
+          "S2_vis_m3x16": 6.381707975427643,
+          "stewart_link_rod_2/stewart_link_rod": 8.231787054108054,
+          "dc15_a01_horn_dummy_3/stewart_link_ball": 11.48170634358663,
+          "S3_adaptateur": 7.652991789573777,
+          "S3_vis_m3x18": 12.139274983913783,
+          "S3_ecrou_frein_m3": 5.967331559554665,
+          "stewart_link_rod_3/stewart_link_rod": 13.479561255425136,
+          "xl_330/head_back_3dprint": 3.1431078163040302,
+          "xl_330/head_front_3dprint": 6.8051176406120994
+        }
+      },
+      {
+        "delta_mm": [
+          -24.516086372989584,
+          2.5019242525932697,
+          -6.1721565796174644
+        ],
+        "quaternion_xyzw": [
+          0.05403868867261905,
+          0.5011863656889209,
+          0.8615012392285613,
+          0.06089057219084229
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 12.069798404972369,
+          "mg90s_stewart_1": 4.345333133997849,
+          "mg90s_stewart_2": 3.2064726441517974,
+          "dc15_a01_horn_dummy_2/stewart_link_ball": 4.0951750267050055,
+          "S2_adaptateur": 7.614325397518796,
+          "S2_ecrou_frein_m3": 7.341479006682976,
+          "S2_vis_m3x16": 6.54174438988032,
+          "stewart_link_rod_2/stewart_link_rod": 8.41285041921099,
+          "dc15_a01_horn_dummy_3/stewart_link_ball": 11.398233881370164,
+          "S3_adaptateur": 8.058358477757569,
+          "S3_vis_m3x18": 12.51583463156343,
+          "S3_ecrou_frein_m3": 6.3935268421418385,
+          "stewart_link_rod_3/stewart_link_rod": 13.356641732783189,
+          "xl_330/head_back_3dprint": 2.7916174311068205,
+          "xl_330/head_front_3dprint": 6.072518150306232
+        }
+      },
+      {
+        "delta_mm": [
+          7.417560484929886,
+          -76.78298232725963,
+          -12.414332431142157
+        ],
+        "quaternion_xyzw": [
+          -0.2558996212800247,
+          0.15692718399345632,
+          0.9299977366555099,
+          -0.2121166013499477
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 3.285929629401304,
+          "mg90s_stewart_5": 3.7610546356052215,
+          "henge": 6.528585444717355,
+          "henge_connectique": 4.892993375917359,
+          "LD2450": 0.6235151765450011,
+          "DHT22": 1.4193940125258901,
+          "couvercle_DHT": 4.728668126341802,
+          "hp_5w_gabarit": 15.610144888675864,
+          "bague_hp_essai": 17.613084204682302,
+          "dc15_a01_horn_dummy/stewart_link_ball": 3.210095685665951,
+          "S1_vis_m3x14_5": 4.05416555304261,
+          "stewart_link_rod/stewart_link_rod": 7.573124237015879,
+          "S5_adaptateur": 6.66001715220502,
+          "S5_palonnier_fourni": 4.846736525596789,
+          "S5_fixations_m2": 4.812964435459856,
+          "dc15_a01_horn_dummy_6/stewart_link_ball": 0.445229564145162,
+          "S6_vis_m3x16": 1.1285173961043835,
+          "stewart_link_rod_6/stewart_link_rod": 9.508138807966676
+        }
+      },
+      {
+        "delta_mm": [
+          2.261121479773749,
+          -72.99565153898612,
+          -15.020456378165804
+        ],
+        "quaternion_xyzw": [
+          -0.21964197721293083,
+          0.18388531232536337,
+          0.9515513312705598,
+          -0.1117750317120215
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 8.467156754983229,
+          "henge": 7.495238331953315,
+          "henge_connectique": 7.601444233080214,
+          "couvercle_DHT": 1.377475020242572,
+          "hp_5w_gabarit": 20.977116590680865,
+          "bague_hp_essai": 18.911688420746145,
+          "dc15_a01_horn_dummy/stewart_link_ball": 3.9760490393215506,
+          "S1_vis_m3x14_5": 5.673985714748589,
+          "stewart_link_rod/stewart_link_rod": 3.472143126422554,
+          "dc15_a01_horn_dummy_4/stewart_link_ball": 1.1007877677865388,
+          "S4_vis_m3x13_5": 2.7933773030011047,
+          "stewart_link_rod_4/stewart_link_rod": 6.682845661589123,
+          "S5_adaptateur": 3.6715356291603536,
+          "S5_palonnier_fourni": 1.5665425163289817,
+          "S5_fixations_m2": 2.271082843714871,
+          "stewart_link_rod_5/stewart_link_rod": 7.5054445009214845,
+          "dc15_a01_horn_dummy_6/stewart_link_ball": 3.5387566626899254,
+          "S6_adaptateur": 0.07657557424099126,
+          "S6_vis_m3x16": 4.1819413713161655,
+          "stewart_link_rod_6/stewart_link_rod": 9.765359375436052,
+          "xl_330/head_front_3dprint": 1.1078505120988926
+        }
+      },
+      {
+        "delta_mm": [
+          -73.10740386333188,
+          -52.18553545183267,
+          -12.951590320228348
+        ],
+        "quaternion_xyzw": [
+          -0.242216581589617,
+          0.1952092739731382,
+          0.9135018529126159,
+          -0.26218091403292165
+        ],
+        "canaux": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "sens_usb": 1,
+        "direction_sortie_jr": -1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 12.443695064218781,
+          "mg90s_stewart_3": 30.12270144374897,
+          "mg90s_stewart_4": 36.24370871760238,
+          "hp_5w_gabarit": 13.507906850869364,
+          "platine_henge_servo": 4.384726031615838,
+          "dc15_a01_horn_dummy_3/stewart_link_ball": 19.33076119488947,
+          "S3_adaptateur": 25.01464098335181,
+          "S3_palonnier_fourni": 21.557494230153704,
+          "S3_fixations_m2": 22.056260302905155,
+          "S3_vis_m3x18": 19.07956316532047,
+          "S3_ecrou_frein_m3": 15.479821999679302,
+          "stewart_link_rod_3/stewart_link_rod": 30.884510167698547,
+          "dc15_a01_horn_dummy_4/stewart_link_ball": 16.271978822844552,
+          "S4_adaptateur": 25.737437914138017,
+          "S4_palonnier_fourni": 17.419047434344073,
+          "S4_fixations_m2": 18.158037675286977,
+          "S4_ecrou_bas_m3": 18.81196667192438,
+          "S4_vis_m3x13_5": 18.045835124838767,
+          "stewart_link_rod_4/stewart_link_rod": 28.999757650246927,
+          "xl_330/stewart_link_ball__2": 2.963616044634384,
+          "xl_330/neck_reference_3dprint": 7.759175488004907
+        }
+      },
+      {
+        "delta_mm": [
+          -72.84685991180015,
+          -53.84695422424109,
+          -13.735610254470387
+        ],
+        "quaternion_xyzw": [
+          -0.2693092172213275,
+          0.15601634090535188,
+          0.9269962247106963,
+          -0.20930706214138392
+        ],
+        "canaux": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "sens_usb": -1,
+        "direction_sortie_jr": 1,
+        "deficits_score": {
+          "body_down_3dprint/body_top_3dprint": 12.05414891172305,
+          "mg90s_stewart_3": 31.360490093910542,
+          "mg90s_stewart_4": 37.59378566622188,
+          "hp_5w_gabarit": 12.65156149375283,
+          "platine_henge_servo": 2.579353013722213,
+          "dc15_a01_horn_dummy_3/stewart_link_ball": 20.93496688091227,
+          "S3_adaptateur": 22.58831277011339,
+          "S3_palonnier_fourni": 21.698828952036088,
+          "S3_fixations_m2": 22.290736145123685,
+          "S3_vis_m3x18": 22.668440578028196,
+          "S3_ecrou_frein_m3": 11.357983624310704,
+          "stewart_link_rod_3/stewart_link_rod": 30.055743096740628,
+          "dc15_a01_horn_dummy_4/stewart_link_ball": 15.379875551520886,
+          "S4_adaptateur": 27.68553692126539,
+          "S4_palonnier_fourni": 18.69883301970883,
+          "S4_fixations_m2": 19.481796775443637,
+          "S4_ecrou_bas_m3": 17.417422107282313,
+          "S4_vis_m3x13_5": 16.22795663843292,
+          "stewart_link_rod_4/stewart_link_rod": 32.59109213598237,
+          "xl_330/stewart_link_ball__2": 2.0902905401305967,
+          "xl_330/neck_reference_3dprint": 7.4773343343010445
+        }
+      }
+    ]
+  },
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.059,
+      "orientation_deg": 0.112,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      225.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    },
+    "ecart_qpos_max": {
+      "descente": 0.0,
+      "repos": 0.0,
+      "reveil": 0.0
+    }
+  },
+  "controle_stl": {
+    "branche_S2": {
+      "descente": {
+        "mg90s_stewart_2": {
+          "min_borne_mm": 3.867,
+          "min_observe_mm": 3.8973,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy_2/stewart_link_ball": {
+          "min_borne_mm": 18.485,
+          "min_observe_mm": 18.5152,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_adaptateur": {
+          "min_borne_mm": 9.985,
+          "min_observe_mm": 10.0148,
+          "pose": 183,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_palonnier_fourni": {
+          "min_borne_mm": 10.043,
+          "min_observe_mm": 10.0728,
+          "pose": 140,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_fixations_m2": {
+          "min_borne_mm": 9.943,
+          "min_observe_mm": 9.9733,
+          "pose": 166,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_ecrou_frein_m3": {
+          "min_borne_mm": 17.572,
+          "min_observe_mm": 17.6023,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_vis_m3x16": {
+          "min_borne_mm": 19.243,
+          "min_observe_mm": 19.2726,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.625,
+          "min_observe_mm": 4.6547,
+          "pose": 122,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "mg90s_stewart_2": {
+          "min_borne_mm": 3.867,
+          "min_observe_mm": 3.8973,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_adaptateur": {
+          "min_borne_mm": 10.322,
+          "min_observe_mm": 10.3517,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_palonnier_fourni": {
+          "min_borne_mm": 10.502,
+          "min_observe_mm": 10.5324,
+          "pose": 60,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_fixations_m2": {
+          "min_borne_mm": 10.628,
+          "min_observe_mm": 10.6583,
+          "pose": 60,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 11.531,
+          "min_observe_mm": 11.5614,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "mg90s_stewart_2": {
+          "min_borne_mm": 3.867,
+          "min_observe_mm": 3.8973,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy_2/stewart_link_ball": {
+          "min_borne_mm": 19.533,
+          "min_observe_mm": 19.5635,
+          "pose": 1042,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_adaptateur": {
+          "min_borne_mm": 9.985,
+          "min_observe_mm": 10.0148,
+          "pose": 152,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_palonnier_fourni": {
+          "min_borne_mm": 10.043,
+          "min_observe_mm": 10.0728,
+          "pose": 242,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_fixations_m2": {
+          "min_borne_mm": 9.943,
+          "min_observe_mm": 9.9733,
+          "pose": 189,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_ecrou_frein_m3": {
+          "min_borne_mm": 18.621,
+          "min_observe_mm": 18.6507,
+          "pose": 1042,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_vis_m3x16": {
+          "min_borne_mm": 20.29,
+          "min_observe_mm": 20.3204,
+          "pose": 1042,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 11.13,
+          "min_observe_mm": 11.1604,
+          "pose": 1502,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "branche_S3": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "branche_S4": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "vers_MakerMind_et_bague_mm": 4.642167426094552,
+    "tete": {
+      "descente": {
+        "xl_330/head_back_3dprint": {
+          "min_borne_mm": 13.55,
+          "min_observe_mm": 13.5802,
+          "pose": 219,
+          "intersection_observee_mm3": 0.0
+        },
+        "xl_330/head_front_3dprint": {
+          "min_borne_mm": 4.171,
+          "min_observe_mm": 4.2007,
+          "pose": 199,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "xl_330/head_back_3dprint": {
+          "min_borne_mm": 14.04,
+          "min_observe_mm": 14.07,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "xl_330/head_front_3dprint": {
+          "min_borne_mm": 4.677,
+          "min_observe_mm": 4.7074,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "xl_330/head_back_3dprint": {
+          "min_borne_mm": 14.071,
+          "min_observe_mm": 14.1006,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "xl_330/head_front_3dprint": {
+          "min_borne_mm": 4.699,
+          "min_observe_mm": 4.7291,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "servo2040_cablee": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 107.78504
+        },
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 10.93908
+        },
+        "dc15_a01_horn_dummy/stewart_link_ball": {
+          "min_borne_mm": 2.905,
+          "min_observe_mm": 2.9345,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 217.46558
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 6.63788
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 5.11162
+        },
+        "S1_ecrou_m3": {
+          "min_borne_mm": 0.075,
+          "min_observe_mm": 0.1054,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_vis_m3x14_5": {
+          "min_borne_mm": 1.219,
+          "min_observe_mm": 1.2486,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 257,
+          "intersection_observee_mm3": 0.75787
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 107.78504
+        },
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 10.93908
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 2.098,
+          "min_observe_mm": 2.1278,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 2.212,
+          "min_observe_mm": 2.2415,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 2.209,
+          "min_observe_mm": 2.2388,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 0.22336
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 107.78504
+        },
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 10.93908
+        },
+        "dc15_a01_horn_dummy/stewart_link_ball": {
+          "min_borne_mm": 2.464,
+          "min_observe_mm": 2.4938,
+          "pose": 564,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 363.24971
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 8.83889
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 7.62188
+        },
+        "S1_ecrou_m3": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 576,
+          "intersection_observee_mm3": 0.03178
+        },
+        "S1_vis_m3x14_5": {
+          "min_borne_mm": 0.759,
+          "min_observe_mm": 0.7889,
+          "pose": 564,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 1.47284
+        }
+      }
+    },
+    "fiches_jr": {
+      "descente": {
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0.196,
+          "min_observe_mm": 0.2257,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 54.17323
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 2.13287
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 2.30307
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 257,
+          "intersection_observee_mm3": 17.82433
+        }
+      },
+      "repos": {
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0.196,
+          "min_observe_mm": 0.2257,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 1.898,
+          "min_observe_mm": 1.9278,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 2.14,
+          "min_observe_mm": 2.17,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 2.594,
+          "min_observe_mm": 2.6242,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 11.38127
+        }
+      },
+      "reveil": {
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0.196,
+          "min_observe_mm": 0.2257,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 82.69277
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 4.95322
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 5.72765
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 114,
+          "intersection_observee_mm3": 1e-05
+        }
+      }
+    },
+    "sortie_fils_jr": {
+      "descente": {
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 257,
+          "intersection_observee_mm3": 64.29956
+        }
+      },
+      "repos": {
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 122.75194
+        }
+      },
+      "reveil": {
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 114,
+          "intersection_observee_mm3": 3.69905
+        }
+      }
+    },
+    "sortie_bornier_servo": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 342.34337
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 342.34337
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 342.34337
+        }
+      }
+    },
+    "goobay": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0.909,
+          "min_observe_mm": 0.9392,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy/stewart_link_ball": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 15.18369
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 125.70597
+        },
+        "S1_ecrou_m3": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 31,
+          "intersection_observee_mm3": 7.91129
+        },
+        "S1_vis_m3x14_5": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 31,
+          "intersection_observee_mm3": 61.0097
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 128,
+          "intersection_observee_mm3": 0.22233
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0.909,
+          "min_observe_mm": 0.9392,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0.909,
+          "min_observe_mm": 0.9392,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy/stewart_link_ball": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 185.93159
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 258.089
+        },
+        "S1_ecrou_m3": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 12.38637
+        },
+        "S1_vis_m3x14_5": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 68.70912
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 126.22538
+        }
+      }
+    },
+    "depart_usb": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 91.47563
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 91.47563
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 91.47563
+        }
+      }
+    },
+    "vis_carte_S4": {
+      "descente": {
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 20.63108
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 2.706,
+          "min_observe_mm": 2.7358,
+          "pose": 118,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 3.064,
+          "min_observe_mm": 3.0943,
+          "pose": 119,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "S1_adaptateur": {
+          "min_borne_mm": 2.734,
+          "min_observe_mm": 2.7637,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 924,
+          "intersection_observee_mm3": 0.42085
+        },
+        "S1_palonnier_fourni": {
+          "min_borne_mm": 2.706,
+          "min_observe_mm": 2.7356,
+          "pose": 324,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 3.058,
+          "min_observe_mm": 3.0883,
+          "pose": 290,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "cadre": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 248.77376
+        },
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 44.9444
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 63,
+          "intersection_observee_mm3": 0.03464
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 2.748,
+          "min_observe_mm": 2.7775,
+          "pose": 120,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_ecrou_m3": {
+          "min_borne_mm": 1.597,
+          "min_observe_mm": 1.6269,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_vis_m3x14_5": {
+          "min_borne_mm": 1.709,
+          "min_observe_mm": 1.7391,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 248.77376
+        },
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 44.9444
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 2.262,
+          "min_observe_mm": 2.2923,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 248.77376
+        },
+        "mg90s_stewart_1": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 0,
+          "intersection_observee_mm3": 44.9444
+        },
+        "S1_adaptateur": {
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 230,
+          "intersection_observee_mm3": 9.19385
+        },
+        "S1_fixations_m2": {
+          "min_borne_mm": 2.734,
+          "min_observe_mm": 2.7645,
+          "pose": 259,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_ecrou_m3": {
+          "min_borne_mm": 1.531,
+          "min_observe_mm": 1.5609,
+          "pose": 564,
+          "intersection_observee_mm3": 0.0
+        },
+        "S1_vis_m3x14_5": {
+          "min_borne_mm": 1.335,
+          "min_observe_mm": 1.3653,
+          "pose": 564,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    }
+  },
+  "circuit_nu": {
+    "descente": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 27.88913
+      },
+      "mg90s_stewart_1": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 0.7668
+      },
+      "dc15_a01_horn_dummy/stewart_link_ball": {
+        "min_borne_mm": 2.944,
+        "min_observe_mm": 2.9744,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 63,
+        "intersection_observee_mm3": 46.88818
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 0.226,
+        "min_observe_mm": 0.2561,
+        "pose": 111,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 63,
+        "intersection_observee_mm3": 0.18068
+      },
+      "S1_ecrou_m3": {
+        "min_borne_mm": 0.44,
+        "min_observe_mm": 0.4702,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_vis_m3x14_5": {
+        "min_borne_mm": 2.101,
+        "min_observe_mm": 2.1307,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 27.88913
+      },
+      "mg90s_stewart_1": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 0.7668
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 2.361,
+        "min_observe_mm": 2.3913,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 2.212,
+        "min_observe_mm": 2.2415,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 2.217,
+        "min_observe_mm": 2.2469,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 27.88913
+      },
+      "mg90s_stewart_1": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 0.7668
+      },
+      "dc15_a01_horn_dummy/stewart_link_ball": {
+        "min_borne_mm": 2.576,
+        "min_observe_mm": 2.6056,
+        "pose": 564,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 25.62196
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 0.226,
+        "min_observe_mm": 0.2558,
+        "pose": 340,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 0.02839
+      },
+      "S1_ecrou_m3": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 561,
+        "intersection_observee_mm3": 7e-05
+      },
+      "S1_vis_m3x14_5": {
+        "min_borne_mm": 1.582,
+        "min_observe_mm": 1.6121,
+        "pose": 564,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "contreplaque_en_scene": {
+    "volumes_mm3": [
+      20249.659217448563,
+      3.9980719777898965e-07,
+      1.652294452370029e-07,
+      9.000787115631681e-08,
+      2.620832856577946e-08,
+      5.861775564941496e-09,
+      4.083563848178429e-09,
+      2.0869396766265425e-09,
+      4.240917376931337e-10,
+      -1.3322676295501878e-15
+    ],
+    "monobloc": true,
+    "jeu_carte_mm": 3.4719192066088556,
+    "volume_mm3": 20250.026519924577,
+    "nervures": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 4.614,
+          "min_observe_mm": 4.6443,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 3.529,
+          "min_observe_mm": 3.5594,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.408,
+          "min_observe_mm": 4.4385,
+          "pose": 366,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.318,
+          "min_observe_mm": 3.3478,
+          "pose": 121,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 4.614,
+          "min_observe_mm": 4.6443,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 3.529,
+          "min_observe_mm": 3.5594,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.458,
+          "min_observe_mm": 4.4878,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 4.614,
+          "min_observe_mm": 4.6443,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 3.529,
+          "min_observe_mm": 3.5594,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.408,
+          "min_observe_mm": 4.4376,
+          "pose": 36,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "fichier_essai": "contreplaque-degagee.stl"
+  },
+  "contreplaque_reprise": {
+    "volumes_apres_poche_mm3": [
+      8389.818131656953,
+      8142.048682891249,
+      2670.0194930058055,
+      22.477759012983963
+    ],
+    "monobloc": true,
+    "essais_nervure": [
+      {
+        "seuil": 7.5,
+        "attaches_accessibles": [
+          254,
+          20,
+          1
+        ],
+        "ilots_inaccessibles": [
+          1,
+          2
+        ]
+      },
+      {
+        "seuil": 6.5,
+        "attaches_accessibles": [
+          312,
+          64,
+          11
+        ],
+        "ilots_inaccessibles": [
+          1,
+          2
+        ]
+      },
+      {
+        "seuil": 5.7,
+        "attaches_accessibles": [
+          337,
+          82,
+          30
+        ],
+        "ilots_inaccessibles": [
+          1,
+          2
+        ]
+      },
+      {
+        "seuil": 5.1,
+        "attaches_accessibles": [
+          438,
+          188,
+          62
+        ],
+        "ilots_inaccessibles": [
+          2
+        ]
+      },
+      {
+        "seuil": 4.6,
+        "attaches_accessibles": [
+          607,
+          360,
+          93
+        ],
+        "ilots_inaccessibles": [
+          2
+        ]
+      },
+      {
+        "seuil": 4.0,
+        "attaches_accessibles": [
+          679,
+          456,
+          182
+        ],
+        "ilots_inaccessibles": [
+          2
+        ]
+      },
+      {
+        "seuil": 3.5,
+        "attaches_accessibles": [
+          876,
+          801,
+          234
+        ],
+        "volumes_apres_union_mm3": [
+          20601.871373,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      }
+    ],
+    "jeu_carte_mm": 1.2140591090798132,
+    "volume_mm3": 20602.49055235417,
+    "seuil_grille_mm": 3.5,
+    "ancrages_mm3": [
+      6.7048810866954875,
+      2.496912863565845,
+      7.6796101408980455
+    ],
+    "nervures": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 2.384,
+          "min_observe_mm": 2.4141,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 4.475,
+          "min_observe_mm": 4.5051,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.199,
+          "min_observe_mm": 2.2294,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.408,
+          "min_observe_mm": 4.4385,
+          "pose": 366,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 2.904,
+          "min_observe_mm": 2.9336,
+          "pose": 125,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 2.384,
+          "min_observe_mm": 2.4141,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 4.475,
+          "min_observe_mm": 4.5051,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.199,
+          "min_observe_mm": 2.2294,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.458,
+          "min_observe_mm": 4.4878,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 2.384,
+          "min_observe_mm": 2.4141,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "hp_5w_gabarit": {
+          "min_borne_mm": 4.475,
+          "min_observe_mm": 4.5051,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 2.199,
+          "min_observe_mm": 2.2294,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.408,
+          "min_observe_mm": 4.4376,
+          "pose": 36,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    }
+  },
+  "soulagement": {
+    "volumes_mm3": [
+      20249.659217448563,
+      3.9980719777898965e-07,
+      1.652294452370029e-07,
+      9.000787115631681e-08,
+      2.620832856577946e-08,
+      5.861775564941496e-09,
+      4.083563848178429e-09,
+      2.0869396766265425e-09,
+      4.240917376931337e-10,
+      -1.3322676295501878e-15
+    ],
+    "monobloc": true,
+    "jeu_carte_mm": 3.4719192066088556,
+    "volume_mm3": 20250.026519924577,
+    "nervures": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 4.614,
+          "min_observe_mm": 4.6443,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 3.529,
+          "min_observe_mm": 3.5594,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.408,
+          "min_observe_mm": 4.4385,
+          "pose": 366,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.318,
+          "min_observe_mm": 3.3478,
+          "pose": 121,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 4.614,
+          "min_observe_mm": 4.6443,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 3.529,
+          "min_observe_mm": 3.5594,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.458,
+          "min_observe_mm": 4.4878,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 4.614,
+          "min_observe_mm": 4.6443,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 4.055,
+          "min_observe_mm": 4.0852,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "bague_hp_essai": {
+          "min_borne_mm": 3.529,
+          "min_observe_mm": 3.5594,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod/stewart_link_rod": {
+          "min_borne_mm": 4.408,
+          "min_observe_mm": 4.4376,
+          "pose": 36,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    }
+  },
+  "DHT22": {
+    "descente": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.101,
+        "min_observe_mm": 3.131,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.672,
+        "min_observe_mm": 3.7016,
+        "pose": 186,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.611,
+        "min_observe_mm": 3.6408,
+        "pose": 29,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 4.66,
+        "min_observe_mm": 4.6902,
+        "pose": 225,
+        "intersection_observee_mm3": 0.0
+      },
+      "S5_vis_m3x16": {
+        "min_borne_mm": 4.482,
+        "min_observe_mm": 4.5122,
+        "pose": 153,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.639,
+        "min_observe_mm": 5.6694,
+        "pose": 150,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.64,
+        "min_observe_mm": 3.6704,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.843,
+        "min_observe_mm": 3.8734,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.85,
+        "min_observe_mm": 3.8801,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 5.914,
+        "min_observe_mm": 5.9443,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.537,
+        "min_observe_mm": 3.5674,
+        "pose": 554,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.868,
+        "min_observe_mm": 3.8975,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.611,
+        "min_observe_mm": 3.6408,
+        "pose": 479,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 5.992,
+        "min_observe_mm": 6.0218,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S5_vis_m3x16": {
+        "min_borne_mm": 4.482,
+        "min_observe_mm": 4.5122,
+        "pose": 267,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.871,
+        "min_observe_mm": 5.901,
+        "pose": 261,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "MakerMind": {
+    "descente": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.825,
+        "min_observe_mm": 5.8547,
+        "pose": 483,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.881,
+        "min_observe_mm": 3.9106,
+        "pose": 426,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.825,
+        "min_observe_mm": 5.8546,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.881,
+        "min_observe_mm": 3.9106,
+        "pose": 29,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.824,
+        "min_observe_mm": 5.8539,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.885,
+        "min_observe_mm": 3.9146,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "Goobay": {
+    "descente": {},
+    "repos": {},
+    "reveil": {}
+  }
+}

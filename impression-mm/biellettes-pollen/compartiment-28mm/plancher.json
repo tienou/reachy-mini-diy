@@ -1,0 +1,189 @@
+{
+  "descente_mm": 2.3,
+  "rayon_ouverture_mm": 55,
+  "reference_mm": 30.3,
+  "controles_pied": {
+    "60": {
+      "pi-axial": [
+        0,
+        "body_foot_3dprint/dc15_a01_horn_dummy",
+        "descente",
+        0.0
+      ],
+      "henge-axial": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "fil_option_dht22": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "tablette": [
+        4.116,
+        "body_foot_3dprint/body_turning_3dprint",
+        "descente",
+        4.1457
+      ]
+    },
+    "30": {
+      "pi-axial": [
+        2.37,
+        "porte-fusible-lame-reserve",
+        "descente",
+        2.4003
+      ],
+      "henge-axial": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "fil_option_dht22": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "tablette": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ]
+    },
+    "15": {
+      "pi-axial": [
+        3.87,
+        "porte-fusible-lame-reserve",
+        "descente",
+        3.9003
+      ],
+      "henge-axial": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "fil_option_dht22": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "tablette": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ]
+    },
+    "22": {
+      "pi-axial": [
+        3.17,
+        "porte-fusible-lame-reserve",
+        "descente",
+        3.2003
+      ],
+      "henge-axial": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "fil_option_dht22": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "tablette": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ]
+    },
+    "26": {
+      "pi-axial": [
+        2.77,
+        "porte-fusible-lame-reserve",
+        "descente",
+        2.8003
+      ],
+      "henge-axial": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "fil_option_dht22": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "tablette": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ]
+    },
+    "24": {
+      "pi-axial": [
+        2.97,
+        "porte-fusible-lame-reserve",
+        "descente",
+        3.0003
+      ],
+      "henge-axial": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "fil_option_dht22": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "tablette": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ]
+    },
+    "23": {
+      "pi-axial": [
+        3.07,
+        "porte-fusible-lame-reserve",
+        "descente",
+        3.1003
+      ],
+      "henge-axial": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "fil_option_dht22": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ],
+      "tablette": [
+        4.32,
+        "seuil",
+        "cycle",
+        null
+      ]
+    }
+  }
+}

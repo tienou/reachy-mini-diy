@@ -1,5 +1,5 @@
 {
-  "configuration": "Coque Pollen, MG90S, biellette nº 3 Pollen, capteur DHT22 nu sur le flanc avant à −50°.",
+  "configuration": "Coque Pollen, capteur DHT22 sur le flanc avant, routes identiques pour les deux variantes. Enveloppes AliExpress Ø10 × 15. Sur les MG90S, un adaptateur Pollen spécifique est disponible pour S3.",
   "cassette": {
     "angle_deg": -50,
     "centre_grille_z_mm": 110,
@@ -318,14 +318,14 @@
   },
   "autres_fils": {
     "borne_toutes_poses_mm": {
-      "PD → F1": 49.1014,
-      "F1 sortie → Q1": 5.9434,
-      "Q1 → Henge entrée": 5.9442,
-      "Henge → F2": 22.6983,
-      "F2 sortie → Q2": 28.7003,
+      "PD → F1": 49.1314,
+      "F1 sortie → Q1": 5.9925,
+      "Q1 → Henge entrée": 5.9932,
+      "Henge → F2": 27.1969,
+      "F2 sortie → Q2": 23.2033,
       "Q2 → bornier": 50.0,
       "Henge → Pi 5 V": 50.0,
-      "bascule → Q1": 7.1789,
+      "bascule → Q1": 7.228,
       "LED → Henge": 11.6803,
       "jack → Pi audio": 35.2897,
       "GPIO → Q2": 3.4931,
@@ -337,10 +337,10 @@
       "GPIO → LTR303": 3.5118,
       "GPIO → radar": 3.3331,
       "JR 1 → S1": 23.2131,
-      "JR 3 → S2": 34.2296,
+      "JR 3 → S2": 34.6447,
       "JR 5 → S3": 28.4271,
       "JR 7 → S4": 11.0563,
-      "JR 9 → S5": 4.3768,
+      "JR 9 → S5": 4.3902,
       "JR 11 → S6": 45.1446,
       "JR 13 → lacet": 50.0,
       "JR 17 → reprise cou": 50.0,
@@ -355,19 +355,15 @@
     },
     "sortie_zone_commune_mm_avant_apres": {
       "GPIO → Q2": [
-        2.76953125,
         2.759765625
       ],
       "GPIO → reprise cou": [
-        3.4375,
         3.39453125
       ],
       "GPIO → LTR303": [
-        3.357421875,
         3.3046875
       ],
       "GPIO → radar": [
-        3.271484375,
         3.201171875
       ]
     }
@@ -409,12 +405,12 @@
         ],
         "fil_stl_relu_jeux_mm": {
           "mg90s_stewart_3": 15.0,
-          "mg90s_stewart_4": 9.974262874182793,
-          "platine_henge_servo": 3.2400103371440254,
-          "contreplaque_henge_servo": 14.468248330976577,
-          "body_down_3dprint": 4.183443114274511,
-          "body_top_3dprint": 3.417009662076724,
-          "couvercle_DHT": 3.559703514401159
+          "mg90s_stewart_4": 9.974260950249576,
+          "platine_henge_servo": 3.240010519507324,
+          "contreplaque_henge_servo": 14.468248412037076,
+          "body_down_3dprint": 4.846043352508822,
+          "body_top_3dprint": 3.417009240270609,
+          "couvercle_DHT": 3.559704085459925
         }
       },
       "balayage": {
@@ -422,13 +418,13 @@
           3,
           -1
         ],
-        "longueur_mm": 241.69231577502333,
+        "longueur_mm": 230.87737221188996,
         "fixes_fil_entier_mm": {
           "mg90s_stewart_3": 15.0,
           "mg90s_stewart_4": 9.97426192088292,
           "platine_henge_servo": 3.2400080527652846,
           "contreplaque_henge_servo": 14.468249735103736,
-          "body_down_3dprint": 4.183445409725881,
+          "body_down_3dprint": 4.846041771016944,
           "body_top_3dprint": 3.4170096034548143
         },
         "voisins": {
@@ -468,24 +464,6 @@
               "min_observe_mm": 3.6231,
               "pose": 257,
               "intersection_observee_mm3": 0.0
-            },
-            "dc15_a01_horn_dummy_4/stewart_link_ball": {
-              "min_borne_mm": 3.696,
-              "min_observe_mm": 3.7257,
-              "pose": 224,
-              "intersection_observee_mm3": 0.0
-            },
-            "stewart_link_rod_4/stewart_link_rod": {
-              "min_borne_mm": 3.182,
-              "min_observe_mm": 3.2122,
-              "pose": 236,
-              "intersection_observee_mm3": 0.0
-            },
-            "stewart_link_rod_5/stewart_link_rod": {
-              "min_borne_mm": 3.712,
-              "min_observe_mm": 3.7423,
-              "pose": 130,
-              "intersection_observee_mm3": 0.0
             }
           },
           "levee": {
@@ -523,12 +501,6 @@
               "min_borne_mm": 3.593,
               "min_observe_mm": 3.6231,
               "pose": 916,
-              "intersection_observee_mm3": 0.0
-            },
-            "stewart_link_rod_5/stewart_link_rod": {
-              "min_borne_mm": 3.813,
-              "min_observe_mm": 3.8429,
-              "pose": 328,
               "intersection_observee_mm3": 0.0
             }
           }
@@ -583,12 +555,12 @@
         ],
         "fil_stl_relu_jeux_mm": {
           "mg90s_stewart_3": 15.0,
-          "mg90s_stewart_4": 9.974262874182793,
-          "platine_henge_servo": 3.2400103371440254,
-          "contreplaque_henge_servo": 5.35021516176597,
-          "body_down_3dprint": 4.183443114274511,
-          "body_top_3dprint": 3.417009662076724,
-          "couvercle_DHT": 3.559703514401159
+          "mg90s_stewart_4": 9.974260950249576,
+          "platine_henge_servo": 3.240010519507324,
+          "contreplaque_henge_servo": 5.350215680796782,
+          "body_down_3dprint": 4.846043352508822,
+          "body_top_3dprint": 3.417009240270609,
+          "couvercle_DHT": 3.559704085459925
         }
       },
       "balayage": {
@@ -596,13 +568,13 @@
           3,
           -1
         ],
-        "longueur_mm": 241.69231577502333,
+        "longueur_mm": 230.87737221188996,
         "fixes_fil_entier_mm": {
           "mg90s_stewart_3": 15.0,
           "mg90s_stewart_4": 9.97426192088292,
           "platine_henge_servo": 3.2400080527652846,
           "contreplaque_henge_servo": 5.350213953699115,
-          "body_down_3dprint": 4.183445409725881,
+          "body_down_3dprint": 4.846041771016944,
           "body_top_3dprint": 3.4170096034548143
         },
         "voisins": {
@@ -642,24 +614,6 @@
               "min_observe_mm": 3.6231,
               "pose": 257,
               "intersection_observee_mm3": 0.0
-            },
-            "dc15_a01_horn_dummy_4/stewart_link_ball": {
-              "min_borne_mm": 3.696,
-              "min_observe_mm": 3.7257,
-              "pose": 224,
-              "intersection_observee_mm3": 0.0
-            },
-            "stewart_link_rod_4/stewart_link_rod": {
-              "min_borne_mm": 3.182,
-              "min_observe_mm": 3.2122,
-              "pose": 236,
-              "intersection_observee_mm3": 0.0
-            },
-            "stewart_link_rod_5/stewart_link_rod": {
-              "min_borne_mm": 3.712,
-              "min_observe_mm": 3.7423,
-              "pose": 130,
-              "intersection_observee_mm3": 0.0
             }
           },
           "levee": {
@@ -698,12 +652,6 @@
               "min_observe_mm": 3.6231,
               "pose": 916,
               "intersection_observee_mm3": 0.0
-            },
-            "stewart_link_rod_5/stewart_link_rod": {
-              "min_borne_mm": 3.813,
-              "min_observe_mm": 3.8429,
-              "pose": 328,
-              "intersection_observee_mm3": 0.0
             }
           }
         },
@@ -721,5 +669,477 @@
         }
       }
     }
+  },
+  "chapes_aliexpress": {
+    "modele": "Six bielles, entraxe 85 mm. À chaque extrémité, chape cylindrique Ø10 × 15 mm, centre de bille à 5 mm du bout. Tige M3. Inerties et articulations Pollen. Visserie réelle et butées de la chape à vérifier.",
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.058,
+        "orientation_deg": 0.11,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 29.31,
+        "levee_verticale_mm": [
+          -0.01,
+          -0.039,
+          12.133
+        ]
+      },
+      "derive_premiers_5mm": 0.37,
+      "emprise_mm": [
+        200.84,
+        155.0,
+        225.62
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.06,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "phases": {
+      "descente_et_repos": {
+        "pas_physique": 66481,
+        "angles_inferieurs_deg": [
+          10.315,
+          10.067,
+          10.37,
+          10.431,
+          10.415,
+          10.687
+        ],
+        "bornes_et_temoin": {
+          "10mm_bas": [
+            3.368,
+            3.422,
+            4
+          ],
+          "10mm_haut": [
+            20.0,
+            20.0,
+            1
+          ],
+          "10mm_tige": [
+            10.187,
+            10.272,
+            5
+          ]
+        },
+        "bornes_par_branche_S1_a_S6_mm": {
+          "10mm_bas": [
+            20.0,
+            20.0,
+            20.0,
+            3.3685,
+            3.3831,
+            20.0
+          ],
+          "10mm_haut": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "10mm_tige": [
+            20.0,
+            20.0,
+            20.0,
+            12.2391,
+            10.1866,
+            20.0
+          ]
+        }
+      },
+      "reveil": {
+        "pas_physique": 14657,
+        "angles_inferieurs_deg": [
+          12.419,
+          11.363,
+          8.749,
+          8.669,
+          12.83,
+          12.214
+        ],
+        "bornes_et_temoin": {
+          "10mm_bas": [
+            3.846,
+            3.93,
+            5
+          ],
+          "10mm_haut": [
+            20.0,
+            20.0,
+            1
+          ],
+          "10mm_tige": [
+            10.268,
+            10.378,
+            5
+          ]
+        },
+        "bornes_par_branche_S1_a_S6_mm": {
+          "10mm_bas": [
+            20.0,
+            20.0,
+            20.0,
+            5.6605,
+            3.8461,
+            20.0
+          ],
+          "10mm_haut": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "10mm_tige": [
+            20.0,
+            20.0,
+            20.0,
+            10.5939,
+            10.2683,
+            20.0
+          ]
+        }
+      }
+    }
+  },
+  "adaptateur_S3_aux_six_positions": {
+    "descente": {
+      "6": {
+        "pose": 0,
+        "piece": "adaptateur",
+        "obstacle": "contreplaque_henge_servo",
+        "volume_mm3": 0.175
+      },
+      "2": {
+        "pose": 38,
+        "piece": "adaptateur",
+        "obstacle": "contreplaque_henge_servo",
+        "volume_mm3": 0.015
+      },
+      "4": {
+        "pose": 38,
+        "piece": "adaptateur",
+        "obstacle": "contreplaque_henge_servo",
+        "volume_mm3": 0.168
+      }
+    },
+    "levee": {
+      "6": {
+        "pose": 0,
+        "piece": "adaptateur",
+        "obstacle": "platine_henge_servo",
+        "volume_mm3": 2.525
+      },
+      "4": {
+        "pose": 57,
+        "piece": "adaptateur",
+        "obstacle": "contreplaque_henge_servo",
+        "volume_mm3": 0.047
+      },
+      "2": {
+        "pose": 380,
+        "piece": "adaptateur",
+        "obstacle": "contreplaque_henge_servo",
+        "volume_mm3": 0.969
+      }
+    }
+  },
+  "radar_optionnel": {
+    "diametre_cordon_mm": 3,
+    "longueur_mm": 288.7492557830178,
+    "jeu_fil_entier_avant_apres_mm": {
+      "vis_couvercle_vs_dht22_mm": 4.655305880244379,
+      "raccords": [
+        22,
+        -155
+      ],
+      "avant": {
+        "coque_inferieure_mm": 1.1620013359029822,
+        "coupure_generale_mm": 1.8487835670646462,
+        "cassette_DHT22_mm": 10.23389211858113
+      },
+      "apres": {
+        "coque_inferieure_mm": 1.1620013359029822,
+        "coupure_generale_mm": 1.8538508650396888,
+        "cassette_DHT22_mm": 10.23389211858113
+      }
+    },
+    "troncon_deplace_contre_pieces": {
+      "descente": {
+        "body_down_3dprint/body_down_3dprint": {
+          "min_borne_mm": 2.355,
+          "min_observe_mm": 2.3851,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 7.755,
+          "min_observe_mm": 7.7847,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "servo2040_cablee": {
+          "min_borne_mm": 7.768,
+          "min_observe_mm": 7.7977,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "platine_henge_servo": {
+          "min_borne_mm": 7.728,
+          "min_observe_mm": 7.7584,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "coupure-generale-2814": {
+          "min_borne_mm": 1.825,
+          "min_observe_mm": 1.855,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy_4/mp01062_stewart_arm_3": {
+          "min_borne_mm": 6.648,
+          "min_observe_mm": 6.6776,
+          "pose": 224,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy_5/mp01062_stewart_arm_3": {
+          "min_borne_mm": 3.292,
+          "min_observe_mm": 3.3222,
+          "pose": 165,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy_5/stewart_link_ball": {
+          "min_borne_mm": 7.064,
+          "min_observe_mm": 7.0939,
+          "pose": 165,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "levee": {
+        "body_down_3dprint/body_down_3dprint": {
+          "min_borne_mm": 2.355,
+          "min_observe_mm": 2.3851,
+          "pose": 916,
+          "intersection_observee_mm3": 0.0
+        },
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 7.755,
+          "min_observe_mm": 7.7847,
+          "pose": 916,
+          "intersection_observee_mm3": 0.0
+        },
+        "servo2040_cablee": {
+          "min_borne_mm": 7.768,
+          "min_observe_mm": 7.7977,
+          "pose": 916,
+          "intersection_observee_mm3": 0.0
+        },
+        "platine_henge_servo": {
+          "min_borne_mm": 7.728,
+          "min_observe_mm": 7.7584,
+          "pose": 916,
+          "intersection_observee_mm3": 0.0
+        },
+        "coupure-generale-2814": {
+          "min_borne_mm": 1.825,
+          "min_observe_mm": 1.855,
+          "pose": 916,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy_5/mp01062_stewart_arm_3": {
+          "min_borne_mm": 3.292,
+          "min_observe_mm": 3.3222,
+          "pose": 241,
+          "intersection_observee_mm3": 0.0
+        },
+        "dc15_a01_horn_dummy_5/stewart_link_ball": {
+          "min_borne_mm": 7.064,
+          "min_observe_mm": 7.0936,
+          "pose": 240,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 7.857,
+          "min_observe_mm": 7.8874,
+          "pose": 243,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "troncon_deplace_contre_fils": {
+      "borne_toutes_poses_mm": {
+        "PD → F1": 50.0,
+        "F1 sortie → Q1": 13.5649,
+        "Q1 → Henge entrée": 3.85,
+        "Henge → F2": 39.111,
+        "F2 sortie → Q2": 36.2592,
+        "Q2 → bornier": 50.0,
+        "Henge → Pi 5 V": 50.0,
+        "bascule → Q1": 14.8004,
+        "LED → Henge": 18.8612,
+        "jack → Pi audio": 49.0915,
+        "GPIO → Q2": 5.3738,
+        "Pi USB → USB Servo": 34.7149,
+        "Pi USB → reprise cou": 50.0,
+        "GPIO → reprise cou": 17.5693,
+        "HP → reprise cou": 50.0,
+        "JR 15 → reprise cou": 50.0,
+        "GPIO → DHT22": 7.7653,
+        "GPIO → LTR303": 10.4296,
+        "JR 1 → S1": 41.4886,
+        "JR 3 → S2": 39.5011,
+        "JR 5 → S3": 46.85,
+        "JR 7 → S4": 25.003,
+        "JR 9 → S5": 9.9291,
+        "JR 11 → S6": 39.8976,
+        "JR 13 → lacet": 50.0,
+        "JR 17 → reprise cou": 50.0,
+        "Pi USB caméra → reprise cou": 50.0,
+        "jonction tête → Flex": 50.0,
+        "jonction tête → caméra": 50.0,
+        "jonction tête → GY521": 50.0,
+        "jonction tête → NFC": 50.0,
+        "jonction tête → antenne G": 50.0,
+        "jonction tête → antenne D": 50.0,
+        "jonction tête → Flex SPK": 50.0
+      },
+      "sortie_zone_commune_mm_avant_apres": {}
+    },
+    "troncon_deplace_contre_chapes": {
+      "descente_et_repos": {
+        "pas_physique": 66481,
+        "angles_inferieurs_deg": [
+          10.315,
+          10.067,
+          10.37,
+          10.431,
+          10.415,
+          10.687
+        ],
+        "bornes_et_temoin": {
+          "10mm_bas": [
+            5.597,
+            5.695,
+            5
+          ],
+          "10mm_haut": [
+            20.0,
+            20.0,
+            1
+          ],
+          "10mm_tige": [
+            14.194,
+            14.286,
+            5
+          ]
+        }
+      },
+      "reveil": {
+        "pas_physique": 14657,
+        "angles_inferieurs_deg": [
+          12.419,
+          11.363,
+          8.749,
+          8.669,
+          12.83,
+          12.214
+        ],
+        "bornes_et_temoin": {
+          "10mm_bas": [
+            5.53,
+            5.639,
+            5
+          ],
+          "10mm_haut": [
+            20.0,
+            20.0,
+            1
+          ],
+          "10mm_tige": [
+            14.71,
+            14.817,
+            5
+          ]
+        }
+      }
+    }
+  },
+  "biellettes_pollen_S4_S5": {
+    "descente": {
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 4.235,
+        "min_observe_mm": 4.2653,
+        "pose": 226,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.638,
+        "min_observe_mm": 5.6678,
+        "pose": 149,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "levee": {
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 5.811,
+        "min_observe_mm": 5.8413,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.855,
+        "min_observe_mm": 5.8853,
+        "pose": 261,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "lecture_des_mesures": "Bornes de simulation, en mm entre surfaces. Les distances plafonnées sont des bornes inférieures. Le tronçon libre du DHT22 commence à 7 mm du départ commun du GPIO. Les contacts voulus aux broches sont exclus des jeux de passage.",
+  "comparaison_34_fils_avant_mm": {
+    "PD → F1": 49.1314,
+    "F1 sortie → Q1": 5.9434,
+    "Q1 → Henge entrée": 5.9442,
+    "Henge → F2": 27.1969,
+    "F2 sortie → Q2": 23.2033,
+    "Q2 → bornier": 50.0,
+    "Henge → Pi 5 V": 50.0,
+    "bascule → Q1": 7.1789,
+    "LED → Henge": 11.6803,
+    "jack → Pi audio": 35.2897,
+    "GPIO → Q2": 3.4931,
+    "Pi USB → USB Servo": 20.7999,
+    "Pi USB → reprise cou": 50.0,
+    "GPIO → reprise cou": 3.4745,
+    "HP → reprise cou": 18.0021,
+    "JR 15 → reprise cou": 50.0,
+    "GPIO → LTR303": 3.5118,
+    "GPIO → radar": 3.3331,
+    "JR 1 → S1": 23.2131,
+    "JR 3 → S2": 34.2296,
+    "JR 5 → S3": 28.4271,
+    "JR 7 → S4": 11.0563,
+    "JR 9 → S5": 4.3768,
+    "JR 11 → S6": 45.1446,
+    "JR 13 → lacet": 50.0,
+    "JR 17 → reprise cou": 50.0,
+    "Pi USB caméra → reprise cou": 50.0,
+    "jonction tête → Flex": 50.0,
+    "jonction tête → caméra": 47.0389,
+    "jonction tête → GY521": 44.3262,
+    "jonction tête → NFC": 33.3042,
+    "jonction tête → antenne G": 50.0,
+    "jonction tête → antenne D": 50.0,
+    "jonction tête → Flex SPK": 50.0
   }
 }

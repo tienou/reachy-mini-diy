@@ -1,0 +1,171 @@
+{
+  "poses_retenues": 238,
+  "essais": [
+    {
+      "stations": [
+        -16,
+        4,
+        -16,
+        0
+      ],
+      "solides_apres_evidement": 2,
+      "solides_extremites_retablies": 2,
+      "retrait_moyeu_mm3": 75.06363400325796,
+      "retrait_siege_mm3": 111.77354710121234,
+      "volume_initial_mm3": 1159.020456479813,
+      "volume_apres_evidement_mm3": 810.3869968564845
+    },
+    {
+      "stations": [
+        -16,
+        4,
+        -8,
+        -4
+      ],
+      "solides_apres_evidement": 2,
+      "solides_extremites_retablies": 2,
+      "retrait_moyeu_mm3": 75.06363400325796,
+      "retrait_siege_mm3": 111.77354710121234,
+      "volume_initial_mm3": 1275.6975395123745,
+      "volume_apres_evidement_mm3": 846.6677402674619
+    },
+    {
+      "stations": [
+        -8,
+        12,
+        -12,
+        -4
+      ],
+      "solides_apres_evidement": 2,
+      "solides_extremites_retablies": 2,
+      "retrait_moyeu_mm3": 75.06363400325796,
+      "retrait_siege_mm3": 111.77354710121234,
+      "volume_initial_mm3": 1511.3440006073758,
+      "volume_apres_evidement_mm3": 1104.0489524799068
+    },
+    {
+      "stations": [
+        -12,
+        8,
+        -4,
+        -8
+      ],
+      "solides_apres_evidement": 4,
+      "solides_extremites_retablies": 4,
+      "retrait_moyeu_mm3": 75.06363400325796,
+      "retrait_siege_mm3": 111.77354710121234,
+      "volume_initial_mm3": 1514.7793356013885,
+      "volume_apres_evidement_mm3": 875.2892792917002
+    },
+    {
+      "stations": [
+        -8,
+        4,
+        -16,
+        0
+      ],
+      "solides_apres_evidement": 2,
+      "solides_extremites_retablies": 2,
+      "retrait_moyeu_mm3": 75.06363400325796,
+      "retrait_siege_mm3": 111.77354710121234,
+      "volume_initial_mm3": 1121.8108261012035,
+      "volume_apres_evidement_mm3": 683.3396271056706
+    },
+    {
+      "stations": [
+        -8,
+        12,
+        -16,
+        4
+      ],
+      "solides_apres_evidement": 2,
+      "solides_extremites_retablies": 2,
+      "retrait_moyeu_mm3": 75.06363400325796,
+      "retrait_siege_mm3": 111.77354710121234,
+      "volume_initial_mm3": 1358.5767351356549,
+      "volume_apres_evidement_mm3": 1049.7714864213756
+    },
+    {
+      "stations": [
+        -16,
+        4,
+        -16,
+        12
+      ],
+      "solides_apres_evidement": 2,
+      "solides_extremites_retablies": 2,
+      "retrait_moyeu_mm3": 75.06363400325796,
+      "retrait_siege_mm3": 111.77354710121234,
+      "volume_initial_mm3": 1400.565764144789,
+      "volume_apres_evidement_mm3": 1058.5244952832384
+    }
+  ],
+  "quincaillerie_vers_circuit": {
+    "descente": {
+      "S1_ecrou_m3": {
+        "min_borne_mm": 0.444,
+        "min_observe_mm": 0.4738,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_vis_m3x14_5": {
+        "min_borne_mm": 2.104,
+        "min_observe_mm": 2.1344,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 63,
+        "intersection_observee_mm3": 0.18106
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 0.226,
+        "min_observe_mm": 0.2562,
+        "pose": 111,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "S1_fixations_m2": {
+        "min_borne_mm": 2.217,
+        "min_observe_mm": 2.2466,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 2.211,
+        "min_observe_mm": 2.2413,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "S1_ecrou_m3": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 561,
+        "intersection_observee_mm3": 4e-05
+      },
+      "S1_vis_m3x14_5": {
+        "min_borne_mm": 1.587,
+        "min_observe_mm": 1.6173,
+        "pose": 564,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 0.02846
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 0.226,
+        "min_observe_mm": 0.2558,
+        "pose": 340,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "cycle-3": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.111,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      228.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "cycle-5": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.111,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      230.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "3-bilan": {
+    "Pi": {
+      "t": [
+        25.753381873987202,
+        -35.70336707146873,
+        43.446852034764476
+      ],
+      "q": [
+        0.05719069293815111,
+        -0.0032042659844100673,
+        -0.19250226662829384,
+        0.9796233126379367
+      ],
+      "score_grille": 8.38822078704834,
+      "score": 12.922749879599015,
+      "ecarts": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": [
+          0.0,
+          34.75888350351454
+        ],
+        "body_foot_3dprint/body_turning_3dprint": [
+          0.6671832811015285,
+          0
+        ],
+        "bearing_6012zz": [
+          1.6984255928138356,
+          0
+        ],
+        "porte-fusible-lame-reserve": [
+          0.0,
+          10.679506213208796
+        ],
+        "porte-fusible-servos-reserve": [
+          0.0,
+          13.899869216403586
+        ],
+        "coupure-generale-2814": [
+          1.964216279693987,
+          0
+        ],
+        "servo2040_cablee": [
+          0.0,
+          0.26128997905898743
+        ],
+        "sortie_fils_jr": [
+          0.18629419323658572,
+          0
+        ],
+        "sortie_bornier_servo": [
+          1.2258555765201662,
+          0
+        ],
+        "depart_usb": [
+          0.0,
+          73.52648521232689
+        ],
+        "fiche_usb_servo": [
+          0.0,
+          1.9761393975661983
+        ],
+        "S5_vis_m3x16": [
+          2.296538808254589,
+          0
+        ],
+        "stewart_link_rod_5/stewart_link_rod": [
+          2.402594509583181,
+          0
+        ],
+        "dc15_a01_horn_dummy_6/stewart_link_ball": [
+          2.7612491047938352,
+          0
+        ],
+        "S6_adaptateur": [
+          0.0,
+          6.144742792234285
+        ],
+        "S6_ecrou_frein_m3": [
+          0.0,
+          2.3735262716577754
+        ],
+        "S6_vis_m3x16": [
+          0.0,
+          0.13015061165289538
+        ],
+        "stewart_link_rod_6/stewart_link_rod": [
+          1.9297300109904358,
+          0
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          -0.20362481034314328,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": -0.2
+    },
+    "Henge": {
+      "t": [
+        27.87150186026899,
+        45.76902811547237,
+        111.12291191344382
+      ],
+      "q": [
+        0.13173398281001922,
+        0.62580796380924,
+        0.7319727864233322,
+        0.2350029577294836
+      ],
+      "score_grille": 4.815983295440674,
+      "score": 4.91946712129609,
+      "ecarts": {
+        "mg90s_stewart_1": [
+          1.5202864226626265,
+          0
+        ],
+        "mg90s_stewart_2": [
+          0.0,
+          1.2903466560207997
+        ],
+        "stewart_link_rod/stewart_link_rod": [
+          2.9136770757864703,
+          0
+        ],
+        "S2_adaptateur": [
+          1.8424463637346382,
+          0
+        ],
+        "xl_330/head_front_3dprint": [
+          1.9544510113731008,
+          0
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          0.9861242956779677,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": 0.99
+    },
+    "jeu_entre_appareils": 6.0
+  },
+  "5-bilan": {
+    "Pi": {
+      "t": [
+        24.229134506686,
+        -36.76723325929103,
+        43.86088066903607
+      ],
+      "q": [
+        0.0695515602951957,
+        0.0024829354031109052,
+        -0.2307995952341941,
+        0.9705091253213541
+      ],
+      "score_grille": 6.494825839996338,
+      "score": 9.188669354076486,
+      "ecarts": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": [
+          0.0,
+          2.8484381286717637
+        ],
+        "body_foot_3dprint/body_turning_3dprint": [
+          0.7131176014925001,
+          0
+        ],
+        "bearing_6012zz": [
+          1.8397762447545516,
+          0
+        ],
+        "porte-fusible-lame-reserve": [
+          0.17244731337749664,
+          0
+        ],
+        "porte-fusible-servos-reserve": [
+          0.0,
+          0.22512236231153665
+        ],
+        "fil_option_dht22": [
+          2.309270460332613,
+          0
+        ],
+        "servo2040_cablee": [
+          0.16475224894601442,
+          0
+        ],
+        "sortie_fils_jr": [
+          0.0,
+          1.2912916063012867
+        ],
+        "sortie_bornier_servo": [
+          1.4759133102880317,
+          0
+        ],
+        "depart_usb": [
+          0.0,
+          15.994469959445386
+        ],
+        "fiche_usb_servo": [
+          0.7146437689771067,
+          0
+        ],
+        "S5_adaptateur": [
+          2.1828462018307286,
+          0
+        ],
+        "S5_ecrou_frein_m3": [
+          1.7636792739178102,
+          0
+        ],
+        "S5_vis_m3x16": [
+          2.1343378680293834,
+          0
+        ],
+        "S6_adaptateur": [
+          1.862311038506987,
+          0
+        ],
+        "S6_ecrou_frein_m3": [
+          2.390102217973709,
+          0
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          0.5566175267376678,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": 0.56
+    },
+    "Henge": {
+      "t": [
+        28.00340887877378,
+        46.085041198855315,
+        113.12892184852772
+      ],
+      "q": [
+        0.1474937366992134,
+        0.6114159927447527,
+        0.7453737838656586,
+        0.22098417087258126
+      ],
+      "score_grille": 5.0012993812561035,
+      "score": 3.438382259531432,
+      "ecarts": {
+        "mg90s_stewart_1": [
+          1.3195019740447531,
+          0
+        ],
+        "mg90s_stewart_2": [
+          0.28422313938583216,
+          0
+        ],
+        "stewart_link_rod/stewart_link_rod": [
+          2.707429578920771,
+          0
+        ],
+        "S2_adaptateur": [
+          2.1731301569725376,
+          0
+        ],
+        "xl_330/head_front_3dprint": [
+          1.739661161503459,
+          0
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          0.1585978827651502,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": 0.16
+    },
+    "jeu_entre_appareils": 6.0
+  },
+  "3-pied-bilan": {
+    "Pi": {
+      "t": [
+        -0.92368701702856,
+        -64.08134864338496,
+        38.378893843223736
+      ],
+      "q": [
+        0.5392600891063061,
+        -0.48150812844793234,
+        -0.45873520221479197,
+        -0.5166338091768504
+      ],
+      "score_grille": 11.050716400146484,
+      "score": 11.044626274360834,
+      "ecarts": {
+        "mg90s_stewart_5": [
+          0.0,
+          51.40468784228061
+        ],
+        "DHT22": [
+          0.606401922358057,
+          0
+        ],
+        "couvercle_DHT": [
+          0.0,
+          0.002193110956899419
+        ],
+        "coupure-generale-2814": [
+          0.0,
+          0.3031860274419088
+        ],
+        "dc15_a01_horn_dummy_5/stewart_link_ball": [
+          0.11566376979515239,
+          0
+        ],
+        "S5_adaptateur": [
+          0.0,
+          32.08377976771407
+        ],
+        "S5_ecrou_frein_m3": [
+          0.0,
+          40.187129563540815
+        ],
+        "S5_vis_m3x16": [
+          0.0,
+          25.23183925440223
+        ],
+        "stewart_link_rod_5/stewart_link_rod": [
+          0.0,
+          13.150843894341191
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          -2.854283137657248,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": -2.85
+    },
+    "Henge": {
+      "t": [
+        27.87150186026899,
+        45.76902811547237,
+        111.12291191344382
+      ],
+      "q": [
+        0.13173398281001922,
+        0.62580796380924,
+        0.7319727864233322,
+        0.2350029577294836
+      ],
+      "score_grille": 4.815983295440674,
+      "score": 4.91946712129609,
+      "ecarts": {
+        "mg90s_stewart_1": [
+          1.5202864226626265,
+          0
+        ],
+        "mg90s_stewart_2": [
+          0.0,
+          1.2903466560207997
+        ],
+        "stewart_link_rod/stewart_link_rod": [
+          2.9136770757864703,
+          0
+        ],
+        "S2_adaptateur": [
+          1.8424463637346382,
+          0
+        ],
+        "xl_330/head_front_3dprint": [
+          1.9544510113731008,
+          0
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          0.9861242956779677,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": 0.99
+    },
+    "jeu_entre_appareils": 6.0
+  },
+  "5-pied-bilan": {
+    "Pi": {
+      "t": [
+        -3.984346905705362,
+        -64.50848726506553,
+        36.32102393611537
+      ],
+      "q": [
+        -0.5117312179679305,
+        0.5150962995909344,
+        0.48373710044500434,
+        0.4886771739685049
+      ],
+      "score_grille": 11.04299545288086,
+      "score": 11.475766554378163,
+      "ecarts": {
+        "mg90s_stewart_5": [
+          0.0,
+          77.95927262984145
+        ],
+        "DHT22": [
+          2.6172741057702407,
+          0
+        ],
+        "couvercle_DHT": [
+          0.05618761639488816,
+          0
+        ],
+        "coupure-generale-2814": [
+          0.0,
+          1.2524344990807061
+        ],
+        "dc15_a01_horn_dummy_5/stewart_link_ball": [
+          0.0,
+          9.022104979968772
+        ],
+        "S5_adaptateur": [
+          0.0,
+          6.5963277655017585
+        ],
+        "S5_ecrou_frein_m3": [
+          0.0,
+          15.323224674385994
+        ],
+        "S5_vis_m3x16": [
+          0.0,
+          11.637375723441615
+        ],
+        "stewart_link_rod_5/stewart_link_rod": [
+          0.0,
+          29.36065667038842
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          -4.628158312980446,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": -4.63
+    },
+    "Henge": {
+      "t": [
+        28.00340887877378,
+        46.085041198855315,
+        113.12892184852772
+      ],
+      "q": [
+        0.1474937366992134,
+        0.6114159927447527,
+        0.7453737838656586,
+        0.22098417087258126
+      ],
+      "score_grille": 5.0012993812561035,
+      "score": 3.438382259531432,
+      "ecarts": {
+        "mg90s_stewart_1": [
+          1.3195019740447531,
+          0
+        ],
+        "mg90s_stewart_2": [
+          0.28422313938583216,
+          0
+        ],
+        "stewart_link_rod/stewart_link_rod": [
+          2.707429578920771,
+          0
+        ],
+        "S2_adaptateur": [
+          2.1731301569725376,
+          0
+        ],
+        "xl_330/head_front_3dprint": [
+          1.739661161503459,
+          0
+        ],
+        "enveloppe exterieure moins paroi de 2 mm": [
+          0.1585978827651502,
+          0
+        ]
+      },
+      "marge_enveloppe_mm": 0.16
+    },
+    "jeu_entre_appareils": 6.0
+  }
+}
