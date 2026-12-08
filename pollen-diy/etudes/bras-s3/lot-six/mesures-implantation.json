@@ -1,0 +1,468 @@
+{
+  "seuil_mm": 12,
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.059,
+      "orientation_deg": 0.112,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      225.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    },
+    "ecart_qpos_max": {
+      "descente": 0.0,
+      "repos": 0.0,
+      "reveil": 0.0
+    }
+  },
+  "carte_delta_xyz_mm_et_angles_xyz_deg": [
+    -5.76695081991064,
+    2.9459133761494467,
+    -1.4441814783940528,
+    5.432269503217033,
+    -14.594160429032865,
+    16.995474203874846
+  ],
+  "hp_centre_mm_et_angles_ZY_deg": [
+    -10.83191780579119,
+    -0.835574304502107,
+    93.39132302102797,
+    -18.47264220702629,
+    -19.07413122332852
+  ],
+  "bague_rotations_XZ_deg": [
+    180,
+    90
+  ],
+  "goobay_et_depart_usb": {
+    "descente": {
+      "fil_option_dht22": {
+        "min_borne_mm": 3.179,
+        "min_observe_mm": 3.209,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "dc15_a01_horn_dummy_4/stewart_link_ball": {
+        "min_borne_mm": 10.775,
+        "min_observe_mm": 10.8055,
+        "pose": 224,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 9.161,
+        "min_observe_mm": 9.1913,
+        "pose": 224,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 6.538,
+        "min_observe_mm": 6.5682,
+        "pose": 127,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 9.49,
+        "min_observe_mm": 9.5202,
+        "pose": 155,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "fil_option_dht22": {
+        "min_borne_mm": 3.179,
+        "min_observe_mm": 3.209,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "dc15_a01_horn_dummy_4/stewart_link_ball": {
+        "min_borne_mm": 11.51,
+        "min_observe_mm": 11.5402,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 9.94,
+        "min_observe_mm": 9.9696,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 9.224,
+        "min_observe_mm": 9.2539,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 9.931,
+        "min_observe_mm": 9.961,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "fil_option_dht22": {
+        "min_borne_mm": 3.179,
+        "min_observe_mm": 3.209,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "dc15_a01_horn_dummy_4/stewart_link_ball": {
+        "min_borne_mm": 11.538,
+        "min_observe_mm": 11.5679,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 9.969,
+        "min_observe_mm": 9.9986,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 9.277,
+        "min_observe_mm": 9.3067,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 6.671,
+        "min_observe_mm": 6.7006,
+        "pose": 201,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "makermind_et_bague": {
+    "descente": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.825,
+        "min_observe_mm": 5.8547,
+        "pose": 483,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.881,
+        "min_observe_mm": 3.9106,
+        "pose": 426,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.825,
+        "min_observe_mm": 5.8546,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.881,
+        "min_observe_mm": 3.9106,
+        "pose": 29,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.824,
+        "min_observe_mm": 5.8539,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.885,
+        "min_observe_mm": 3.9146,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "fil_dht22_vers_mecanisme": {
+    "descente": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.101,
+        "min_observe_mm": 3.131,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.672,
+        "min_observe_mm": 3.7016,
+        "pose": 186,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.611,
+        "min_observe_mm": 3.6408,
+        "pose": 29,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 4.66,
+        "min_observe_mm": 4.6902,
+        "pose": 225,
+        "intersection_observee_mm3": 0.0
+      },
+      "S5_vis_m3x16": {
+        "min_borne_mm": 4.482,
+        "min_observe_mm": 4.5122,
+        "pose": 153,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.639,
+        "min_observe_mm": 5.6694,
+        "pose": 150,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.64,
+        "min_observe_mm": 3.6704,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.843,
+        "min_observe_mm": 3.8734,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.85,
+        "min_observe_mm": 3.8801,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 5.914,
+        "min_observe_mm": 5.9443,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.537,
+        "min_observe_mm": 3.5674,
+        "pose": 554,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.868,
+        "min_observe_mm": 3.8975,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.611,
+        "min_observe_mm": 3.6408,
+        "pose": 479,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 5.992,
+        "min_observe_mm": 6.0218,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S5_vis_m3x16": {
+        "min_borne_mm": 4.482,
+        "min_observe_mm": 4.5122,
+        "pose": 267,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.871,
+        "min_observe_mm": 5.901,
+        "pose": 261,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "carte_vers_mecanisme": {
+    "descente": {
+      "S3_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 642.74362
+      },
+      "S3_palonnier_fourni": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 226.73213
+      },
+      "S3_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 80.10857
+      },
+      "stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 1.04302
+      },
+      "S4_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 4.24054
+      },
+      "S4_palonnier_fourni": {
+        "min_borne_mm": 0.937,
+        "min_observe_mm": 0.9668,
+        "pose": 104,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 257,
+        "intersection_observee_mm3": 2.59548
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 2.168,
+        "min_observe_mm": 2.1981,
+        "pose": 125,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "S3_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 60,
+        "intersection_observee_mm3": 639.3696
+      },
+      "S3_palonnier_fourni": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 60,
+        "intersection_observee_mm3": 227.65326
+      },
+      "S3_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 60,
+        "intersection_observee_mm3": 80.23869
+      },
+      "stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 60,
+        "intersection_observee_mm3": 3.5511
+      },
+      "S4_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 60,
+        "intersection_observee_mm3": 4.42189
+      },
+      "S4_palonnier_fourni": {
+        "min_borne_mm": 1.075,
+        "min_observe_mm": 1.1049,
+        "pose": 60,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 60,
+        "intersection_observee_mm3": 2.74924
+      }
+    },
+    "reveil": {
+      "S3_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 619.59677
+      },
+      "S3_palonnier_fourni": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 245.92961
+      },
+      "S3_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 97.43287
+      },
+      "stewart_link_rod_3/stewart_link_rod": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 114,
+        "intersection_observee_mm3": 0.00624
+      },
+      "S4_adaptateur": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 3.64269
+      },
+      "S4_palonnier_fourni": {
+        "min_borne_mm": 0.937,
+        "min_observe_mm": 0.9668,
+        "pose": 330,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_fixations_m2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 924,
+        "intersection_observee_mm3": 2.09673
+      }
+    }
+  },
+  "decoupe_essai": {
+    "contreplaque_henge_servo": {
+      "volume_enleve_mm3": 2697.7848592923,
+      "volumes_avant_mm3": [
+        24589.542974731456
+      ],
+      "volumes_apres_mm3": [
+        13138.081086000067,
+        8089.711738055031,
+        663.2191202388525,
+        0.6062737685049868,
+        0.13989737670068308
+      ]
+    },
+    "platine_henge_servo": {
+      "volume_enleve_mm3": 276.8939196153515,
+      "volumes_avant_mm3": [
+        39740.293844949505
+      ],
+      "volumes_apres_mm3": [
+        39463.39992533415
+      ]
+    }
+  },
+  "carte_vers_hp_mm": 0.0
+}

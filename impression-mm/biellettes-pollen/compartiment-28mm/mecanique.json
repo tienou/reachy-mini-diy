@@ -1,0 +1,377 @@
+{
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.111,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      253.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "jeux": {
+    "pi-axial": {
+      "descente": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": {
+          "min_borne_mm": 3.205,
+          "min_observe_mm": 3.235,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "porte-fusible-lame-reserve": {
+          "min_borne_mm": 3.07,
+          "min_observe_mm": 3.1003,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 3.127,
+          "min_observe_mm": 3.1571,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge_connectique": {
+          "min_borne_mm": 3.695,
+          "min_observe_mm": 3.7247,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "plancher_etage": {
+          "min_borne_mm": 3.504,
+          "min_observe_mm": 3.5339,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.262,
+          "min_observe_mm": 3.2924,
+          "pose": 400,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": {
+          "min_borne_mm": 3.205,
+          "min_observe_mm": 3.235,
+          "pose": 60,
+          "intersection_observee_mm3": 0.0
+        },
+        "porte-fusible-lame-reserve": {
+          "min_borne_mm": 3.07,
+          "min_observe_mm": 3.1003,
+          "pose": 60,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 3.127,
+          "min_observe_mm": 3.1571,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge_connectique": {
+          "min_borne_mm": 3.695,
+          "min_observe_mm": 3.7247,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "plancher_etage": {
+          "min_borne_mm": 3.504,
+          "min_observe_mm": 3.5339,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.262,
+          "min_observe_mm": 3.2919,
+          "pose": 4,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_foot_3dprint/dc15_a01_horn_dummy": {
+          "min_borne_mm": 3.205,
+          "min_observe_mm": 3.235,
+          "pose": 924,
+          "intersection_observee_mm3": 0.0
+        },
+        "porte-fusible-lame-reserve": {
+          "min_borne_mm": 3.07,
+          "min_observe_mm": 3.1003,
+          "pose": 924,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 3.127,
+          "min_observe_mm": 3.1571,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge_connectique": {
+          "min_borne_mm": 3.695,
+          "min_observe_mm": 3.7247,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "plancher_etage": {
+          "min_borne_mm": 3.504,
+          "min_observe_mm": 3.5339,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.27,
+          "min_observe_mm": 3.3004,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "henge-axial": {
+      "descente": {
+        "coupure-servos-2815": {
+          "min_borne_mm": 3.018,
+          "min_observe_mm": 3.0482,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "pi-axial": {
+          "min_borne_mm": 3.127,
+          "min_observe_mm": 3.1571,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "body_down_3dprint/body_down_3dprint": {
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.535,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "plancher_etage": {
+          "min_borne_mm": 3.005,
+          "min_observe_mm": 3.035,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_adaptateur": {
+          "min_borne_mm": 3.209,
+          "min_observe_mm": 3.2388,
+          "pose": 402,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.013,
+          "min_observe_mm": 3.0427,
+          "pose": 402,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "coupure-servos-2815": {
+          "min_borne_mm": 3.018,
+          "min_observe_mm": 3.0482,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "pi-axial": {
+          "min_borne_mm": 3.127,
+          "min_observe_mm": 3.1571,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "body_down_3dprint/body_down_3dprint": {
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.535,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "plancher_etage": {
+          "min_borne_mm": 3.005,
+          "min_observe_mm": 3.035,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_adaptateur": {
+          "min_borne_mm": 3.209,
+          "min_observe_mm": 3.2389,
+          "pose": 6,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.013,
+          "min_observe_mm": 3.0428,
+          "pose": 6,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "coupure-servos-2815": {
+          "min_borne_mm": 3.018,
+          "min_observe_mm": 3.0482,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "pi-axial": {
+          "min_borne_mm": 3.127,
+          "min_observe_mm": 3.1571,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "body_down_3dprint/body_down_3dprint": {
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.535,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "plancher_etage": {
+          "min_borne_mm": 3.005,
+          "min_observe_mm": 3.035,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_adaptateur": {
+          "min_borne_mm": 3.222,
+          "min_observe_mm": 3.2517,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.027,
+          "min_observe_mm": 3.0567,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "plancher_etage": {
+      "descente": {
+        "pi-axial": {
+          "min_borne_mm": 3.504,
+          "min_observe_mm": 3.5339,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.535,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge_connectique": {
+          "min_borne_mm": 3.005,
+          "min_observe_mm": 3.035,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "pi-axial": {
+          "min_borne_mm": 3.504,
+          "min_observe_mm": 3.5339,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.535,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge_connectique": {
+          "min_borne_mm": 3.005,
+          "min_observe_mm": 3.035,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "pi-axial": {
+          "min_borne_mm": 3.504,
+          "min_observe_mm": 3.5339,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge": {
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.535,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "henge_connectique": {
+          "min_borne_mm": 3.005,
+          "min_observe_mm": 3.035,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "couvercle_etage": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "paroi_ajoutee": {
+      "descente": {
+        "coupure-generale-2814": {
+          "min_borne_mm": 3.152,
+          "min_observe_mm": 3.182,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "coupure-servos-2815": {
+          "min_borne_mm": 3.299,
+          "min_observe_mm": 3.3294,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "coupure-generale-2814": {
+          "min_borne_mm": 3.152,
+          "min_observe_mm": 3.182,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "coupure-servos-2815": {
+          "min_borne_mm": 3.299,
+          "min_observe_mm": 3.3294,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "coupure-generale-2814": {
+          "min_borne_mm": 3.152,
+          "min_observe_mm": 3.182,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "coupure-servos-2815": {
+          "min_borne_mm": 3.299,
+          "min_observe_mm": 3.3294,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    }
+  }
+}

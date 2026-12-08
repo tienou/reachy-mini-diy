@@ -57,6 +57,7 @@ def retenues_montees(traces):
     for de, vers, hote, i, angle, profondeur in EMPLACEMENTS:
         trace = trajets[de, vers]
         p = np.asarray(trace["points_mm"])
+        i = trace.get("indice_retenue", i)
         axe = p[i+2] - p[i-2]
         axe /= np.linalg.norm(axe)
         v = np.cross(axe, [0., 0., 1.])

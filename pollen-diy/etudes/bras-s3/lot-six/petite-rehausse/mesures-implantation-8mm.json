@@ -1,0 +1,4178 @@
+{
+  "rehausse_totale_mm": 8,
+  "essais": {
+    "tiges_degagees": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.058,
+        "orientation_deg": 0.111,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 29.58,
+        "levee_verticale_mm": [
+          -0.009,
+          -0.04,
+          12.133
+        ]
+      },
+      "derive_premiers_5mm": 0.37,
+      "emprise_mm": [
+        200.69,
+        155.0,
+        233.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.06,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      },
+      "entre_equipements_mm_plafond_4": {
+        "servo / makermind": 4.0,
+        "servo / pi-dessous": 4.0,
+        "servo / henge-axial": 3.0954044350944834,
+        "makermind / pi-dessous": 4.0,
+        "makermind / henge-axial": 4.0,
+        "pi-dessous / henge-axial": 4.0
+      },
+      "position": {
+        "servo": {
+          "pose": {
+            "angle": 3,
+            "axe": 0,
+            "q": [
+              0.026176948307873153,
+              0.0,
+              0.0,
+              0.9996573249755573
+            ],
+            "delta": [
+              0,
+              0,
+              -3
+            ],
+            "t": [
+              -1.7763568394002505e-15,
+              3.394004664395567,
+              0.32486536699141766
+            ]
+          },
+          "cycle": {
+            "descente": {},
+            "repos": {},
+            "reveil": {}
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 9.973,
+                "min_observe_mm": 10.0027,
+                "pose": 402,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 9.741,
+                "min_observe_mm": 9.7707,
+                "pose": 397,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 9.973,
+                "min_observe_mm": 10.0028,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 9.741,
+                "min_observe_mm": 9.7707,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 9.982,
+                "min_observe_mm": 10.012,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 9.831,
+                "min_observe_mm": 9.8606,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        },
+        "makermind": {
+          "pose": {
+            "t": [
+              4.469733244015054,
+              39.525760676825136,
+              11.093765387021946
+            ],
+            "q": [
+              0.22641346752264388,
+              0.0322204878405875,
+              -0.17931986772138123,
+              0.9568401992642624
+            ]
+          },
+          "cycle": {
+            "descente": {},
+            "repos": {},
+            "reveil": {}
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 6.487,
+                "min_observe_mm": 6.5169,
+                "pose": 483,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.484,
+                "min_observe_mm": 4.5142,
+                "pose": 388,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 7.585,
+                "min_observe_mm": 7.6147,
+                "pose": 125,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 5.983,
+                "min_observe_mm": 6.0133,
+                "pose": 410,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 5.06,
+                "min_observe_mm": 5.0899,
+                "pose": 434,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 6.487,
+                "min_observe_mm": 6.5168,
+                "pose": 90,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.516,
+                "min_observe_mm": 4.5461,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 5.983,
+                "min_observe_mm": 6.0133,
+                "pose": 21,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 5.06,
+                "min_observe_mm": 5.0899,
+                "pose": 44,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 6.486,
+                "min_observe_mm": 6.5161,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.565,
+                "min_observe_mm": 4.595,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 5.993,
+                "min_observe_mm": 6.0235,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 5.062,
+                "min_observe_mm": 5.0916,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        },
+        "pi-dessous": {
+          "pose": {
+            "q": [
+              0.5585840579814189,
+              0.4000877065500755,
+              0.5749354680755729,
+              -0.4442554274122418
+            ],
+            "t": [
+              26.713828696924356,
+              51.29270452339285,
+              111.7591027244515
+            ],
+            "pertes": [
+              13.859808921813965,
+              7.03212308883667,
+              0.0,
+              0.0
+            ],
+            "bord": -2.5424931049346924,
+            "score": 22.554209056484435,
+            "ecarts": {
+              "mg90s_stewart_1": [
+                0.0,
+                1587.7891749073465
+              ],
+              "mg90s_stewart_2": [
+                0.0,
+                2097.4293302148517
+              ],
+              "S2_adaptateur": [
+                0.0,
+                6.002956368073519
+              ],
+              "S2_palonnier_fourni": [
+                2.963116010912055,
+                0
+              ],
+              "S2_fixations_m2": [
+                3.0091125579312568,
+                0
+              ],
+              "S2_ecrou_frein_m3": [
+                0.0,
+                26.815216916689547
+              ],
+              "S2_vis_m3x16": [
+                0.0,
+                15.241021662072033
+              ],
+              "xl_330/neck_reference_3dprint": [
+                2.5996644527073047,
+                0
+              ],
+              "xl_330/glasses_dolder_3dprint": [
+                0.9289680321361256,
+                0
+              ],
+              "xl_330/head_front_3dprint": [
+                0.0,
+                102.45812496198745
+              ],
+              "coque_0": [
+                0.0,
+                99.60520037727726
+              ],
+              "coque_1": [
+                0.6941921252256064,
+                0
+              ]
+            }
+          },
+          "cycle": {
+            "descente": {
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 99.6052
+              },
+              "body_down_3dprint/body_top_3dprint": {
+                "min_borne_mm": 0.664,
+                "min_observe_mm": 0.6942,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_1": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 1587.78917
+              },
+              "mg90s_stewart_2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 2097.42933
+              },
+              "dc15_a01_horn_dummy_2/stewart_link_ball": {
+                "min_borne_mm": 2.228,
+                "min_observe_mm": 2.258,
+                "pose": 188,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 6.00296
+              },
+              "S2_palonnier_fourni": {
+                "min_borne_mm": 2.933,
+                "min_observe_mm": 2.9631,
+                "pose": 117,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_fixations_m2": {
+                "min_borne_mm": 2.977,
+                "min_observe_mm": 3.0073,
+                "pose": 47,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_ecrou_frein_m3": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 26.81522
+              },
+              "S2_vis_m3x16": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 15.24102
+              },
+              "xl_330/neck_reference_3dprint": {
+                "min_borne_mm": 1.29,
+                "min_observe_mm": 1.3204,
+                "pose": 125,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/glasses_dolder_3dprint": {
+                "min_borne_mm": 0.9,
+                "min_observe_mm": 0.9295,
+                "pose": 483,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 84.66795
+              }
+            },
+            "repos": {
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 99.6052
+              },
+              "body_down_3dprint/body_top_3dprint": {
+                "min_borne_mm": 0.664,
+                "min_observe_mm": 0.6942,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_1": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 1587.78917
+              },
+              "mg90s_stewart_2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 2097.42933
+              },
+              "S2_adaptateur": {
+                "min_borne_mm": 0.089,
+                "min_observe_mm": 0.1188,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_palonnier_fourni": {
+                "min_borne_mm": 2.933,
+                "min_observe_mm": 2.9632,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_ecrou_frein_m3": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 5.35445
+              },
+              "S2_vis_m3x16": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 5.2572
+              },
+              "xl_330/glasses_dolder_3dprint": {
+                "min_borne_mm": 0.899,
+                "min_observe_mm": 0.9295,
+                "pose": 90,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 102.38897
+              }
+            },
+            "reveil": {
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 99.6052
+              },
+              "body_down_3dprint/body_top_3dprint": {
+                "min_borne_mm": 0.664,
+                "min_observe_mm": 0.6942,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_1": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 1587.78917
+              },
+              "mg90s_stewart_2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 2097.42933
+              },
+              "dc15_a01_horn_dummy_2/stewart_link_ball": {
+                "min_borne_mm": 2.228,
+                "min_observe_mm": 2.2576,
+                "pose": 143,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 114,
+                "intersection_observee_mm3": 10.50836
+              },
+              "S2_palonnier_fourni": {
+                "min_borne_mm": 2.933,
+                "min_observe_mm": 2.9631,
+                "pose": 695,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_fixations_m2": {
+                "min_borne_mm": 2.977,
+                "min_observe_mm": 3.0074,
+                "pose": 891,
+                "intersection_observee_mm3": 0.0
+              },
+              "S2_ecrou_frein_m3": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 114,
+                "intersection_observee_mm3": 21.05804
+              },
+              "S2_vis_m3x16": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 114,
+                "intersection_observee_mm3": 8.48846
+              },
+              "xl_330/glasses_dolder_3dprint": {
+                "min_borne_mm": 0.899,
+                "min_observe_mm": 0.929,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 230,
+                "intersection_observee_mm3": 87.55368
+              }
+            }
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 4.987,
+                "min_observe_mm": 5.0172,
+                "pose": 257,
+                "intersection_observee_mm3": 0.0
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 7.763,
+                "min_observe_mm": 7.7927,
+                "pose": 257,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 6.445,
+                "min_observe_mm": 6.4745,
+                "pose": 121,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.925,
+                "min_observe_mm": 4.9554,
+                "pose": 158,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 4.987,
+                "min_observe_mm": 5.0172,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 7.763,
+                "min_observe_mm": 7.7927,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 7.304,
+                "min_observe_mm": 7.3342,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 4.987,
+                "min_observe_mm": 5.0172,
+                "pose": 924,
+                "intersection_observee_mm3": 0.0
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 7.763,
+                "min_observe_mm": 7.7927,
+                "pose": 924,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 8.019,
+                "min_observe_mm": 8.0488,
+                "pose": 1487,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.704,
+                "min_observe_mm": 4.7341,
+                "pose": 202,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        },
+        "henge-axial": {
+          "pose": {
+            "q": [
+              -0.687595969618736,
+              0.0008143256403766908,
+              0.7245726847608572,
+              0.04696321897256472
+            ],
+            "t": [
+              -56.02212563910561,
+              1.0208017158298794,
+              82.95748725272216
+            ],
+            "pertes": [
+              15.212334632873535,
+              1.1566613912582397,
+              0.0,
+              0.05641051009297371
+            ],
+            "bord": 2.782702922821045,
+            "score": 26.116537780661407,
+            "ecarts": {
+              "mg90s_stewart_3": [
+                0.0,
+                4997.177104339332
+              ],
+              "mg90s_stewart_4": [
+                0.0,
+                5208.905871252481
+              ],
+              "fil_option_dht22": [
+                0.18914320838830292,
+                0
+              ],
+              "S3_adaptateur": [
+                1.6113074462513084,
+                0
+              ],
+              "S3_palonnier_fourni": [
+                0.0,
+                1.710891005867317
+              ],
+              "S3_fixations_m2": [
+                0.08522796211858362,
+                0
+              ],
+              "S4_adaptateur": [
+                2.9935248163921555,
+                0
+              ],
+              "S4_palonnier_fourni": [
+                0.6668008711453846,
+                0
+              ],
+              "S4_fixations_m2": [
+                1.2216789880025547,
+                0
+              ],
+              "coque_0": [
+                1.640843109199715,
+                0
+              ]
+            }
+          },
+          "cycle": {
+            "descente": {
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 1.611,
+                "min_observe_mm": 1.6408,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_3": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 4997.1771
+              },
+              "mg90s_stewart_4": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 5208.90587
+              },
+              "fil_option_dht22": {
+                "min_borne_mm": 0.159,
+                "min_observe_mm": 0.1891,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S3_adaptateur": {
+                "min_borne_mm": 1.582,
+                "min_observe_mm": 1.612,
+                "pose": 1,
+                "intersection_observee_mm3": 0.0
+              },
+              "S3_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 1.71084
+              },
+              "S3_fixations_m2": {
+                "min_borne_mm": 0.055,
+                "min_observe_mm": 0.0852,
+                "pose": 184,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_adaptateur": {
+                "min_borne_mm": 2.964,
+                "min_observe_mm": 2.9944,
+                "pose": 1,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_palonnier_fourni": {
+                "min_borne_mm": 0.637,
+                "min_observe_mm": 0.6668,
+                "pose": 75,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_fixations_m2": {
+                "min_borne_mm": 1.186,
+                "min_observe_mm": 1.2161,
+                "pose": 224,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 1.611,
+                "min_observe_mm": 1.6408,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_3": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 4997.1771
+              },
+              "mg90s_stewart_4": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 5208.90587
+              },
+              "fil_option_dht22": {
+                "min_borne_mm": 0.159,
+                "min_observe_mm": 0.1891,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S3_adaptateur": {
+                "min_borne_mm": 2.499,
+                "min_observe_mm": 2.5293,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S3_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 1.71085
+              },
+              "S3_fixations_m2": {
+                "min_borne_mm": 0.055,
+                "min_observe_mm": 0.0852,
+                "pose": 14,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_palonnier_fourni": {
+                "min_borne_mm": 0.637,
+                "min_observe_mm": 0.6668,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_fixations_m2": {
+                "min_borne_mm": 1.197,
+                "min_observe_mm": 1.2267,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 1.611,
+                "min_observe_mm": 1.6408,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_3": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 4997.1771
+              },
+              "mg90s_stewart_4": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 5208.90587
+              },
+              "fil_option_dht22": {
+                "min_borne_mm": 0.159,
+                "min_observe_mm": 0.1891,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S3_adaptateur": {
+                "min_borne_mm": 1.511,
+                "min_observe_mm": 1.5413,
+                "pose": 561,
+                "intersection_observee_mm3": 0.0
+              },
+              "S3_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 1.71089
+              },
+              "S3_fixations_m2": {
+                "min_borne_mm": 0.055,
+                "min_observe_mm": 0.0852,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_adaptateur": {
+                "min_borne_mm": 2.806,
+                "min_observe_mm": 2.8356,
+                "pose": 550,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_palonnier_fourni": {
+                "min_borne_mm": 0.637,
+                "min_observe_mm": 0.6668,
+                "pose": 476,
+                "intersection_observee_mm3": 0.0
+              },
+              "S4_fixations_m2": {
+                "min_borne_mm": 1.197,
+                "min_observe_mm": 1.2267,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 7.083,
+                "min_observe_mm": 7.1127,
+                "pose": 257,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 3.989,
+                "min_observe_mm": 4.0189,
+                "pose": 385,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_4/stewart_link_rod": {
+                "min_borne_mm": 3.9,
+                "min_observe_mm": 3.9302,
+                "pose": 434,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 7.083,
+                "min_observe_mm": 7.1126,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 4.042,
+                "min_observe_mm": 4.0722,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_4/stewart_link_rod": {
+                "min_borne_mm": 3.9,
+                "min_observe_mm": 3.9303,
+                "pose": 44,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 7.083,
+                "min_observe_mm": 7.1126,
+                "pose": 924,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 4.065,
+                "min_observe_mm": 4.0951,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_4/stewart_link_rod": {
+                "min_borne_mm": 3.901,
+                "min_observe_mm": 3.9307,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        }
+      },
+      "rotules_superieures": {
+        "S5": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        },
+        "S6": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        },
+        "S1": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        },
+        "S2": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        }
+      },
+      "penetrations_mm": {
+        "pi": {
+          "descente": {
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 99.6052,
+              "borne_inferieure_mm": 14.62,
+              "separation_verifiee_mm": 14.9,
+              "direction": "+Z",
+              "translation_testee_pour_3mm": 41.68,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 14.62,
+                "max_borne_superieure_mm": 14.9,
+                "pose_borne_superieure": 0,
+                "direction": "+Z",
+                "translation_testee_pour_3mm": 41.68
+              }
+            },
+            "body_down_3dprint/body_top_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 0.6942,
+              "jeu_manquant_mm": 2.3058
+            },
+            "mg90s_stewart_1": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1587.7893,
+              "borne_inferieure_mm": 19.05,
+              "separation_verifiee_mm": 19.2,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 22.34,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 19.05,
+                "max_borne_superieure_mm": 19.2,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 22.34
+              }
+            },
+            "mg90s_stewart_2": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 2097.4295,
+              "borne_inferieure_mm": 14.25,
+              "separation_verifiee_mm": 14.39,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 17.53,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 14.25,
+                "max_borne_superieure_mm": 14.39,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 17.53
+              }
+            },
+            "dc15_a01_horn_dummy_2/stewart_link_ball": {
+              "pose": 188,
+              "jeu_observe_mm": 2.258,
+              "jeu_manquant_mm": 0.742
+            },
+            "S2_adaptateur": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 6.003,
+              "borne_inferieure_mm": 1.01,
+              "separation_verifiee_mm": 1.2,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 4.34,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 2.06,
+                "max_borne_superieure_mm": 2.15,
+                "pose_borne_superieure": 193,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 5.36
+              }
+            },
+            "S2_palonnier_fourni": {
+              "pose": 117,
+              "jeu_observe_mm": 2.9631,
+              "jeu_manquant_mm": 0.0369
+            },
+            "S2_fixations_m2": {
+              "pose": 47,
+              "jeu_observe_mm": 3.0073,
+              "jeu_manquant_mm": 0.0
+            },
+            "S2_ecrou_frein_m3": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 26.8152,
+              "borne_inferieure_mm": 2.17,
+              "separation_verifiee_mm": 2.33,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 5.46,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 2.34,
+                "max_borne_superieure_mm": 2.54,
+                "pose_borne_superieure": 225,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 5.68
+              }
+            },
+            "S2_vis_m3x16": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 15.241,
+              "borne_inferieure_mm": 2.41,
+              "separation_verifiee_mm": 2.57,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 5.71,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 2.69,
+                "max_borne_superieure_mm": 2.79,
+                "pose_borne_superieure": 225,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 5.93
+              }
+            },
+            "xl_330/neck_reference_3dprint": {
+              "pose": 125,
+              "jeu_observe_mm": 1.3204,
+              "jeu_manquant_mm": 1.6796
+            },
+            "xl_330/glasses_dolder_3dprint": {
+              "pose": 483,
+              "jeu_observe_mm": 0.9295,
+              "jeu_manquant_mm": 2.0705
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 84.668,
+              "borne_inferieure_mm": 12.27,
+              "separation_verifiee_mm": 12.4,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 15.61,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 12.42,
+                "max_borne_superieure_mm": 12.45,
+                "pose_borne_superieure": 289,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 15.82
+              }
+            }
+          },
+          "repos": {
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 99.6052,
+              "borne_inferieure_mm": 14.62,
+              "separation_verifiee_mm": 14.9,
+              "direction": "+Z",
+              "translation_testee_pour_3mm": 41.68,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 14.62,
+                "max_borne_superieure_mm": 14.9,
+                "pose_borne_superieure": 0,
+                "direction": "+Z",
+                "translation_testee_pour_3mm": 41.68
+              }
+            },
+            "body_down_3dprint/body_top_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 0.6942,
+              "jeu_manquant_mm": 2.3058
+            },
+            "mg90s_stewart_1": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1587.7893,
+              "borne_inferieure_mm": 19.05,
+              "separation_verifiee_mm": 19.2,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 22.34,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 19.05,
+                "max_borne_superieure_mm": 19.2,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 22.34
+              }
+            },
+            "mg90s_stewart_2": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 2097.4295,
+              "borne_inferieure_mm": 14.25,
+              "separation_verifiee_mm": 14.39,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 17.53,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 14.25,
+                "max_borne_superieure_mm": 14.39,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 17.53
+              }
+            },
+            "S2_adaptateur": {
+              "pose": 0,
+              "jeu_observe_mm": 0.1188,
+              "jeu_manquant_mm": 2.8812
+            },
+            "S2_palonnier_fourni": {
+              "pose": 60,
+              "jeu_observe_mm": 2.9632,
+              "jeu_manquant_mm": 0.0368
+            },
+            "S2_ecrou_frein_m3": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 5.3544,
+              "borne_inferieure_mm": 0.82,
+              "separation_verifiee_mm": 0.99,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 4.13,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.84,
+                "max_borne_superieure_mm": 1.01,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 4.15
+              }
+            },
+            "S2_vis_m3x16": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 5.2572,
+              "borne_inferieure_mm": 1.19,
+              "separation_verifiee_mm": 1.27,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 4.4,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 1.22,
+                "max_borne_superieure_mm": 1.29,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 4.43
+              }
+            },
+            "xl_330/glasses_dolder_3dprint": {
+              "pose": 90,
+              "jeu_observe_mm": 0.9295,
+              "jeu_manquant_mm": 2.0705
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 102.389,
+              "borne_inferieure_mm": 11.99,
+              "separation_verifiee_mm": 12.01,
+              "direction": "+X",
+              "translation_testee_pour_3mm": 15.34,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 12.01,
+                "max_borne_superieure_mm": 12.03,
+                "pose_borne_superieure": 0,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 15.37
+              }
+            }
+          },
+          "reveil": {
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 99.6052,
+              "borne_inferieure_mm": 14.62,
+              "separation_verifiee_mm": 14.9,
+              "direction": "+Z",
+              "translation_testee_pour_3mm": 41.68,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 14.62,
+                "max_borne_superieure_mm": 14.9,
+                "pose_borne_superieure": 0,
+                "direction": "+Z",
+                "translation_testee_pour_3mm": 41.68
+              }
+            },
+            "body_down_3dprint/body_top_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 0.6942,
+              "jeu_manquant_mm": 2.3058
+            },
+            "mg90s_stewart_1": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1587.7893,
+              "borne_inferieure_mm": 19.05,
+              "separation_verifiee_mm": 19.2,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 22.34,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 19.05,
+                "max_borne_superieure_mm": 19.2,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 22.34
+              }
+            },
+            "mg90s_stewart_2": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 2097.4295,
+              "borne_inferieure_mm": 14.25,
+              "separation_verifiee_mm": 14.39,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 17.53,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 14.25,
+                "max_borne_superieure_mm": 14.39,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 17.53
+              }
+            },
+            "dc15_a01_horn_dummy_2/stewart_link_ball": {
+              "pose": 143,
+              "jeu_observe_mm": 2.2576,
+              "jeu_manquant_mm": 0.7424
+            },
+            "S2_adaptateur": {
+              "pose": 114,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 10.5084,
+              "borne_inferieure_mm": 1.99,
+              "separation_verifiee_mm": 2.04,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 5.18,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 2.01,
+                "max_borne_superieure_mm": 2.06,
+                "pose_borne_superieure": 115,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 5.2
+              }
+            },
+            "S2_palonnier_fourni": {
+              "pose": 695,
+              "jeu_observe_mm": 2.9631,
+              "jeu_manquant_mm": 0.0369
+            },
+            "S2_fixations_m2": {
+              "pose": 891,
+              "jeu_observe_mm": 3.0074,
+              "jeu_manquant_mm": 0.0
+            },
+            "S2_ecrou_frein_m3": {
+              "pose": 114,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 21.058,
+              "borne_inferieure_mm": 2.71,
+              "separation_verifiee_mm": 2.76,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 5.77,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 2.71,
+                "max_borne_superieure_mm": 2.76,
+                "pose_borne_superieure": 114,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 5.77
+              }
+            },
+            "S2_vis_m3x16": {
+              "pose": 114,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 8.4885,
+              "borne_inferieure_mm": 1.26,
+              "separation_verifiee_mm": 1.32,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 4.33,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 1.26,
+                "max_borne_superieure_mm": 1.32,
+                "pose_borne_superieure": 114,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 4.33
+              }
+            },
+            "xl_330/glasses_dolder_3dprint": {
+              "pose": 2,
+              "jeu_observe_mm": 0.929,
+              "jeu_manquant_mm": 2.071
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 230,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 87.5537,
+              "borne_inferieure_mm": 4.81,
+              "separation_verifiee_mm": 4.83,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 8.27,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 11.99,
+                "max_borne_superieure_mm": 12.01,
+                "pose_borne_superieure": 0,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 15.34
+              }
+            }
+          }
+        },
+        "henge": {
+          "descente": {
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 1.6408,
+              "jeu_manquant_mm": 1.3592
+            },
+            "mg90s_stewart_3": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 4997.177,
+              "borne_inferieure_mm": 17.71,
+              "separation_verifiee_mm": 17.8,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 20.81,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 17.71,
+                "max_borne_superieure_mm": 17.8,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 20.81
+              }
+            },
+            "mg90s_stewart_4": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 5208.9058,
+              "borne_inferieure_mm": 15.01,
+              "separation_verifiee_mm": 15.09,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 18.1,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 15.01,
+                "max_borne_superieure_mm": 15.09,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 18.1
+              }
+            },
+            "fil_option_dht22": {
+              "pose": 0,
+              "jeu_observe_mm": 0.1891,
+              "jeu_manquant_mm": 2.8109
+            },
+            "S3_adaptateur": {
+              "pose": 1,
+              "jeu_observe_mm": 1.612,
+              "jeu_manquant_mm": 1.388
+            },
+            "S3_palonnier_fourni": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1.7108,
+              "borne_inferieure_mm": 0.34,
+              "separation_verifiee_mm": 0.39,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 3.4,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.36,
+                "max_borne_superieure_mm": 0.39,
+                "pose_borne_superieure": 0,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 3.4
+              }
+            },
+            "S3_fixations_m2": {
+              "pose": 184,
+              "jeu_observe_mm": 0.0852,
+              "jeu_manquant_mm": 2.9148
+            },
+            "S4_adaptateur": {
+              "pose": 1,
+              "jeu_observe_mm": 2.9944,
+              "jeu_manquant_mm": 0.0056
+            },
+            "S4_palonnier_fourni": {
+              "pose": 75,
+              "jeu_observe_mm": 0.6668,
+              "jeu_manquant_mm": 2.3332
+            },
+            "S4_fixations_m2": {
+              "pose": 224,
+              "jeu_observe_mm": 1.2161,
+              "jeu_manquant_mm": 1.7839
+            }
+          },
+          "repos": {
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 1.6408,
+              "jeu_manquant_mm": 1.3592
+            },
+            "mg90s_stewart_3": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 4997.177,
+              "borne_inferieure_mm": 17.71,
+              "separation_verifiee_mm": 17.8,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 20.81,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 17.71,
+                "max_borne_superieure_mm": 17.8,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 20.81
+              }
+            },
+            "mg90s_stewart_4": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 5208.9058,
+              "borne_inferieure_mm": 15.01,
+              "separation_verifiee_mm": 15.09,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 18.1,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 15.01,
+                "max_borne_superieure_mm": 15.09,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 18.1
+              }
+            },
+            "fil_option_dht22": {
+              "pose": 0,
+              "jeu_observe_mm": 0.1891,
+              "jeu_manquant_mm": 2.8109
+            },
+            "S3_adaptateur": {
+              "pose": 0,
+              "jeu_observe_mm": 2.5293,
+              "jeu_manquant_mm": 0.4707
+            },
+            "S3_palonnier_fourni": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1.7108,
+              "borne_inferieure_mm": 0.35,
+              "separation_verifiee_mm": 0.39,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 3.4,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.35,
+                "max_borne_superieure_mm": 0.39,
+                "pose_borne_superieure": 0,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 3.4
+              }
+            },
+            "S3_fixations_m2": {
+              "pose": 14,
+              "jeu_observe_mm": 0.0852,
+              "jeu_manquant_mm": 2.9148
+            },
+            "S4_palonnier_fourni": {
+              "pose": 60,
+              "jeu_observe_mm": 0.6668,
+              "jeu_manquant_mm": 2.3332
+            },
+            "S4_fixations_m2": {
+              "pose": 60,
+              "jeu_observe_mm": 1.2267,
+              "jeu_manquant_mm": 1.7733
+            }
+          },
+          "reveil": {
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 1.6408,
+              "jeu_manquant_mm": 1.3592
+            },
+            "mg90s_stewart_3": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 4997.177,
+              "borne_inferieure_mm": 17.71,
+              "separation_verifiee_mm": 17.8,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 20.81,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 17.71,
+                "max_borne_superieure_mm": 17.8,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 20.81
+              }
+            },
+            "mg90s_stewart_4": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 5208.9058,
+              "borne_inferieure_mm": 15.01,
+              "separation_verifiee_mm": 15.09,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 18.1,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 15.01,
+                "max_borne_superieure_mm": 15.09,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 18.1
+              }
+            },
+            "fil_option_dht22": {
+              "pose": 0,
+              "jeu_observe_mm": 0.1891,
+              "jeu_manquant_mm": 2.8109
+            },
+            "S3_adaptateur": {
+              "pose": 561,
+              "jeu_observe_mm": 1.5413,
+              "jeu_manquant_mm": 1.4587
+            },
+            "S3_palonnier_fourni": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1.7109,
+              "borne_inferieure_mm": 0.35,
+              "separation_verifiee_mm": 0.39,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 3.4,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.37,
+                "max_borne_superieure_mm": 0.39,
+                "pose_borne_superieure": 0,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 3.4
+              }
+            },
+            "S3_fixations_m2": {
+              "pose": 6,
+              "jeu_observe_mm": 0.0852,
+              "jeu_manquant_mm": 2.9148
+            },
+            "S4_adaptateur": {
+              "pose": 550,
+              "jeu_observe_mm": 2.8356,
+              "jeu_manquant_mm": 0.1644
+            },
+            "S4_palonnier_fourni": {
+              "pose": 476,
+              "jeu_observe_mm": 0.6668,
+              "jeu_manquant_mm": 2.3332
+            },
+            "S4_fixations_m2": {
+              "pose": 6,
+              "jeu_observe_mm": 1.2267,
+              "jeu_manquant_mm": 1.7733
+            }
+          }
+        }
+      }
+    },
+    "premier_essai": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.058,
+        "orientation_deg": 0.111,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 29.58,
+        "levee_verticale_mm": [
+          -0.009,
+          -0.04,
+          12.133
+        ]
+      },
+      "derive_premiers_5mm": 0.37,
+      "emprise_mm": [
+        200.69,
+        155.0,
+        233.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.06,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      },
+      "entre_equipements_mm_plafond_4": {
+        "servo / makermind": 4.0,
+        "servo / pi-dessous": 3.2883445789268344,
+        "servo / henge-arriere": 3.0502853257762625,
+        "makermind / pi-dessous": 4.0,
+        "makermind / henge-arriere": 4.0,
+        "pi-dessous / henge-arriere": 4.0
+      },
+      "position": {
+        "servo": {
+          "pose": {
+            "angle": 3,
+            "axe": 0,
+            "q": [
+              0.026176948307873153,
+              0.0,
+              0.0,
+              0.9996573249755573
+            ],
+            "delta": [
+              0,
+              0,
+              -3
+            ],
+            "t": [
+              -1.7763568394002505e-15,
+              3.394004664395567,
+              0.32486536699141766
+            ]
+          },
+          "cycle": {
+            "descente": {},
+            "repos": {},
+            "reveil": {}
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 9.973,
+                "min_observe_mm": 10.0027,
+                "pose": 402,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 9.741,
+                "min_observe_mm": 9.7707,
+                "pose": 397,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 9.973,
+                "min_observe_mm": 10.0028,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 9.741,
+                "min_observe_mm": 9.7707,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 9.982,
+                "min_observe_mm": 10.012,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 9.831,
+                "min_observe_mm": 9.8606,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        },
+        "makermind": {
+          "pose": {
+            "t": [
+              4.469733244015054,
+              39.525760676825136,
+              11.093765387021946
+            ],
+            "q": [
+              0.22641346752264388,
+              0.0322204878405875,
+              -0.17931986772138123,
+              0.9568401992642624
+            ]
+          },
+          "cycle": {
+            "descente": {},
+            "repos": {},
+            "reveil": {}
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 6.487,
+                "min_observe_mm": 6.5169,
+                "pose": 483,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.484,
+                "min_observe_mm": 4.5142,
+                "pose": 388,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 7.585,
+                "min_observe_mm": 7.6147,
+                "pose": 125,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 5.983,
+                "min_observe_mm": 6.0133,
+                "pose": 410,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 5.06,
+                "min_observe_mm": 5.0899,
+                "pose": 434,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 6.487,
+                "min_observe_mm": 6.5168,
+                "pose": 90,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.516,
+                "min_observe_mm": 4.5461,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 5.983,
+                "min_observe_mm": 6.0133,
+                "pose": 21,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 5.06,
+                "min_observe_mm": 5.0899,
+                "pose": 44,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 6.486,
+                "min_observe_mm": 6.5161,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 4.565,
+                "min_observe_mm": 4.595,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 5.993,
+                "min_observe_mm": 6.0235,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 5.062,
+                "min_observe_mm": 5.0916,
+                "pose": 6,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        },
+        "pi-dessous": {
+          "pose": {
+            "q": [
+              0.7140528661806547,
+              0.35390537006247785,
+              0.47398248325663417,
+              -0.374459742704082
+            ],
+            "t": [
+              25.345036116518926,
+              44.840107025051736,
+              107.03044215859688
+            ],
+            "pertes": [
+              11.663379669189453,
+              0.6507206559181213,
+              0.0,
+              7.962156295776367
+            ],
+            "bord": 3.2737486362457275
+          },
+          "cycle": {
+            "descente": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 0.38733
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 1.75,
+                "min_observe_mm": 1.7798,
+                "pose": 257,
+                "intersection_observee_mm3": 0.0
+              },
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 2.895,
+                "min_observe_mm": 2.925,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "body_down_3dprint/body_top_3dprint": {
+                "min_borne_mm": 2.54,
+                "min_observe_mm": 2.5704,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_1": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 123.99864
+              },
+              "mg90s_stewart_2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 12.22578
+              },
+              "prise_radar": {
+                "min_borne_mm": 0.276,
+                "min_observe_mm": 0.306,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "coupure-servos-2815": {
+                "min_borne_mm": 1.835,
+                "min_observe_mm": 1.865,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S1_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 352.72969
+              },
+              "S1_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 124.57526
+              },
+              "S1_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 66.35056
+              },
+              "dc15_a01_horn_dummy_2/stewart_link_ball": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 192,
+                "intersection_observee_mm3": 4.67802
+              },
+              "S2_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 209.07736
+              },
+              "S2_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 130.9936
+              },
+              "S2_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 79.38285
+              },
+              "S2_vis_m3x16": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 192,
+                "intersection_observee_mm3": 25.67178
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 74.30078
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 35.47894
+              }
+            },
+            "repos": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 0.38733
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 1.75,
+                "min_observe_mm": 1.7798,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 2.895,
+                "min_observe_mm": 2.925,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "body_down_3dprint/body_top_3dprint": {
+                "min_borne_mm": 2.54,
+                "min_observe_mm": 2.5704,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_1": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 123.99864
+              },
+              "mg90s_stewart_2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 12.22578
+              },
+              "prise_radar": {
+                "min_borne_mm": 0.276,
+                "min_observe_mm": 0.306,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "coupure-servos-2815": {
+                "min_borne_mm": 1.835,
+                "min_observe_mm": 1.865,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S1_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 374.90193
+              },
+              "S1_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 124.7545
+              },
+              "S1_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 66.74824
+              },
+              "S2_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 205.61455
+              },
+              "S2_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 130.94011
+              },
+              "S2_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 79.37743
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 71.42791
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 31.94581
+              }
+            },
+            "reveil": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 0.38733
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 1.75,
+                "min_observe_mm": 1.7798,
+                "pose": 924,
+                "intersection_observee_mm3": 0.0
+              },
+              "body_down_3dprint/body_down_3dprint": {
+                "min_borne_mm": 2.895,
+                "min_observe_mm": 2.925,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "body_down_3dprint/body_top_3dprint": {
+                "min_borne_mm": 2.54,
+                "min_observe_mm": 2.5704,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "mg90s_stewart_1": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 123.99864
+              },
+              "mg90s_stewart_2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 12.22578
+              },
+              "prise_radar": {
+                "min_borne_mm": 0.276,
+                "min_observe_mm": 0.306,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "coupure-servos-2815": {
+                "min_borne_mm": 1.835,
+                "min_observe_mm": 1.865,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "S1_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 191.45278
+              },
+              "S1_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 119.87944
+              },
+              "S1_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 52.37147
+              },
+              "dc15_a01_horn_dummy_2/stewart_link_ball": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 230,
+                "intersection_observee_mm3": 0.9858
+              },
+              "S2_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 207.30275
+              },
+              "S2_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 152.2435
+              },
+              "S2_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 73.80683
+              },
+              "S2_vis_m3x16": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 230,
+                "intersection_observee_mm3": 1.72744
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 114,
+                "intersection_observee_mm3": 68.49893
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 114,
+                "intersection_observee_mm3": 0.62841
+              }
+            }
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 0.38733
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 1.75,
+                "min_observe_mm": 1.7798,
+                "pose": 257,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 4.112,
+                "min_observe_mm": 4.1422,
+                "pose": 233,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 74.30078
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 7.121,
+                "min_observe_mm": 7.1509,
+                "pose": 244,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 0.38733
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 1.75,
+                "min_observe_mm": 1.7798,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 4.382,
+                "min_observe_mm": 4.412,
+                "pose": 1,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 71.42791
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 8.029,
+                "min_observe_mm": 8.0586,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "body_foot_3dprint/body_turning_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 0.38733
+              },
+              "bearing_6012zz": {
+                "min_borne_mm": 1.75,
+                "min_observe_mm": 1.7798,
+                "pose": 924,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod/stewart_link_rod": {
+                "min_borne_mm": 4.434,
+                "min_observe_mm": 4.4635,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_2/stewart_link_rod": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 114,
+                "intersection_observee_mm3": 68.49893
+              },
+              "stewart_link_rod_3/stewart_link_rod": {
+                "min_borne_mm": 8.146,
+                "min_observe_mm": 8.1763,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        },
+        "henge-arriere": {
+          "pose": {
+            "q": [
+              -0.3328989280561041,
+              -0.5977619077857348,
+              -0.22411475137666323,
+              0.6939968180869651
+            ],
+            "t": [
+              17.908443490318444,
+              -47.71991755942835,
+              104.0472045700782
+            ],
+            "pertes": [
+              14.340194702148438,
+              0.9278786182403564,
+              0.0,
+              0.0
+            ],
+            "bord": 3.008603096008301
+          },
+          "cycle": {
+            "descente": {
+              "mg90s_stewart_5": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 3090.86549
+              },
+              "mg90s_stewart_6": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 508.43653
+              },
+              "couvercle_DHT": {
+                "min_borne_mm": 2.207,
+                "min_observe_mm": 2.2373,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "fil_option_dht22": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 119.5749
+              },
+              "S5_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 240.95927
+              },
+              "S5_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 235.64156
+              },
+              "S5_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 98.83962
+              },
+              "S6_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 14.55317
+              },
+              "S6_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 14.94971
+              },
+              "S6_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 17.29294
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 2.992,
+                "min_observe_mm": 3.0217,
+                "pose": 125,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/neck_reference_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 369,
+                "intersection_observee_mm3": 0.00844
+              },
+              "xl_330/head_back_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 386,
+                "intersection_observee_mm3": 1.37976
+              },
+              "xl_330/glasses_dolder_3dprint": {
+                "min_borne_mm": 3.001,
+                "min_observe_mm": 3.0313,
+                "pose": 451,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 257,
+                "intersection_observee_mm3": 195.06061
+              }
+            },
+            "repos": {
+              "mg90s_stewart_5": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 3090.86549
+              },
+              "mg90s_stewart_6": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 508.43653
+              },
+              "couvercle_DHT": {
+                "min_borne_mm": 2.207,
+                "min_observe_mm": 2.2373,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "fil_option_dht22": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 119.5749
+              },
+              "S5_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 255.48369
+              },
+              "S5_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 235.64156
+              },
+              "S5_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 99.65071
+              },
+              "S6_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 14.48741
+              },
+              "S6_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 14.86417
+              },
+              "S6_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 17.1384
+              },
+              "xl_330/neck_reference_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 0.19405
+              },
+              "xl_330/head_back_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 0.2941
+              },
+              "xl_330/glasses_dolder_3dprint": {
+                "min_borne_mm": 3.001,
+                "min_observe_mm": 3.0313,
+                "pose": 60,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 60,
+                "intersection_observee_mm3": 711.85149
+              }
+            },
+            "reveil": {
+              "mg90s_stewart_5": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 3090.86549
+              },
+              "mg90s_stewart_6": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 508.43653
+              },
+              "couvercle_DHT": {
+                "min_borne_mm": 2.207,
+                "min_observe_mm": 2.2373,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              },
+              "fil_option_dht22": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 0,
+                "intersection_observee_mm3": 119.5749
+              },
+              "S5_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 130.91365
+              },
+              "S5_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 235.64156
+              },
+              "S5_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 97.29324
+              },
+              "S6_adaptateur": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 19.98869
+              },
+              "S6_palonnier_fourni": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 22.98676
+              },
+              "S6_fixations_m2": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 924,
+                "intersection_observee_mm3": 31.78194
+              },
+              "xl_330/neck_reference_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 13,
+                "intersection_observee_mm3": 0.17203
+              },
+              "xl_330/head_back_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 27,
+                "intersection_observee_mm3": 0.18706
+              },
+              "xl_330/glasses_dolder_3dprint": {
+                "min_borne_mm": 3.002,
+                "min_observe_mm": 3.0316,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "xl_330/head_front_3dprint": {
+                "min_borne_mm": 0,
+                "min_observe_mm": 0.0,
+                "pose": 114,
+                "intersection_observee_mm3": 91.77309
+              }
+            }
+          },
+          "cibles_10_mm": {
+            "descente": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 5.214,
+                "min_observe_mm": 5.2441,
+                "pose": 111,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 2.992,
+                "min_observe_mm": 3.0217,
+                "pose": 125,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "repos": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 6.587,
+                "min_observe_mm": 6.6171,
+                "pose": 1,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 7.797,
+                "min_observe_mm": 7.8267,
+                "pose": 0,
+                "intersection_observee_mm3": 0.0
+              }
+            },
+            "reveil": {
+              "stewart_link_rod_5/stewart_link_rod": {
+                "min_borne_mm": 6.609,
+                "min_observe_mm": 6.6388,
+                "pose": 2,
+                "intersection_observee_mm3": 0.0
+              },
+              "stewart_link_rod_6/stewart_link_rod": {
+                "min_borne_mm": 5.996,
+                "min_observe_mm": 6.0263,
+                "pose": 802,
+                "intersection_observee_mm3": 0.0
+              }
+            }
+          }
+        }
+      },
+      "rotules_superieures": {
+        "S5": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        },
+        "S6": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        },
+        "S1": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        },
+        "S2": {
+          "descente": {},
+          "repos": {},
+          "reveil": {}
+        }
+      },
+      "penetrations_mm": {
+        "pi": {
+          "descente": {
+            "body_foot_3dprint/body_turning_3dprint": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.3873,
+              "borne_inferieure_mm": 0.4,
+              "separation_verifiee_mm": 0.5,
+              "direction": "+Z",
+              "translation_testee_pour_3mm": 3.51,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.4,
+                "max_borne_superieure_mm": 0.5,
+                "pose_borne_superieure": 0,
+                "direction": "+Z",
+                "translation_testee_pour_3mm": 3.51
+              }
+            },
+            "bearing_6012zz": {
+              "pose": 257,
+              "jeu_observe_mm": 1.7798,
+              "jeu_manquant_mm": 1.2202
+            },
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 2.925,
+              "jeu_manquant_mm": 0.075
+            },
+            "body_down_3dprint/body_top_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 2.5704,
+              "jeu_manquant_mm": 0.4296
+            },
+            "mg90s_stewart_1": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 123.9986,
+              "borne_inferieure_mm": 4.53,
+              "separation_verifiee_mm": 5.03,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 14.97,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 4.53,
+                "max_borne_superieure_mm": 5.03,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 14.97
+              }
+            },
+            "mg90s_stewart_2": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 12.2258,
+              "borne_inferieure_mm": 3.12,
+              "separation_verifiee_mm": 3.23,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 6.68,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 3.12,
+                "max_borne_superieure_mm": 3.23,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 6.68
+              }
+            },
+            "prise_radar": {
+              "pose": 0,
+              "jeu_observe_mm": 0.306,
+              "jeu_manquant_mm": 2.694
+            },
+            "coupure-servos-2815": {
+              "pose": 0,
+              "jeu_observe_mm": 1.865,
+              "jeu_manquant_mm": 1.135
+            },
+            "S1_adaptateur": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 352.7293,
+              "borne_inferieure_mm": 7.95,
+              "separation_verifiee_mm": 8.15,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 12.4,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.04,
+                "max_borne_superieure_mm": 8.32,
+                "pose_borne_superieure": 128,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 12.62
+              }
+            },
+            "S1_palonnier_fourni": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 124.5753,
+              "borne_inferieure_mm": 5.31,
+              "separation_verifiee_mm": 5.36,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 8.99,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 6.55,
+                "max_borne_superieure_mm": 6.58,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 21.2
+              }
+            },
+            "S1_fixations_m2": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 66.3506,
+              "borne_inferieure_mm": 7.55,
+              "separation_verifiee_mm": 7.67,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 11.13,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.73,
+                "max_borne_superieure_mm": 8.97,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 22.98
+              }
+            },
+            "dc15_a01_horn_dummy_2/stewart_link_ball": {
+              "pose": 192,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 4.678,
+              "borne_inferieure_mm": 1.36,
+              "separation_verifiee_mm": 1.39,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 4.81,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 1.36,
+                "max_borne_superieure_mm": 1.4,
+                "pose_borne_superieure": 193,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 4.8
+              }
+            },
+            "S2_adaptateur": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 209.0773,
+              "borne_inferieure_mm": 7.47,
+              "separation_verifiee_mm": 7.57,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 11.02,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 7.55,
+                "max_borne_superieure_mm": 7.58,
+                "pose_borne_superieure": 354,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 11.03
+              }
+            },
+            "S2_palonnier_fourni": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 130.9936,
+              "borne_inferieure_mm": 5.0,
+              "separation_verifiee_mm": 5.03,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 8.47,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.0,
+                "max_borne_superieure_mm": 5.03,
+                "pose_borne_superieure": 257,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 8.47
+              }
+            },
+            "S2_fixations_m2": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 79.3829,
+              "borne_inferieure_mm": 7.38,
+              "separation_verifiee_mm": 7.41,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 10.87,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 7.39,
+                "max_borne_superieure_mm": 7.42,
+                "pose_borne_superieure": 321,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 10.87
+              }
+            },
+            "S2_vis_m3x16": {
+              "pose": 192,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 25.6718,
+              "borne_inferieure_mm": 3.16,
+              "separation_verifiee_mm": 3.24,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 6.66,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 3.16,
+                "max_borne_superieure_mm": 3.25,
+                "pose_borne_superieure": 193,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 6.65
+              }
+            },
+            "stewart_link_rod_2/stewart_link_rod": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 74.3008,
+              "borne_inferieure_mm": 16.3,
+              "separation_verifiee_mm": 16.94,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 20.4,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 16.77,
+                "max_borne_superieure_mm": 17.51,
+                "pose_borne_superieure": 418,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 20.97
+              }
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 35.4789,
+              "borne_inferieure_mm": 3.44,
+              "separation_verifiee_mm": 3.47,
+              "direction": "+X",
+              "translation_testee_pour_3mm": 6.94,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 3.92,
+                "max_borne_superieure_mm": 3.96,
+                "pose_borne_superieure": 193,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 7.61
+              }
+            }
+          },
+          "repos": {
+            "body_foot_3dprint/body_turning_3dprint": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.3873,
+              "borne_inferieure_mm": 0.4,
+              "separation_verifiee_mm": 0.5,
+              "direction": "+Z",
+              "translation_testee_pour_3mm": 3.51,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.4,
+                "max_borne_superieure_mm": 0.5,
+                "pose_borne_superieure": 0,
+                "direction": "+Z",
+                "translation_testee_pour_3mm": 3.51
+              }
+            },
+            "bearing_6012zz": {
+              "pose": 60,
+              "jeu_observe_mm": 1.7798,
+              "jeu_manquant_mm": 1.2202
+            },
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 2.925,
+              "jeu_manquant_mm": 0.075
+            },
+            "body_down_3dprint/body_top_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 2.5704,
+              "jeu_manquant_mm": 0.4296
+            },
+            "mg90s_stewart_1": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 123.9986,
+              "borne_inferieure_mm": 4.53,
+              "separation_verifiee_mm": 5.03,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 14.97,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 4.53,
+                "max_borne_superieure_mm": 5.03,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 14.97
+              }
+            },
+            "mg90s_stewart_2": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 12.2258,
+              "borne_inferieure_mm": 3.12,
+              "separation_verifiee_mm": 3.23,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 6.68,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 3.12,
+                "max_borne_superieure_mm": 3.23,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 6.68
+              }
+            },
+            "prise_radar": {
+              "pose": 0,
+              "jeu_observe_mm": 0.306,
+              "jeu_manquant_mm": 2.694
+            },
+            "coupure-servos-2815": {
+              "pose": 0,
+              "jeu_observe_mm": 1.865,
+              "jeu_manquant_mm": 1.135
+            },
+            "S1_adaptateur": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 374.9006,
+              "borne_inferieure_mm": 8.0,
+              "separation_verifiee_mm": 8.15,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 12.44,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.03,
+                "max_borne_superieure_mm": 8.15,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 12.44
+              }
+            },
+            "S1_palonnier_fourni": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 124.7545,
+              "borne_inferieure_mm": 5.32,
+              "separation_verifiee_mm": 5.35,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 9.04,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.32,
+                "max_borne_superieure_mm": 5.36,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 9.03
+              }
+            },
+            "S1_fixations_m2": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 66.7483,
+              "borne_inferieure_mm": 7.42,
+              "separation_verifiee_mm": 7.63,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 11.08,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 7.43,
+                "max_borne_superieure_mm": 7.63,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 11.09
+              }
+            },
+            "S2_adaptateur": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 205.6145,
+              "borne_inferieure_mm": 7.51,
+              "separation_verifiee_mm": 7.57,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 11.03,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 7.52,
+                "max_borne_superieure_mm": 7.57,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 11.03
+              }
+            },
+            "S2_palonnier_fourni": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 130.9401,
+              "borne_inferieure_mm": 5.0,
+              "separation_verifiee_mm": 5.03,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 8.47,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.0,
+                "max_borne_superieure_mm": 5.03,
+                "pose_borne_superieure": 7,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 8.47
+              }
+            },
+            "S2_fixations_m2": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 79.3774,
+              "borne_inferieure_mm": 7.28,
+              "separation_verifiee_mm": 7.41,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 10.87,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 7.28,
+                "max_borne_superieure_mm": 7.41,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 10.87
+              }
+            },
+            "stewart_link_rod_2/stewart_link_rod": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 71.4279,
+              "borne_inferieure_mm": 16.77,
+              "separation_verifiee_mm": 17.51,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 20.97,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 16.77,
+                "max_borne_superieure_mm": 17.51,
+                "pose_borne_superieure": 7,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 20.97
+              }
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 31.9458,
+              "borne_inferieure_mm": 3.03,
+              "separation_verifiee_mm": 3.11,
+              "direction": "+X",
+              "translation_testee_pour_3mm": 6.53,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 3.05,
+                "max_borne_superieure_mm": 3.13,
+                "pose_borne_superieure": 7,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 6.55
+              }
+            }
+          },
+          "reveil": {
+            "body_foot_3dprint/body_turning_3dprint": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.3873,
+              "borne_inferieure_mm": 0.4,
+              "separation_verifiee_mm": 0.5,
+              "direction": "+Z",
+              "translation_testee_pour_3mm": 3.51,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.4,
+                "max_borne_superieure_mm": 0.5,
+                "pose_borne_superieure": 0,
+                "direction": "+Z",
+                "translation_testee_pour_3mm": 3.51
+              }
+            },
+            "bearing_6012zz": {
+              "pose": 924,
+              "jeu_observe_mm": 1.7798,
+              "jeu_manquant_mm": 1.2202
+            },
+            "body_down_3dprint/body_down_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 2.925,
+              "jeu_manquant_mm": 0.075
+            },
+            "body_down_3dprint/body_top_3dprint": {
+              "pose": 0,
+              "jeu_observe_mm": 2.5704,
+              "jeu_manquant_mm": 0.4296
+            },
+            "mg90s_stewart_1": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 123.9986,
+              "borne_inferieure_mm": 4.53,
+              "separation_verifiee_mm": 5.03,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 14.97,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 4.53,
+                "max_borne_superieure_mm": 5.03,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 14.97
+              }
+            },
+            "mg90s_stewart_2": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 12.2258,
+              "borne_inferieure_mm": 3.12,
+              "separation_verifiee_mm": 3.23,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 6.68,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 3.12,
+                "max_borne_superieure_mm": 3.23,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 6.68
+              }
+            },
+            "prise_radar": {
+              "pose": 0,
+              "jeu_observe_mm": 0.306,
+              "jeu_manquant_mm": 2.694
+            },
+            "coupure-servos-2815": {
+              "pose": 0,
+              "jeu_observe_mm": 1.865,
+              "jeu_manquant_mm": 1.135
+            },
+            "S1_adaptateur": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 191.4528,
+              "borne_inferieure_mm": 5.76,
+              "separation_verifiee_mm": 5.87,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 9.33,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.95,
+                "max_borne_superieure_mm": 9.26,
+                "pose_borne_superieure": 115,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 12.56
+              }
+            },
+            "S1_palonnier_fourni": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 119.8794,
+              "borne_inferieure_mm": 6.51,
+              "separation_verifiee_mm": 6.54,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 21.08,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 6.56,
+                "max_borne_superieure_mm": 6.59,
+                "pose_borne_superieure": 577,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 21.25
+              }
+            },
+            "S1_fixations_m2": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 52.3715,
+              "borne_inferieure_mm": 8.68,
+              "separation_verifiee_mm": 8.92,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 22.72,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.73,
+                "max_borne_superieure_mm": 8.98,
+                "pose_borne_superieure": 577,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 23.04
+              }
+            },
+            "dc15_a01_horn_dummy_2/stewart_link_ball": {
+              "pose": 230,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.9858,
+              "borne_inferieure_mm": 0.72,
+              "separation_verifiee_mm": 0.78,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 4.15,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 1.22,
+                "max_borne_superieure_mm": 1.29,
+                "pose_borne_superieure": 115,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 4.73
+              }
+            },
+            "S2_adaptateur": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 207.3027,
+              "borne_inferieure_mm": 6.33,
+              "separation_verifiee_mm": 6.35,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 9.81,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 7.51,
+                "max_borne_superieure_mm": 7.57,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 11.03
+              }
+            },
+            "S2_palonnier_fourni": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 152.2435,
+              "borne_inferieure_mm": 3.52,
+              "separation_verifiee_mm": 3.55,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 7.01,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.0,
+                "max_borne_superieure_mm": 5.03,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 8.47
+              }
+            },
+            "S2_fixations_m2": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 73.8068,
+              "borne_inferieure_mm": 5.47,
+              "separation_verifiee_mm": 5.67,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 9.13,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 7.28,
+                "max_borne_superieure_mm": 7.41,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 10.87
+              }
+            },
+            "S2_vis_m3x16": {
+              "pose": 230,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1.7274,
+              "borne_inferieure_mm": 1.21,
+              "separation_verifiee_mm": 1.23,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 5.02,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 3.17,
+                "max_borne_superieure_mm": 3.24,
+                "pose_borne_superieure": 115,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 6.64
+              }
+            },
+            "stewart_link_rod_2/stewart_link_rod": {
+              "pose": 114,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 68.4989,
+              "borne_inferieure_mm": 9.33,
+              "separation_verifiee_mm": 9.75,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 15.98,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 16.77,
+                "max_borne_superieure_mm": 17.51,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 20.97
+              }
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 114,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.6284,
+              "borne_inferieure_mm": 0.39,
+              "separation_verifiee_mm": 0.43,
+              "direction": "+X",
+              "translation_testee_pour_3mm": 4.07,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 3.03,
+                "max_borne_superieure_mm": 3.11,
+                "pose_borne_superieure": 0,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 6.53
+              }
+            }
+          }
+        },
+        "henge": {
+          "descente": {
+            "mg90s_stewart_5": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 3090.8655,
+              "borne_inferieure_mm": 22.15,
+              "separation_verifiee_mm": 22.35,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 26.47,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 22.15,
+                "max_borne_superieure_mm": 22.35,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 26.47
+              }
+            },
+            "mg90s_stewart_6": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 508.4367,
+              "borne_inferieure_mm": 6.75,
+              "separation_verifiee_mm": 7.06,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 10.59,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 6.75,
+                "max_borne_superieure_mm": 7.06,
+                "pose_borne_superieure": 0,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 10.59
+              }
+            },
+            "couvercle_DHT": {
+              "pose": 0,
+              "jeu_observe_mm": 2.2373,
+              "jeu_manquant_mm": 0.7627
+            },
+            "fil_option_dht22": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 119.5749,
+              "borne_inferieure_mm": 10.66,
+              "separation_verifiee_mm": 10.9,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 14.66,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 10.66,
+                "max_borne_superieure_mm": 10.9,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 14.66
+              }
+            },
+            "S5_adaptateur": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 240.9593,
+              "borne_inferieure_mm": 3.78,
+              "separation_verifiee_mm": 3.93,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 8.04,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 4.53,
+                "max_borne_superieure_mm": 4.59,
+                "pose_borne_superieure": 96,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 8.7
+              }
+            },
+            "S5_palonnier_fourni": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 235.6416,
+              "borne_inferieure_mm": 8.93,
+              "separation_verifiee_mm": 9.14,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 13.25,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 9.11,
+                "max_borne_superieure_mm": 9.15,
+                "pose_borne_superieure": 64,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 13.26
+              }
+            },
+            "S5_fixations_m2": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 98.8396,
+              "borne_inferieure_mm": 8.34,
+              "separation_verifiee_mm": 8.38,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 12.49,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 9.0,
+                "max_borne_superieure_mm": 9.04,
+                "pose_borne_superieure": 96,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 13.15
+              }
+            },
+            "S6_adaptateur": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 14.5532,
+              "borne_inferieure_mm": 2.87,
+              "separation_verifiee_mm": 2.89,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 7.12,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 4.76,
+                "max_borne_superieure_mm": 4.8,
+                "pose_borne_superieure": 96,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 9.03
+              }
+            },
+            "S6_palonnier_fourni": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 14.9497,
+              "borne_inferieure_mm": 3.36,
+              "separation_verifiee_mm": 3.37,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 7.61,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.26,
+                "max_borne_superieure_mm": 5.29,
+                "pose_borne_superieure": 96,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 9.52
+              }
+            },
+            "S6_fixations_m2": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 17.293,
+              "borne_inferieure_mm": 3.35,
+              "separation_verifiee_mm": 3.55,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 7.78,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.38,
+                "max_borne_superieure_mm": 5.62,
+                "pose_borne_superieure": 96,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 9.85
+              }
+            },
+            "stewart_link_rod_6/stewart_link_rod": {
+              "pose": 125,
+              "jeu_observe_mm": 3.0217,
+              "jeu_manquant_mm": 0.0
+            },
+            "xl_330/neck_reference_3dprint": {
+              "pose": 369,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.0084,
+              "borne_inferieure_mm": 0.0,
+              "separation_verifiee_mm": 0.15,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 3.21,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.49,
+                "max_borne_superieure_mm": 0.61,
+                "pose_borne_superieure": 418,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 4.89
+              }
+            },
+            "xl_330/head_back_3dprint": {
+              "pose": 386,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 1.3798,
+              "borne_inferieure_mm": 0.92,
+              "separation_verifiee_mm": 1.24,
+              "direction": "+X",
+              "translation_testee_pour_3mm": 4.34,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.92,
+                "max_borne_superieure_mm": 1.24,
+                "pose_borne_superieure": 386,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 4.34
+              }
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 257,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 195.0607,
+              "borne_inferieure_mm": 7.09,
+              "separation_verifiee_mm": 7.12,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 10.92,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.27,
+                "max_borne_superieure_mm": 8.38,
+                "pose_borne_superieure": 418,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 12.63
+              }
+            }
+          },
+          "repos": {
+            "mg90s_stewart_5": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 3090.8655,
+              "borne_inferieure_mm": 22.24,
+              "separation_verifiee_mm": 22.35,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 26.46,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 22.24,
+                "max_borne_superieure_mm": 22.35,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 26.46
+              }
+            },
+            "mg90s_stewart_6": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 508.4367,
+              "borne_inferieure_mm": 6.75,
+              "separation_verifiee_mm": 7.06,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 10.59,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 6.75,
+                "max_borne_superieure_mm": 7.06,
+                "pose_borne_superieure": 0,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 10.59
+              }
+            },
+            "couvercle_DHT": {
+              "pose": 0,
+              "jeu_observe_mm": 2.2373,
+              "jeu_manquant_mm": 0.7627
+            },
+            "fil_option_dht22": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 119.5749,
+              "borne_inferieure_mm": 10.66,
+              "separation_verifiee_mm": 10.9,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 14.66,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 10.66,
+                "max_borne_superieure_mm": 10.9,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 14.66
+              }
+            },
+            "S5_adaptateur": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 255.4837,
+              "borne_inferieure_mm": 4.37,
+              "separation_verifiee_mm": 4.45,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 8.58,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 4.4,
+                "max_borne_superieure_mm": 4.46,
+                "pose_borne_superieure": 7,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 8.57
+              }
+            },
+            "S5_palonnier_fourni": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 235.6416,
+              "borne_inferieure_mm": 9.04,
+              "separation_verifiee_mm": 9.14,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 13.25,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 9.04,
+                "max_borne_superieure_mm": 9.15,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 13.26
+              }
+            },
+            "S5_fixations_m2": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 99.6507,
+              "borne_inferieure_mm": 8.06,
+              "separation_verifiee_mm": 8.1,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 12.21,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.06,
+                "max_borne_superieure_mm": 8.1,
+                "pose_borne_superieure": 0,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 12.21
+              }
+            },
+            "S6_adaptateur": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 14.4874,
+              "borne_inferieure_mm": 2.85,
+              "separation_verifiee_mm": 2.87,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 7.1,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 2.86,
+                "max_borne_superieure_mm": 2.87,
+                "pose_borne_superieure": 37,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 7.1
+              }
+            },
+            "S6_palonnier_fourni": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 14.8642,
+              "borne_inferieure_mm": 3.34,
+              "separation_verifiee_mm": 3.36,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 7.59,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 3.34,
+                "max_borne_superieure_mm": 3.36,
+                "pose_borne_superieure": 30,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 7.59
+              }
+            },
+            "S6_fixations_m2": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 17.1384,
+              "borne_inferieure_mm": 3.35,
+              "separation_verifiee_mm": 3.54,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 7.77,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 3.35,
+                "max_borne_superieure_mm": 3.54,
+                "pose_borne_superieure": 52,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 7.77
+              }
+            },
+            "xl_330/neck_reference_3dprint": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.194,
+              "borne_inferieure_mm": 0.46,
+              "separation_verifiee_mm": 0.61,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 4.88,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.53,
+                "max_borne_superieure_mm": 0.61,
+                "pose_borne_superieure": 22,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 4.89
+              }
+            },
+            "xl_330/head_back_3dprint": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.2941,
+              "borne_inferieure_mm": 0.03,
+              "separation_verifiee_mm": 0.6,
+              "direction": "+X",
+              "translation_testee_pour_3mm": 3.92,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.11,
+                "max_borne_superieure_mm": 0.74,
+                "pose_borne_superieure": 0,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 4.02
+              }
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 60,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 711.8517,
+              "borne_inferieure_mm": 8.17,
+              "separation_verifiee_mm": 8.36,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 12.61,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.34,
+                "max_borne_superieure_mm": 8.39,
+                "pose_borne_superieure": 7,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 12.64
+              }
+            }
+          },
+          "reveil": {
+            "mg90s_stewart_5": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 3090.8655,
+              "borne_inferieure_mm": 22.24,
+              "separation_verifiee_mm": 22.35,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 26.46,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 22.24,
+                "max_borne_superieure_mm": 22.35,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 26.46
+              }
+            },
+            "mg90s_stewart_6": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 508.4367,
+              "borne_inferieure_mm": 6.75,
+              "separation_verifiee_mm": 7.06,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 10.59,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 6.75,
+                "max_borne_superieure_mm": 7.06,
+                "pose_borne_superieure": 0,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 10.59
+              }
+            },
+            "couvercle_DHT": {
+              "pose": 0,
+              "jeu_observe_mm": 2.2373,
+              "jeu_manquant_mm": 0.7627
+            },
+            "fil_option_dht22": {
+              "pose": 0,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 119.5749,
+              "borne_inferieure_mm": 10.66,
+              "separation_verifiee_mm": 10.9,
+              "direction": "+Y",
+              "translation_testee_pour_3mm": 14.66,
+              "echantillonnage": {
+                "poses_verifiees": 1,
+                "fixe_dans_phase": true,
+                "max_borne_inferieure_mm": 10.66,
+                "max_borne_superieure_mm": 10.9,
+                "pose_borne_superieure": 0,
+                "direction": "+Y",
+                "translation_testee_pour_3mm": 14.66
+              }
+            },
+            "S5_adaptateur": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 130.9136,
+              "borne_inferieure_mm": 4.4,
+              "separation_verifiee_mm": 4.59,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 8.7,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 4.59,
+                "max_borne_superieure_mm": 4.62,
+                "pose_borne_superieure": 462,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 8.73
+              }
+            },
+            "S5_palonnier_fourni": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 235.6416,
+              "borne_inferieure_mm": 9.11,
+              "separation_verifiee_mm": 9.14,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 13.25,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 9.12,
+                "max_borne_superieure_mm": 9.15,
+                "pose_borne_superieure": 1271,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 13.26
+              }
+            },
+            "S5_fixations_m2": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 97.2932,
+              "borne_inferieure_mm": 8.97,
+              "separation_verifiee_mm": 9.03,
+              "direction": "-Y",
+              "translation_testee_pour_3mm": 13.14,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 9.04,
+                "max_borne_superieure_mm": 9.06,
+                "pose_borne_superieure": 462,
+                "direction": "-Y",
+                "translation_testee_pour_3mm": 13.19
+              }
+            },
+            "S6_adaptateur": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 19.9887,
+              "borne_inferieure_mm": 4.2,
+              "separation_verifiee_mm": 4.22,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 8.46,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 4.75,
+                "max_borne_superieure_mm": 4.77,
+                "pose_borne_superieure": 346,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 9.01
+              }
+            },
+            "S6_palonnier_fourni": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 22.9868,
+              "borne_inferieure_mm": 4.69,
+              "separation_verifiee_mm": 4.71,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 8.95,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.24,
+                "max_borne_superieure_mm": 5.27,
+                "pose_borne_superieure": 346,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 9.5
+              }
+            },
+            "S6_fixations_m2": {
+              "pose": 924,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 31.7819,
+              "borne_inferieure_mm": 4.63,
+              "separation_verifiee_mm": 4.79,
+              "direction": "-X",
+              "translation_testee_pour_3mm": 9.03,
+              "echantillonnage": {
+                "poses_verifiees": 17,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 5.33,
+                "max_borne_superieure_mm": 5.58,
+                "pose_borne_superieure": 346,
+                "direction": "-X",
+                "translation_testee_pour_3mm": 9.81
+              }
+            },
+            "xl_330/neck_reference_3dprint": {
+              "pose": 13,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.172,
+              "borne_inferieure_mm": 0.45,
+              "separation_verifiee_mm": 0.57,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 4.84,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.46,
+                "max_borne_superieure_mm": 0.61,
+                "pose_borne_superieure": 0,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 4.88
+              }
+            },
+            "xl_330/head_back_3dprint": {
+              "pose": 27,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 0.1871,
+              "borne_inferieure_mm": 0.05,
+              "separation_verifiee_mm": 0.5,
+              "direction": "+X",
+              "translation_testee_pour_3mm": 3.67,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 0.05,
+                "max_borne_superieure_mm": 0.6,
+                "pose_borne_superieure": 0,
+                "direction": "+X",
+                "translation_testee_pour_3mm": 3.91
+              }
+            },
+            "xl_330/head_front_3dprint": {
+              "pose": 114,
+              "jeu_observe_mm": 0.0,
+              "volume_mm3": 91.7731,
+              "borne_inferieure_mm": 3.7,
+              "separation_verifiee_mm": 3.72,
+              "direction": "-Z",
+              "translation_testee_pour_3mm": 8.0,
+              "echantillonnage": {
+                "poses_verifiees": 18,
+                "fixe_dans_phase": false,
+                "max_borne_inferieure_mm": 8.17,
+                "max_borne_superieure_mm": 8.36,
+                "pose_borne_superieure": 0,
+                "direction": "-Z",
+                "translation_testee_pour_3mm": 12.61
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sondage_grille": {
+    "henge-arriere-volume": {
+      "orientations": 664,
+      "centres": 286267,
+      "sondes": 72,
+      "seuils": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "placements_sur_grille": [
+        0,
+        0,
+        979
+      ]
+    },
+    "henge-avant-volume": {
+      "orientations": 664,
+      "centres": 286267,
+      "sondes": 72,
+      "seuils": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "placements_sur_grille": [
+        0,
+        0,
+        919
+      ]
+    },
+    "henge-axial-volume": {
+      "orientations": 664,
+      "centres": 286267,
+      "sondes": 72,
+      "seuils": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "placements_sur_grille": [
+        0,
+        0,
+        2051
+      ]
+    },
+    "pi-dessous-volume": {
+      "orientations": 664,
+      "centres": 286267,
+      "sondes": 72,
+      "seuils": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "placements_sur_grille": [
+        0,
+        0,
+        78
+      ]
+    },
+    "pi-dessus-volume": {
+      "orientations": 664,
+      "centres": 286267,
+      "sondes": 72,
+      "seuils": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "placements_sur_grille": [
+        0,
+        0,
+        271
+      ]
+    },
+    "pi-droite-volume": {
+      "orientations": 664,
+      "centres": 286267,
+      "sondes": 72,
+      "seuils": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "placements_sur_grille": [
+        0,
+        0,
+        275
+      ]
+    },
+    "pi-gauche-volume": {
+      "orientations": 664,
+      "centres": 286267,
+      "sondes": 72,
+      "seuils": [
+        3.0,
+        1.0,
+        -2.0
+      ],
+      "placements_sur_grille": [
+        0,
+        0,
+        23
+      ]
+    }
+  }
+}

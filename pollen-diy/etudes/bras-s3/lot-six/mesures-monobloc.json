@@ -1,0 +1,639 @@
+{
+  "statut": "étude rejetée pour montage et achat du lot",
+  "centre_servo_mm": [
+    28.536885827757168,
+    52.34760021036142,
+    109.61002461835946
+  ],
+  "quaternion_xyzw": [
+    0.1981729975860163,
+    0.6638432885511728,
+    -0.7073293189315004,
+    -0.140444956667148
+  ],
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.059,
+      "orientation_deg": 0.112,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.58,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.04,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      225.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    },
+    "ecart_qpos_max": {
+      "descente": 0.0,
+      "repos": 0.0,
+      "reveil": 0.0
+    }
+  },
+  "contreplaque": {
+    "seuil_grille_mm": 2.4,
+    "volume_nouveau_mm3": 20101.24596838506,
+    "volumes_aux_ancrages_mm3": [
+      64.05340656422038,
+      93.61769838763018,
+      28.457620152352643,
+      17.398157854457228
+    ],
+    "solides_apres_relecture": 1,
+    "trajets_mm": [
+      [
+        [
+          17.5,
+          30.0,
+          85.0
+        ],
+        [
+          17.5,
+          27.5,
+          85.0
+        ]
+      ],
+      [
+        [
+          22.5,
+          60.0,
+          85.0
+        ],
+        [
+          22.5,
+          62.5,
+          85.0
+        ]
+      ],
+      [
+        [
+          10.0,
+          25.0,
+          87.5
+        ],
+        [
+          12.5,
+          22.5,
+          87.5
+        ]
+      ]
+    ],
+    "jeu_carte_mm": 3.205101423971
+  },
+  "nervures_apres_poche": {
+    "descente": {
+      "mg90s_stewart_2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 36.17856
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 4.92,
+        "min_observe_mm": 4.9497,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 3.439,
+        "min_observe_mm": 3.4686,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 3.18,
+        "min_observe_mm": 3.2102,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 3.534,
+        "min_observe_mm": 3.5645,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 3.677,
+        "min_observe_mm": 3.7069,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 4.766,
+        "min_observe_mm": 4.7962,
+        "pose": 398,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_adaptateur": {
+        "min_borne_mm": 1.21,
+        "min_observe_mm": 1.24,
+        "pose": 128,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_palonnier_fourni": {
+        "min_borne_mm": 1.536,
+        "min_observe_mm": 1.5665,
+        "pose": 129,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_fixations_m2": {
+        "min_borne_mm": 1.788,
+        "min_observe_mm": 1.8176,
+        "pose": 129,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "mg90s_stewart_2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 36.17856
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 4.92,
+        "min_observe_mm": 4.9497,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 3.439,
+        "min_observe_mm": 3.4686,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 3.273,
+        "min_observe_mm": 3.3027,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 3.633,
+        "min_observe_mm": 3.663,
+        "pose": 14,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 3.776,
+        "min_observe_mm": 3.8061,
+        "pose": 14,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 4.766,
+        "min_observe_mm": 4.7961,
+        "pose": 4,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_adaptateur": {
+        "min_borne_mm": 2.762,
+        "min_observe_mm": 2.7923,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_palonnier_fourni": {
+        "min_borne_mm": 3.038,
+        "min_observe_mm": 3.0684,
+        "pose": 60,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_fixations_m2": {
+        "min_borne_mm": 3.338,
+        "min_observe_mm": 3.3685,
+        "pose": 60,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "mg90s_stewart_2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 36.17856
+      },
+      "hp_5w_gabarit": {
+        "min_borne_mm": 4.92,
+        "min_observe_mm": 4.9497,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "bague_hp_essai": {
+        "min_borne_mm": 3.439,
+        "min_observe_mm": 3.4686,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_adaptateur": {
+        "min_borne_mm": 3.282,
+        "min_observe_mm": 3.3123,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_palonnier_fourni": {
+        "min_borne_mm": 3.636,
+        "min_observe_mm": 3.6662,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      },
+      "S1_fixations_m2": {
+        "min_borne_mm": 3.779,
+        "min_observe_mm": 3.8093,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 4.777,
+        "min_observe_mm": 4.8074,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_adaptateur": {
+        "min_borne_mm": 1.209,
+        "min_observe_mm": 1.2391,
+        "pose": 330,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_palonnier_fourni": {
+        "min_borne_mm": 1.536,
+        "min_observe_mm": 1.5665,
+        "pose": 314,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_fixations_m2": {
+        "min_borne_mm": 1.786,
+        "min_observe_mm": 1.8164,
+        "pose": 308,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "jeux_fixes": {
+    "carte_entiere_vers_hp_mm": 12.417956742291153,
+    "carte_entiere_vers_dht_mm": 30.0,
+    "fiche_et_depart_vers_dht_mm": 30.0
+  },
+  "circuit_nu": {
+    "descente": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 1.102,
+        "min_observe_mm": 1.1318,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "mg90s_stewart_2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 0.26881
+      },
+      "xl_330/head_front_3dprint": {
+        "min_borne_mm": 1.073,
+        "min_observe_mm": 1.1034,
+        "pose": 483,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 1.102,
+        "min_observe_mm": 1.1318,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "mg90s_stewart_2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 0.26881
+      },
+      "xl_330/head_front_3dprint": {
+        "min_borne_mm": 1.073,
+        "min_observe_mm": 1.1034,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 1.102,
+        "min_observe_mm": 1.1318,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "mg90s_stewart_2": {
+        "min_borne_mm": 0,
+        "min_observe_mm": 0.0,
+        "pose": 0,
+        "intersection_observee_mm3": 0.26881
+      },
+      "xl_330/head_front_3dprint": {
+        "min_borne_mm": 1.073,
+        "min_observe_mm": 1.1031,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "branches_carte_seuil_30_mm": {
+    "S3": {
+      "descente": {
+        "dc15_a01_horn_dummy_3/stewart_link_ball": {
+          "min_borne_mm": 25.338,
+          "min_observe_mm": 25.3679,
+          "pose": 78,
+          "intersection_observee_mm3": 0.0
+        },
+        "S3_vis_m3x18": {
+          "min_borne_mm": 23.606,
+          "min_observe_mm": 23.6363,
+          "pose": 78,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_3/stewart_link_rod": {
+          "min_borne_mm": 24.195,
+          "min_observe_mm": 24.2246,
+          "pose": 83,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {},
+      "reveil": {
+        "dc15_a01_horn_dummy_3/stewart_link_ball": {
+          "min_borne_mm": 25.338,
+          "min_observe_mm": 25.3676,
+          "pose": 396,
+          "intersection_observee_mm3": 0.0
+        },
+        "S3_vis_m3x18": {
+          "min_borne_mm": 23.606,
+          "min_observe_mm": 23.6359,
+          "pose": 396,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_3/stewart_link_rod": {
+          "min_borne_mm": 23.756,
+          "min_observe_mm": 23.7857,
+          "pose": 396,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "S4": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    }
+  },
+  "bornes": "Un tableau vide indique que le seuil n'a pas été franchi à la tolérance de 0,03 mm près.",
+  "goobay_et_depart_usb_seuil_12_mm": {
+    "descente": {},
+    "repos": {},
+    "reveil": {}
+  },
+  "makermind_et_bague": {
+    "descente": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.825,
+        "min_observe_mm": 5.8547,
+        "pose": 483,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.881,
+        "min_observe_mm": 3.9106,
+        "pose": 426,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.825,
+        "min_observe_mm": 5.8546,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.881,
+        "min_observe_mm": 3.9106,
+        "pose": 29,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 5.824,
+        "min_observe_mm": 5.8539,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 3.885,
+        "min_observe_mm": 3.9146,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "fil_dht22_vers_mecanisme": {
+    "descente": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.101,
+        "min_observe_mm": 3.131,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.672,
+        "min_observe_mm": 3.7016,
+        "pose": 186,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.611,
+        "min_observe_mm": 3.6408,
+        "pose": 29,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 4.66,
+        "min_observe_mm": 4.6902,
+        "pose": 225,
+        "intersection_observee_mm3": 0.0
+      },
+      "S5_vis_m3x16": {
+        "min_borne_mm": 4.482,
+        "min_observe_mm": 4.5122,
+        "pose": 153,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.639,
+        "min_observe_mm": 5.6694,
+        "pose": 150,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.64,
+        "min_observe_mm": 3.6704,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.843,
+        "min_observe_mm": 3.8734,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.85,
+        "min_observe_mm": 3.8801,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 5.914,
+        "min_observe_mm": 5.9443,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "S4_adaptateur": {
+        "min_borne_mm": 3.537,
+        "min_observe_mm": 3.5674,
+        "pose": 554,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_ecrou_bas_m3": {
+        "min_borne_mm": 3.868,
+        "min_observe_mm": 3.8975,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S4_vis_m3x13_5": {
+        "min_borne_mm": 3.611,
+        "min_observe_mm": 3.6408,
+        "pose": 479,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_4/stewart_link_rod": {
+        "min_borne_mm": 5.992,
+        "min_observe_mm": 6.0218,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "S5_vis_m3x16": {
+        "min_borne_mm": 4.482,
+        "min_observe_mm": 4.5122,
+        "pose": 267,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 5.871,
+        "min_observe_mm": 5.901,
+        "pose": 261,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "intersections_observees_mm3": {
+    "carte-cadre": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": 20.06471
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": 20.06471
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": 20.06471
+      }
+    },
+    "carte-depart_usb": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": 2.67723,
+        "prise_radar": 10.2593
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": 2.67723,
+        "prise_radar": 10.2593
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": 2.67723,
+        "prise_radar": 10.2593
+      }
+    },
+    "carte-fiches_jr": {
+      "descente": {
+        "mg90s_stewart_2": 1.11134,
+        "S2_adaptateur": 0.00162
+      },
+      "repos": {
+        "mg90s_stewart_2": 1.11134
+      },
+      "reveil": {
+        "mg90s_stewart_2": 1.11134
+      }
+    },
+    "carte-goobay": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "carte-servo2040_cablee": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": 0.26966,
+        "mg90s_stewart_2": 1.56154,
+        "xl_330/head_front_3dprint": 35.57023
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": 0.26966,
+        "mg90s_stewart_2": 1.56154,
+        "xl_330/head_front_3dprint": 70.11029
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": 0.26966,
+        "mg90s_stewart_2": 1.56154,
+        "xl_330/head_front_3dprint": 19.90697
+      }
+    },
+    "carte-sortie_bornier_servo": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "carte-sortie_fils_jr": {
+      "descente": {
+        "stewart_link_rod/stewart_link_rod": 3.22963,
+        "S2_adaptateur": 0.79203
+      },
+      "repos": {},
+      "reveil": {
+        "S2_adaptateur": 0.34011
+      }
+    },
+    "carte-vis_carte_S4": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    }
+  }
+}

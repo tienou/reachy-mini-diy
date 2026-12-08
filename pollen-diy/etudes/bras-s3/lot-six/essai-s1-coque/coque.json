@@ -1,0 +1,77 @@
+{
+  "retrait_garde_mm": 1.65,
+  "volume_retire_mm3": 472.3134276400807,
+  "limites_matiere_retiree_mm": [
+    6.418206511956598,
+    0.9668712155372958,
+    96.89211828090791,
+    73.09639403400237,
+    72.68712222666052,
+    142.25717978702198
+  ],
+  "composants": {
+    "servo2040_cablee": {
+      "jeu_avant_mm": 0.0,
+      "jeu_apres_mm": 0.0,
+      "intersection_avant_mm3": 107.78498743764136,
+      "intersection_apres_mm3": 71.4965341460532,
+      "depassement_plan_exterieur_mm": 1.3922012676458166
+    },
+    "fiches_jr": {
+      "jeu_avant_mm": 8.63551736840118,
+      "jeu_apres_mm": 8.950367509303202,
+      "intersection_avant_mm3": 0.0,
+      "intersection_apres_mm3": 0.0,
+      "depassement_plan_exterieur_mm": -11.38408009584846
+    },
+    "sortie_fils_jr": {
+      "jeu_avant_mm": 15.0,
+      "jeu_apres_mm": 15.0,
+      "intersection_avant_mm3": 0.0,
+      "intersection_apres_mm3": 0.0,
+      "depassement_plan_exterieur_mm": -19.993032933979592
+    },
+    "sortie_bornier_servo": {
+      "jeu_avant_mm": 0.0,
+      "jeu_apres_mm": 0.0,
+      "intersection_avant_mm3": 342.3434772499596,
+      "intersection_apres_mm3": 299.89174142723476,
+      "depassement_plan_exterieur_mm": 3.5953881915897483
+    },
+    "fiche_usb_servo": {
+      "jeu_avant_mm": 0.9391577351646571,
+      "jeu_apres_mm": 1.2402924273135716,
+      "intersection_avant_mm3": 0.0,
+      "intersection_apres_mm3": 0.0,
+      "depassement_plan_exterieur_mm": -3.728165478516516
+    },
+    "depart_usb": {
+      "jeu_avant_mm": 0.0,
+      "jeu_apres_mm": 0.0,
+      "intersection_avant_mm3": 91.47563062370607,
+      "intersection_apres_mm3": 82.25434305224687,
+      "depassement_plan_exterieur_mm": 3.181728514355484
+    },
+    "vis_carte_S4": {
+      "jeu_avant_mm": 11.866905658201073,
+      "jeu_apres_mm": 11.866905658201073,
+      "intersection_avant_mm3": 0.0,
+      "intersection_apres_mm3": 0.0,
+      "depassement_plan_exterieur_mm": -25.30757286534392
+    },
+    "cadre_carte_essai": {
+      "jeu_avant_mm": 0.0,
+      "jeu_apres_mm": 0.0,
+      "intersection_avant_mm3": 248.77363682566974,
+      "intersection_apres_mm3": 203.21889057999263,
+      "depassement_plan_exterieur_mm": 2.670938245313451
+    },
+    "circuit_nu": {
+      "jeu_avant_mm": 0.0,
+      "jeu_apres_mm": 0.0,
+      "intersection_avant_mm3": 27.88911293729768,
+      "intersection_apres_mm3": 18.796448468677916,
+      "depassement_plan_exterieur_mm": -0.13139517565171843
+    }
+  }
+}

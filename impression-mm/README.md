@@ -1,5 +1,9 @@
 # Imprimer le prototype à coque Pollen
 
+**Bêta 30.** Le [compartiment de 28 mm](biellettes-pollen/compartiment-28mm/) accueille les six biellettes Pollen, le Pi 4 et le Henge. Les mesures de la descente, du repos sans couple et du réveil accompagnent les STL.
+
+## Montage antérieur sans le compartiment de 28 mm
+
 STL en millimètres, échelle 100 %. Pour cette révision, imprimer la coque supérieure et le couvercle du DHT22. Le [guide du capteur](passage-dht22/README.md) détaille les vis, le trajet du cordon et les mesures de jeu.
 
 | Dossier | Utilisation |
@@ -8,6 +12,18 @@ STL en millimètres, échelle 100 %. Pour cette révision, imprimer la coque sup
 | [biellettes-pollen](biellettes-pollen/) | Adaptateur expérimental pour la branche nº 3, avec la biellette Pollen, un MG90S et la vis M3 × 18. |
 | [biellettes-aliexpress](biellettes-aliexpress/) | Gabarit de réglage pour deux chapes K M3 et une tige filetée M3, pour étudier le montage sur cette même coque. |
 
-Les deux variantes sont à des stades différents. Commencer par un essai à l’unité. Les six branches avec MG90S restent à qualifier. Les pièces communes incluent des options et des alternatives : choisir la contre-plaque selon la présence du radar, et les obturateurs selon les prises montées. Consulter les notices dans le dossier choisi avant de découper une tige.
+Dans les variantes historiques décrites ci-dessous, le cordon du DHT22 suit le même trajet. Les adaptateurs S2, S4 et S6 révisés passent le cycle simulé. L’achat groupé des biellettes Pollen reste en attente à cause du haut-parleur et de la fiche USB. [Rapport des six branches](../pollen-diy/etudes/bras-s3/lot-six/README.md). Avec les chapes AliExpress déjà en stock, vérifier les dimensions de l’œil et son débattement sur le gabarit avant de découper les tiges. Choisir la contre-plaque selon la présence du radar et les obturateurs selon les prises montées.
+
+### Passer d’un montage à l’autre
+
+Le dossier `communes` rassemble les 32 STL partagés, options et pièces d’essai comprises. Utiliser la même coque, la même tête, le même pied, les mêmes supports électroniques et le même couvercle de DHT22. La position des axes du mécanisme reste la référence pour les deux montages (85 mm de bille à bille, 40 mm de l’axe du servo à celui de la bille inférieure).
+
+Le [gabarit de 85 mm](biellettes-aliexpress/gabarit-entraxe-85mm.stl) se partage aussi sur l’établi. Avec deux piges de 3 mm, il sert à contrôler l’entraxe d’une biellette Pollen et à régler celui d’une biellette M3 assemblée. Une seule impression suffit. Il ne fait pas partie du robot.
+
+| À choisir selon la biellette | Pollen | Chapes AliExpress K |
+| --- | --- | --- |
+| Liaison entre les deux axes | Biellette d’origine de longueur fixe | Deux chapes et une tige M3 à régler sur le gabarit |
+| Montage côté MG90S | Adaptateur S3 de 40 mm, écrou logé et vis fraisée M3 × 18 | Portée de bille, entretoises et vis à choisir après mesure de la chape |
+| Avant un montage des six branches | Essayer d’abord l’adaptateur S3 sur le palonnier livré | Contrôler le débattement des deux yeux ainsi que le passage du fil près de S4 |
 
 Les licences et attributions accompagnent la distribution. Les pièces matérielles dérivées de Pollen sont sous CC BY-NC-SA 4.0.
