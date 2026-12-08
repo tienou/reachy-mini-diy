@@ -1,0 +1,445 @@
+{
+  "essai": "S3 Pollen, bêta 28 révision 2",
+  "cable": {
+    "fil_entier_pieces_fixes_mm": {
+      "mg90s_stewart_3": 0.7521,
+      "platine_henge_servo": 0.8202,
+      "contreplaque_henge_servo": 1.308
+    },
+    "voisins_zone_modifiee": {
+      "mg90s_stewart_3": {
+        "descente": 0.7521,
+        "levee": 0.7521
+      },
+      "platine_henge_servo": {
+        "descente": 0.8202,
+        "levee": 0.8202
+      },
+      "contreplaque_henge_servo": {
+        "descente": 1.308,
+        "levee": 1.308
+      },
+      "adaptateur": {
+        "descente": 3.4053
+      }
+    },
+    "autres_fils_au_neutre_mm": {
+      "GPIO → reprise cou": 1.2344
+    },
+    "M2_descente": {
+      "min_borne_mm": 6.73,
+      "min_observe_mm": 6.7601,
+      "pose": 3,
+      "intersection_observee_mm3": 0.0
+    },
+    "contreplaque_M2_descente": {
+      "min_borne_mm": 3.139,
+      "min_observe_mm": 3.1693,
+      "pose": 3,
+      "intersection_observee_mm3": 0.0
+    },
+    "M2_levee": {
+      "min_borne_mm": 6.605,
+      "min_observe_mm": 6.6354,
+      "pose": 556,
+      "intersection_observee_mm3": 0.0
+    },
+    "contreplaque_M2_levee": {
+      "min_borne_mm": 3.114,
+      "min_observe_mm": 3.1436,
+      "pose": 556,
+      "intersection_observee_mm3": 0.0
+    }
+  },
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.11,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.31,
+      "levee_verticale_mm": [
+        -0.01,
+        -0.039,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.84,
+      155.0,
+      225.62
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    },
+    "poses_par_phase": [
+      516,
+      1833
+    ],
+    "volumes": {
+      "contreplaque_henge_servo-equipe.stl": {
+        "initial_mm3": 24803.569758628553,
+        "retire_mm3": 214.02658595099638
+      },
+      "contreplaque-sans-retenue-radar.stl": {
+        "initial_mm3": 24595.91621721944,
+        "retire_mm3": 214.02658595099638
+      }
+    },
+    "trajectoires_identiques_a_1e-8": true
+  },
+  "calculs_elastiques": {
+    "rigidite-0.7": {
+      "ordre": [
+        "S3 X",
+        "S3 Y",
+        "S3 Z",
+        "HP X",
+        "HP Y",
+        "HP Z"
+      ],
+      "appuis_mm": [
+        [
+          38.34,
+          46.408,
+          85.233
+        ],
+        [
+          21.02,
+          56.408,
+          85.233
+        ],
+        [
+          -59.361,
+          10.0,
+          85.233
+        ],
+        [
+          -59.361,
+          -10.0,
+          85.233
+        ],
+        [
+          21.02,
+          -56.408,
+          85.233
+        ],
+        [
+          38.34,
+          -46.408,
+          85.233
+        ]
+      ],
+      "portee_apres_pct": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "matiere_perdue_autour_avant_trou_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avant": {
+        "pas_mm": 0.7,
+        "cellules": 71236,
+        "volume_mm3": 24433.947999999993,
+        "cellules_isolees": 21,
+        "deplacement_moyen_sous_10N_mm": [
+          0.170569,
+          0.025966,
+          0.750731,
+          0.421474,
+          0.15675,
+          2.608681
+        ]
+      },
+      "apres": {
+        "pas_mm": 0.7,
+        "cellules": 70595,
+        "volume_mm3": 24214.084999999995,
+        "cellules_isolees": 21,
+        "deplacement_moyen_sous_10N_mm": [
+          0.174127,
+          0.027108,
+          0.765987,
+          0.423049,
+          0.15724,
+          2.677335
+        ]
+      }
+    },
+    "rigidite-0.85": {
+      "ordre": [
+        "S3 X",
+        "S3 Y",
+        "S3 Z",
+        "HP X",
+        "HP Y",
+        "HP Z"
+      ],
+      "appuis_mm": [
+        [
+          38.34,
+          46.408,
+          85.233
+        ],
+        [
+          21.02,
+          56.408,
+          85.233
+        ],
+        [
+          -59.361,
+          10.0,
+          85.233
+        ],
+        [
+          -59.361,
+          -10.0,
+          85.233
+        ],
+        [
+          21.02,
+          -56.408,
+          85.233
+        ],
+        [
+          38.34,
+          -46.408,
+          85.233
+        ]
+      ],
+      "portee_apres_pct": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "matiere_perdue_autour_avant_trou_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avant": {
+        "pas_mm": 0.85,
+        "cellules": 40757,
+        "volume_mm3": 25029.892624999997,
+        "cellules_isolees": 15,
+        "deplacement_moyen_sous_10N_mm": [
+          0.154107,
+          0.020474,
+          0.524459,
+          0.423893,
+          0.15574,
+          2.364484
+        ]
+      },
+      "apres": {
+        "pas_mm": 0.85,
+        "cellules": 40378,
+        "volume_mm3": 24797.139249999997,
+        "cellules_isolees": 15,
+        "deplacement_moyen_sous_10N_mm": [
+          0.15643,
+          0.021186,
+          0.531861,
+          0.425039,
+          0.156135,
+          2.408213
+        ]
+      }
+    },
+    "rigidite-1.15": {
+      "ordre": [
+        "S3 X",
+        "S3 Y",
+        "S3 Z",
+        "HP X",
+        "HP Y",
+        "HP Z"
+      ],
+      "appuis_mm": [
+        [
+          38.34,
+          46.408,
+          85.233
+        ],
+        [
+          21.02,
+          56.408,
+          85.233
+        ],
+        [
+          -59.361,
+          10.0,
+          85.233
+        ],
+        [
+          -59.361,
+          -10.0,
+          85.233
+        ],
+        [
+          21.02,
+          -56.408,
+          85.233
+        ],
+        [
+          38.34,
+          -46.408,
+          85.233
+        ]
+      ],
+      "portee_apres_pct": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "matiere_perdue_autour_avant_trou_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avant": {
+        "pas_mm": 1.15,
+        "cellules": 16431,
+        "volume_mm3": 24989.497124999994,
+        "cellules_isolees": 222,
+        "deplacement_moyen_sous_10N_mm": [
+          0.179771,
+          0.023814,
+          0.512649,
+          0.365703,
+          0.134568,
+          2.094201
+        ]
+      },
+      "apres": {
+        "pas_mm": 1.15,
+        "cellules": 16296,
+        "volume_mm3": 24784.178999999996,
+        "cellules_isolees": 222,
+        "deplacement_moyen_sous_10N_mm": [
+          0.183749,
+          0.024725,
+          0.51866,
+          0.366968,
+          0.134966,
+          2.136337
+        ]
+      }
+    },
+    "rigidite-sans-radar-0.7": {
+      "ordre": [
+        "S3 X",
+        "S3 Y",
+        "S3 Z",
+        "HP X",
+        "HP Y",
+        "HP Z"
+      ],
+      "appuis_mm": [
+        [
+          38.34,
+          46.408,
+          85.233
+        ],
+        [
+          21.02,
+          56.408,
+          85.233
+        ],
+        [
+          -59.361,
+          10.0,
+          85.233
+        ],
+        [
+          -59.361,
+          -10.0,
+          85.233
+        ],
+        [
+          21.02,
+          -56.408,
+          85.233
+        ],
+        [
+          38.34,
+          -46.408,
+          85.233
+        ]
+      ],
+      "portee_apres_pct": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "matiere_perdue_autour_avant_trou_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "avant": {
+        "pas_mm": 0.7,
+        "cellules": 70615,
+        "volume_mm3": 24220.944999999992,
+        "cellules_isolees": 21,
+        "deplacement_moyen_sous_10N_mm": [
+          0.170569,
+          0.025966,
+          0.750731,
+          0.421474,
+          0.15675,
+          2.608681
+        ]
+      },
+      "apres": {
+        "pas_mm": 0.7,
+        "cellules": 69974,
+        "volume_mm3": 24001.081999999995,
+        "cellules_isolees": 21,
+        "deplacement_moyen_sous_10N_mm": [
+          0.174127,
+          0.027108,
+          0.765987,
+          0.423049,
+          0.15724,
+          2.677335
+        ]
+      }
+    }
+  }
+}
