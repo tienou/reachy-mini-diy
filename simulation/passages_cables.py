@@ -86,6 +86,13 @@ class Cablage:
         self.sol = modele.geom("floor").id
         for i, trace in enumerate(routes):
             a, b = trace["de"], trace["vers"]
+            if (a, b) == ("GPIO", "DHT22"):
+                plan = HERE.parent / "impression-mm" / "passage-dht22" / "fil-dht22.json"
+                cordon = json.loads(plan.read_text("utf-8"))
+                points = cordon["points_avec_extremites_mm"]
+                trace = dict(de=a, vers=b, points_mm=points[1:-1],
+                             sorties_prises_mm=[points[0], points[-1]],
+                             rayon_enveloppe_mm=cordon["rayon_enveloppe_mm"])
             ident = {("JR 5", "S3"): "S3", ("LED", "Henge"): "VOYANT"}.get((a, b), f"R{i+1}")
             self.passages[ident] = Passage(trace, neutre)
             rgb = colorsys.hsv_to_rgb((i*.618034 + .04) % 1, .77, 1.)

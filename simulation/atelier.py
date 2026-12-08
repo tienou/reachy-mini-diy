@@ -493,12 +493,15 @@ def main():
         assert apercu.etat == "endormi"
         scene = mj.MjvScene(apercu.modele, maxgeom=10000)
         cablage = apercu.cablage
+        dht, = [k for k, v in cablage.catalogue.items() if v["de"] == "GPIO" and v["vers"] == "DHT22"]
         for poses in (apercu.levee, apercu.descente):
             for index in (0, len(poses)//2, -1):
                 pose = poses[index]
                 apercu.appliquer(pose)
+                terminaison = cablage.passages[dht].courbe(apercu.donnees)[-1]
+                assert np.linalg.norm(terminaison - apercu.donnees.geom("DHT22").xpos) < .017
                 faisceau = apercu.faisceaux["levee" if poses is apercu.levee else "descente"][index]
-                for selection in ({"S3"}, {"VOYANT"}, set(cablage.catalogue)):
+                for selection in ({"S3"}, {"VOYANT"}, {dht}, set(cablage.catalogue)):
                     scene.ngeom = 0
                     cablage.afficher(scene, apercu.donnees, selection, faisceau)
                     n = sum(len(p.local)-1 for k,p in cablage.passages.items() if k in selection)

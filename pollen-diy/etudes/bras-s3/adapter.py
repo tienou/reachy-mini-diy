@@ -119,7 +119,10 @@ def construire(variante="origine"):
             assert len(piece.decompose()) == 1
             if variante == "origine":
                 exporter(ICI/"adaptateur-S3-40mm.stl", piece.translate([0, 0, 1.5]))
-    if variante in ("captif-coque", VARIANTE_S3):
+    if variante == VARIANTE_S3:
+        from poche_dht import monter_cassette_avant
+        monter_cassette_avant(robot, sortie)
+    elif variante == "captif-coque":
         from poche_dht import reculer_couvercle
         reculer_couvercle(robot, sortie)
     robot.write(sortie/"robot.xml", encoding="utf-8")

@@ -76,3 +76,20 @@ def reculer_couvercle(robot, sortie):
         asset_de(nom).set("file",path.name)
     (ICI/"coque-S3-poche-DHT22.stl").write_bytes((sortie/"body_top_3dprint.stl").read_bytes())
     (sortie/"retouche-coque.json").write_text(json.dumps(mesures,indent=2)+"\n", encoding="utf-8")
+
+
+def monter_cassette_avant(robot, sortie):
+    """Exporter les trois maillages depuis la peau de référence, au neutre."""
+    m = mj.MjModel.from_xml_path(str(CAO / "scene-reference.xml"))
+    d = mj.MjData(m)
+    mj.mj_forward(m, d)
+    g = next(i for i in range(m.ngeom) if m.geom_dataid[i] >= 0
+             and m.mesh(m.geom_dataid[i]).name == "body_top_3dprint")
+    v, f = geometrie(m, g)
+    peau = solide(v, f).transform(np.c_[d.geom_xmat[g].reshape(3, 3), 1000*d.geom_xpos[g]])
+    _, _, coque, _, composants, _, _ = options(peau, {"dht22", "ld2450", "ltr303"})
+    for nom, piece in [("body_top_3dprint", coque), ("DHT22-options", composants["DHT22"]),
+                       ("couvercle_DHT-options", composants["couvercle DHT"])]:
+        fichier = sortie / (nom + ".stl")
+        exporter(fichier, piece)
+        robot.find(f"asset/mesh[@name='{nom}']").set("file", fichier.name)

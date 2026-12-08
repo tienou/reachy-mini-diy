@@ -8,6 +8,10 @@ on:
         description: Publish the tested commit as a release
         type: boolean
         default: false
+      windows_only:
+        description: Build only the Windows x64 update
+        type: boolean
+        default: false
   push:
     tags: ['v*']
 permissions:
@@ -41,24 +45,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-22.04
-            platform: linux
-            arch: x64
-            engine: ./runtime/reachy-engine
-          - os: windows-2022
-            platform: win
-            arch: x64
-            engine: ./runtime/reachy-engine.exe
-          - os: macos-15
-            platform: mac
-            arch: arm64
-            engine: ./runtime/reachy-engine
-          - os: macos-15-intel
-            platform: mac
-            arch: x64
-            engine: ./runtime/reachy-engine
-    runs-on: ${{ matrix.os }}
+        target: ${{ fromJSON(inputs.windows_only && '[{"os":"windows-2022","platform":"win","arch":"x64"}]' || '[{"os":"ubuntu-22.04","platform":"linux","arch":"x64"},{"os":"windows-2022","platform":"win","arch":"x64"},{"os":"macos-15","platform":"mac","arch":"arm64"},{"os":"macos-15-intel","platform":"mac","arch":"x64"}]') }}
+    runs-on: ${{ matrix.target.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -86,9 +74,9 @@ jobs:
       - run: python packaging/freeze.py
       - name: Load all seven bundled models from the standalone engine
         shell: bash
-        run: REACHY_MODELS="$PWD/models" ${{ matrix.engine }} --self-test
+        run: REACHY_MODELS="$PWD/models" ./runtime/reachy-engine${{ runner.os == 'Windows' && '.exe' || '' }} --self-test
       - name: Build installer
-        run: npx --no-install electron-builder --${{ matrix.platform }} --${{ matrix.arch }} --publish never
+        run: npx --no-install electron-builder --${{ matrix.target.platform }} --${{ matrix.target.arch }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Test the macOS disk image and its embedded engine
@@ -105,7 +93,7 @@ jobs:
           REACHY_MODELS="$app/Contents/Resources/models" "$app/Contents/Resources/runtime/reachy-engine" --self-test
       - uses: actions/upload-artifact@v4
         with:
-          name: release-${{ matrix.platform }}-${{ matrix.arch }}
+          name: release-${{ matrix.target.platform }}-${{ matrix.target.arch }}
           if-no-files-found: error
           path: |
             dist/*.exe
@@ -143,8 +131,16 @@ jobs:
             channel=beta
           fi
           test -s "$channel.yml"
-          test -s "$channel-linux.yml"
-          test -s Atelier-Reachy-*-mac-arm64.dmg
-          test -s Atelier-Reachy-*-mac-x64.dmg
+          if [[ "${{ inputs.windows_only }}" == "true" ]]; then
+            test -s Atelier-Reachy-*-windows-x64.exe
+            test -s Atelier-Reachy-*-windows-x64.exe.blockmap
+            notes="Windows x64. Le DHT22 est placé sur le flanc avant de la coque. La vue des câbles suit le cordon du GPIO à la cassette. La grille, le couvercle et le plan de montage sont inclus."
+          else
+            test -s "$channel-linux.yml"
+            test -s Atelier-Reachy-*-mac-arm64.dmg
+            test -s Atelier-Reachy-*-mac-x64.dmg
+            notes="Windows x64, Linux x86-64 et macOS Intel et Apple Silicon. Le bouton STL ouvre les pièces communes et les variantes de biellettes. Bêta macOS non notariée."
+          fi
+          shopt -s nullglob
           sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
-          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "Windows x64, Linux x86-64 et macOS Intel et Apple Silicon. Le bouton STL ouvre les pièces communes, l’adaptateur expérimental Pollen S3 et le gabarit pour chapes AliExpress K M3. Qualification mécanique et limites dans les notices. Bêta macOS non notariée."
+          gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "$notes"

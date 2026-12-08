@@ -25,9 +25,9 @@
     "sha256": "0121e2fe4dcab40d88629f68f0435bb1a23833cd3d5027c87a6626b22d1ad1da"
   },
   "body_top_3dprint.stl": {
-    "g": 167.93,
+    "g": 168.43,
     "mm": 1.0,
-    "sha256": "270b40443acae19792834d54c33f80ef955b5f48917000fd2673fe74568cc2bb"
+    "sha256": "3aeba43ebc078f8bb65c5fda12cb84a801eae4c38e48d81aafc051d4ceb81a50"
   },
   "body_turning_3dprint-equipe.stl": {
     "g": 37.35,
@@ -55,9 +55,9 @@
     "sha256": "667cc5ec332dcb26a874fadeb41565d3b5687a4bd5eaed8158022d184359780f"
   },
   "contreplaque_henge_servo-equipe.stl": {
-    "g": 53.6,
+    "g": 52.93,
     "mm": 1.0,
-    "sha256": "d9698a3403d78da49d3ff59885416b569a1d321021dab7d7114373b4e7c67a9f"
+    "sha256": "1053bd07dec951f6234611c889eaa64d7a29d46de9fc14c8bef8ede7ab552ba9"
   },
   "cou_avec_selle.stl": {
     "g": 27.43,
@@ -65,9 +65,9 @@
     "sha256": "3162d0e8e2248ec3fd8afaac18813d5ffd6eadcdccf99f72b53876a0e97a03ed"
   },
   "couvercle_DHT.stl": {
-    "g": 1.47,
+    "g": 1.64,
     "mm": 1.0,
-    "sha256": "cfce76d6b785ee9ffee984bc1a7fa6440e1e7cda14153258c71daf19f4a0adc0"
+    "sha256": "706a96189f36fca7bad6f1d81fa73209d8c26cdd9e4fc0c28a63eb019954076d"
   },
   "essai-facade-arriere.stl": {
     "g": 2.01,
@@ -155,8 +155,8 @@
     "sha256": "0a00ec246da1bc56f748afffc88a284d0973f5d1672d9d0128871103d0524201"
   },
   "platine_henge_servo-equipe.stl": {
-    "g": 79.39,
+    "g": 79.28,
     "mm": 1.0,
-    "sha256": "038dfac445137e7ecc069c67d289ab8d4910964ae6478bf1ec26890fee9354a6"
+    "sha256": "575029cbeb52499e62e40371ec4693bd8de2380958ef5960a359ab2a3f3ef3b9"
   }
 }
