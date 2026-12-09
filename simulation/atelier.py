@@ -536,7 +536,6 @@ def main():
         assert np.allclose(guide_jr.courbes[0, 0], guide_jr.courbes[-1, 0])
         assert np.linalg.norm(guide_jr.courbes[0, -1] - guide_jr.courbes[-1, -1]) > .05
         apercu = ApercuPollen()
-        apercu.avancer("REVEIL", 0.)
         implantation = VueElectronique(apercu.modele)
         assert len(implantation.reperes) == 30
         from vue_electronique import FONCTIONS, TRADUCTIONS, police
@@ -546,11 +545,21 @@ def main():
         for lettre in set("".join(textes) + "·"):
             if not lettre.isascii():
                 assert bytes(fonte.getmask(lettre)) != glyphe_absent, f"Glyphe manquant : {lettre}"
-        apercu.avancer(None, 5.)
-        assert apercu.etat == "éveillé"
-        apercu.avancer("DODO", 6.)
-        apercu.avancer(None, 11.)
-        assert apercu.etat == "endormi"
+        for choix in ("ALIEXPRESS", "POLLEN"):
+            apercu.choisir_rotules(choix)
+            for numero in range(1, 7):
+                branche = "stewart_link_rod" + (f"_{numero}" if numero > 1 else "")
+                for prefixe in ("chapes_k_", "tige_m3_"):
+                    assert apercu.modele.geom(prefixe + branche).group.item() == (2 if choix == "ALIEXPRESS" else 5)
+            pollen = ((apercu.modele.geom_type == mj.mjtGeom.mjGEOM_MESH)
+                      & (apercu.modele.geom_dataid == apercu.modele.mesh("stewart_link_rod").id))
+            assert pollen.sum() == 6 and np.all(apercu.modele.geom_group[pollen] == (2 if choix == "POLLEN" else 5))
+            apercu.avancer("REVEIL", 0.)
+            apercu.avancer(None, 5.)
+            assert apercu.etat == "éveillé"
+            apercu.avancer("DODO", 6.)
+            apercu.avancer(None, 11.)
+            assert apercu.etat == "endormi"
         scene = mj.MjvScene(apercu.modele, maxgeom=10000)
         cablage = apercu.cablage
         dht, = [k for k, v in cablage.catalogue.items() if v["de"] == "GPIO" and v["vers"] == "DHT22"]
