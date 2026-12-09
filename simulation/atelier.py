@@ -84,6 +84,7 @@ ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 ACTIONS.update(("FAISCEAU_ON", "FAISCEAU_OFF"))
 ACTIONS.update(("S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"))
 ACTIONS.update(("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"))
+ACTIONS.update(("ROTULES_POLLEN", "ROTULES_ALIEXPRESS"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
             "/pico.js": ("pico/pico.js", "text/javascript"),
@@ -135,6 +136,15 @@ class Atelier:
                 self.lang = saved
         dossier = self.preferences.parent if self.preferences else Path(os.getenv("APPDATA") or os.getenv("XDG_CONFIG_HOME") or Path.home()/".config")/"atelier-reachy"
         self.fichier_couleur = dossier/"couleurs-pieces.json"
+        self.fichier_rotules = dossier/"rotules.txt"
+        self.rotules = "POLLEN"
+        try:
+            if self.fichier_rotules.read_text(encoding="utf-8").strip()=="ALIEXPRESS":
+                self.rotules = "ALIEXPRESS"
+        except FileNotFoundError:
+            pass
+        except (OSError, UnicodeError) as exc:
+            print(f"Lecture du choix des rotules impossible : {exc}", file=sys.stderr)
         self.couleurs = dict.fromkeys(ZONES_COULEUR, "BLANC")
         try:
             if self.fichier_couleur.exists():
@@ -185,6 +195,7 @@ class Atelier:
 
     def animer(self, pret):
         apercu = ApercuPollen()
+        apercu.choisir_rotules(self.rotules)
         neutre = mj.MjData(apercu.modele)
         neutre.qpos[:] = apercu.levee[-1]
         mj.mj_kinematics(apercu.modele, neutre)
@@ -231,6 +242,16 @@ class Atelier:
                         selection.add(ident)
                     else:
                         selection.discard(ident)
+                elif demande in ("ROTULES_ALIEXPRESS","ROTULES_POLLEN"):
+                    self.rotules = demande.removeprefix("ROTULES_")
+                    apercu.choisir_rotules(self.rotules)
+                    try:
+                        self.fichier_rotules.parent.mkdir(parents=True,exist_ok=True)
+                        tmp = self.fichier_rotules.with_suffix(f".{os.getpid()}.tmp")
+                        tmp.write_text(self.rotules,encoding="utf-8")
+                        tmp.replace(self.fichier_rotules)
+                    except OSError as exc:
+                        print(f"Sauvegarde du choix des rotules impossible : {exc}", file=sys.stderr)
                 elif demande and demande.startswith(("COQUE_", "TEINTE_")):
                     cible, couleur = demande.rsplit("_", 1)
                     zones = ("TETE", "CORPS") if cible == "COQUE" else (cible.removeprefix("TEINTE_"),)
@@ -301,7 +322,7 @@ class Atelier:
                                                        noms, masque, self.image))
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
-                        couleur=self.couleurs["CORPS"], couleurs=self.couleurs, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
+                        rotules=self.rotules, couleur=self.couleurs["CORPS"], couleurs=self.couleurs, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
                         cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, mode=mode,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,

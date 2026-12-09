@@ -52,6 +52,7 @@ async function commander(action) {
 }
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
 const groupesCouleurs = document.querySelectorAll("#couleurs-pieces fieldset");
+element("rotules").onchange = e => commander("ROTULES_" + e.target.value);
 function afficherNuancier(groupe, s) {
   const zone = groupe.dataset.zone;
   const nuancier = groupe.querySelector(".nuancier");
@@ -243,6 +244,9 @@ function afficher(s) {
   for(const b of element("gestes-emotion").children) b.disabled=s.mode!=="éveillé";
   emotionSound(emotion,s);
   afficherChoixCables(s);
+  element("rotules").disabled = !s.rotules;
+  if (s.rotules) element("rotules").value = s.rotules;
+  element("rotules-estimees").hidden = s.rotules !== "ALIEXPRESS";
   if (s.couleurs) groupesCouleurs.forEach(groupe => afficherNuancier(groupe, s));
   element("electronique").checked = !!s.electronique;
   actions[0].disabled = s.mode !== "éveillé";

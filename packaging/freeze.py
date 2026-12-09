@@ -26,6 +26,7 @@ sys.path.insert(0,str(sim))
 from pieces_impression import inventaire
 assets.update(inventaire(pollen))
 assets.update((scene, robot, pollen/"passages-branches.json", sim/"cycle_pollen.npz"))
+assets.add(pollen/"pieces/diy/apercu-chapes-k.stl")
 assets.add(root/"impression-mm"/"passage-dht22"/"fil-dht22.json")
 for asset in ET.parse(robot).findall("asset/*[@file]"):
     assets.add((pollen/asset.get("file")).resolve())
