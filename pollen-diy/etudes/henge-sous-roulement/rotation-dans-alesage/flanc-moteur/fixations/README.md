@@ -31,7 +31,7 @@ Trois boucles de longueur constante modélisent la traversée entre la partie fi
 
 Imprimer six fois le [bras commun de 40 mm](../../../../../../impression-mm/biellettes-pollen/compartiment-28mm/bras-commun-S1-S6-40mm.stl). Le raccord de moyeu fait 3,2 mm. Sur S3, l’entretoise de 2,5 mm et la vis M3 × 18 restent utiles. Avec la même vis M3 × 14 que sur les autres branches et l’entretoise retirée, le jeu bras–œil tombe à 0,99 mm au réveil, contre 3,33 mm observés avec l’entretoise. [Essai sans entretoise](S3-sans-entretoise.json)
 
-Le bras S1 droit a aussi été présenté sur S3 avec le même entraxe et la même trajectoire. À la dernière pose du réveil, il laisse 1,30 mm à l’œil, contre 3,34 mm avec le bras commun. La rehausse libère la place pour les cartes, mais ne change pas cette articulation.
+Sur le cycle complet, le bras droit essayé aux six positions atteint le contact sur S4 et ne laisse que 1,26 mm de jeu garanti sur S3. Avec le bras commun, ces deux bornes passent respectivement à 1,48 mm et 3,30 mm. Ces mesures concernent le bras et l’œil de sa propre biellette. Les 3 mm demandés pour les câbles sont vérifiés séparément. [Comparaison des six branches](comparaison-bras.json)
 
 ## Reproduire les essais
 
