@@ -1,10 +1,10 @@
 """Vue d'inspection du tronçon mobile JR, dans le repère du pied du prototype."""
-from pathlib import Path
 
 import mujoco as mj
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
+from gestes import HERE
+
 ASSETS = HERE / "guide-jr"
 PLATEAU = HERE.parent / "pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces/Plateau-guides-lacet.stl"
 
