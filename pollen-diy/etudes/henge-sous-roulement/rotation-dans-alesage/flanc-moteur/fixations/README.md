@@ -23,9 +23,9 @@ Le pied mesure 155 × 155 mm. En dodo, antennes entières comprises, le prototyp
 
 ## Boucles près du moteur de rotation
 
-Trois boucles de longueur constante modélisent la traversée entre la partie fixe et la partie tournante. Sur la course de −90° à +90°, la borne géométrique est de **3,015 mm avec les pièces mobiles** sur chacune des trois boucles. Entre gaines, la plus petite borne est de **1,23 mm**. La déformation suivie est imposée dans le calcul. Le câble réel doit pouvoir la suivre sans traction aux deux extrémités. [Distances aux pièces](jeux-boucle.json) · [Jeux entre fils et longueurs des boucles](controle-fils.json)
+Trois boucles de longueur constante modélisent la traversée entre la partie fixe et la partie tournante. Sur la course de −90° à +90°, la borne géométrique est de **3,015 mm avec les pièces mobiles** sur chacune des trois boucles. Entre gaines, la borne la plus basse est de 1,43 mm entre F2 et l’alimentation du Pi. Le JR garde au moins 3,19 mm avec F2 et 14,72 mm avec le fil du Pi. [Distances aux pièces](jeux-boucle.json) · [Jeux entre fils et longueurs des boucles](controle-fils.json)
 
-**Point à vérifier sur pièces avant impression définitive du plateau.** Les rayons de courbure mesurés sur la fibre centrale descendent à 4,64 mm pour F2, 7,18 mm pour le Pi et 1,74 mm pour JR. La souplesse admissible des câbles réels et leur reprise côté tournant restent à qualifier. Les longueurs des boucles couvrent uniquement le tronçon mobile.
+**Passage du cordon JR.** Le guide fixe infléchit progressivement le cordon le long du MG90S. Sur sa fibre centrale, le rayon est d’au moins **6,55 mm dans le guide** et **5,09 mm sur la boucle libre**, sur toute la rotation. Le point serré de l’ancienne sortie descendait à 1,74 mm. Le modèle garde une enveloppe de Ø2,8 mm pour le cordon et conserve les deux points de reprise. Prévoir **environ 174 mm de cordon entre ces deux points**, en plus des tronçons qui vont aux prises. Présenter le cordon réel dans son sens de flexion naturel et tourner à la main jusqu’aux deux butées pour vérifier qu’il suit la boucle sans tirer sur les prises.
 
 ## Bras des MG90S
 

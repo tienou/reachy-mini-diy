@@ -1,5 +1,7 @@
 # Imprimer le prototype à coque Pollen
 
+**Bêta 32.** Le [dossier empilage](biellettes-pollen/empilage/) regroupe la jupe, les brides du haut-parleur et le plateau avec le nouveau guide JR. Le [guide d’impression](../docs/imprimabilite/) détaille les orientations et les supports par STL.
+
 **Bêta 30.** Le [compartiment de 28 mm](biellettes-pollen/compartiment-28mm/) accueille les six biellettes Pollen, le Pi 4 et le Henge. Les mesures de la descente, du repos sans couple et du réveil accompagnent les STL.
 
 ## Montage antérieur sans le compartiment de 28 mm
