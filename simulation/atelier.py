@@ -24,6 +24,7 @@ from speech_languages import COMMANDS, model_path
 from atelier_audio import Listening
 from emotions import EMOTIONS, CATALOGUE
 from apercu_pollen import ApercuPollen
+from guide_jr import GuideJR
 from pilote_local import PiloteLocal
 from vue_electronique import VueElectronique
 from pieces_impression import inventaire, montage
@@ -126,6 +127,7 @@ class Atelier:
         self.micro = None
         self.erreur_micro = ""
         self.point_de_vue = ("trois-quarts", (145., -12., 0.))
+        self.lacet_jr = 0
         self.zoom = 100
         self.stop = threading.Event()
         self.lang = "fr"
@@ -208,7 +210,10 @@ class Atelier:
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
-        self.choix_cables = {"CABLE_" + ident for ident in (*cablage.catalogue, "TOUS", "AUCUN")}
+        self.choix_cables = {"CABLE_" + ident for ident in (*cablage.catalogue, "TOUS", "AUCUN", "GUIDE_JR")}
+        inspection = False
+        guide = None
+        vue_robot = None
         selection = set()
         electronique = False
         implantation = VueElectronique(apercu.modele)
@@ -223,7 +228,8 @@ class Atelier:
         width, height = 1728, 1152
         m.vis.global_.offwidth, m.vis.global_.offheight = width, height
         with ExitStack() as cleanup, ExitStack() as graphics:
-            rendu = graphics.enter_context(mj.Renderer(m, height=height, width=width))
+            rendu = None
+            format_rendu = None
             cleanup.callback(self.ecoute, False)
             echeance = time.monotonic()
             prochain_rendu = echeance
@@ -234,8 +240,17 @@ class Atelier:
                     demande = None
                 if demande in self.choix_cables:
                     choix = demande.removeprefix("CABLE_")
+                    if choix == "GUIDE_JR" and not inspection:
+                        if guide is None:
+                            guide = GuideJR()
+                        vue_robot = (self.point_de_vue, self.zoom)
+                        self.point_de_vue = ("libre", (145., -47., 0.))
+                        self.zoom = 100
+                    elif choix != "GUIDE_JR" and inspection:
+                        self.point_de_vue, self.zoom = vue_robot
+                    inspection = choix == "GUIDE_JR"
                     selection = set(cablage.catalogue) if choix == "TOUS" else {choix}
-                    selection.discard("AUCUN")
+                    selection.difference_update(("AUCUN", "GUIDE_JR"))
                 elif demande in ("FAISCEAU_ON", "FAISCEAU_OFF", "S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"):
                     ident, mode = demande.split("_")
                     if mode == "ON":
@@ -269,11 +284,7 @@ class Atelier:
                     electronique = demande == "ELECTRONIQUE_ON"
                 elif demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
-                    if (w, h) != (width, height):
-                        graphics.close()
-                        width, height = w, h
-                        m.vis.global_.offwidth, m.vis.global_.offheight = w, h
-                        rendu = graphics.enter_context(mj.Renderer(m, height=h, width=w))
+                    width, height = w, h
                 elif demande and demande.startswith("LANG_") and demande[5:] != self.lang:
                     self.lang = demande[5:]
                     if self.preferences:
@@ -302,17 +313,32 @@ class Atelier:
                 if time.monotonic() >= prochain_rendu:
                     vue, angles = self.point_de_vue
                     zoom = self.zoom
-                    cam.distance = .64 * 100 / zoom
+                    modele = guide.modele if inspection else m
+                    format_voulu = (modele, width, height)
+                    if format_rendu != format_voulu:
+                        graphics.close()
+                        modele.vis.global_.offwidth, modele.vis.global_.offheight = width, height
+                        rendu = graphics.enter_context(mj.Renderer(modele, height=height, width=width))
+                        format_rendu = format_voulu
+                    cam.lookat[:] = (0, 0, .03 if inspection else .16)
+                    cam.distance = (.165 if inspection else .64) * 100 / zoom
                     cam.azimuth = VUES["trois-quarts"]
-                    rendu.update_scene(d, camera=cam)
-                    if electronique:
-                        implantation.eclairer(rendu.scene)
-                    reperes = cablage.afficher(rendu.scene, d, selection, apercu.cable, electronique) if selection else {}
+                    reperes = {}
+                    if inspection:
+                        guide.definir_lacet(self.lacet_jr)
+                        rendu.update_scene(guide.donnees, camera=cam)
+                        guide.afficher(rendu.scene)
+                    else:
+                        rendu.update_scene(d, camera=cam)
+                        if electronique:
+                            implantation.eclairer(rendu.scene)
+                        if selection:
+                            reperes = cablage.afficher(rendu.scene, d, selection, apercu.cable, electronique)
                     orienter_scene(rendu.scene, cam.lookat, angles)
                     rendu.scene.flags[mj.mjtRndFlag.mjRND_HAZE] = 0
                     image = io.BytesIO()
                     trame = Image.fromarray(rendu.render())
-                    if electronique:
+                    if electronique and not inspection:
                         implantation.annoter(trame, rendu.scene, d, self.lang)
                     trame.save(image, format="JPEG", quality=94, subsampling=0)
                     self.image = image.getvalue()
@@ -323,7 +349,7 @@ class Atelier:
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
                         rotules=self.rotules, couleur=self.couleurs["CORPS"], couleurs=self.couleurs, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
-                        cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, mode=mode,
+                        guideJR=inspection, lacetJR=self.lacet_jr, cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, mode=mode,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
@@ -446,6 +472,10 @@ def gestionnaire(atelier):
             if not longueur.isdecimal() or not 1 <= int(longueur) <= 32:
                 return self.repondre(400)
             action = self.rfile.read(int(longueur)).decode("ascii", "replace")
+            lacet = re.fullmatch(r"JR_(-?\d{1,2})", action)
+            if lacet and -90 <= int(lacet[1]) <= 90:
+                atelier.lacet_jr = int(lacet[1])
+                return self.repondre(204)
             zoom = re.fullmatch(r"ZOOM_(\d{2,3})", action)
             if zoom and 50 <= int(zoom[1]) <= 300:
                 atelier.zoom = int(zoom[1])
@@ -496,6 +526,15 @@ def main():
             from uuid import uuid4
             # Lire une entrée aléatoire pour tester les bibliothèques du binaire figé.
             assert WinVaultKeyring().get_password("Atelier Reachy test " + uuid4().hex, "probe") is None
+        guide_jr = GuideJR()
+        inspection = mj.MjvScene(guide_jr.modele, maxgeom=400)
+        for angle in (-90, 0, 90):
+            guide_jr.definir_lacet(angle)
+            inspection.ngeom = 0
+            guide_jr.afficher(inspection)
+            assert inspection.ngeom == guide_jr.courbes.shape[1] - 1
+        assert np.allclose(guide_jr.courbes[0, 0], guide_jr.courbes[-1, 0])
+        assert np.linalg.norm(guide_jr.courbes[0, -1] - guide_jr.courbes[-1, -1]) > .05
         apercu = ApercuPollen()
         apercu.avancer("REVEIL", 0.)
         implantation = VueElectronique(apercu.modele)

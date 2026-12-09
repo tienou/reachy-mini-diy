@@ -146,7 +146,7 @@ jobs:
           if [[ "${{ inputs.windows_only }}" == "true" ]]; then
             test -s Atelier-Reachy-*-windows-x64.exe
             test -s Atelier-Reachy-*-windows-x64.exe.blockmap
-            notes="Windows x64. Réglages → Câbles en vue 3D → Guide JR du plateau permet de suivre le cordon du MG90S de −90° à +90°. Le ZIP contient le plateau corrigé et les pièces de son empilage dans impression-mm/biellettes-pollen/empilage."
+            notes="Windows x64. Réglages → Câbles en vue 3D → Guide JR du plateau permet de suivre le cordon du MG90S de −90° à +90°. Le ZIP contient le plateau corrigé et les pièces de son empilage dans impression-mm/biellettes-pollen/empilage. Les orientations des 48 STL sur Kobra S1 sont dans docs/imprimabilite."
           else
             test -s "$channel-linux.yml"
             test -s Atelier-Reachy-*-mac-arm64.dmg

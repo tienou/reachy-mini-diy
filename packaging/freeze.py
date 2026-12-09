@@ -24,6 +24,8 @@ scene = pollen/"scene-fixations-options.xml"
 robot = pollen/ET.parse(scene).find("include").get("file")
 sys.path.insert(0,str(sim))
 from pieces_impression import inventaire
+from guide_jr import ASSETS as GUIDE_JR, PLATEAU
+assets.update((GUIDE_JR, PLATEAU))
 assets.update(inventaire(pollen))
 assets.update((scene, robot, pollen/"passages-branches.json", sim/"cycle_pollen.npz"))
 assets.add(pollen/"pieces/diy/apercu-chapes-k.stl")

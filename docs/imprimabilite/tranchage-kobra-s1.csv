@@ -1,0 +1,49 @@
+﻿piece;sha256;pose;X_deg;Y_deg;Z_deg;surface_premiere_couche_modele_mm2;masse_sans_supports_g;masse_avec_supports_normaux_g;supports_normaux_g;temps_avec_supports;trait_Bridge_max_sans_support_mm;hauteur_trait_Bridge_mm
+impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S1-40mm.stl;cdbd293ba9405d4d047cfc4d197e36902a5ed604be66e16586b45bbfca653c11;rotation XYZ;180;0;0;36.2;1.22;1.83;0.6096;7m 23s;5.431;4.0
+impression-mm/biellettes-pollen/compartiment-28mm/variante-S1-droit/adaptateur-S1-droit-40mm.stl;03baa8c21659b1920581de348f4f8981d622979d295bb1cc05818d9312c1cb69;rotation XYZ;180;0;0;68.7;0.95;1.43;0.4803;6m 45s;3.23;0.8
+impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S2-40mm.stl;4c25de6c3ae3029d0e8621ac49246d6c8aefbfe5a36a4f2cfe69b63bd9806b33;rotation XYZ;180;0;0;68.7;0.94;1.27;0.3289;5m 56s;16.184;1.0
+impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S3-40mm.stl;4098452112987a0cead5920b2ffb32000cefb68d57b5e19094bbc97d148c02ac;rotation XYZ;180;0;0;138.5;1.2;1.71;0.5247;7m 37s;4.147;3.8
+impression-mm/biellettes-pollen/adaptateur-S3-40mm-ecrou-loge.stl;dc8f071d861f0360b22c4b40cff320b24cb11aba0bf37ecbde4d0f1bda9971a2;rotation XYZ;180;0;0;138.5;1.2;1.71;0.5247;7m 37s;4.147;3.8
+impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S4-40mm.stl;d0467e11bc955a81256c3f5bdb41013ebc6a28c792bc14a0f1173975c185a43a;rotation XYZ;180;0;0;60.1;0.9;1.51;0.6146;7m 3s;2.696;2.8
+impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S5-40mm.stl;4c25de6c3ae3029d0e8621ac49246d6c8aefbfe5a36a4f2cfe69b63bd9806b33;rotation XYZ;180;0;0;68.7;0.94;1.27;0.3289;5m 56s;16.184;1.0
+impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S6-40mm.stl;4c25de6c3ae3029d0e8621ac49246d6c8aefbfe5a36a4f2cfe69b63bd9806b33;rotation XYZ;180;0;0;68.7;0.94;1.27;0.3289;5m 56s;16.184;1.0
+impression-mm/communes/antenna_holder_l_3dprint-equipe.stl;bb9929784af3443ccd3828dde6878b9f7913058f43a3bb72a9684f178553f78c;rotation XYZ;19.7878;24.6536;0.0;397.2;5.35;8.85;3.4991;24m 29s;3.393;14.6
+impression-mm/communes/antenna_holder_r_3dprint-equipe.stl;9ffd5d2c33941b566363643152e10dea1d4b10228b4b74593cc99982a13f2e4c;rotation XYZ;89.1326;36.3563;0.0;398.4;5.35;8.87;3.5169;24m 29s;3.391;14.6
+impression-mm/communes/antenna_interface_3dprint.stl;8e7a3f4d83ba751dca7dee2dd345769e84f0f28493a3821c5d85cdd604400a4c;rotation XYZ;-90.0;0.0;0.0;54.6;0.89;1.07;0.188;4m 49s;13.607;3.8
+impression-mm/communes/body_down_3dprint-equipe.stl;de4fd662ba1fdf07dbfda36c5c82ec937601c1296f3ad05b4d3b2f10950a2dba;STL tel quel;0;0;0;4815.6;116.63;127.24;10.5939;3h 56m 58s;22.18;18.8
+impression-mm/communes/body_foot_3dprint-equipe.stl;87bcf20794652fa4a10a94e29668f4bddcec770d53c5fbe9a8a5a1cfeb2f1c74;STL tel quel;0;0;0;6229.3;42.91;44.55;1.6388;1h 32m 29s;59.586;0.4
+impression-mm/communes/body_top_3dprint.stl;3aeba43ebc078f8bb65c5fda12cb84a801eae4c38e48d81aafc051d4ceb81a50;STL tel quel;0;0;0;436.9;157.99;178.37;20.9379;3h 56m 40s;32.859;33.4
+impression-mm/communes/body_turning_3dprint-equipe.stl;d60fe39ad97fa5238908c931ee2ca37cefbeb1f9cb38cd334d499b932b84e9d8;STL tel quel;0;0;0;149.1;18.64;38.9;20.4368;1h 15m 31s;82.476;11.4
+impression-mm/biellettes-pollen/compartiment-28mm/bras-commun-S1-S6-40mm.stl;be7b2af223797b5290371f36efc794adafebf26844e728176ab026b574f9da45;rotation XYZ;180;0;0;94.4;1.4;2.19;0.7797;8m 41s;6.653;1.0
+impression-mm/communes/bride-cartouche-pd.stl;6347286b12d58be255e0f4f8bdb232736aefc41d770a51406a7e357deda43b75;STL tel quel;0;0;0;64.7;0.22;0.22;0.0;1m 42s;0.0;0.0
+pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces/Bride-HP-imprimer-3.stl;431994c786c9e463e590a7be4d64b5a1c9a56f3f4789f645a8d522d49527132a;STL tel quel;0;0;0;17.4;0.06;0.06;0.0;29s;0.0;0.0
+impression-mm/communes/cartouche-usbc-pd.stl;6b9269af4771bdf3c870e3b9eaf18208127467d4a0a39ccf7245bb6dbcc573a7;STL tel quel;0;0;0;280.8;1.2;1.37;0.1659;5m 54s;3.342;5.4
+impression-mm/communes/cassette_nfc.stl;c47bdc0406e6b207d18d99ff58ae22a13b50f0c8c290e27ea53f9aedc7fa7659;STL tel quel;0;0;0;58.9;0.65;0.78;0.1316;3m 17s;2.911;0.4
+impression-mm/communes/chapeau_bride.stl;667cc5ec332dcb26a874fadeb41565d3b5687a4bd5eaed8158022d184359780f;rotation XYZ;-42.0549;-4.107;0.0;30.3;0.37;0.51;0.1411;4m 25s;0.0;0.0
+impression-mm/communes/contreplaque-sans-retenue-radar.stl;54c89b3cd67fe5ed7e71409b4510be7f677a73a67bbf701c5eb0d9ee05375efc;STL tel quel;0;0;0;75.0;27.11;69.62;42.8264;2h 43m 57s;41.844;26.0
+impression-mm/communes/contreplaque_henge_servo-equipe.stl;1053bd07dec951f6234611c889eaa64d7a29d46de9fc14c8bef8ede7ab552ba9;STL tel quel;0;0;0;75.0;27.36;70.49;43.4574;2h 46m 16s;41.844;26.0
+impression-mm/biellettes-pollen/compartiment-28mm/coque-haute-poche-interieure.stl;9f434ff958859558453131632d48e7a330c5da3e16fcc77962028ead681b74f1;orientation automatique Anycubic;;;;436.8;157.47;178.49;21.5818;4h 1m 7s;32.732;33.6
+impression-mm/biellettes-pollen/compartiment-28mm/corps-inferieur-28mm-tablette-integree.stl;44c7973a8b0121ef53103f67c1669197993a5e552be41da0a0fa7d38cb3713f8;STL tel quel;0;0;0;4815.3;107.14;138.99;31.7672;4h 6m 8s;95.14;21.8
+impression-mm/communes/cou_avec_selle.stl;3162d0e8e2248ec3fd8afaac18813d5ffd6eadcdccf99f72b53876a0e97a03ed;orientation automatique Anycubic;;;;878.2;18.42;30.02;11.6072;1h 22m 3s;25.868;7.8
+impression-mm/biellettes-pollen/compartiment-28mm/couronne-superieure-couvercle-ajoure.stl;efb710d81c04ca6d3326fed85e69e39b98704b87e11551029813c0bb458e0a33;STL tel quel;0;0;0;438.7;72.11;88.89;16.7845;2h 34m 56s;69.527;5.0
+impression-mm/communes/couvercle_DHT.stl;d3c6df3a1beb7edeaa483884d8c69a24283a235c10e4947994582a26174bbce1;STL tel quel;0;0;0;728.1;1.64;1.64;0.0;3m 37s;0.0;0.0
+impression-mm/communes/essai-facade-arriere.stl;9a7d114f1fe95b5ca2ce179c0a063010dc0ee4acbed7dce7066779a53edffe57;rotation XYZ;-180.0;0.0;0.0;616.7;2.02;2.04;0.0233;7m 31s;0.0;0.0
+impression-mm/biellettes-aliexpress/gabarit-entraxe-85mm.stl;7b7f737a235cb324d5cffbbe57ec2e3212c8145ad57662fca01421ab7d5a5775;STL tel quel;0;0;0;878.8;2.46;2.46;0.0;5m 22s;0.0;0.0
+impression-mm/communes/head_back_3dprint_repli.stl;442d78a19e0ab651884e744fe62e0df8f7ceb5c51f648b9c5f512b2a4c78b1fe;rotation XYZ;0;-90;0;136.1;73.73;97.58;23.8972;4h 1m 22s;32.233;0.8
+impression-mm/communes/head_front_3dprint_repli.stl;4157e1ea04659ae5651911afad9f4512b2086c6bac1eb42276b92e79a5384176;rotation XYZ;0;90;0;384.1;44.13;57.07;12.9454;2h 14m 58s;50.377;1.6
+impression-mm/communes/head_mic_3dprint.stl;e824ac25c663d2f03345f4929e55a92f4b4008400e8fd6a44186cd72830f4d85;orientation automatique Anycubic;;;;493.1;12.87;17.83;4.9594;56m 40s;41.703;0.4
+impression-mm/communes/insert-jack-35-m6.stl;cab6e6a55a7c52ac673c2cc08e243448fd21147d009361333335bbc58a7d463c;rotation XYZ;-180.0;90.0;0.0;53.1;0.1;0.1;0.0;48s;0.0;0.0
+pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces/Jupe-supports-Pi-Servo-HP.stl;1d71f539a13f0d31f725f8d292ecb09e3418f13bf5536737668da2449887902e;STL tel quel;0;0;0;78.0;82.38;115.65;33.3001;3h 56m 5s;69.526;9.2
+impression-mm/communes/lens_cap_d30_3dprint.stl;0b0c0ff0199eeed19474b355d830da982b5409a49fc85f9672f5d175e7401fe5;rotation XYZ;90.0;-0.0;0.0;193.9;1.9;2.38;0.4765;5m 56s;15.615;2.8
+impression-mm/communes/lens_cap_d40_3dprint-equipe.stl;b0b8c988897ae196b0661b554d77845612a21b275da4fa4b3a51fa88e52a3ef2;orientation automatique Anycubic;;;;232.5;3.69;4.98;1.2907;16m 43s;29.482;2.8
+impression-mm/communes/monture_lunettes_chanfreinee.stl;013ab16cb7577dde8848ddca15bc12363c28fa7c1addf7fb0bae645fcc6f1be0;rotation XYZ;0;90;0;548.6;12.17;18.42;6.2483;45m 12s;43.683;5.4
+impression-mm/communes/obturateur-jack-35.stl;85603d03ba7a6ee0e386f0ca2223de1d9667ce58a2aa34e449319587ea75ee1e;STL tel quel;0;0;0;87.7;0.16;0.16;0.0;1m 8s;0.0;0.0
+impression-mm/communes/obturateur-voyant.stl;9fdcbfafe99e25debd15ea728abacb0cacbd5f03698dd9a18e314b9269e497d5;STL tel quel;0;0;0;8.7;0.07;0.07;0.0;35s;0.0;0.0
+impression-mm/communes/pastille_antenne_repli.stl;675ec6c50902d2b39948b2c837df67b810a71e53fa18ccbe41f6bd386a457670;rotation XYZ;180;0;0;48.1;2.22;2.83;0.6904;10m 48s;15.872;2.8
+impression-mm/communes/patte-hp-1.stl;7925a38183a82fed50743ff19100335926f2bdc42872c1d306e65df5fdd5cd88;rotation XYZ;-162.7993;-0.468;0.0;13.2;0.07;0.07;0.0;36s;0.0;0.0
+impression-mm/communes/patte-hp-2.stl;c20b94bb675246f0c2a1dff00e2b2b70c5a672d480da6295db1f72a069caf5ed;rotation XYZ;-162.7994;-0.468;0.0;13.2;0.07;0.07;0.0;36s;0.0;0.0
+impression-mm/communes/patte-hp-3.stl;281dfddc8456b4faed716006e481b4167636c9700d9d8428b23dbaad4ad795c2;rotation XYZ;17.2006;0.4681;0.0;13.2;0.07;0.07;0.0;37s;0.0;0.0
+pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces/Plateau-guides-lacet.stl;8a6e0f5a1bdc579a17db04abcc85ef088830243001b4be78ac6409c88c611645;rotation XYZ;180;0;0;1658.7;21.63;26.96;5.2492;1h 4m 4s;67.765;1.2
+impression-mm/communes/platine-amovible-fusible-F1.stl;1a40d47e3db700356d012f5d7685c2227328f102d63883b14c055c19c21a629a;STL tel quel;0;0;0;40.6;0.96;1.32;0.3546;9m 48s;0.0;0.0
+impression-mm/communes/platine-amovible-fusible-F2.stl;7b5f87a484f31f88afa7c78c4791a2da268118db79b206fb63e90cced4e1802b;STL tel quel;0;0;0;40.6;1.02;1.52;0.4975;10m 7s;2.183;8.6
+impression-mm/communes/platine_henge_servo-equipe.stl;575029cbeb52499e62e40371ec4693bd8de2380958ef5960a359ab2a3f3ef3b9;STL tel quel;0;0;0;66.0;44.73;95.32;50.769;3h 50m 37s;64.8;11.2
