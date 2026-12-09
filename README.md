@@ -2,13 +2,15 @@
 
 Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer. Faites-lui dire oui, parlez-lui ou demandez-lui de dormir. Vous pouvez ensuite ouvrir le robot en 3D, suivre un câble et voir quelle bobine de PLA utiliser pour chaque pièce. Ce projet familial indépendant s’inspire du Reachy Mini de Pollen Robotics et du montage DIY de Varshil Gandhi.
 
-**[Atelier Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.32/Atelier-Reachy-0.1.0-beta.32-windows-x64.exe)** · **[ZIP des STL](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.32/Reachy-Pollen-prototype-v0.1.0-beta.32.zip)** · [Notes de la bêta 32](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.32)
+**[Atelier Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.33/Atelier-Reachy-0.1.0-beta.33-windows-x64.exe)** · **[ZIP des STL](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.33/Reachy-Pollen-prototype-v0.1.0-beta.33.zip)** · [Notes de la bêta 33](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.33)
 
 Dans **Réglages de l’Atelier → Rotules des six biellettes**, sélectionnez **Pollen** ou **AliExpress K · M3** pour comparer les montages en 3D. L’application mémorise ce choix. La géométrie des chapes AliExpress utilise des cotes estimées.
 
 **Six biellettes Pollen avec les MG90S.** Le bouton **STL** donne accès aux [coques rehaussées de 28 mm et aux six adaptateurs](impression-mm/biellettes-pollen/compartiment-28mm/). Le Pi 4 et le Henge se logent sous le mécanisme. Le guide indique les jeux en dodo et au réveil, la quincaillerie et les limites du prototype.
 
-**Dernière étude mécanique.** [Empilage du Pi 4, de la Servo 2040 et du haut-parleur, pièces et vérifications](pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/). Cette étude utilise le Henge dans le pied. Dans la bêta 32, ouvrez **Réglages → Câbles en vue 3D → Guide JR du plateau** et faites varier la rotation de −90° à +90°. Le ZIP contient le plateau correspondant dans le [dossier empilage](impression-mm/biellettes-pollen/empilage/).
+**Antennes MG90S.** Les deux pastilles utilisent désormais le palonnier court fourni avec le servo. [STL, visserie et montage du premier exemplaire](impression-mm/communes/montage-moyeux-MG90S.md).
+
+**Dernière étude mécanique.** [Empilage du Pi 4, de la Servo 2040 et du haut-parleur, pièces et vérifications](pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/). Cette étude utilise le Henge dans le pied. Dans la bêta 33, ouvrez **Réglages → Câbles en vue 3D → Guide JR du plateau** et faites varier la rotation de −90° à +90°. Le ZIP contient le plateau correspondant dans le [dossier empilage](impression-mm/biellettes-pollen/empilage/).
 
 ![Le prototype dans le simulateur, tête levée et antennes verticales à gauche, puis tête posée et antennes repliées à droite.](docs/atelier-eveil-dodo.jpg)
 
@@ -16,7 +18,7 @@ Dans **Réglages de l’Atelier → Rotules des six biellettes**, sélectionnez 
 
 | Système | Version disponible | Installation |
 | --- | --- | --- |
-| Windows x64 | [Bêta 32](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.32) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
+| Windows x64 | [Bêta 33](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.33) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
 | Linux x86-64 | [Bêta 30 · AppImage](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Atelier-Reachy-0.1.0-beta.30-linux-x86_64.AppImage) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
 | macOS | [Bêta 30 · Apple Silicon](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Atelier-Reachy-0.1.0-beta.30-mac-arm64.dmg) · [Intel](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.30/Atelier-Reachy-0.1.0-beta.30-mac-x64.dmg) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
 

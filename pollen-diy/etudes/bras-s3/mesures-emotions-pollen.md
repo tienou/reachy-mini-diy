@@ -34,6 +34,8 @@ Le pic correspond à l’excursion maximale de la commande. Les jeux minimaux in
 
 ## Contacts sur les autres pièces
 
+Les deux intersections ci-dessous correspondent aux anciens palonniers Pollen de la simulation. La [correction MG90S et les mesures sur toute la course](../../../impression-mm/communes/montage-moyeux-MG90S.md) concernent la tête diffusée depuis la bêta 33.
+
 Chaque ligne donne une pose témoin. Une intersection déjà présente au neutre est indiquée séparément.
 
 | Pièces | Commande(s) à la pose témoin | Intersection (mm³) | Au neutre (mm³) |

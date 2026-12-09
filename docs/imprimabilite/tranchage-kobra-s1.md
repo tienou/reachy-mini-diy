@@ -10,6 +10,7 @@ Rotations autour des axes du plateau, à partir du STL dans son orientation d’
 
 | Pièce | Position dans le trancheur | Supports normaux | Ce qui motive le choix |
 |---|---|---:|---|
+| Interface de moyeu MG90S | Retourner de 180° autour de X, face du palonnier sur le plateau | 0,03 g | Première couche d’environ 176 mm². Le tranchage prévoit 0,82 g au total et 4 min 8 s par moyeu. |
 | Plateau fixe avec le nouveau guide JR | Retourner de 180° autour de X | 5,25 g | Dans le sens du STL, il faut 20,40 g. Retourné, la première couche de la pièce occupe environ 1 659 mm². |
 | Jupe intégrant les supports du Pi, de la Servo 2040 et du haut-parleur | Poser le STL tel quel | 33,30 g | La retourner monte les supports à 155,27 g. Une paroi démarre en l’air à 5,8 mm du plateau si l’on supprime les supports. |
 | Avant de la tête | Coucher sur le flanc, Y +90° | 12,95 g | La pose initiale retenue par le calcul géométrique demandait 46,42 g. Vérifier les points de contact des supports sur la finition de la joue. |
@@ -35,7 +36,7 @@ Pour le plateau, le retournement économise **15,15 g de supports** sans modifie
 ## Conditions et portée des mesures
 
 - AnycubicSlicerNext 2.0.0.7, profil du projet Kobra S1, buse de 0,4 mm, PLA de 1,75 mm, couches de 0,20 mm, trois périmètres, remplissage de 15 %, bordure automatique et seuil de support du profil à 30°.
-- **261 tranchages** au total. Chaque orientation retenue a été tranchée deux fois, avec et sans supports normaux. Des rotations supplémentaires ont été comparées pour les grandes pièces et le bras. Chaque ligne du CSV conserve l’empreinte SHA‑256 du STL analysé.
+- **268 tranchages des versions actuelles**, dont 12 pour comparer les six orientations du nouveau moyeu MG90S, avec et sans supports. Chaque orientation retenue a été tranchée deux fois, avec et sans supports normaux. Des rotations supplémentaires ont été comparées pour les grandes pièces et le bras. Chaque ligne du CSV conserve l’empreinte SHA‑256 du STL analysé.
 - La masse des supports comprend les cordons de support et d’interface classés comme tels dans le G-code. Le total de filament est celui du trancheur. La surface de première couche est estimée à partir du volume des cordons du modèle, bordure et support exclus. Le choix de pose écarte les contacts minimes lorsque d’autres faces offrent un appui suffisant.
 - La longueur *Bridge* mesure le plus long tracé externe presque rectiligne ainsi classé par le trancheur. La portée réellement libre dépend de la matière déjà présente sous le trait. Les distances aux couches précédentes ont été contrôlées dans le G-code du plateau et de la jupe, sur une grille de 0,2 mm.
 - Résultats de tranchage. L’adhérence, la résistance du bras en PLA, le retrait des supports dans les cavités et l’état de surface restent à vérifier à l’impression.
