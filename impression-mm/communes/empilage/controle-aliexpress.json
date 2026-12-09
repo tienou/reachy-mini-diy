@@ -1,0 +1,266 @@
+{
+  "variante": "aliexpress",
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.063,
+      "orientation_deg": 0.113,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 30.03,
+      "levee_verticale_mm": [
+        0.007,
+        -0.041,
+        12.135
+      ]
+    },
+    "derive_premiers_5mm": 0.38,
+    "emprise_mm": [
+      200.66,
+      155.0,
+      275.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "obstacles": [
+    "pi-axial",
+    "servo2040_cablee",
+    "makermind",
+    "henge",
+    "henge_connectique",
+    "couvercle_etage",
+    "plateau_rotation_modifie",
+    "bearing_6012zz",
+    "fil_option_dht22",
+    "DHT22",
+    "LD2450",
+    "Pi-support",
+    "Servo-support",
+    "HP-support",
+    "Pi-vis",
+    "Servo-vis",
+    "HP-vis",
+    "HP-clips",
+    "mg90s_stewart_1",
+    "mg90s_stewart_2",
+    "mg90s_stewart_3",
+    "mg90s_stewart_4",
+    "mg90s_stewart_5",
+    "mg90s_stewart_6",
+    "S1_adaptateur",
+    "S2_adaptateur",
+    "S3_adaptateur",
+    "S4_adaptateur",
+    "S5_adaptateur",
+    "S6_adaptateur"
+  ],
+  "phases": {
+    "descente": {
+      "poses": 396,
+      "paires_sous_3mm": [
+        {
+          "piece": "bielle_1_bas",
+          "obstacle": "S1_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 197,
+          "intersection_observee_mm3": 1.15099
+        },
+        {
+          "piece": "bielle_1_tige",
+          "obstacle": "S1_adaptateur",
+          "min_borne_mm": 2.923,
+          "min_observe_mm": 2.9528,
+          "pose": 178,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "piece": "bielle_2_bas",
+          "obstacle": "S2_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 197,
+          "intersection_observee_mm3": 1.1628
+        },
+        {
+          "piece": "bielle_3_bas",
+          "obstacle": "S3_adaptateur",
+          "min_borne_mm": 0.932,
+          "min_observe_mm": 0.9618,
+          "pose": 392,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "piece": "bielle_4_bas",
+          "obstacle": "S4_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 197,
+          "intersection_observee_mm3": 0.46137
+        },
+        {
+          "piece": "bielle_4_tige",
+          "obstacle": "S4_adaptateur",
+          "min_borne_mm": 2.503,
+          "min_observe_mm": 2.5333,
+          "pose": 387,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "piece": "bielle_5_bas",
+          "obstacle": "S5_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 197,
+          "intersection_observee_mm3": 0.78412
+        },
+        {
+          "piece": "bielle_6_bas",
+          "obstacle": "S6_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 197,
+          "intersection_observee_mm3": 1.00599
+        },
+        {
+          "piece": "bielle_6_tige",
+          "obstacle": "S6_adaptateur",
+          "min_borne_mm": 2.862,
+          "min_observe_mm": 2.8924,
+          "pose": 214,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "repos": {
+      "poses": 121,
+      "paires_sous_3mm": [
+        {
+          "piece": "bielle_1_bas",
+          "obstacle": "S1_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 2.04404
+        },
+        {
+          "piece": "bielle_2_bas",
+          "obstacle": "S2_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 1.93035
+        },
+        {
+          "piece": "bielle_3_bas",
+          "obstacle": "S3_adaptateur",
+          "min_borne_mm": 0.938,
+          "min_observe_mm": 0.9683,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "piece": "bielle_4_bas",
+          "obstacle": "S4_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 4.44942
+        },
+        {
+          "piece": "bielle_4_tige",
+          "obstacle": "S4_adaptateur",
+          "min_borne_mm": 2.51,
+          "min_observe_mm": 2.5404,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "piece": "bielle_5_bas",
+          "obstacle": "S5_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 2.15174
+        },
+        {
+          "piece": "bielle_6_bas",
+          "obstacle": "S6_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 60,
+          "intersection_observee_mm3": 2.28727
+        }
+      ]
+    },
+    "reveil": {
+      "poses": 1878,
+      "paires_sous_3mm": [
+        {
+          "piece": "bielle_1_bas",
+          "obstacle": "S1_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 938,
+          "intersection_observee_mm3": 2.67191
+        },
+        {
+          "piece": "bielle_2_bas",
+          "obstacle": "S2_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 938,
+          "intersection_observee_mm3": 1.92203
+        },
+        {
+          "piece": "bielle_3_bas",
+          "obstacle": "S3_adaptateur",
+          "min_borne_mm": 0.949,
+          "min_observe_mm": 0.9792,
+          "pose": 6,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "piece": "bielle_4_bas",
+          "obstacle": "S4_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 938,
+          "intersection_observee_mm3": 0.14958
+        },
+        {
+          "piece": "bielle_4_tige",
+          "obstacle": "S4_adaptateur",
+          "min_borne_mm": 2.546,
+          "min_observe_mm": 2.5763,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "piece": "bielle_5_bas",
+          "obstacle": "S5_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 938,
+          "intersection_observee_mm3": 1.89309
+        },
+        {
+          "piece": "bielle_6_bas",
+          "obstacle": "S6_adaptateur",
+          "min_borne_mm": 0,
+          "min_observe_mm": 0.0,
+          "pose": 938,
+          "intersection_observee_mm3": 1.13178
+        }
+      ]
+    }
+  }
+}

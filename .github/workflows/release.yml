@@ -80,18 +80,25 @@ jobs:
         run: npx --no-install electron-builder --${{ matrix.target.platform }} --${{ matrix.target.arch }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - name: Vérifier les STL embarqués dans le paquet Windows
-        if: runner.os == 'Windows'
+      - name: Vérifier les deux variantes et l’empilage embarqués
         shell: pwsh
         run: |
           $pieces = 'pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces'
-          $installes = 'dist/win-unpacked/resources/impression-mm/biellettes-pollen/empilage'
+          $dossiers = @(Get-ChildItem dist -Directory -Recurse -Filter 'impression-mm' | Where-Object { Test-Path (Join-Path $_.FullName 'communes/empilage') })
+          if ($dossiers.Count -ne 1) { throw "Dossier STL introuvable ou ambigu dans le paquet" }
+          $installes = Join-Path $dossiers[0].FullName 'communes/empilage'
           foreach ($nom in @('Plateau-guides-lacet.stl', 'Jupe-supports-Pi-Servo-HP.stl', 'Bride-HP-imprimer-3.stl')) {
             if ((Get-FileHash -LiteralPath "$installes/$nom" -ErrorAction Stop).Hash -ne (Get-FileHash -LiteralPath "$pieces/$nom" -ErrorAction Stop).Hash) {
               throw "STL embarqué différent de la source : $nom"
             }
           }
-          if (-not (Test-Path -LiteralPath 'dist/win-unpacked/resources/docs/imprimabilite/README.md')) { throw "Guide d’impression manquant" }
+          foreach ($nom in @('controle-pollen.json','controle-aliexpress.json','Pied-rehausse-21mm.stl','Support-rotation-etude.stl','Bride-cartouche-PD-pied.stl','README.md')) {
+            if (-not (Test-Path -LiteralPath "$installes/$nom" -PathType Leaf)) { throw "Contrôle d’empilage manquant : $nom" }
+          }
+          foreach ($nom in @('biellettes-pollen/compartiment-28mm/bras-commun-S1-S6-40mm.stl','biellettes-aliexpress/gabarit-entraxe-85mm.stl')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $dossiers[0].FullName $nom))) { throw "Pièce de variante manquante : $nom" }
+          }
+          if (-not (Test-Path -LiteralPath (Join-Path $dossiers[0].Parent.FullName 'docs/imprimabilite/README.md'))) { throw "Guide d’impression manquant" }
       - name: Test the macOS disk image and its embedded engine
         if: runner.os == 'macOS'
         run: |
@@ -147,7 +154,7 @@ jobs:
           if [[ "${{ inputs.windows_only }}" == "true" ]]; then
             test -s Atelier-Reachy-*-windows-x64.exe
             test -s Atelier-Reachy-*-windows-x64.exe.blockmap
-            notes="Windows x64. Les deux moyeux reçoivent le palonnier court du MG90S. Le guide de montage est dans impression-mm/communes/montage-moyeux-MG90S.md. Réglages → Câbles en vue 3D → Guide JR du plateau permet de suivre le cordon du MG90S de −90° à +90°. Le ZIP contient le plateau corrigé et les pièces de son empilage dans impression-mm/biellettes-pollen/empilage. Les orientations des 48 STL sur Kobra S1 sont dans docs/imprimabilite."
+            notes="Windows x64. Les deux moyeux reçoivent le palonnier court du MG90S. Le guide de montage est dans impression-mm/communes/montage-moyeux-MG90S.md. Réglages → Câbles en vue 3D → Guide JR du plateau permet de suivre le cordon du MG90S de −90° à +90°. Le ZIP contient le plateau corrigé et les pièces de son empilage dans impression-mm/communes/empilage. Les orientations des 48 STL sur Kobra S1 sont dans docs/imprimabilite."
           else
             test -s "$channel-linux.yml"
             test -s Atelier-Reachy-*-mac-arm64.dmg
@@ -156,6 +163,6 @@ jobs:
           fi
           shopt -s nullglob
           test -s ../impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S6-40mm.stl
-          notes="$notes Le ZIP et le dossier STL de l’Atelier comprennent les coques du compartiment de 28 mm, les adaptateurs S1 à S6 et les mesures de jeu en dodo et au réveil."
+          notes="$notes L’empilage des deux montages, le pied rehaussé, ses supports et les contrôles du dodo et du réveil se trouvent dans impression-mm/communes/empilage. Les chapes AliExpress restent un montage expérimental."
           sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
           gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "$notes"

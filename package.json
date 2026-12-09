@@ -1,6 +1,6 @@
 {
   "name": "reachy-mini-diy",
-  "version": "0.1.0-beta.33",
+  "version": "0.1.0-beta.34",
   "description": "Offline Reachy Mini DIY simulator and voice workshop",
   "author": "tienou",
   "license": "Apache-2.0",
@@ -25,7 +25,7 @@
     ],
     "extraResources": [
       {"from": "impression-mm", "to": "impression-mm"},
-      {"from": "pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces", "to": "impression-mm/biellettes-pollen/empilage", "filter": ["*.stl"]},
+      {"from": "pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces", "to": "impression-mm/communes/empilage", "filter": ["*.stl"]},
       {"from": "docs/imprimabilite", "to": "docs/imprimabilite", "filter": ["**/*", "!**/*.py", "!**/__pycache__/**"]},
       {
         "from": "runtime",

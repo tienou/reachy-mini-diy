@@ -1,6 +1,8 @@
 # Imprimer le prototype à coque Pollen
 
-**Bêta 33.** [Imprimer et essayer une interface de moyeu MG90S](communes/montage-moyeux-MG90S.md). Le [dossier empilage](biellettes-pollen/empilage/) regroupe la jupe, les brides du haut-parleur et le plateau avec le nouveau guide JR. Le [guide d’impression](../docs/imprimabilite/) détaille les orientations et les supports par STL.
+**Bêta 34.** [Comparer les deux montages avec le même empilage](communes/empilage/). Le bras AliExpress à recul de 2 mm est une pièce d’essai unitaire.
+
+**Bêta 33.** [Imprimer et essayer une interface de moyeu MG90S](communes/montage-moyeux-MG90S.md). Le [dossier empilage](communes/empilage/) regroupe la jupe, les brides du haut-parleur et le plateau avec le nouveau guide JR. Le [guide d’impression](../docs/imprimabilite/) détaille les orientations et les supports par STL.
 
 **Bêta 30.** Le [compartiment de 28 mm](biellettes-pollen/compartiment-28mm/) accueille les six biellettes Pollen, le Pi 4 et le Henge. Les mesures de la descente, du repos sans couple et du réveil accompagnent les STL.
 

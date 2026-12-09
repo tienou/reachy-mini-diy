@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PIECES = Path("pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces")
-EMPILAGE = Path("impression-mm/biellettes-pollen/empilage")
+EMPILAGE = Path("impression-mm/communes/empilage")
 RESSOURCES = (
     "impression-mm", "docs/imprimabilite", "NOTICE", "LICENSE",
     "licenses/CC-BY-NC-SA-4.0.txt", "licenses/Varshil.md",
