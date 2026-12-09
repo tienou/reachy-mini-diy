@@ -8,6 +8,8 @@ Dans **Réglages de l’Atelier → Rotules des six biellettes**, sélectionnez 
 
 **Six biellettes Pollen avec les MG90S.** Le bouton **STL** donne accès aux [coques rehaussées de 28 mm et aux six adaptateurs](impression-mm/biellettes-pollen/compartiment-28mm/). Le Pi 4 et le Henge se logent sous le mécanisme. Le guide indique les jeux en dodo et au réveil, la quincaillerie et les limites du prototype.
 
+**Dernière étude mécanique.** [Empilage du Pi 4, de la Servo 2040 et du haut-parleur, pièces et vérifications](pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/). Cette étude utilise le Henge dans le pied. Le ZIP de la bêta 31 correspond au montage précédent.
+
 ![Le prototype dans le simulateur, tête levée et antennes verticales à gauche, puis tête posée et antennes repliées à droite.](docs/atelier-eveil-dodo.jpg)
 
 ## Installer et essayer

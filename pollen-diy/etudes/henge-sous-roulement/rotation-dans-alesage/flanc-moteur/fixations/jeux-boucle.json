@@ -1,0 +1,68 @@
+{
+  "F2": {
+    "pieces_mobiles": {
+      "ok": true,
+      "borne_mm": 3.015,
+      "temoin": [
+        3.243467123685022,
+        "bearing_6012zz",
+        85.0,
+        2
+      ]
+    },
+    "pieces_fixes": {
+      "ok": true,
+      "borne_mm": 0.055,
+      "temoin": [
+        0.6084547981923838,
+        "plateau_rotation_modifie",
+        -85.0,
+        0
+      ]
+    }
+  },
+  "Pi": {
+    "pieces_mobiles": {
+      "ok": true,
+      "borne_mm": 3.015,
+      "temoin": [
+        3.484923597332964,
+        "pi-axial",
+        -89.375,
+        3
+      ]
+    },
+    "pieces_fixes": {
+      "ok": true,
+      "borne_mm": 0.055,
+      "temoin": [
+        0.6224029185318547,
+        "plateau_rotation_modifie",
+        -85.0,
+        0
+      ]
+    }
+  },
+  "JR": {
+    "pieces_mobiles": {
+      "ok": true,
+      "borne_mm": 3.015,
+      "temoin": [
+        4.050259693097727,
+        "support_rotation_essai",
+        11.250000000000007,
+        0
+      ]
+    },
+    "pieces_fixes": {
+      "ok": true,
+      "borne_mm": 0.055,
+      "temoin": [
+        0.624137629542461,
+        "plateau_rotation_modifie",
+        -85.0,
+        0
+      ]
+    }
+  }
+}

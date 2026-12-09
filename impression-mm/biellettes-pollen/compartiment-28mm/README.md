@@ -4,7 +4,13 @@ Utiliser six biellettes Reachy Mini de **85 mm de bille à bille**, avec les six
 
 ## Pièces de cette variante
 
+**Pour le montage à six bras identiques, imprimer six exemplaires du [bras commun S1 à S6](bras-commun-S1-S6-40mm.stl).** Chaque branche reçoit un palonnier double court et un écrou M3 ordinaire. Monter une vis fraisée M3 × 14 sur S1, S2, S4, S5 et S6. Sur S3, utiliser une vis fraisée M3 × 18 et une entretoise métallique de 2,5 mm (Ø intérieur 3,2 mm, Ø extérieur 5 mm). [Cotes, montage et mesures du cycle](variante-S1-pollen/).
+
 Imprimer à 100 % en millimètres. Les deux pièces qui portent le nom de « corps inférieur » et de « couronne supérieure » forment ensemble le nouveau compartiment. La tablette annulaire et le couvercle ajouré sont intégrés aux demi-coques. Orienter le plan de séparation à plat et vérifier l’emboîtement à sec. Le centrage présente un recouvrement de 2 mm et un jeu radial nominal de 0,25 mm. Ce joint de centrage ne constitue pas un verrouillage. Utiliser la coque haute à poche intérieure de ce dossier au-dessus de la couronne. La tête et le pied proviennent des pièces communes.
+
+## Montage précédent à bras spécifiques (bêta 30)
+
+Les six fichiers numérotés à la racine correspondent à cette version. Le [premier essai de bras S1 droit](variante-S1-droit/) dispose également de son propre guide.
 
 | Emplacement | Adaptateur | Quincaillerie modélisée côté bille |
 |---|---|---|
@@ -15,7 +21,7 @@ Imprimer à 100 % en millimètres. Les deux pièces qui portent le nom de « cor
 
 Le calcul utilise un palonnier double de 1,7 mm d’épaisseur. Vérifier les trous à ±5,5 mm sur S1, S2, S4, S5 et S6 et à ±9 mm sur S3. Monter les bras au bon emplacement. La position des cartes et les départs de fiches font partie du résultat. Le [trajet du DHT22](fil-propose.json) utilise une enveloppe de Ø2,4 mm.
 
-## Contrôle du cycle
+## Contrôle du cycle de la bêta 30 à bras spécifiques
 
 | Borne inférieure du jeu, en mm | Descente | Dodo | Réveil |
 |---|---:|---:|---:|

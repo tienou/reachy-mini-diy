@@ -1,0 +1,316 @@
+{
+  "rehausse_corps_additionnelle_mm": 1,
+  "rehausse_pied_deja_presente_mm": 21,
+  "position_hp_relative_au_mecanisme": [
+    -8.881560420685048,
+    1.0734334637351497,
+    120.75711332102827,
+    42.5
+  ],
+  "cartes": {
+    "pi-axial": {
+      "p": [
+        5.6875,
+        -9.8125,
+        50.75,
+        0.0,
+        3.375
+      ],
+      "g": [
+        [
+          3.356,
+          "body_down_3dprint/body_down_3dprint"
+        ],
+        [
+          4.119,
+          "support_rotation_essai"
+        ],
+        [
+          4.71,
+          "stewart_link_rod_5/stewart_link_rod"
+        ],
+        [
+          4.851,
+          "fil_option_dht22"
+        ],
+        [
+          5.0,
+          "DHT22"
+        ]
+      ]
+    },
+    "servo2040_cablee": {
+      "p": [
+        -4.601776123046875,
+        -2.842010498046875,
+        90.78323364257812,
+        180.0,
+        119.044189453125
+      ],
+      "g": [
+        [
+          3.573,
+          "couvercle_etage"
+        ],
+        [
+          3.588,
+          "mg90s_stewart_3"
+        ],
+        [
+          3.884,
+          "S6_adaptateur"
+        ],
+        [
+          4.028,
+          "S2_adaptateur"
+        ],
+        [
+          4.25,
+          "makermind"
+        ]
+      ]
+    }
+  },
+  "paroi_contre_composants_mm": {
+    "pi-axial": 9.740223666805363,
+    "servo2040_cablee": 3.5725173950195312,
+    "makermind": 27.79153447856327
+  },
+  "dynamique": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.063,
+      "orientation_deg": 0.113,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 30.03,
+      "levee_verticale_mm": [
+        0.007,
+        -0.041,
+        12.135
+      ]
+    },
+    "derive_premiers_5mm": 0.38,
+    "emprise_mm": [
+      200.66,
+      155.0,
+      275.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "jeux_par_phase_mm": {
+    "descente": {
+      "pi-axial": [
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_ecrou_m3",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ],
+        [
+          3.13,
+          "S1_palonnier_fourni",
+          null
+        ]
+      ],
+      "servo2040_cablee": [
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_ecrou_m3",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ],
+        [
+          3.13,
+          "S1_palonnier_fourni",
+          null
+        ]
+      ],
+      "makermind": [
+        [
+          3.086,
+          "fil_option_dht22",
+          3.1164
+        ],
+        [
+          3.117,
+          "S3_adaptateur",
+          3.1469
+        ],
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ]
+      ]
+    },
+    "repos": {
+      "pi-axial": [
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_palonnier_fourni",
+          null
+        ],
+        [
+          3.13,
+          "S2_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S2_ecrou_m3",
+          null
+        ]
+      ],
+      "servo2040_cablee": [
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_ecrou_m3",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ],
+        [
+          3.13,
+          "S1_palonnier_fourni",
+          null
+        ]
+      ],
+      "makermind": [
+        [
+          3.086,
+          "fil_option_dht22",
+          3.1164
+        ],
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ],
+        [
+          3.13,
+          "S1_palonnier_fourni",
+          null
+        ]
+      ]
+    },
+    "reveil": {
+      "pi-axial": [
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ],
+        [
+          3.13,
+          "S1_palonnier_fourni",
+          null
+        ],
+        [
+          3.13,
+          "S2_adaptateur",
+          null
+        ]
+      ],
+      "servo2040_cablee": [
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_ecrou_m3",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ],
+        [
+          3.13,
+          "S1_palonnier_fourni",
+          null
+        ]
+      ],
+      "makermind": [
+        [
+          3.086,
+          "fil_option_dht22",
+          3.1164
+        ],
+        [
+          3.106,
+          "S3_adaptateur",
+          3.1361
+        ],
+        [
+          3.13,
+          "S1_adaptateur",
+          null
+        ],
+        [
+          3.13,
+          "S1_fixations_m2",
+          null
+        ]
+      ]
+    }
+  },
+  "lecture_jeux": "Chaque triplet contient la borne inférieure sur les poses enregistrées, le nom de la pièce et le minimum observé sous le seuil de recherche de 3,16 mm. Une valeur nulle dans la troisième colonne signifie que le seuil suffit à établir la borne."
+}

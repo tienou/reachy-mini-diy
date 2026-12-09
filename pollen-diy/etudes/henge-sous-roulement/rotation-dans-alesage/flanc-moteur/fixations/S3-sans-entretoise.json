@@ -1,0 +1,74 @@
+{
+  "debut_descente": 660,
+  "debut_reveil": 1176,
+  "reveil_corrige": {
+    "translation_mm": 0.062,
+    "orientation_deg": 0.113,
+    "maintien_conforme_s": 1.01,
+    "temps_s": 30.16,
+    "levee_verticale_mm": [
+      0.009,
+      -0.039,
+      12.135
+    ]
+  },
+  "derive_premiers_5mm": 0.38,
+  "emprise_mm": [
+    200.67,
+    155.0,
+    275.61
+  ],
+  "zones_min": 4,
+  "retour_mm": 0.06,
+  "avertissements": 0,
+  "repos_sans_couple": {
+    "releves_a_1_hz": 120,
+    "releves_avec_contact": 120,
+    "releves_avec_quatre_zones": 120,
+    "zones_au_dernier_releve": 4
+  },
+  "oeil_S3": {
+    "descente": {
+      "S3_adaptateur": {
+        "min_borne_mm": 1.16,
+        "min_observe_mm": 1.1895,
+        "pose": 123,
+        "intersection_observee_mm3": 0.0
+      },
+      "S3_vis_m3x14_5": {
+        "min_borne_mm": 0.92,
+        "min_observe_mm": 0.9504,
+        "pose": 123,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "dodo": {
+      "S3_adaptateur": {
+        "min_borne_mm": 1.339,
+        "min_observe_mm": 1.3689,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      },
+      "S3_vis_m3x14_5": {
+        "min_borne_mm": 0.968,
+        "min_observe_mm": 0.9981,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "S3_adaptateur": {
+        "min_borne_mm": 0.958,
+        "min_observe_mm": 0.9883,
+        "pose": 1542,
+        "intersection_observee_mm3": 0.0
+      },
+      "S3_vis_m3x14_5": {
+        "min_borne_mm": 0.656,
+        "min_observe_mm": 0.6859,
+        "pose": 1546,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  }
+}
