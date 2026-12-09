@@ -4,7 +4,7 @@ from poche_dht import lire_stl
 from scipy.spatial.distance import cdist
 def segment_libre(points,r):
  return union([tube(a,b,r) for a,b in zip(points,points[1:]) if np.linalg.norm(b-a)>.001]+[M.sphere(r,32).translate(t) for t in points])
-def construire():
+def construire(sortie_stl=None):
  obs=geometries();orig=obs['plateau_rotation_modifie'];cuts=[];pars=lire(HERE/'boucle-parametres.json')
  for n,v in pars.items():
   g,rad=nom[n];u=np.linspace(0,1,25)
@@ -19,6 +19,6 @@ def construire():
  if any(s.volume()>20 for s in components[1:]):raise ValueError('Le guide se sépare du plateau')
  plate=components[0]
  exporter(CACHE/'plateau-revise.stl',plate)
- exporter(HERE/'pieces/Plateau-guides-lacet.stl',plate.translate([0,0,-plate.bounding_box()[2]]))
+ exporter(sortie_stl if sortie_stl is not None else HERE/'pieces/Plateau-guides-lacet.stl',plate.translate([0,0,-plate.bounding_box()[2]]))
  return plate
 if __name__=='__main__':construire()

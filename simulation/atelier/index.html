@@ -72,6 +72,8 @@
 <fieldset data-zone="MOYEU_D"><legend>Moyeu droit</legend><div class="nuancier"></div><output></output></fieldset>
 </details>
 <label for="cables">Câbles en vue 3D</label><select id="cables" disabled><option value="AUCUN">Aucun câble</option></select>
+<div id="reglage-guide-jr" hidden><label for="lacet-jr"><span>Rotation du corps</span> <output id="angle-jr" for="lacet-jr">0°</output></label>
+<input id="lacet-jr" type="range" min="-90" max="90" step="1" value="0"></div>
 <label id="option-electronique"><input id="electronique" type="checkbox"> <span>Afficher l’électronique</span></label>
 <label id="option-pieces"><input type="checkbox" id="ouvrir-pieces" aria-controls="pieces" aria-expanded="false"> <span>Pièces à imprimer</span></label>
 <button id="ouvrir-stl" hidden>STL</button>

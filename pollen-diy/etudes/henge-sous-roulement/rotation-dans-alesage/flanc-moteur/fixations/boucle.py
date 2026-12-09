@@ -8,7 +8,7 @@ def rotation(p,t):
  return np.stack((a*x-b*y,b*x+a*y,z),axis=-1)
 def roue(angle):
  return np.stack([np.cos(angle),np.sin(angle)],axis=-1)
-def entree(label,v,u):
+def controles_entree(label,v):
  q=np.array(nom[label][0]);ri,l,z1,z2,a,f,e,ss=v
  sg=np.sign(ss);shift,H,reach,dx,dy,z,tx,ty,tz=FORMES[label]
  ang=np.arctan2(q[1],q[0])+np.radians(a+sg*shift)
@@ -16,6 +16,10 @@ def entree(label,v,u):
  D0=np.array([0,0,H]);D2=np.r_[sg*roue(ang+np.pi/2),0]*reach
  mid=np.r_[.5*(A[:2]+B[:2])+[dx,dy],z];Dm=np.array([tx,ty,tz])
  hull=np.array([[A,A+D0/3,mid-Dm/3,mid],[mid,mid+Dm/3,B-D2/3,B]])
+ return hull,ang
+
+def entree(label,v,u):
+ hull,ang=controles_entree(label,v)
  interval=(u>.5).astype(int);x=(2*u-interval)[:,None]
  a,b,c,d=hull[interval].transpose(1,0,2)
  p=(1-x)**3*a+3*x*(1-x)**2*b+3*x*x*(1-x)*c+x**3*d

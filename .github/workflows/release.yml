@@ -79,6 +79,18 @@ jobs:
         run: npx --no-install electron-builder --${{ matrix.target.platform }} --${{ matrix.target.arch }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Vérifier les STL embarqués dans le paquet Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $pieces = 'pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces'
+          $installes = 'dist/win-unpacked/resources/impression-mm/biellettes-pollen/empilage'
+          foreach ($nom in @('Plateau-guides-lacet.stl', 'Jupe-supports-Pi-Servo-HP.stl', 'Bride-HP-imprimer-3.stl')) {
+            if ((Get-FileHash -LiteralPath "$installes/$nom" -ErrorAction Stop).Hash -ne (Get-FileHash -LiteralPath "$pieces/$nom" -ErrorAction Stop).Hash) {
+              throw "STL embarqué différent de la source : $nom"
+            }
+          }
+          if (-not (Test-Path -LiteralPath 'dist/win-unpacked/resources/docs/imprimabilite/README.md')) { throw "Guide d’impression manquant" }
       - name: Test the macOS disk image and its embedded engine
         if: runner.os == 'macOS'
         run: |
@@ -122,7 +134,7 @@ jobs:
         run: |
           version=v$(jq -r .version package.json)
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "$version" = "$GITHUB_REF_NAME"; fi
-          git archive --format=zip --output="assets/Reachy-Pollen-prototype-$version.zip" HEAD impression-mm NOTICE LICENSE licenses/CC-BY-NC-SA-4.0.txt licenses/Varshil.md pollen-diy/etudes/bras-s3/montage-S3-60deg.png
+          python3 packaging/distribuer_stl.py "assets/Reachy-Pollen-prototype-$version.zip"
           cd assets
           flags=()
           channel=latest
@@ -134,7 +146,7 @@ jobs:
           if [[ "${{ inputs.windows_only }}" == "true" ]]; then
             test -s Atelier-Reachy-*-windows-x64.exe
             test -s Atelier-Reachy-*-windows-x64.exe.blockmap
-            notes="Windows x64. Dans Réglages de l’Atelier, sélectionnez les rotules Pollen ou les chapes AliExpress K M3 pour comparer les six biellettes en 3D. Ce choix est mémorisé. Les cotes des chapes AliExpress sont estimées."
+            notes="Windows x64. Réglages → Câbles en vue 3D → Guide JR du plateau permet de suivre le cordon du MG90S de −90° à +90°. Le ZIP contient le plateau corrigé et les pièces de son empilage dans impression-mm/biellettes-pollen/empilage. Les orientations des 48 STL sur Kobra S1 sont dans docs/imprimabilite."
           else
             test -s "$channel-linux.yml"
             test -s Atelier-Reachy-*-mac-arm64.dmg

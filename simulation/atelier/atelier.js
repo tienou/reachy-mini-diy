@@ -77,12 +77,18 @@ function afficherNuancier(groupe, s) {
 }
 const choixCables = element("cables");
 choixCables.onchange = () => commander("CABLE_" + choixCables.value);
+const lacetJR = element("lacet-jr");
+lacetJR.oninput = () => {
+  element("angle-jr").value = lacetJR.value + "°";
+  envoyerVue("JR_" + lacetJR.value, "lacet-jr");
+};
 let langueCables;
 function afficherChoixCables(etat) {
   const catalogue = etat.catalogueCables;
   if (!catalogue) return;
   if (langueCables !== activeLanguage) {
     choixCables.replaceChildren(new Option(t("Aucun câble"), "AUCUN"), new Option(t("Tous les câbles"), "TOUS"));
+    choixCables.add(new Option(t("Guide JR du plateau"), "GUIDE_JR"));
     for (const [id, cable] of Object.entries(catalogue)) {
       const nom = cable.nom ? t(cable.nom) : t(cable.de) + " → " + t(cable.vers);
       choixCables.add(new Option(nom + (cable.option ? " (" + t("option") + ")" : ""), id));
@@ -94,7 +100,12 @@ function afficherChoixCables(etat) {
     choixCables.disabled = false;
   }
   const actifs = etat.cables;
-  choixCables.value = !actifs.length ? "AUCUN" : actifs.length === 1 ? actifs[0] :
+  element("reglage-guide-jr").hidden = !etat.guideJR;
+  if (etat.guideJR && document.activeElement !== lacetJR) {
+    lacetJR.value = etat.lacetJR;
+    element("angle-jr").value = etat.lacetJR + "°";
+  }
+  choixCables.value = etat.guideJR ? "GUIDE_JR" : !actifs.length ? "AUCUN" : actifs.length === 1 ? actifs[0] :
     actifs.length === Object.keys(catalogue).length ? "TOUS" : "MULTIPLE";
 }
 element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
@@ -270,8 +281,8 @@ async function actualiser() {
     const r = await fetch("/etat");
     if (!r.ok) throw Error();
     const prochain = await r.json();
-    if (!etat && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
-    if (!etat && Number.isFinite(prochain.zoom)) afficherZoom(prochain.zoom);
+    if ((!etat || etat.guideJR !== prochain.guideJR) && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
+    if ((!etat || etat.guideJR !== prochain.guideJR) && Number.isFinite(prochain.zoom)) afficherZoom(prochain.zoom);
     const teintesChangees = prochain.couleurs && Object.keys(prochain.couleurs).some(zone =>
       prochain.couleurs[zone] !== etat?.couleurs?.[zone]);
     etat = prochain;

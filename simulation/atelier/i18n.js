@@ -1,6 +1,8 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Guide JR du plateau":["Turntable JR cable guide","JR-Kabelführung am Drehteller","Guía JR del plato","Guida JR del piatto","Guia JR da plataforma","JR-kabelgeleider van het draaiplateau"],
+"Rotation du corps":["Body rotation","Körperdrehung","Rotación del cuerpo","Rotazione del corpo","Rotação do corpo","Rotatie van het lichaam"],
 "Rotules des six biellettes":["Ball joints on the six rods","Kugelgelenke der sechs Stangen","Rótulas de las seis bielas","Snodi delle sei bielle","Rótulas das seis bielas","Kogelgewrichten van de zes stangen"],
 "Chapes AliExpress représentées aux cotes estimées.":["AliExpress rod ends shown with estimated dimensions.","AliExpress-Gelenkköpfe mit geschätzten Maßen dargestellt.","Las rótulas AliExpress se muestran con medidas estimadas.","Gli snodi AliExpress sono mostrati con dimensioni stimate.","As rótulas AliExpress são apresentadas com dimensões estimadas.","De AliExpress-kogelkoppen worden met geschatte maten getoond."],
 "PLA par couleur":["PLA by colour","PLA nach Farbe","PLA por color","PLA per colore","PLA por cor","PLA per kleur"],
