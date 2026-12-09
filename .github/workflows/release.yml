@@ -92,7 +92,7 @@ jobs:
               throw "STL embarqué différent de la source : $nom"
             }
           }
-          foreach ($nom in @('controle-pollen.json','controle-aliexpress.json','README.md')) {
+          foreach ($nom in @('controle-pollen.json','controle-aliexpress.json','Pied-rehausse-21mm.stl','Support-rotation-etude.stl','Bride-cartouche-PD-pied.stl','README.md')) {
             if (-not (Test-Path -LiteralPath "$installes/$nom" -PathType Leaf)) { throw "Contrôle d’empilage manquant : $nom" }
           }
           foreach ($nom in @('biellettes-pollen/compartiment-28mm/bras-commun-S1-S6-40mm.stl','biellettes-aliexpress/gabarit-entraxe-85mm.stl')) {
@@ -163,6 +163,6 @@ jobs:
           fi
           shopt -s nullglob
           test -s ../impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S6-40mm.stl
-          notes="$notes L’empilage des deux montages, les trois STL de support et les contrôles du dodo et du réveil se trouvent dans impression-mm/communes/empilage. Les chapes AliExpress restent un montage expérimental."
+          notes="$notes L’empilage des deux montages, le pied rehaussé, ses supports et les contrôles du dodo et du réveil se trouvent dans impression-mm/communes/empilage. Les chapes AliExpress restent un montage expérimental."
           sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
           gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "$notes"
