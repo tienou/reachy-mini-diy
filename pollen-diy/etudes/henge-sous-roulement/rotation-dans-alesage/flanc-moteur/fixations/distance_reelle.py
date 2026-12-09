@@ -2,16 +2,19 @@
 from boucle import *
 from scipy.spatial.distance import cdist
 def triangles():
+ from poche_dht import lire_stl
  meshes=geometries();items=[]
+ for key in ('Pi-support','Servo-support','HP-support','Pi-vis','Servo-vis','HP-vis','HP-clips'):
+  meshes[key]=lire_stl(CACHE/(key+'.stl'))
+ meshes['couvercle_etage']=lire_stl(CACHE/'paroi.stl')
  meshes['pi-axial']=meshes['pi-axial'].translate([0,0,1.9])
  for n,s in meshes.items():
   if n=='plateau_rotation_modifie' and (CACHE/'plateau-revise.stl').exists():
-   from poche_dht import lire_stl
    s=lire_stl(CACHE/'plateau-revise.stl')
   b=s.bounding_box()
-  if b[2]>53 or b[5]<21:continue
+  if b[2]>60 or b[5]<15:continue
   t=s.to_mesh();a=t.vert_properties[t.tri_verts,:3].astype(float)
-  a=a[(a[:,:,2].max(1)>21)&(a[:,:,2].min(1)<53)]
+  a=a[(a[:,:,2].max(1)>=15)&(a[:,:,2].min(1)<=60)]
   if len(a)==0:continue
   # Subdivision sans déplacement des surfaces : la distance au centroïde borne l'élagage.
   pieces=[]
