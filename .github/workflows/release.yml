@@ -134,7 +134,7 @@ jobs:
           if [[ "${{ inputs.windows_only }}" == "true" ]]; then
             test -s Atelier-Reachy-*-windows-x64.exe
             test -s Atelier-Reachy-*-windows-x64.exe.blockmap
-            notes="Windows x64. Le DHT22 est placé sur le flanc avant de la coque. La vue des câbles suit le cordon du GPIO à la cassette. La grille, le couvercle et le plan de montage sont inclus."
+            notes="Windows x64. Dans Réglages de l’Atelier, sélectionnez les rotules Pollen ou les chapes AliExpress K M3 pour comparer les six biellettes en 3D. Ce choix est mémorisé. Les cotes des chapes AliExpress sont estimées."
           else
             test -s "$channel-linux.yml"
             test -s Atelier-Reachy-*-mac-arm64.dmg
