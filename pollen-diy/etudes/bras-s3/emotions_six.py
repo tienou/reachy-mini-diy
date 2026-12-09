@@ -234,6 +234,8 @@ def rapport():
                'Les jeux minimaux incluent le départ et le retour au neutre.',
                '', '## Contacts sur les autres pièces', '']
     if contacts['contacts']:
+        if any('mg90s_antenna_' in nom for contact in contacts['contacts'] for nom in contact['pieces']):
+            lignes += ['Les deux intersections ci-dessous correspondent aux anciens palonniers Pollen de la simulation. La [correction MG90S et les mesures sur toute la course](../../../impression-mm/communes/montage-moyeux-MG90S.md) concernent la tête diffusée depuis la bêta 33.', '']
         lignes += ['Chaque ligne donne une pose témoin. Une intersection déjà présente au neutre est indiquée séparément.',
                    '', '| Pièces | Commande(s) à la pose témoin | Intersection (mm³) | Au neutre (mm³) |',
                    '|---|---|---:|---:|']

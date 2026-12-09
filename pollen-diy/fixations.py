@@ -8,6 +8,7 @@ from manifold3d import CrossSection
 from cao import M, boite, cyl, exporter, tube, union
 from construire import ICI
 from platine import repere
+from moyeux_mg90s import appliquer as monter_moyeux
 from distribution import distribution
 from clips_mg90s import guides_montes
 from retenues_cablage import retenues_montees
@@ -99,6 +100,7 @@ class Montage:
         for hote in sorted(self.ajouts.keys() | self.vides.keys()):
             piece=union([self.forme(hote),*self.ajouts.get(hote,[])])-union(self.vides.get(hote,[]))
             self.sauver(hote+"-equipe",piece,self.ids[hote],True)
+        monter_moyeux(self.xml)
         path=ICI/"reachy_pollen_fixations-options.xml"
         self.xml.write(path,encoding="utf-8",xml_declaration=True)
         scene=ET.parse(ICI/"scene-emboitement-options.xml")

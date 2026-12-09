@@ -10,7 +10,7 @@ Sur l’ancien montage du haut-parleur, on peut aussi orienter uniquement `patte
 | --- | --- | ---: |
 | `antenna_holder_l_3dprint-equipe.stl` | X 19,7878°, Y 24,6536° | 3,5 |
 | `antenna_holder_r_3dprint-equipe.stl` | X 89,1326°, Y 36,3563° | 3,52 |
-| `antenna_interface_3dprint.stl` | X -90° | 0,19 |
+| `antenna_interface_3dprint.stl` | X 180°, face du palonnier sur le plateau | 0,03 |
 | `body_down_3dprint-equipe.stl` | Tel quel | 10,59 |
 | `body_foot_3dprint-equipe.stl` | Tel quel | 1,64 |
 | `body_top_3dprint.stl` | Tel quel | 20,94 |

@@ -10,9 +10,9 @@
     "sha256": "9ffd5d2c33941b566363643152e10dea1d4b10228b4b74593cc99982a13f2e4c"
   },
   "antenna_interface_3dprint.stl": {
-    "g": 1.05,
-    "mm": 1000.0,
-    "sha256": "662384ed2de2c37fff6d5bab1ba0ccb76ee03f5d1680043d255e33e879b481bb"
+    "g": 0.82,
+    "mm": 1.0,
+    "sha256": "0d0ac9e1a14d67a2a7ade457fa498bee31f1402aa48e8da9fb3a0493280b1137"
   },
   "body_down_3dprint-equipe.stl": {
     "g": 121.6,
