@@ -1,0 +1,596 @@
+{
+  "montage": "Six biellettes Pollen 85 mm, six bras MG90S de 40 mm identiques. S3 avec vis fraisée M3 × 18 et entretoise Ø5 × 2,5 mm.",
+  "stl_commun_sha256": "be7b2af223797b5290371f36efc794adafebf26844e728176ab026b574f9da45",
+  "poses_distinctes": 1527,
+  "mouvements": {
+    "JOIE": {
+      "nom": "Joie",
+      "direction": "oui+",
+      "amplitude": 0.9,
+      "poses_distinctes": 155,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9672
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5068
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3362
+        }
+      }
+    },
+    "RIRE": {
+      "nom": "Fou rire",
+      "direction": "oui-",
+      "amplitude": 0.77,
+      "poses_distinctes": 145,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.0107
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5874
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.4139
+        }
+      }
+    },
+    "FIERTE": {
+      "nom": "Fierté",
+      "direction": "oui+",
+      "amplitude": 0.65,
+      "poses_distinctes": 153,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9734
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5189
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3471
+        }
+      }
+    },
+    "CURIOSITE": {
+      "nom": "Curiosité",
+      "direction": "curiosite+",
+      "amplitude": 1,
+      "poses_distinctes": 177,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.999
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5624
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3893
+        }
+      }
+    },
+    "IMPATIENCE": {
+      "nom": "Impatience",
+      "direction": "non+",
+      "amplitude": 0.5,
+      "poses_distinctes": 132,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.009
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5772
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.4046
+        }
+      }
+    },
+    "ATTENTION": {
+      "nom": "À l’écoute",
+      "direction": "curiosite-",
+      "amplitude": 0.48,
+      "poses_distinctes": 144,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9925
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5492
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3774
+        }
+      }
+    },
+    "CALME": {
+      "nom": "Sérénité",
+      "direction": "oui-",
+      "amplitude": 0.3,
+      "poses_distinctes": 149,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.005
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5747
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.4018
+        }
+      }
+    },
+    "AFFECTION": {
+      "nom": "Affection",
+      "direction": "curiosite+",
+      "amplitude": 0.5,
+      "poses_distinctes": 152,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.0009
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5667
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3947
+        }
+      }
+    },
+    "SURPRISE": {
+      "nom": "Émerveillement",
+      "direction": "oui-",
+      "amplitude": 1,
+      "poses_distinctes": 169,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.0129
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5899
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.4171
+        }
+      }
+    },
+    "OUPS": {
+      "nom": "Oups !",
+      "direction": "curiosite-",
+      "amplitude": 0.85,
+      "poses_distinctes": 160,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9823
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5297
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3579
+        }
+      }
+    },
+    "PEUR": {
+      "nom": "Peur",
+      "direction": "non-",
+      "amplitude": 0.52,
+      "poses_distinctes": 137,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9914
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5498
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3783
+        }
+      }
+    },
+    "TIMIDITE": {
+      "nom": "Timidité",
+      "direction": "curiosite+",
+      "amplitude": 0.39,
+      "poses_distinctes": 146,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.0014
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5669
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3949
+        }
+      }
+    },
+    "TRISTESSE": {
+      "nom": "Tristesse",
+      "direction": "oui+",
+      "amplitude": 0.6,
+      "poses_distinctes": 167,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9773
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5244
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3526
+        }
+      }
+    },
+    "SOLITUDE": {
+      "nom": "Solitude",
+      "direction": "curiosite-",
+      "amplitude": 0.36,
+      "poses_distinctes": 150,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9958
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.555
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3831
+        }
+      }
+    },
+    "COLERE": {
+      "nom": "Colère",
+      "direction": "non+",
+      "amplitude": 0.85,
+      "poses_distinctes": 155,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.0112
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5813
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.4086
+        }
+      }
+    },
+    "FRUSTRATION": {
+      "nom": "Frustration",
+      "direction": "non-",
+      "amplitude": 0.73,
+      "poses_distinctes": 150,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9808
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5295
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3584
+        }
+      }
+    },
+    "DEGOUT": {
+      "nom": "Dégoût",
+      "direction": "curiosite-",
+      "amplitude": 0.95,
+      "poses_distinctes": 169,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9805
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5261
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3544
+        }
+      }
+    },
+    "CONTRARIE": {
+      "nom": "Mécontent",
+      "direction": "non+",
+      "amplitude": 0.67,
+      "poses_distinctes": 161,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.0112
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5809
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.4081
+        }
+      }
+    },
+    "COUCOU": {
+      "nom": "Coucou !",
+      "direction": "non-",
+      "amplitude": 0.65,
+      "poses_distinctes": 143,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9847
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5377
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3663
+        }
+      }
+    },
+    "PENSE": {
+      "nom": "Réflexion",
+      "direction": "curiosite+",
+      "amplitude": 0.72,
+      "poses_distinctes": 168,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 4.0002
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.566
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3938
+        }
+      }
+    },
+    "OUI": {
+      "nom": "Oui",
+      "direction": "oui+",
+      "amplitude": 0.92,
+      "poses_distinctes": 164,
+      "S3": {
+        "S3_adaptateur": {
+          "min_mm": 3.3362,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 3.9679
+        },
+        "S3_vis_m3x14_5": {
+          "min_mm": 0.6664,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 1.5079
+        },
+        "S3_bague": {
+          "min_mm": 1.4383,
+          "premiere_occurrence_s": 0.0,
+          "au_pic_mm": 2.3373
+        }
+      }
+    }
+  },
+  "portee": "Distances entre maillages nominaux aux poses échantillonnées. Les contacts entre corps soudés et les interfaces fonctionnelles listées sont exclus. Les longueurs libres des cordons et les tolérances physiques ne sont pas simulées.",
+  "contacts_entre_solides": {
+    "paires_apres_filtre": 361,
+    "contacts": [
+      {
+        "pieces": [
+          "dc15_a01_horn_dummy_7/dc15_a01_horn_dummy",
+          "mg90s_antenna_right"
+        ],
+        "pose": 763,
+        "jeu_mm": 0.0,
+        "volume_mm3": 30.900972,
+        "volume_neutre_mm3": 30.900972,
+        "commandes_avec_la_pose_temoin": [
+          "CALME"
+        ]
+      },
+      {
+        "pieces": [
+          "dc15_a01_horn_dummy_8/dc15_a01_horn_dummy",
+          "mg90s_antenna_left"
+        ],
+        "pose": 763,
+        "jeu_mm": 0.0,
+        "volume_mm3": 30.900962,
+        "volume_neutre_mm3": 30.900962,
+        "commandes_avec_la_pose_temoin": [
+          "CALME"
+        ]
+      }
+    ],
+    "interfaces_exclues": [
+      [
+        "mg90s_stewart_1",
+        "S1_palonnier_fourni"
+      ],
+      [
+        "mg90s_stewart_2",
+        "S2_palonnier_fourni"
+      ],
+      [
+        "mg90s_stewart_3",
+        "S3_palonnier_fourni"
+      ],
+      [
+        "mg90s_stewart_4",
+        "S4_palonnier_fourni"
+      ],
+      [
+        "mg90s_stewart_5",
+        "S5_palonnier_fourni"
+      ],
+      [
+        "mg90s_stewart_6",
+        "S6_palonnier_fourni"
+      ],
+      [
+        "dc15_a01_horn_dummy/stewart_link_ball",
+        "stewart_link_rod/stewart_link_rod"
+      ],
+      [
+        "stewart_link_rod/stewart_link_rod",
+        "xl_330/stewart_link_ball__2"
+      ],
+      [
+        "dc15_a01_horn_dummy_2/stewart_link_ball",
+        "stewart_link_rod_2/stewart_link_rod"
+      ],
+      [
+        "stewart_link_rod_2/stewart_link_rod",
+        "xl_330/stewart_link_ball__2"
+      ],
+      [
+        "dc15_a01_horn_dummy_3/stewart_link_ball",
+        "stewart_link_rod_3/stewart_link_rod"
+      ],
+      [
+        "stewart_link_rod_3/stewart_link_rod",
+        "xl_330/stewart_link_ball__2"
+      ],
+      [
+        "dc15_a01_horn_dummy_4/stewart_link_ball",
+        "stewart_link_rod_4/stewart_link_rod"
+      ],
+      [
+        "stewart_link_rod_4/stewart_link_rod",
+        "xl_330/stewart_link_ball__2"
+      ],
+      [
+        "dc15_a01_horn_dummy_5/stewart_link_ball",
+        "stewart_link_rod_5/stewart_link_rod"
+      ],
+      [
+        "stewart_link_rod_5/stewart_link_rod",
+        "xl_330/stewart_link_ball__2"
+      ],
+      [
+        "dc15_a01_horn_dummy_6/stewart_link_ball",
+        "stewart_link_rod_6/stewart_link_rod"
+      ],
+      [
+        "stewart_link_rod_6/stewart_link_rod",
+        "xl_330/stewart_link_ball__2"
+      ]
+    ]
+  }
+}

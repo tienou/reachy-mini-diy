@@ -1,0 +1,275 @@
+{
+  "unites": "mm",
+  "stl_commun_sha256": "be7b2af223797b5290371f36efc794adafebf26844e728176ab026b574f9da45",
+  "methode": "Bornes inférieures sur les poses simulées et distances témoins échantillonnées. Les anneaux limites sont des géométries de mesure. Le profil de tête rehaussée est une enveloppe cylindrique.",
+  "tete-etroite": {
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.063,
+        "orientation_deg": 0.113,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 30.03,
+        "levee_verticale_mm": [
+          0.007,
+          -0.041,
+          12.135
+        ]
+      },
+      "derive_premiers_5mm": 0.38,
+      "emprise_mm": [
+        200.66,
+        155.0,
+        253.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.06,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "articulation": {
+      "descente": {
+        "bras": {
+          "borne_mm": 3.4,
+          "temoin_mm": 3.4014
+        },
+        "vis_18": {
+          "borne_mm": 1.0,
+          "temoin_mm": 1.0249
+        },
+        "bague_5": {
+          "borne_mm": 1.8,
+          "temoin_mm": 1.8388
+        },
+        "vis_tete_4": {
+          "borne_mm": 0.75,
+          "temoin_mm": 0.8001
+        },
+        "bague_4": {
+          "borne_mm": 2.05,
+          "temoin_mm": 2.0639
+        },
+        "vis_18_recoupee_1mm": {
+          "borne_mm": 1.0,
+          "temoin_mm": 1.0249
+        },
+        "anneau_superieur_limite": {
+          "borne_mm": 1.25,
+          "temoin_mm": 1.2733
+        },
+        "anneau_inferieur_limite": {
+          "borne_mm": 2.2,
+          "temoin_mm": 2.2418
+        }
+      },
+      "repos": {
+        "bras": {
+          "borne_mm": 3.4,
+          "temoin_mm": 3.4058
+        },
+        "vis_18": {
+          "borne_mm": 1.0,
+          "temoin_mm": 1.0249
+        },
+        "bague_5": {
+          "borne_mm": 1.8,
+          "temoin_mm": 1.8388
+        },
+        "vis_tete_4": {
+          "borne_mm": 0.8,
+          "temoin_mm": 0.8001
+        },
+        "bague_4": {
+          "borne_mm": 2.05,
+          "temoin_mm": 2.0639
+        },
+        "vis_18_recoupee_1mm": {
+          "borne_mm": 1.0,
+          "temoin_mm": 1.0249
+        },
+        "anneau_superieur_limite": {
+          "borne_mm": 1.25,
+          "temoin_mm": 1.2733
+        },
+        "anneau_inferieur_limite": {
+          "borne_mm": 2.2,
+          "temoin_mm": 2.2418
+        }
+      },
+      "reveil": {
+        "bras": {
+          "borne_mm": 3.3,
+          "temoin_mm": 3.3272
+        },
+        "vis_18": {
+          "borne_mm": 0.6,
+          "temoin_mm": 0.6478
+        },
+        "bague_5": {
+          "borne_mm": 1.4,
+          "temoin_mm": 1.4167
+        },
+        "vis_tete_4": {
+          "borne_mm": 0.45,
+          "temoin_mm": 0.4894
+        },
+        "bague_4": {
+          "borne_mm": 1.65,
+          "temoin_mm": 1.6814
+        },
+        "vis_18_recoupee_1mm": {
+          "borne_mm": 0.6,
+          "temoin_mm": 0.6478
+        },
+        "anneau_superieur_limite": {
+          "borne_mm": 0.95,
+          "temoin_mm": 0.9715
+        },
+        "anneau_inferieur_limite": {
+          "borne_mm": 1.85,
+          "temoin_mm": 1.8826
+        }
+      }
+    },
+    "voisinage": {
+      "S3-descente": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S3-repos": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S3-reveil": {
+        "anomalies": {},
+        "branche_S2": {}
+      }
+    }
+  },
+  "tete-rehaussee": {
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.063,
+        "orientation_deg": 0.114,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 30.03,
+        "levee_verticale_mm": [
+          0.007,
+          -0.041,
+          12.135
+        ]
+      },
+      "derive_premiers_5mm": 0.38,
+      "emprise_mm": [
+        200.65,
+        155.0,
+        253.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.06,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "articulation": {
+      "descente": {
+        "bras": {
+          "borne_mm": 3.4,
+          "temoin_mm": 3.4014
+        },
+        "vis_rehaussee": {
+          "borne_mm": 1.25,
+          "temoin_mm": 1.2822
+        },
+        "tete_seule": {
+          "borne_mm": 1.4,
+          "temoin_mm": 1.4355
+        },
+        "portee_haute": {
+          "borne_mm": 0.85,
+          "temoin_mm": 0.8981
+        },
+        "bague_conique": {
+          "borne_mm": 2.1,
+          "temoin_mm": 2.1089
+        }
+      },
+      "repos": {
+        "bras": {
+          "borne_mm": 3.4,
+          "temoin_mm": 3.4058
+        },
+        "vis_rehaussee": {
+          "borne_mm": 1.25,
+          "temoin_mm": 1.2822
+        },
+        "tete_seule": {
+          "borne_mm": 1.4,
+          "temoin_mm": 1.4355
+        },
+        "portee_haute": {
+          "borne_mm": 0.85,
+          "temoin_mm": 0.8981
+        },
+        "bague_conique": {
+          "borne_mm": 2.1,
+          "temoin_mm": 2.1089
+        }
+      },
+      "reveil": {
+        "bras": {
+          "borne_mm": 3.3,
+          "temoin_mm": 3.3272
+        },
+        "vis_rehaussee": {
+          "borne_mm": 0.95,
+          "temoin_mm": 0.9894
+        },
+        "tete_seule": {
+          "borne_mm": 0.95,
+          "temoin_mm": 0.9928
+        },
+        "portee_haute": {
+          "borne_mm": 0.55,
+          "temoin_mm": 0.5894
+        },
+        "bague_conique": {
+          "borne_mm": 1.7,
+          "temoin_mm": 1.7343
+        }
+      }
+    },
+    "voisinage": {
+      "S3-descente": {
+        "anomalies": {
+          "S2_vis_m3x14_5": {
+            "pose": 111,
+            "jeu_observe_mm": 2.7997,
+            "intersection_mm3": 0
+          }
+        },
+        "branche_S2": {}
+      },
+      "S3-repos": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S3-reveil": {
+        "anomalies": {},
+        "branche_S2": {}
+      }
+    }
+  }
+}

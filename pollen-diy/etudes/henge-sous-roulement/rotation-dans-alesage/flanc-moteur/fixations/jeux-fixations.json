@@ -1,0 +1,74 @@
+{
+  "descente": {
+    "pi-axial": [],
+    "Pi-support": [
+      [
+        "servo2040_cablee",
+        3.047,
+        3.077,
+        0
+      ]
+    ],
+    "Servo-support": [],
+    "HP-support": [],
+    "Pi-vis": [],
+    "Servo-vis": [
+      [
+        "couvercle_etage",
+        3.283,
+        3.3125,
+        0
+      ]
+    ],
+    "HP-vis": [],
+    "HP-clips": []
+  },
+  "repos": {
+    "pi-axial": [],
+    "Pi-support": [
+      [
+        "servo2040_cablee",
+        3.047,
+        3.077,
+        0
+      ]
+    ],
+    "Servo-support": [],
+    "HP-support": [],
+    "Pi-vis": [],
+    "Servo-vis": [
+      [
+        "couvercle_etage",
+        3.283,
+        3.3125,
+        0
+      ]
+    ],
+    "HP-vis": [],
+    "HP-clips": []
+  },
+  "reveil": {
+    "pi-axial": [],
+    "Pi-support": [
+      [
+        "servo2040_cablee",
+        3.047,
+        3.077,
+        0
+      ]
+    ],
+    "Servo-support": [],
+    "HP-support": [],
+    "Pi-vis": [],
+    "Servo-vis": [
+      [
+        "couvercle_etage",
+        3.283,
+        3.3125,
+        0
+      ]
+    ],
+    "HP-vis": [],
+    "HP-clips": []
+  }
+}

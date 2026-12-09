@@ -12,3 +12,5 @@ runtime/
 .env*
 *.key
 *.pem
+
+!/pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/scene-base.zip

@@ -1,0 +1,66 @@
+{
+  "commun": {
+    "S1": {
+      "descente": 1.923,
+      "repos": 2.368,
+      "reveil": 2.405
+    },
+    "S2": {
+      "descente": 2.123,
+      "repos": 2.394,
+      "reveil": 2.43
+    },
+    "S3": {
+      "descente": 3.371,
+      "repos": 3.376,
+      "reveil": 3.297
+    },
+    "S4": {
+      "descente": 1.481,
+      "repos": 1.482,
+      "reveil": 1.504
+    },
+    "S5": {
+      "descente": 2.03,
+      "repos": 2.47,
+      "reveil": 2.514
+    },
+    "S6": {
+      "descente": 1.862,
+      "repos": 2.451,
+      "reveil": 2.496
+    }
+  },
+  "droit": {
+    "S1": {
+      "descente": 0.762,
+      "repos": 1.5,
+      "reveil": 1.253
+    },
+    "S2": {
+      "descente": 1.004,
+      "repos": 1.76,
+      "reveil": 1.527
+    },
+    "S3": {
+      "descente": 1.743,
+      "repos": 1.743,
+      "reveil": 1.259
+    },
+    "S4": {
+      "descente": 0.325,
+      "repos": 0.325,
+      "reveil": 0
+    },
+    "S5": {
+      "descente": 0.861,
+      "repos": 1.572,
+      "reveil": 1.43
+    },
+    "S6": {
+      "descente": 0.94,
+      "repos": 1.852,
+      "reveil": 1.357
+    }
+  }
+}

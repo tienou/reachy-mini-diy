@@ -1,0 +1,56 @@
+{
+  "rehausse_mm": 28,
+  "dodo_mm": 281.61,
+  "placement_repere_pied_original_mm": [
+    0,
+    0,
+    -13
+  ],
+  "rotation_deg": 54,
+  "marges_mm": {
+    "body_turning_3dprint": 21.5,
+    "mg90s_yaw": 3.7,
+    "bearing_6012zz": 16.0,
+    "cartouche-usbc-pd": 9.088,
+    "bride-cartouche-pd": 13.848,
+    "insert-jack-35-m6": 16.642,
+    "jack-audio-volume-reserve": 4.7,
+    "voyant-3mm-reserve": 15.163,
+    "bascule-volume-reserve": 4.55,
+    "platine-amovible-fusible-F1": 4.8,
+    "porte-fusible-lame-reserve": 7.853,
+    "platine-amovible-fusible-F2": 4.8,
+    "porte-fusible-servos-reserve": 8.601,
+    "body_down_3dprint/body_down_3dprint": 23.405,
+    "nervures et bossages conservés": 5.1,
+    "jupe et pied supérieur": 3.35,
+    "fond hors appuis": 3.2
+  },
+  "fixation_couvercle": [
+    [
+      57.8,
+      0.0
+    ],
+    [
+      47.35,
+      33.15
+    ],
+    [
+      19.77,
+      54.31
+    ],
+    [
+      -14.96,
+      55.83
+    ],
+    [
+      -40.87,
+      -40.87
+    ],
+    [
+      -10.04,
+      -56.92
+    ]
+  ],
+  "tests": "Cotes nominales, départs des trois fils modélisés avec coudes de rayon 8 mm. Traversées du fond intermédiaire, fixation du convertisseur et raccordements complets à qualifier."
+}

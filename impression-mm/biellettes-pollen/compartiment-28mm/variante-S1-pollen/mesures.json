@@ -1,0 +1,657 @@
+{
+  "sha256_stl": "be7b2af223797b5290371f36efc794adafebf26844e728176ab026b574f9da45",
+  "entraxe_mm": 40,
+  "entretoise_S3_mm": {
+    "hauteur": 2.5,
+    "diametre_interieur": 3.2,
+    "diametre_exterieur": 5
+  },
+  "interface": {
+    "epaisseur_mm": 3.2,
+    "section_moyeu_mm2": 35.466,
+    "surface_appui_bague_sur_bras_mm2": 9.849,
+    "surface_appui_bille_sur_bague_mm2": 5.154,
+    "longueur_vis_S3_mm": 18.0,
+    "saillie_vis_sous_ecrou_mm": 1.75
+  },
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.063,
+      "orientation_deg": 0.113,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 30.03,
+      "levee_verticale_mm": [
+        0.007,
+        -0.041,
+        12.135
+      ]
+    },
+    "derive_premiers_5mm": 0.38,
+    "emprise_mm": [
+      200.66,
+      155.0,
+      253.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "fermeture": {
+    "descente": {
+      "max_par_branche_mm": [
+        0.005,
+        0.005,
+        0.004,
+        0.005,
+        0.005
+      ],
+      "fin_par_branche_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "repos": {
+      "max_par_branche_mm": [
+        0.001,
+        0.001,
+        0.0,
+        0.0,
+        0.001
+      ],
+      "fin_par_branche_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "reveil": {
+      "max_par_branche_mm": [
+        0.002,
+        0.003,
+        0.002,
+        0.003,
+        0.003
+      ],
+      "fin_par_branche_mm": [
+        0.0,
+        0.001,
+        0.0,
+        0.0,
+        0.001
+      ]
+    }
+  },
+  "articulation_S3": {
+    "adaptateur": {
+      "descente": {
+        "borne_mm": 3.4,
+        "temoin_mm": 3.4014
+      },
+      "repos": {
+        "borne_mm": 3.4,
+        "temoin_mm": 3.4058
+      },
+      "reveil": {
+        "borne_mm": 3.3,
+        "temoin_mm": 3.3268
+      }
+    },
+    "bague": {
+      "descente": {
+        "borne_mm": 1.8,
+        "temoin_mm": 1.8388
+      },
+      "repos": {
+        "borne_mm": 1.8,
+        "temoin_mm": 1.8388
+      },
+      "reveil": {
+        "borne_mm": 1.4,
+        "temoin_mm": 1.4179
+      }
+    },
+    "ecrou_m3": {
+      "descente": {
+        "borne_mm": 5.2,
+        "temoin_mm": 5.256
+      },
+      "repos": {
+        "borne_mm": 5.3,
+        "temoin_mm": 5.3114
+      },
+      "reveil": {
+        "borne_mm": 4.8,
+        "temoin_mm": 4.8035
+      }
+    },
+    "vis_fraisee_M3x18": {
+      "descente": {
+        "borne_mm": 1.0,
+        "temoin_mm": 1.0249
+      },
+      "repos": {
+        "borne_mm": 1.0,
+        "temoin_mm": 1.0249
+      },
+      "reveil": {
+        "borne_mm": 0.6,
+        "temoin_mm": 0.649
+      }
+    }
+  },
+  "branches": {
+    "S1": {
+      "S1-descente": {
+        "anomalies": {},
+        "branche_S2": {
+          "S2_adaptateur": {
+            "min_borne_mm": 4.27,
+            "min_observe_mm": 4.3001,
+            "pose": 185,
+            "intersection_observee_mm3": 0.0
+          }
+        }
+      },
+      "S1-repos": {
+        "anomalies": {},
+        "branche_S2": {
+          "S2_adaptateur": {
+            "min_borne_mm": 4.274,
+            "min_observe_mm": 4.3037,
+            "pose": 1,
+            "intersection_observee_mm3": 0.0
+          }
+        }
+      },
+      "S1-reveil": {
+        "anomalies": {},
+        "branche_S2": {
+          "S2_adaptateur": {
+            "min_borne_mm": 4.279,
+            "min_observe_mm": 4.3086,
+            "pose": 16,
+            "intersection_observee_mm3": 0.0
+          }
+        }
+      }
+    },
+    "S2": {
+      "S2-descente": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S2-repos": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S2-reveil": {
+        "anomalies": {},
+        "branche_S2": {}
+      }
+    },
+    "S3": {
+      "S3-descente": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S3-repos": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S3-reveil": {
+        "anomalies": {},
+        "branche_S2": {}
+      }
+    },
+    "S4": {
+      "S4-descente": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S4-repos": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S4-reveil": {
+        "anomalies": {},
+        "branche_S2": {}
+      }
+    },
+    "S5": {
+      "S5-descente": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S5-repos": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S5-reveil": {
+        "anomalies": {},
+        "branche_S2": {}
+      }
+    },
+    "S6": {
+      "S6-descente": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S6-repos": {
+        "anomalies": {},
+        "branche_S2": {}
+      },
+      "S6-reveil": {
+        "anomalies": {},
+        "branche_S2": {}
+      }
+    }
+  },
+  "equipements_et_tiges": {
+    "pi-axial": {
+      "descente": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.005,
+          "min_observe_mm": 4.0353,
+          "pose": 395,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.005,
+          "min_observe_mm": 4.0353,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.284,
+          "min_observe_mm": 4.3144,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "henge": {
+      "descente": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.943,
+          "min_observe_mm": 3.9729,
+          "pose": 395,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.943,
+          "min_observe_mm": 3.9729,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 4.224,
+          "min_observe_mm": 4.254,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "henge_connectique": {
+      "descente": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.523,
+          "min_observe_mm": 3.5532,
+          "pose": 395,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.523,
+          "min_observe_mm": 3.5532,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.76,
+          "min_observe_mm": 3.7902,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "makermind": {
+      "descente": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.768,
+          "min_observe_mm": 4.7981,
+          "pose": 387,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.853,
+          "min_observe_mm": 4.8833,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {}
+    },
+    "servo2040_cablee": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "couvercle_etage": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "DHT22": {
+      "descente": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 3.387,
+          "min_observe_mm": 3.417,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "DHT22": {
+          "min_borne_mm": 3.402,
+          "min_observe_mm": 3.4316,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "couvercle_DHT": {
+          "min_borne_mm": 3.447,
+          "min_observe_mm": 3.4768,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "servo2040_cablee": {
+          "min_borne_mm": 3.401,
+          "min_observe_mm": 3.4308,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "makermind": {
+          "min_borne_mm": 3.49,
+          "min_observe_mm": 3.5205,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "pi-axial": {
+          "min_borne_mm": 4.998,
+          "min_observe_mm": 5.0278,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "couvercle_etage": {
+          "min_borne_mm": 3.566,
+          "min_observe_mm": 3.5957,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_adaptateur": {
+          "min_borne_mm": 5.542,
+          "min_observe_mm": 5.5721,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 4.628,
+          "min_observe_mm": 4.658,
+          "pose": 395,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 3.387,
+          "min_observe_mm": 3.417,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "DHT22": {
+          "min_borne_mm": 3.402,
+          "min_observe_mm": 3.4316,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "couvercle_DHT": {
+          "min_borne_mm": 3.447,
+          "min_observe_mm": 3.4768,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "servo2040_cablee": {
+          "min_borne_mm": 3.401,
+          "min_observe_mm": 3.4308,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "makermind": {
+          "min_borne_mm": 3.49,
+          "min_observe_mm": 3.5205,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "pi-axial": {
+          "min_borne_mm": 4.998,
+          "min_observe_mm": 5.0278,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "couvercle_etage": {
+          "min_borne_mm": 3.566,
+          "min_observe_mm": 3.5957,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 4.628,
+          "min_observe_mm": 4.658,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "body_down_3dprint/body_top_3dprint": {
+          "min_borne_mm": 3.387,
+          "min_observe_mm": 3.417,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "DHT22": {
+          "min_borne_mm": 3.402,
+          "min_observe_mm": 3.4316,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "couvercle_DHT": {
+          "min_borne_mm": 3.447,
+          "min_observe_mm": 3.4768,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "servo2040_cablee": {
+          "min_borne_mm": 3.401,
+          "min_observe_mm": 3.4308,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "makermind": {
+          "min_borne_mm": 3.49,
+          "min_observe_mm": 3.5205,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "pi-axial": {
+          "min_borne_mm": 4.998,
+          "min_observe_mm": 5.0278,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "couvercle_etage": {
+          "min_borne_mm": 3.566,
+          "min_observe_mm": 3.5957,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_adaptateur": {
+          "min_borne_mm": 5.937,
+          "min_observe_mm": 5.967,
+          "pose": 1517,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 4.794,
+          "min_observe_mm": 4.8239,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "henge_equipe_mm": 42.16476348192532
+    },
+    "tiges_descente": {
+      "stewart_link_rod_2/stewart_link_rod / stewart_link_rod/stewart_link_rod": {
+        "pose": 257,
+        "jeu_observe_mm": 2.0119,
+        "intersection_mm3": 0
+      },
+      "stewart_link_rod_4/stewart_link_rod / stewart_link_rod_3/stewart_link_rod": {
+        "pose": 257,
+        "jeu_observe_mm": 2.1995,
+        "intersection_mm3": 0
+      },
+      "stewart_link_rod_6/stewart_link_rod / stewart_link_rod_5/stewart_link_rod": {
+        "pose": 257,
+        "jeu_observe_mm": 2.008,
+        "intersection_mm3": 0
+      }
+    },
+    "tiges_repos": {
+      "stewart_link_rod_2/stewart_link_rod / stewart_link_rod/stewart_link_rod": {
+        "pose": 60,
+        "jeu_observe_mm": 2.0084,
+        "intersection_mm3": 0
+      },
+      "stewart_link_rod_4/stewart_link_rod / stewart_link_rod_3/stewart_link_rod": {
+        "pose": 60,
+        "jeu_observe_mm": 2.225,
+        "intersection_mm3": 0
+      },
+      "stewart_link_rod_6/stewart_link_rod / stewart_link_rod_5/stewart_link_rod": {
+        "pose": 60,
+        "jeu_observe_mm": 2.0051,
+        "intersection_mm3": 0
+      }
+    },
+    "tiges_reveil": {
+      "stewart_link_rod_2/stewart_link_rod / stewart_link_rod/stewart_link_rod": {
+        "pose": 938,
+        "jeu_observe_mm": 2.0905,
+        "intersection_mm3": 0
+      },
+      "stewart_link_rod_4/stewart_link_rod / stewart_link_rod_3/stewart_link_rod": {
+        "pose": 938,
+        "jeu_observe_mm": 2.1249,
+        "intersection_mm3": 0
+      },
+      "stewart_link_rod_6/stewart_link_rod / stewart_link_rod_5/stewart_link_rod": {
+        "pose": 938,
+        "jeu_observe_mm": 2.0267,
+        "intersection_mm3": 0
+      }
+    }
+  },
+  "controles_complementaires": {
+    "descente": {
+      "S1_adaptateur_avec_tige": 1.0,
+      "S1_vis_m3x14_5_avec_tige": 1.0,
+      "S1_ecrou_m3_avec_tige": 1.0,
+      "S2_adaptateur_avec_tige": 1.0,
+      "S2_vis_m3x14_5_avec_tige": 1.0,
+      "S2_ecrou_m3_avec_tige": 1.0,
+      "S4_adaptateur_avec_tige": 1.0,
+      "S4_vis_m3x14_5_avec_tige": 1.0,
+      "S4_ecrou_m3_avec_tige": 1.0,
+      "S5_adaptateur_avec_tige": 1.0,
+      "S5_vis_m3x14_5_avec_tige": 1.0,
+      "S5_ecrou_m3_avec_tige": 1.0,
+      "S6_adaptateur_avec_tige": 1.0,
+      "S6_vis_m3x14_5_avec_tige": 1.0,
+      "S6_ecrou_m3_avec_tige": 1.0,
+      "tiges_S1_S2": 1.95,
+      "tiges_S3_S4": 1.95,
+      "tiges_S5_S6": 1.95,
+      "vis_S3_S2": {
+        "min_borne_mm": 3.455,
+        "min_observe_mm": 3.4849,
+        "pose": 119,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "S1_adaptateur_avec_tige": 1.0,
+      "S1_vis_m3x14_5_avec_tige": 1.0,
+      "S1_ecrou_m3_avec_tige": 1.0,
+      "S2_adaptateur_avec_tige": 1.0,
+      "S2_vis_m3x14_5_avec_tige": 1.0,
+      "S2_ecrou_m3_avec_tige": 1.0,
+      "S4_adaptateur_avec_tige": 1.0,
+      "S4_vis_m3x14_5_avec_tige": 1.0,
+      "S4_ecrou_m3_avec_tige": 1.0,
+      "S5_adaptateur_avec_tige": 1.0,
+      "S5_vis_m3x14_5_avec_tige": 1.0,
+      "S5_ecrou_m3_avec_tige": 1.0,
+      "S6_adaptateur_avec_tige": 1.0,
+      "S6_vis_m3x14_5_avec_tige": 1.0,
+      "S6_ecrou_m3_avec_tige": 1.0,
+      "tiges_S1_S2": 1.95,
+      "tiges_S3_S4": 1.95,
+      "tiges_S5_S6": 1.95,
+      "vis_S3_S2": null
+    },
+    "reveil": {
+      "S1_adaptateur_avec_tige": 1.0,
+      "S1_vis_m3x14_5_avec_tige": 1.0,
+      "S1_ecrou_m3_avec_tige": 1.0,
+      "S2_adaptateur_avec_tige": 1.0,
+      "S2_vis_m3x14_5_avec_tige": 1.0,
+      "S2_ecrou_m3_avec_tige": 1.0,
+      "S4_adaptateur_avec_tige": 1.0,
+      "S4_vis_m3x14_5_avec_tige": 1.0,
+      "S4_ecrou_m3_avec_tige": 1.0,
+      "S5_adaptateur_avec_tige": 1.0,
+      "S5_vis_m3x14_5_avec_tige": 1.0,
+      "S5_ecrou_m3_avec_tige": 1.0,
+      "S6_adaptateur_avec_tige": 1.0,
+      "S6_vis_m3x14_5_avec_tige": 1.0,
+      "S6_ecrou_m3_avec_tige": 1.0,
+      "tiges_S1_S2": 1.95,
+      "tiges_S3_S4": 1.95,
+      "tiges_S5_S6": 1.95,
+      "vis_S3_S2": null
+    }
+  }
+}

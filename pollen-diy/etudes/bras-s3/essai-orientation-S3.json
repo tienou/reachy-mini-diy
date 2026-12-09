@@ -1,0 +1,352 @@
+{
+  "montage": "Six MG90S et six biellettes Pollen. Vis fraisée M3 × 18 et entretoise Ø5 × 2,5 sur S3.",
+  "STL_commun_sha256": "be7b2af223797b5290371f36efc794adafebf26844e728176ab026b574f9da45",
+  "resultat": "Aucune variante retenue. Seuil de 3 mm non atteint.",
+  "axe_rotule_optimise_dans_repere_bras": [
+    -0.377248,
+    -0.103704,
+    0.920288
+  ],
+  "limites_geometriques": {
+    "vis_oeil_aligne_mm": 2.3727,
+    "vis_intersection_bras_incline_mm3": 12.595,
+    "tete_oeil_aligne_mm": 2.9154,
+    "tete_intersection_bras_incline_mm3": 0.0,
+    "entretoise_oeil_aligne_mm": 3.7599,
+    "entretoise_intersection_bras_incline_mm3": 0.0694,
+    "point_oeil_mm": [
+      -0.3526690602302551,
+      -4.031005382537842,
+      -0.17065195739269257
+    ],
+    "rayon_inscrit_vis_mm": 1.4985723323727866,
+    "plafond_jeu_vis_complete_mm": 2.5514279084487743
+  },
+  "10deg": {
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.067,
+        "orientation_deg": 0.115,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 29.66,
+        "levee_verticale_mm": [
+          0.006,
+          -0.045,
+          12.136
+        ]
+      },
+      "derive_premiers_5mm": 0.38,
+      "emprise_mm": [
+        200.66,
+        155.0,
+        253.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.07,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "inclinaison_relative_max_deg": {
+      "descente": 23.986125820663293,
+      "repos": 21.143268667929465,
+      "reveil": 23.862855409415825
+    },
+    "jeux": {
+      "descente": {
+        "bras": {
+          "min_borne_mm": 3.871,
+          "min_observe_mm": 3.9016,
+          "pose": 122
+        },
+        "vis": {
+          "min_borne_mm": 1.196,
+          "min_observe_mm": 1.2267,
+          "pose": 121
+        },
+        "tete": {
+          "min_borne_mm": 1.196,
+          "min_observe_mm": 1.2267,
+          "pose": 121
+        },
+        "entretoise": {
+          "min_borne_mm": 2.022,
+          "min_observe_mm": 2.0525,
+          "pose": 122
+        }
+      },
+      "repos": {
+        "bras": {
+          "min_borne_mm": 4.114,
+          "min_observe_mm": 4.1449,
+          "pose": 120
+        },
+        "vis": {
+          "min_borne_mm": 1.402,
+          "min_observe_mm": 1.4321,
+          "pose": 0
+        },
+        "tete": {
+          "min_borne_mm": 1.402,
+          "min_observe_mm": 1.4321,
+          "pose": 0
+        },
+        "entretoise": {
+          "min_borne_mm": 2.231,
+          "min_observe_mm": 2.2619,
+          "pose": 0
+        }
+      },
+      "reveil": {
+        "bras": {
+          "min_borne_mm": 3.742,
+          "min_observe_mm": 3.7721,
+          "pose": 1517
+        },
+        "vis": {
+          "min_borne_mm": 1.205,
+          "min_observe_mm": 1.2357,
+          "pose": 1521
+        },
+        "tete": {
+          "min_borne_mm": 1.205,
+          "min_observe_mm": 1.2357,
+          "pose": 1507
+        },
+        "entretoise": {
+          "min_borne_mm": 2.031,
+          "min_observe_mm": 2.0616,
+          "pose": 1507
+        }
+      }
+    },
+    "intersections_avec_bras_mm3": {
+      "vis": 0.0,
+      "entretoise": -0.0
+    }
+  },
+  "23.03deg": {
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.073,
+        "orientation_deg": 0.12,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 29.25,
+        "levee_verticale_mm": [
+          0.004,
+          -0.048,
+          12.136
+        ]
+      },
+      "derive_premiers_5mm": 0.39,
+      "emprise_mm": [
+        200.66,
+        155.0,
+        253.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.07,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "inclinaison_relative_max_deg": {
+      "descente": 25.289427798657705,
+      "repos": 16.475613035468463,
+      "reveil": 20.270704270523208
+    },
+    "jeux": {
+      "descente": {
+        "bras": {
+          "min_borne_mm": 3.888,
+          "min_observe_mm": 3.9187,
+          "pose": 0
+        },
+        "vis": {
+          "min_borne_mm": 1.101,
+          "min_observe_mm": 1.1318,
+          "pose": 0
+        },
+        "tete": {
+          "min_borne_mm": 1.101,
+          "min_observe_mm": 1.1318,
+          "pose": 0
+        },
+        "entretoise": {
+          "min_borne_mm": 1.923,
+          "min_observe_mm": 1.9532,
+          "pose": 0
+        }
+      },
+      "repos": {
+        "bras": {
+          "min_borne_mm": 4.592,
+          "min_observe_mm": 4.6221,
+          "pose": 0
+        },
+        "vis": {
+          "min_borne_mm": 1.738,
+          "min_observe_mm": 1.7684,
+          "pose": 0
+        },
+        "tete": {
+          "min_borne_mm": 1.738,
+          "min_observe_mm": 1.7684,
+          "pose": 0
+        },
+        "entretoise": {
+          "min_borne_mm": 2.556,
+          "min_observe_mm": 2.5864,
+          "pose": 0
+        }
+      },
+      "reveil": {
+        "bras": {
+          "min_borne_mm": 4.236,
+          "min_observe_mm": 4.2665,
+          "pose": 1485
+        },
+        "vis": {
+          "min_borne_mm": 1.464,
+          "min_observe_mm": 1.4946,
+          "pose": 1485
+        },
+        "tete": {
+          "min_borne_mm": 1.464,
+          "min_observe_mm": 1.4946,
+          "pose": 1485
+        },
+        "entretoise": {
+          "min_borne_mm": 2.294,
+          "min_observe_mm": 2.3242,
+          "pose": 1485
+        }
+      }
+    },
+    "intersections_avec_bras_mm3": {
+      "vis": 0.0,
+      "entretoise": -0.0
+    }
+  },
+  "23.03deg-rotule": {
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.063,
+        "orientation_deg": 0.114,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 30.03,
+        "levee_verticale_mm": [
+          0.007,
+          -0.041,
+          12.135
+        ]
+      },
+      "derive_premiers_5mm": 0.38,
+      "emprise_mm": [
+        200.66,
+        155.0,
+        253.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.06,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "inclinaison_relative_max_deg": {
+      "descente": 18.729797476271887,
+      "repos": 11.467307960630084,
+      "reveil": 18.726124428803267
+    },
+    "jeux": {
+      "descente": {
+        "bras": {
+          "min_borne_mm": 3.371,
+          "min_observe_mm": 3.401,
+          "pose": 387
+        },
+        "vis": {
+          "min_borne_mm": 1.576,
+          "min_observe_mm": 1.6068,
+          "pose": 123
+        },
+        "tete": {
+          "min_borne_mm": 1.576,
+          "min_observe_mm": 1.6068,
+          "pose": 123
+        },
+        "entretoise": {
+          "min_borne_mm": 2.402,
+          "min_observe_mm": 2.4325,
+          "pose": 123
+        }
+      },
+      "repos": {
+        "bras": {
+          "min_borne_mm": 3.375,
+          "min_observe_mm": 3.4058,
+          "pose": 0
+        },
+        "vis": {
+          "min_borne_mm": 1.965,
+          "min_observe_mm": 1.9959,
+          "pose": 0
+        },
+        "tete": {
+          "min_borne_mm": 2.095,
+          "min_observe_mm": 2.1257,
+          "pose": 0
+        },
+        "entretoise": {
+          "min_borne_mm": 2.904,
+          "min_observe_mm": 2.9345,
+          "pose": 0
+        }
+      },
+      "reveil": {
+        "bras": {
+          "min_borne_mm": 3.3,
+          "min_observe_mm": 3.3266,
+          "pose": 1550
+        },
+        "vis": {
+          "min_borne_mm": 1.576,
+          "min_observe_mm": 1.6063,
+          "pose": 551
+        },
+        "tete": {
+          "min_borne_mm": 1.576,
+          "min_observe_mm": 1.6063,
+          "pose": 551
+        },
+        "entretoise": {
+          "min_borne_mm": 2.402,
+          "min_observe_mm": 2.4327,
+          "pose": 551
+        }
+      }
+    },
+    "intersections_avec_bras_mm3": {
+      "vis": 12.595,
+      "entretoise": 0.0694
+    }
+  }
+}

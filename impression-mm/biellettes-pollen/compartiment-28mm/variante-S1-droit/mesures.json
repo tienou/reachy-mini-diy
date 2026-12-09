@@ -1,0 +1,690 @@
+{
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1176,
+    "reveil_corrige": {
+      "translation_mm": 0.058,
+      "orientation_deg": 0.111,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 29.55,
+      "levee_verticale_mm": [
+        -0.007,
+        -0.034,
+        12.134
+      ]
+    },
+    "derive_premiers_5mm": 0.37,
+    "emprise_mm": [
+      200.69,
+      155.0,
+      253.61
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4
+    }
+  },
+  "volume_mm3": [
+    1159.0205442415158,
+    899.4529158796329
+  ],
+  "jeux": {
+    "descente": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 3.194,
+        "min_observe_mm": 3.2237,
+        "pose": 101,
+        "intersection_observee_mm3": 0.0
+      },
+      "mg90s_stewart_1": {
+        "min_borne_mm": 1.803,
+        "min_observe_mm": 1.8332,
+        "pose": 134,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 4.253,
+        "min_observe_mm": 4.2827,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 1.05,
+        "min_observe_mm": 1.0795,
+        "pose": 72,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_adaptateur": {
+        "min_borne_mm": 4.327,
+        "min_observe_mm": 4.3571,
+        "pose": 111,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_palonnier_fourni": {
+        "min_borne_mm": 4.377,
+        "min_observe_mm": 4.4071,
+        "pose": 111,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_fixations_m2": {
+        "min_borne_mm": 4.827,
+        "min_observe_mm": 4.8571,
+        "pose": 111,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "mg90s_stewart_1": {
+        "min_borne_mm": 1.803,
+        "min_observe_mm": 1.8332,
+        "pose": 1,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 4.516,
+        "min_observe_mm": 4.546,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 1.788,
+        "min_observe_mm": 1.8182,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 3.194,
+        "min_observe_mm": 3.2235,
+        "pose": 354,
+        "intersection_observee_mm3": 0.0
+      },
+      "mg90s_stewart_1": {
+        "min_borne_mm": 1.803,
+        "min_observe_mm": 1.8332,
+        "pose": 598,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 4.575,
+        "min_observe_mm": 4.6046,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 1.532,
+        "min_observe_mm": 1.5621,
+        "pose": 538,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_adaptateur": {
+        "min_borne_mm": 5.676,
+        "min_observe_mm": 5.706,
+        "pose": 866,
+        "intersection_observee_mm3": 0.0
+      },
+      "S2_palonnier_fourni": {
+        "min_borne_mm": 5.726,
+        "min_observe_mm": 5.756,
+        "pose": 866,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "intersection_palonnier_mm3": 6.807400509175471e-16,
+  "visserie_commune": {
+    "descente": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 4.011,
+        "min_observe_mm": 4.041,
+        "pose": 101,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 5.122,
+        "min_observe_mm": 5.1524,
+        "pose": 232,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 1.769,
+        "min_observe_mm": 1.7987,
+        "pose": 398,
+        "intersection_observee_mm3": 0.0
+      },
+      "dc15_a01_horn_dummy_6/stewart_link_ball": {
+        "min_borne_mm": 5.306,
+        "min_observe_mm": 5.3364,
+        "pose": 100,
+        "intersection_observee_mm3": 0.0
+      },
+      "S6_vis_m3x16": {
+        "min_borne_mm": 3.638,
+        "min_observe_mm": 3.6677,
+        "pose": 100,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_6/stewart_link_rod": {
+        "min_borne_mm": 5.576,
+        "min_observe_mm": 5.6058,
+        "pose": 104,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "couvercle_etage": {
+        "min_borne_mm": 5.595,
+        "min_observe_mm": 5.625,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 1.772,
+        "min_observe_mm": 1.8016,
+        "pose": 14,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 4.011,
+        "min_observe_mm": 4.0408,
+        "pose": 354,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 5.41,
+        "min_observe_mm": 5.4395,
+        "pose": 206,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod/stewart_link_rod": {
+        "min_borne_mm": 1.774,
+        "min_observe_mm": 1.8045,
+        "pose": 6,
+        "intersection_observee_mm3": 0.0
+      },
+      "dc15_a01_horn_dummy_6/stewart_link_ball": {
+        "min_borne_mm": 5.212,
+        "min_observe_mm": 5.242,
+        "pose": 352,
+        "intersection_observee_mm3": 0.0
+      },
+      "S6_vis_m3x16": {
+        "min_borne_mm": 3.551,
+        "min_observe_mm": 3.5806,
+        "pose": 352,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "equipements_vers_branches": {
+    "pi-axial": {
+      "descente": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.162,
+          "min_observe_mm": 3.192,
+          "pose": 397,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.162,
+          "min_observe_mm": 3.192,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 3.259,
+          "min_observe_mm": 3.2887,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "henge": {
+      "descente": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.042,
+          "min_observe_mm": 3.0719,
+          "pose": 483,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.042,
+          "min_observe_mm": 3.0719,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 3.042,
+          "min_observe_mm": 3.0716,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "henge_connectique": {
+      "descente": {
+        "S5_adaptateur": {
+          "min_borne_mm": 3.236,
+          "min_observe_mm": 3.2664,
+          "pose": 483,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_ecrou_frein_m3": {
+          "min_borne_mm": 4.68,
+          "min_observe_mm": 4.71,
+          "pose": 483,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 4.456,
+          "min_observe_mm": 4.4862,
+          "pose": 483,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "S5_adaptateur": {
+          "min_borne_mm": 3.236,
+          "min_observe_mm": 3.2664,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_ecrou_frein_m3": {
+          "min_borne_mm": 4.68,
+          "min_observe_mm": 4.7099,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 4.456,
+          "min_observe_mm": 4.4861,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "S5_adaptateur": {
+          "min_borne_mm": 3.236,
+          "min_observe_mm": 3.2661,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S5_ecrou_frein_m3": {
+          "min_borne_mm": 4.68,
+          "min_observe_mm": 4.7097,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "stewart_link_rod_5/stewart_link_rod": {
+          "min_borne_mm": 4.456,
+          "min_observe_mm": 4.486,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "makermind": {
+      "descente": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.21,
+          "min_observe_mm": 4.24,
+          "pose": 389,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.251,
+          "min_observe_mm": 4.2814,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "stewart_link_rod_2/stewart_link_rod": {
+          "min_borne_mm": 4.544,
+          "min_observe_mm": 4.5736,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    },
+    "servo2040_cablee": {
+      "descente": {},
+      "repos": {},
+      "reveil": {}
+    },
+    "couvercle_etage": {
+      "descente": {
+        "S1_adaptateur": {
+          "min_borne_mm": 4.253,
+          "min_observe_mm": 4.2827,
+          "pose": 232,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_ecrou_frein_m3": {
+          "min_borne_mm": 4.882,
+          "min_observe_mm": 4.912,
+          "pose": 397,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_vis_m3x16": {
+          "min_borne_mm": 4.654,
+          "min_observe_mm": 4.6844,
+          "pose": 397,
+          "intersection_observee_mm3": 0.0
+        },
+        "S3_adaptateur": {
+          "min_borne_mm": 4.706,
+          "min_observe_mm": 4.7363,
+          "pose": 244,
+          "intersection_observee_mm3": 0.0
+        },
+        "S4_adaptateur": {
+          "min_borne_mm": 3.439,
+          "min_observe_mm": 3.4693,
+          "pose": 228,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "repos": {
+        "S1_adaptateur": {
+          "min_borne_mm": 4.516,
+          "min_observe_mm": 4.546,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_ecrou_frein_m3": {
+          "min_borne_mm": 4.882,
+          "min_observe_mm": 4.912,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_vis_m3x16": {
+          "min_borne_mm": 4.654,
+          "min_observe_mm": 4.6844,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S3_adaptateur": {
+          "min_borne_mm": 4.729,
+          "min_observe_mm": 4.7588,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        "S4_adaptateur": {
+          "min_borne_mm": 3.577,
+          "min_observe_mm": 3.6071,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        }
+      },
+      "reveil": {
+        "S1_adaptateur": {
+          "min_borne_mm": 4.575,
+          "min_observe_mm": 4.6046,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_ecrou_frein_m3": {
+          "min_borne_mm": 4.903,
+          "min_observe_mm": 4.9333,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S2_vis_m3x16": {
+          "min_borne_mm": 4.678,
+          "min_observe_mm": 4.7076,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S3_adaptateur": {
+          "min_borne_mm": 4.736,
+          "min_observe_mm": 4.7657,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        "S4_adaptateur": {
+          "min_borne_mm": 3.611,
+          "min_observe_mm": 3.6407,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        }
+      }
+    }
+  },
+  "cordon_DHT22": {
+    "descente": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 3.387,
+        "min_observe_mm": 3.417,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "DHT22": {
+        "min_borne_mm": 3.402,
+        "min_observe_mm": 3.4316,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_DHT": {
+        "min_borne_mm": 3.447,
+        "min_observe_mm": 3.4768,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "servo2040_cablee": {
+        "min_borne_mm": 3.401,
+        "min_observe_mm": 3.4308,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "makermind": {
+        "min_borne_mm": 3.49,
+        "min_observe_mm": 3.5205,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "pi-axial": {
+        "min_borne_mm": 4.998,
+        "min_observe_mm": 5.0278,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 3.566,
+        "min_observe_mm": 3.5957,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 3.891,
+        "min_observe_mm": 3.9209,
+        "pose": 483,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 3.387,
+        "min_observe_mm": 3.417,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "DHT22": {
+        "min_borne_mm": 3.402,
+        "min_observe_mm": 3.4316,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_DHT": {
+        "min_borne_mm": 3.447,
+        "min_observe_mm": 3.4768,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "servo2040_cablee": {
+        "min_borne_mm": 3.401,
+        "min_observe_mm": 3.4308,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "makermind": {
+        "min_borne_mm": 3.49,
+        "min_observe_mm": 3.5205,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "pi-axial": {
+        "min_borne_mm": 4.998,
+        "min_observe_mm": 5.0278,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 3.566,
+        "min_observe_mm": 3.5957,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 3.891,
+        "min_observe_mm": 3.9208,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "body_down_3dprint/body_top_3dprint": {
+        "min_borne_mm": 3.387,
+        "min_observe_mm": 3.417,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "DHT22": {
+        "min_borne_mm": 3.402,
+        "min_observe_mm": 3.4316,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_DHT": {
+        "min_borne_mm": 3.447,
+        "min_observe_mm": 3.4768,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "servo2040_cablee": {
+        "min_borne_mm": 3.401,
+        "min_observe_mm": 3.4308,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "makermind": {
+        "min_borne_mm": 3.49,
+        "min_observe_mm": 3.5205,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "pi-axial": {
+        "min_borne_mm": 4.998,
+        "min_observe_mm": 5.0278,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "couvercle_etage": {
+        "min_borne_mm": 3.566,
+        "min_observe_mm": 3.5957,
+        "pose": 0,
+        "intersection_observee_mm3": 0.0
+      },
+      "stewart_link_rod_5/stewart_link_rod": {
+        "min_borne_mm": 3.89,
+        "min_observe_mm": 3.9205,
+        "pose": 2,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "henge_equipe_mm": 42.16476348192533
+  },
+  "vis_S1_vers_S6_beta30": {
+    "descente": {
+      "S6_vis_m3x16": {
+        "min_borne_mm": 2.189,
+        "min_observe_mm": 2.2188,
+        "pose": 100,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {},
+    "reveil": {
+      "S6_vis_m3x16": {
+        "min_borne_mm": 2.069,
+        "min_observe_mm": 2.0989,
+        "pose": 353,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "biellette_S1_vers_autres_branches_et_coque": {
+    "descente": {
+      "stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 1.973,
+        "min_observe_mm": 2.0034,
+        "pose": 250,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "repos": {
+      "stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 1.979,
+        "min_observe_mm": 2.0087,
+        "pose": 90,
+        "intersection_observee_mm3": 0.0
+      }
+    },
+    "reveil": {
+      "stewart_link_rod_2/stewart_link_rod": {
+        "min_borne_mm": 1.972,
+        "min_observe_mm": 2.0025,
+        "pose": 1377,
+        "intersection_observee_mm3": 0.0
+      }
+    }
+  },
+  "biellettes_1_2_beta30": {
+    "descente": {
+      "min_borne_mm": 1.973,
+      "min_observe_mm": 2.0028,
+      "pose": 250,
+      "intersection_observee_mm3": 0.0
+    },
+    "repos": {
+      "min_borne_mm": 1.979,
+      "min_observe_mm": 2.009,
+      "pose": 90,
+      "intersection_observee_mm3": 0.0
+    },
+    "reveil": {
+      "min_borne_mm": 1.974,
+      "min_observe_mm": 2.0036,
+      "pose": 193,
+      "intersection_observee_mm3": 0.0
+    }
+  }
+}

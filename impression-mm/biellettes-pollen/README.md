@@ -2,6 +2,10 @@
 
 **Bêta 30.** Le [compartiment de 28 mm](compartiment-28mm/) accueille les six biellettes Pollen, le Pi 4 et le Henge. Les mesures de la descente, du repos sans couple et du réveil accompagnent les STL.
 
+**Nouveau montage à six bras identiques.** Le [STL commun de 40 mm](compartiment-28mm/bras-commun-S1-S6-40mm.stl) se monte sur les six MG90S avec les biellettes de 85 mm. [Montage et vérifications](compartiment-28mm/variante-S1-pollen/).
+
+La [dernière étude de l’empilage et du passage des fils](../../pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/) utilise les six bras communs.
+
 ## Montage antérieur sans le compartiment de 28 mm
 
 **Décision pour le lot complet.** Les adaptateurs compacts S2, S4 et S6 ont été testés sur les six biellettes. Deux interférences restent dans le robot équipé, avec le haut-parleur et avec la fiche USB de la Servo 2040. Garder les chapes et attendre pour commander les six. [Essai complet et mesures](../../pollen-diy/etudes/bras-s3/lot-six/README.md)
