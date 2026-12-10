@@ -1,5 +1,7 @@
 # Six biellettes Pollen sur MG90S · compartiment de 28 mm
 
+Pour le montage avec le Henge dans le pied de 21 mm, prendre le [bras corrigé dans le dossier empilage](../empilage/).
+
 Utiliser six biellettes Reachy Mini de **85 mm de bille à bille**, avec les six adaptateurs de **40 mm d’entraxe**. Cette implantation garde le pied de 155 × 155 mm, la Servo 2040 centrale inclinée de 3° et le haut-parleur MakerMind 5 W à sa position relative dans le corps. Le Pi 4 et le Henge se logent ensemble sous le mécanisme. Les cotes sont nominales. Faire un montage à blanc avant de fixer le faisceau et les cartes.
 
 ## Pièces de cette variante

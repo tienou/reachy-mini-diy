@@ -33,16 +33,16 @@ def preparer():
     return bilan
 
 
-def poses_atelier(m):
+def poses_atelier(m, dossier=OUT):
     # Le lecteur officiel fournit l'index, l'interpolation de départ et le retour.
     lecteur=ApercuPollen.__new__(ApercuPollen)
     lecteur.modele=m
     lecteur.trace=None
     lecteur.donnees=mj.MjData(m)
-    lecteur.levee=[np.load(OUT/'origine.npz')['levee']]
+    lecteur.levee=[np.load(dossier/'origine.npz')['levee']]
     lecteur.gestes={}
     for direction in CONSIGNES:
-        trace=np.load(OUT/(direction+'.npz'))['poses'][:105:2]
+        trace=np.load(dossier/(direction+'.npz'))['poses'][:105:2]
         lecteur.gestes[direction]=trace
         lecteur.gestes['cable_'+direction]=np.zeros((len(trace),1,3))
     lecteur.faisceaux={'levee':[np.zeros((1,3))]}
@@ -79,8 +79,8 @@ def poses_atelier(m):
             etapes.setdefault(lookup[key],float(t))
         commandes[cmd]={'label':p['label'],'direction':p['direction'],'amplitude':a,
                         'duration':fin,'cycles':p['cycles'],'poses':etapes}
-    np.save(OUT/'poses-ateliers.npy',positions)
-    (OUT/'commandes.json').write_text(json.dumps(commandes,indent=2,ensure_ascii=False),encoding='utf8')
+    np.save(dossier/'poses-ateliers.npy',positions)
+    (dossier/'commandes.json').write_text(json.dumps(commandes,indent=2,ensure_ascii=False),encoding='utf8')
     print(len(positions),'poses distinctes',flush=True)
 
 

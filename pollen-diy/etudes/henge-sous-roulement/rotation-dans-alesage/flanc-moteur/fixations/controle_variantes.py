@@ -9,6 +9,7 @@ from verifier import mj, np, geometrie, solide, verifier
 
 
 def construire_scene(variante, recul):
+    """Scène de référence bêta 34 et enveloppes des chapes K."""
     robot = ET.parse(CACHE / "robot.xml")
     bras_commun = ROOT / "impression-mm/biellettes-pollen/compartiment-28mm/bras-commun-S1-S6-40mm.stl"
     if recul:
@@ -58,8 +59,13 @@ def construire_scene(variante, recul):
     return chemin, branches
 
 
-def mesurer(variante, recul):
-    scene, branches = construire_scene(variante, recul)
+def mesurer(variante, recul, reference=False):
+    corrige = variante == "pollen" and not reference and not recul
+    if corrige:
+        from controle_montage_pollen import scene_six_entretoises
+        scene, branches = scene_six_entretoises()
+    else:
+        scene, branches = construire_scene(variante, recul)
     traces, repos, cycle = [], [], {}
     modele, _, _ = verifier(traces, True, str(scene), cycle, repos, pose_video=True)
     assert cycle["zones_min"] == 4 and cycle["avertissements"] == 0
@@ -91,7 +97,7 @@ def mesurer(variante, recul):
         for j, obstacle in enumerate(obstacles, start=len(branches)):
             inv = R[:, j].transpose(0, 2, 1)
             mobiles = list(enumerate(branches))
-            if recul:
+            if recul or corrige:
                 # Contrôler aussi le bras modifié contre les cartes, les servos et les autres bras.
                 mobiles.extend((k,n) for k,n in enumerate(noms)
                                if n.endswith("_adaptateur") and k != j
@@ -112,5 +118,6 @@ if __name__ == "__main__":
     parser.add_argument("variante", choices=("pollen", "aliexpress"))
     parser.add_argument("rapport")
     parser.add_argument("--recul", type=float, default=0, choices=(0, 2, 4))
+    parser.add_argument("--reference-beta34", action="store_true", help="Rejouer les bras Pollen avant correction")
     args = parser.parse_args()
-    sauver(args.rapport, mesurer(args.variante, args.recul))
+    sauver(args.rapport, mesurer(args.variante, args.recul, args.reference_beta34))

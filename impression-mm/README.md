@@ -1,5 +1,7 @@
 # Imprimer le prototype à coque Pollen
 
+**Montage Pollen actuel.** Pour le Henge dans le pied, utiliser le [bras corrigé et le plan de montage des six branches](biellettes-pollen/empilage/).
+
 **Bêta 34.** [Comparer les deux montages avec le même empilage](communes/empilage/). Le bras AliExpress à recul de 2 mm est une pièce d’essai unitaire.
 
 **Bêta 33.** [Imprimer et essayer une interface de moyeu MG90S](communes/montage-moyeux-MG90S.md). Le [dossier empilage](communes/empilage/) regroupe la jupe, les brides du haut-parleur et le plateau avec le nouveau guide JR. Le [guide d’impression](../docs/imprimabilite/) détaille les orientations et les supports par STL.
