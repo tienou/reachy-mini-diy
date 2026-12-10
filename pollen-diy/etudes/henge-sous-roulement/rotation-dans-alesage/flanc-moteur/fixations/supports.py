@@ -130,6 +130,9 @@ def fixations():
  paroi=lid-union(degagements);exporter(CACHE/'paroi.stl',paroi)
  sleeve=paroi+union(parts.values());sleeve-=union(cuts)
  assert len([p for p in sleeve.decompose() if p.volume()>.02])==1
- exporter(CACHE/'jupe.stl',sleeve);exporter(garder/'Jupe-supports-Pi-Servo-HP.stl',sleeve.translate([0,0,-sleeve.bounding_box()[2]]))
+ from languettes import jupe_imprimable
+ from poche_dht import lire_stl
+ exporter(CACHE/'jupe.stl',sleeve)
+ exporter(garder/'Jupe-supports-Pi-Servo-HP.stl',jupe_imprimable(lire_stl(CACHE/'jupe.stl')))
  sauver(HERE/'ancrages.json',pins)
 if __name__=='__main__':fixations()

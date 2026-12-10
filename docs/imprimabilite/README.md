@@ -1,5 +1,7 @@
 # Imprimer Reachy sur l’Anycubic Kobra S1
 
+Pour les six biellettes Pollen sur le pied de 21 mm, le [guide du bras et de la jupe corrigés](../../impression-mm/biellettes-pollen/empilage/) indique les orientations et les masses du dernier tranchage. Les tableaux ci-dessous conservent leurs références de STL et de révision.
+
 **Les 48 références du kit ont été tranchées en PLA avec une buse de 0,4 mm et des couches de 0,20 mm.** Dix références sortent avec **zéro support généré** dans la pose indiquée. Pour les autres, le tableau donne une pose testée avec des supports classiques. Aucun des parcours retenus ne demande d’utiliser des supports en arbre. La validation porte sur les parcours calculés ; aucun exemplaire n’a été imprimé pour cette étude.
 
 Pour les deux nouveaux moyeux d’antenne MG90S, retourner l’interface de 180° autour de X. Compter **0,82 g par interface**, soit environ **1,64 g pour les deux** en les imprimant séparément.

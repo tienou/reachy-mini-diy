@@ -1,5 +1,7 @@
 # Biellettes Pollen
 
+**Avec le Henge dans le pied**, choisir [le bras corrigé à imprimer six fois et sa visserie](empilage/). Les fichiers du compartiment de 28 mm documentent la variante antérieure.
+
 **Bêta 30.** Le [compartiment de 28 mm](compartiment-28mm/) accueille les six biellettes Pollen, le Pi 4 et le Henge. Les mesures de la descente, du repos sans couple et du réveil accompagnent les STL.
 
 **Nouveau montage à six bras identiques.** Le [STL commun de 40 mm](compartiment-28mm/bras-commun-S1-S6-40mm.stl) se monte sur les six MG90S avec les biellettes de 85 mm. [Montage et vérifications](compartiment-28mm/variante-S1-pollen/).

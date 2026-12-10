@@ -1,5 +1,7 @@
 # Fixations du Pi 4, de la Servo 2040 et du haut-parleur
 
+Le [montage Pollen corrigé](../../../../../../impression-mm/biellettes-pollen/empilage/) utilise les six bras à rampe de 1,25 mm et la jupe à deux languettes raccourcies. Après génération des fixations, lancer `controle_montage_pollen.py DOSSIER --mesurer` pour rejouer le cycle et les expressions. Le contrôle de distances nécessite python-fcl 0.7.0.11. Les études ci-dessous documentent les étapes antérieures.
+
 [Ouvrir l’assemblage FreeCAD](../Implantation-HP-horizontal.FCStd). Du bas vers le haut, le Henge se trouve dans le pied, puis viennent le Raspberry Pi 4, la Servo 2040 et le haut-parleur MakerMind horizontal. Les emplacements du DHT22 et du radar LD2450 sont conservés.
 
 ## Pièces du prototype

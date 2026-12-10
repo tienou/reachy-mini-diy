@@ -1,0 +1,2053 @@
+{
+  "cycle": {
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.061,
+        "orientation_deg": 0.111,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 29.71,
+        "levee_verticale_mm": [
+          0.0,
+          -0.037,
+          12.134
+        ]
+      },
+      "derive_premiers_5mm": 0.38,
+      "emprise_mm": [
+        200.64,
+        155.0,
+        275.61
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.06,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "gestes": {
+      "oui+": {
+        "consigne_deg": 24,
+        "atteint_deg": 14.17,
+        "cou_seul_deg": 14.17
+      },
+      "oui-": {
+        "consigne_deg": -24,
+        "atteint_deg": -17.21,
+        "cou_seul_deg": -17.21
+      },
+      "curiosite+": {
+        "consigne_deg": 24,
+        "atteint_deg": 17.62,
+        "cou_seul_deg": 17.62
+      },
+      "curiosite-": {
+        "consigne_deg": -24,
+        "atteint_deg": -17.58,
+        "cou_seul_deg": -17.58
+      },
+      "non+": {
+        "consigne_deg": 22,
+        "atteint_deg": 23.66,
+        "cou_seul_deg": 13.88
+      },
+      "non-": {
+        "consigne_deg": -22,
+        "atteint_deg": -24.29,
+        "cou_seul_deg": -14.5
+      }
+    }
+  },
+  "controle": {
+    "descente": {
+      "poses": 396,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.151,
+          "min_observe_mm": 3.1814,
+          "pose": 221,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 1.79,
+          "min_observe_mm": 1.8199,
+          "pose": 394,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_bague",
+          "min_borne_mm": 2.607,
+          "min_observe_mm": 2.6374,
+          "pose": 394,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.974,
+          "min_observe_mm": 2.0038,
+          "pose": 250,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 10,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 1.968,
+          "min_observe_mm": 1.9979,
+          "pose": 394,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_bague",
+          "min_borne_mm": 2.908,
+          "min_observe_mm": 2.9381,
+          "pose": 394,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 377,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.507,
+          "min_observe_mm": 3.5366,
+          "pose": 389,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 0.957,
+          "min_observe_mm": 0.9866,
+          "pose": 123,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 1.768,
+          "min_observe_mm": 1.7979,
+          "pose": 123,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.975,
+          "min_observe_mm": 2.0052,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 19,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_4",
+          "b": "S4_adaptateur",
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.5348,
+          "pose": 390,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 1.89,
+          "min_observe_mm": 1.9202,
+          "pose": 121,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 2.77,
+          "min_observe_mm": 2.7999,
+          "pose": 121,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 208,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 1.88,
+          "min_observe_mm": 1.9102,
+          "pose": 394,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_bague",
+          "min_borne_mm": 2.755,
+          "min_observe_mm": 2.7848,
+          "pose": 394,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.973,
+          "min_observe_mm": 2.0026,
+          "pose": 223,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 134,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_6",
+          "b": "S6_adaptateur",
+          "min_borne_mm": 3.241,
+          "min_observe_mm": 3.271,
+          "pose": 241,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 1.912,
+          "min_observe_mm": 1.9417,
+          "pose": 395,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_bague",
+          "min_borne_mm": 2.808,
+          "min_observe_mm": 2.8385,
+          "pose": 395,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 168,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "repos": {
+      "poses": 121,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.419,
+          "min_observe_mm": 3.4486,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 1.786,
+          "min_observe_mm": 1.8162,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_bague",
+          "min_borne_mm": 2.602,
+          "min_observe_mm": 2.6319,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.979,
+          "min_observe_mm": 2.0091,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 1.963,
+          "min_observe_mm": 1.993,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_bague",
+          "min_borne_mm": 2.899,
+          "min_observe_mm": 2.9293,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 4,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.508,
+          "min_observe_mm": 3.5384,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 0.986,
+          "min_observe_mm": 1.0159,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 1.799,
+          "min_observe_mm": 1.8295,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 2.183,
+          "min_observe_mm": 2.2131,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_4",
+          "b": "S4_adaptateur",
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.5354,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 1.982,
+          "min_observe_mm": 2.0123,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 2.934,
+          "min_observe_mm": 2.964,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 52,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 1.876,
+          "min_observe_mm": 1.9056,
+          "pose": 25,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_bague",
+          "min_borne_mm": 2.747,
+          "min_observe_mm": 2.7772,
+          "pose": 25,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.973,
+          "min_observe_mm": 2.0031,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 6,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_6",
+          "b": "S6_adaptateur",
+          "min_borne_mm": 3.505,
+          "min_observe_mm": 3.5348,
+          "pose": 0,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 1.905,
+          "min_observe_mm": 1.9351,
+          "pose": 40,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_bague",
+          "min_borne_mm": 2.797,
+          "min_observe_mm": 2.8273,
+          "pose": 40,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 4,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "reveil": {
+      "poses": 1858,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.515,
+          "min_observe_mm": 3.5454,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 1.786,
+          "min_observe_mm": 1.8161,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_bague",
+          "min_borne_mm": 2.602,
+          "min_observe_mm": 2.6318,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.97,
+          "min_observe_mm": 2.0003,
+          "pose": 1642,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 597,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 1.921,
+          "min_observe_mm": 1.9506,
+          "pose": 548,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_bague",
+          "min_borne_mm": 2.823,
+          "min_observe_mm": 2.8529,
+          "pose": 548,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 727,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.314,
+          "min_observe_mm": 3.3441,
+          "pose": 1517,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 0.64,
+          "min_observe_mm": 0.6701,
+          "pose": 1521,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 1.413,
+          "min_observe_mm": 1.4426,
+          "pose": 1521,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 2.025,
+          "min_observe_mm": 2.0551,
+          "pose": 1127,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 663,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_4",
+          "b": "S4_adaptateur",
+          "min_borne_mm": 3.525,
+          "min_observe_mm": 3.5553,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 1.724,
+          "min_observe_mm": 1.7536,
+          "pose": 1510,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 2.542,
+          "min_observe_mm": 2.5724,
+          "pose": 1510,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 532,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 1.876,
+          "min_observe_mm": 1.9062,
+          "pose": 6,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_bague",
+          "min_borne_mm": 2.748,
+          "min_observe_mm": 2.7782,
+          "pose": 6,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.97,
+          "min_observe_mm": 1.9998,
+          "pose": 1155,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 1123,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_6",
+          "b": "S6_adaptateur",
+          "min_borne_mm": 3.598,
+          "min_observe_mm": 3.6277,
+          "pose": 2,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 1.86,
+          "min_observe_mm": 1.8895,
+          "pose": 527,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_bague",
+          "min_borne_mm": 2.719,
+          "min_observe_mm": 2.7489,
+          "pose": 527,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 34,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "oui+": {
+      "poses": 258,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.974,
+          "min_observe_mm": 4.004,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 2.042,
+          "min_observe_mm": 2.0715,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_bague",
+          "min_borne_mm": 3.045,
+          "min_observe_mm": 3.0753,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.971,
+          "min_observe_mm": 2.001,
+          "pose": 248,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 231,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 2.126,
+          "min_observe_mm": 2.1563,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 207,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.957,
+          "min_observe_mm": 3.9869,
+          "pose": 90,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 1.481,
+          "min_observe_mm": 1.5106,
+          "pose": 88,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 2.31,
+          "min_observe_mm": 2.3398,
+          "pose": 88,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.974,
+          "min_observe_mm": 2.004,
+          "pose": 119,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "makermind",
+          "min_borne_mm": 3.045,
+          "min_observe_mm": 3.0749,
+          "pose": 190,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 49,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 1.969,
+          "min_observe_mm": 1.999,
+          "pose": 96,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 2.909,
+          "min_observe_mm": 2.9386,
+          "pose": 96,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 103,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 2.123,
+          "min_observe_mm": 2.1527,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.975,
+          "min_observe_mm": 2.0051,
+          "pose": 149,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 99,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 2.168,
+          "min_observe_mm": 2.1983,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 205,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "oui-": {
+      "poses": 258,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.923,
+          "min_observe_mm": 3.9535,
+          "pose": 142,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 2.054,
+          "min_observe_mm": 2.0839,
+          "pose": 141,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.971,
+          "min_observe_mm": 2.0012,
+          "pose": 104,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 206,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 2.133,
+          "min_observe_mm": 2.1633,
+          "pose": 142,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 187,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.937,
+          "min_observe_mm": 3.9668,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 1.374,
+          "min_observe_mm": 1.4039,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 2.204,
+          "min_observe_mm": 2.2343,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.973,
+          "min_observe_mm": 2.0028,
+          "pose": 205,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 3,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 1.904,
+          "min_observe_mm": 1.9344,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 2.794,
+          "min_observe_mm": 2.8242,
+          "pose": 257,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 201,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 2.065,
+          "min_observe_mm": 2.095,
+          "pose": 146,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.975,
+          "min_observe_mm": 2.005,
+          "pose": 146,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 197,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 2.103,
+          "min_observe_mm": 2.1331,
+          "pose": 147,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 107,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "curiosite+": {
+      "poses": 258,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.937,
+          "min_observe_mm": 3.967,
+          "pose": 142,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 2.059,
+          "min_observe_mm": 2.089,
+          "pose": 137,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.972,
+          "min_observe_mm": 2.0019,
+          "pose": 12,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 174,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 2.136,
+          "min_observe_mm": 2.166,
+          "pose": 112,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 184,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.962,
+          "min_observe_mm": 3.9923,
+          "pose": 174,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 1.495,
+          "min_observe_mm": 1.5247,
+          "pose": 173,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 2.323,
+          "min_observe_mm": 2.3534,
+          "pose": 173,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.969,
+          "min_observe_mm": 1.9994,
+          "pose": 87,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 200,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 2.043,
+          "min_observe_mm": 2.0729,
+          "pose": 172,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 3.048,
+          "min_observe_mm": 3.0782,
+          "pose": 172,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 151,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 2.071,
+          "min_observe_mm": 2.1007,
+          "pose": 230,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.974,
+          "min_observe_mm": 2.0037,
+          "pose": 137,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 123,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 2.107,
+          "min_observe_mm": 2.1366,
+          "pose": 229,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 69,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "curiosite-": {
+      "poses": 258,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.999,
+          "min_observe_mm": 4.0286,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 2.061,
+          "min_observe_mm": 2.0908,
+          "pose": 238,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.973,
+          "min_observe_mm": 2.0034,
+          "pose": 1,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 105,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 2.108,
+          "min_observe_mm": 2.1384,
+          "pose": 232,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 200,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.955,
+          "min_observe_mm": 3.9851,
+          "pose": 166,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 1.474,
+          "min_observe_mm": 1.5042,
+          "pose": 166,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 2.303,
+          "min_observe_mm": 2.3332,
+          "pose": 166,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.971,
+          "min_observe_mm": 2.0007,
+          "pose": 150,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 5,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 2.004,
+          "min_observe_mm": 2.0344,
+          "pose": 168,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 2.974,
+          "min_observe_mm": 3.0041,
+          "pose": 168,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 167,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 2.108,
+          "min_observe_mm": 2.1378,
+          "pose": 102,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.974,
+          "min_observe_mm": 2.0044,
+          "pose": 84,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 34,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_6",
+          "b": "S6_adaptateur",
+          "min_borne_mm": 3.858,
+          "min_observe_mm": 3.8877,
+          "pose": 156,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 2.05,
+          "min_observe_mm": 2.08,
+          "pose": 148,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 186,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "non+": {
+      "poses": 258,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.997,
+          "min_observe_mm": 4.0268,
+          "pose": 81,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 2.128,
+          "min_observe_mm": 2.1584,
+          "pose": 53,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.97,
+          "min_observe_mm": 1.9998,
+          "pose": 160,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 241,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 2.15,
+          "min_observe_mm": 2.1795,
+          "pose": 109,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 170,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.994,
+          "min_observe_mm": 4.024,
+          "pose": 9,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 1.551,
+          "min_observe_mm": 1.581,
+          "pose": 9,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 2.378,
+          "min_observe_mm": 2.4084,
+          "pose": 9,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.971,
+          "min_observe_mm": 2.0006,
+          "pose": 49,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 202,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 2.036,
+          "min_observe_mm": 2.0665,
+          "pose": 130,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 3.035,
+          "min_observe_mm": 3.0648,
+          "pose": 130,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 174,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 2.124,
+          "min_observe_mm": 2.1536,
+          "pose": 231,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.972,
+          "min_observe_mm": 2.0016,
+          "pose": 180,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 66,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_6",
+          "b": "S6_adaptateur",
+          "min_borne_mm": 3.814,
+          "min_observe_mm": 3.844,
+          "pose": 138,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 2.053,
+          "min_observe_mm": 2.0827,
+          "pose": 146,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 132,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "non-": {
+      "poses": 258,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.949,
+          "min_observe_mm": 3.9789,
+          "pose": 175,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 2.065,
+          "min_observe_mm": 2.0946,
+          "pose": 171,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.972,
+          "min_observe_mm": 2.002,
+          "pose": 13,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 193,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 2.163,
+          "min_observe_mm": 2.193,
+          "pose": 216,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 175,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.96,
+          "min_observe_mm": 3.9899,
+          "pose": 119,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 1.487,
+          "min_observe_mm": 1.5167,
+          "pose": 119,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 2.316,
+          "min_observe_mm": 2.346,
+          "pose": 119,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.973,
+          "min_observe_mm": 2.0026,
+          "pose": 53,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 199,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 2.091,
+          "min_observe_mm": 2.1206,
+          "pose": 256,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 171,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 2.1,
+          "min_observe_mm": 2.1301,
+          "pose": 121,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.97,
+          "min_observe_mm": 2.0004,
+          "pose": 204,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 87,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 2.141,
+          "min_observe_mm": 2.1706,
+          "pose": 132,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 49,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    },
+    "expressions_atelier": {
+      "poses": 1527,
+      "passages": [
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_1",
+          "b": "S1_adaptateur",
+          "min_borne_mm": 3.945,
+          "min_observe_mm": 3.9749,
+          "pose": 496,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_1",
+          "b": "S1_vis_m3x14_5",
+          "min_borne_mm": 2.064,
+          "min_observe_mm": 2.0944,
+          "pose": 496,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_1",
+          "b": "bielle_2",
+          "min_borne_mm": 1.971,
+          "min_observe_mm": 2.0012,
+          "pose": 942,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S1_adaptateur",
+          "b": "mg90s_stewart_1",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 125,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_2",
+          "b": "S2_vis_m3x14_5",
+          "min_borne_mm": 2.108,
+          "min_observe_mm": 2.1383,
+          "pose": 1164,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S2_adaptateur",
+          "b": "mg90s_stewart_2",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 1383,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_3",
+          "b": "S3_adaptateur",
+          "min_borne_mm": 3.33,
+          "min_observe_mm": 3.3601,
+          "pose": 1164,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_vis_m3x14_5",
+          "min_borne_mm": 0.664,
+          "min_observe_mm": 0.6939,
+          "pose": 1164,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_3",
+          "b": "S3_bague",
+          "min_borne_mm": 1.44,
+          "min_observe_mm": 1.47,
+          "pose": 1164,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_3",
+          "b": "bielle_4",
+          "min_borne_mm": 1.969,
+          "min_observe_mm": 1.9994,
+          "pose": 488,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S3_adaptateur",
+          "b": "mg90s_stewart_3",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 912,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_vis_m3x14_5",
+          "min_borne_mm": 1.769,
+          "min_observe_mm": 1.7986,
+          "pose": 1164,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_4",
+          "b": "S4_bague",
+          "min_borne_mm": 2.585,
+          "min_observe_mm": 2.6145,
+          "pose": 1164,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S4_adaptateur",
+          "b": "mg90s_stewart_4",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 1030,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_5",
+          "b": "S5_vis_m3x14_5",
+          "min_borne_mm": 2.098,
+          "min_observe_mm": 2.1281,
+          "pose": 942,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "branches-voisines",
+          "a": "bielle_5",
+          "b": "bielle_6",
+          "min_borne_mm": 1.973,
+          "min_observe_mm": 2.0029,
+          "pose": 598,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S5_adaptateur",
+          "b": "mg90s_stewart_5",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 703,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "bras-oeil",
+          "a": "bielle_6",
+          "b": "S6_adaptateur",
+          "min_borne_mm": 3.907,
+          "min_observe_mm": 3.9367,
+          "pose": 1320,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "fixation-oeil",
+          "a": "bielle_6",
+          "b": "S6_vis_m3x14_5",
+          "min_borne_mm": 2.1,
+          "min_observe_mm": 2.1297,
+          "pose": 1426,
+          "intersection_observee_mm3": 0.0
+        },
+        {
+          "famille": "empilage",
+          "a": "S6_adaptateur",
+          "b": "mg90s_stewart_6",
+          "min_borne_mm": 1.803,
+          "min_observe_mm": 1.8332,
+          "pose": 128,
+          "intersection_observee_mm3": 0.0
+        }
+      ]
+    }
+  },
+  "commandes": [
+    "JOIE",
+    "RIRE",
+    "FIERTE",
+    "CURIOSITE",
+    "IMPATIENCE",
+    "ATTENTION",
+    "CALME",
+    "AFFECTION",
+    "SURPRISE",
+    "OUPS",
+    "PEUR",
+    "TIMIDITE",
+    "TRISTESSE",
+    "SOLITUDE",
+    "COLERE",
+    "FRUSTRATION",
+    "DEGOUT",
+    "CONTRARIE",
+    "COUCOU",
+    "PENSE",
+    "OUI"
+  ],
+  "sha256": {
+    "bras-commun-pollen-40mm.stl": "d6be3b81c00c5652cc3eb12a075c23f8a9cd800a254b13a947f700ba678151e5",
+    "Jupe-supports-Pi-Servo-HP.stl": "a23899f72bbce228147ed2c462eb2b6703e5a0ade27938a7c1f08a2370046d7a"
+  }
+}

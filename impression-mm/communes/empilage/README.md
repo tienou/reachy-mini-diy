@@ -1,5 +1,7 @@
 # Empilage avec le Henge dans le pied
 
+**Six biellettes Pollen.** Utiliser la jupe de ce ZIP et les [bras, cales et vis du montage corrigé](../../biellettes-pollen/empilage/). La jupe garde sa forme extérieure et ses trois supports électroniques.
+
 | Fichier du ZIP | Quantité | Utilisation |
 | --- | ---: | --- |
 | `Pied-rehausse-21mm.stl` | 1 | Pied de l’étude avec le Henge sous le roulement et la rehausse de 21 mm. |
