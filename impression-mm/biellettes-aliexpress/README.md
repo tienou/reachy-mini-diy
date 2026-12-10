@@ -1,6 +1,6 @@
 # Chapes AliExpress K sur coque Pollen
 
-**Montage expérimental.** [Analyse des trois bras, du dodo, du réveil et des émotions](analyse-empilage-et-emotions.md). Sur le bras d’essai, vérifier aussi les deux chapes supérieures S3 et S4 avant toute impression en série.
+**Pour tester votre lot, imprimez un seul bras et le témoin S3/S4 du [prototype AliExpress corrigé](prototype-chapes-K/).** Il utilise des attaches hautes espacées de 17,3 mm et un bras commun aux six MG90S. Les grandes pièces attendent la vérification de la vis contre le plastique de la chape réelle. Les [résultats des trois premiers bras](analyse-empilage-et-emotions.md) documentent les versions précédentes.
 
 **Bêta 34** · [Empilage commun et cycle vérifié](../communes/empilage/). Les cinq contacts mesurés avec le bras Pollen imposent un [essai sur une branche](essai-2mm/) avant impression en série. Les valeurs du cycle de la bêta 29 ci-dessous documentent l’ancienne implantation.
 
