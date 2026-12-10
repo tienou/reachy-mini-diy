@@ -13,20 +13,6 @@ GESTE_OUI = dict(command='OUI', label='Oui', direction='oui+', amplitude=.92, du
 
 def modele_atelier(scene):
     spec = mj.MjSpec.from_file(str(scene))
-    spec.add_mesh(name="apercu_chapes_k", file=str((scene.parent/"pieces/diy/apercu-chapes-k.stl").resolve()),
-                  scale=[.001]*3)
-    for rod in [g for g in spec.geoms if g.meshname == "stewart_link_rod"]:
-        # Le gabarit K de 15 mm et la tige M3 partagent les centres à ±42,5 mm.
-        rot = np.empty(9)
-        mj.mju_quat2Mat(rot, rod.quat)
-        dx = rot.reshape(3,3)[:,0] * .033
-        local = dict(group=5, mass=0., contype=0, conaffinity=0)
-        rod.parent.add_geom(name="chapes_k_"+rod.parent.name, type=mj.mjtGeom.mjGEOM_MESH,
-                            meshname="apercu_chapes_k", pos=rod.pos, quat=rod.quat,
-                            rgba=[.21,.23,.26,1], **local)
-        rod.parent.add_geom(name="tige_m3_"+rod.parent.name, type=mj.mjtGeom.mjGEOM_CYLINDER,
-                            fromto=np.r_[rod.pos-dx,rod.pos+dx], size=[.0015,0,0],
-                            rgba=[.65,.67,.70,1], **local)
     coque = spec.mesh("head_back_3dprint")
     # Avec des UV, le moteur OpenGL respecte les normales fournies plutôt que
     # de remplacer certains sommets par la normale plate du triangle.
@@ -75,14 +61,20 @@ def lisser_autour_des_moyeux(modele, donnees):
 
 
 class ApercuPollen:
-    def __init__(self, durees_cycle=(5.,5.)):
+    def __init__(self, durees_cycle=(5.,5.), rotules="POLLEN"):
+        if rotules not in ("POLLEN", "ALIEXPRESS"):
+            raise ValueError("Version de rotule inconnue")
+        variante_k = rotules == "ALIEXPRESS"
+        cad = HERE.parent / "pollen-diy"
+        scene = "scene-chapes-k.xml" if variante_k else "scene-fixations-options.xml"
+        mouvements_k = cad / "pieces/atelier-k/mouvements.npz"
         self.durees_cycle = durees_cycle
-        self.modele = modele_atelier(HERE.parent/'pollen-diy'/'scene-fixations-options.xml')
+        self.modele = modele_atelier(cad / scene)
         self.donnees = mj.MjData(self.modele)
         mj.mj_kinematics(self.modele, self.donnees)
         lisser_autour_des_moyeux(self.modele, self.donnees)
         self.cablage = Cablage(self.modele, self.donnees)
-        with np.load(HERE/'cycle_pollen.npz', allow_pickle=False) as archive:
+        with np.load(mouvements_k if variante_k else HERE/'cycle_pollen.npz', allow_pickle=False) as archive:
             self.descente = archive['descente']
             self.levee = archive['levee']
             self.faisceaux = {nom: archive['cable_' + nom] for nom in ('descente', 'levee')}
@@ -96,24 +88,15 @@ class ApercuPollen:
         self.sol = self.modele.geom('floor').id
         self.expressions = {row['command']:row for row in CATALOGUE}
         self.expressions['OUI'] = GESTE_OUI
-        with np.load(HERE/'atelier/emotions/mouvements-pollen.npz', allow_pickle=False) as archive:
-            self.gestes = dict(archive)
+        with np.load(mouvements_k if variante_k else HERE/'atelier/emotions/mouvements-pollen.npz', allow_pickle=False) as archive:
+            directions = {p["direction"] for p in self.expressions.values()}
+            self.gestes = {k: archive[k] for nom in directions for k in (nom, "cable_" + nom)}
         self.expression = None
         self.temps_expression = 0.
         self.cable = self.faisceaux['descente'][-1]
         self.etat = 'endormi'
         self.trace = None
         self.appliquer(self.descente[-1])
-
-    def choisir_rotules(self, choix):
-        if choix not in ("POLLEN","ALIEXPRESS"):
-            raise ValueError("Version de rotule inconnue")
-        for g in range(self.modele.ngeom):
-            if self.modele.geom(g).name.startswith(("chapes_k_","tige_m3_")):
-                self.modele.geom_group[g] = 2 if choix=="ALIEXPRESS" else 5
-            elif (self.modele.geom_type[g]==mj.mjtGeom.mjGEOM_MESH and
-                  self.modele.geom_dataid[g]==self.modele.mesh("stewart_link_rod").id):
-                self.modele.geom_group[g] = 2 if choix=="POLLEN" else 5
 
     def appliquer(self, q):
         self.donnees.qpos[:] = q

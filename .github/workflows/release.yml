@@ -154,7 +154,7 @@ jobs:
           if [[ "${{ inputs.windows_only }}" == "true" ]]; then
             test -s Atelier-Reachy-*-windows-x64.exe
             test -s Atelier-Reachy-*-windows-x64.exe.blockmap
-            notes="Windows x64. Les deux moyeux reçoivent le palonnier court du MG90S. Le guide de montage est dans impression-mm/communes/montage-moyeux-MG90S.md. Réglages → Câbles en vue 3D → Guide JR du plateau permet de suivre le cordon du MG90S de −90° à +90°. Le ZIP contient le plateau corrigé et les pièces de son empilage dans impression-mm/communes/empilage. Les orientations des 48 STL sur Kobra S1 sont dans docs/imprimabilite."
+            notes="Windows x64. Dans l’Atelier, choisir AliExpress K · M3 pour voir les six bras corrigés de 40 mm, les biellettes de 85 mm et les trajectoires mesurées du dodo, du réveil et des émotions."
           else
             test -s "$channel-linux.yml"
             test -s Atelier-Reachy-*-mac-arm64.dmg
