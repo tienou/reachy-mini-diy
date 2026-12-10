@@ -1,6 +1,8 @@
 # Fixations du Pi 4, de la Servo 2040 et du haut-parleur
 
-Le [montage Pollen corrigé](../../../../../../impression-mm/biellettes-pollen/empilage/) utilise les six bras à rampe de 1,25 mm et la jupe à deux languettes raccourcies. Après génération des fixations, lancer `controle_montage_pollen.py DOSSIER --mesurer` pour rejouer le cycle et les expressions. Le contrôle de distances nécessite python-fcl 0.7.0.11. Les études ci-dessous documentent les étapes antérieures.
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../../../../../../impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
+Le [montage Pollen étudié](../../../../../../impression-mm/biellettes-pollen/empilage/) utilise les six bras à rampe de 1,25 mm et la jupe à deux languettes raccourcies. Après génération des fixations, lancer `controle_montage_pollen.py DOSSIER --mesurer` pour rejouer le cycle et les expressions. Le contrôle de distances nécessite python-fcl 0.7.0.11. Les études ci-dessous documentent les étapes antérieures.
 
 [Ouvrir l’assemblage FreeCAD](../Implantation-HP-horizontal.FCStd). Du bas vers le haut, le Henge se trouve dans le pied, puis viennent le Raspberry Pi 4, la Servo 2040 et le haut-parleur MakerMind horizontal. Les emplacements du DHT22 et du radar LD2450 sont conservés.
 
@@ -31,7 +33,7 @@ Trois boucles de longueur constante modélisent la traversée entre la partie fi
 
 ## Bras des MG90S
 
-Imprimer six fois le [bras commun de 40 mm](../../../../../../impression-mm/biellettes-pollen/compartiment-28mm/bras-commun-S1-S6-40mm.stl). Le raccord de moyeu fait 3,2 mm. Sur S3, l’entretoise de 2,5 mm et la vis M3 × 18 restent utiles. Avec la même vis M3 × 14 que sur les autres branches et l’entretoise retirée, le jeu bras–œil tombe à 0,99 mm au réveil, contre 3,33 mm observés avec l’entretoise. [Essai sans entretoise](S3-sans-entretoise.json)
+L’étude historique utilise six exemplaires du [bras commun de 40 mm](../../../../../../impression-mm/biellettes-pollen/compartiment-28mm/bras-commun-S1-S6-40mm.stl). Le raccord de moyeu fait 3,2 mm. Sur S3, l’entretoise de 2,5 mm et la vis M3 × 18 restent utiles. Avec la même vis M3 × 14 que sur les autres branches et l’entretoise retirée, le jeu bras–œil tombe à 0,99 mm au réveil, contre 3,33 mm observés avec l’entretoise. [Essai sans entretoise](S3-sans-entretoise.json)
 
 Sur le cycle complet, le bras droit essayé aux six positions atteint le contact sur S4 et ne laisse que 1,26 mm de jeu garanti sur S3. Avec le bras commun, ces deux bornes passent respectivement à 1,48 mm et 3,30 mm. Ces mesures concernent le bras et l’œil de sa propre biellette. Les 3 mm demandés pour les câbles sont vérifiés séparément. [Comparaison des six branches](comparaison-bras.json)
 

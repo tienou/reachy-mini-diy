@@ -2,11 +2,11 @@
 
 Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer. Faites-lui dire oui, parlez-lui ou demandez-lui de dormir. Vous pouvez ensuite ouvrir le robot en 3D, suivre un câble et voir quelle bobine de PLA utiliser pour chaque pièce. Ce projet familial indépendant s’inspire du Reachy Mini de Pollen Robotics et du montage DIY de Varshil Gandhi.
 
-**[Atelier Windows x64](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.35/Atelier-Reachy-0.1.0-beta.35-windows-x64.exe)** · **[ZIP des STL](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.35/Reachy-Pollen-prototype-v0.1.0-beta.35.zip)** · [Notes de la bêta 34](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.35)
+**[Télécharger l’Atelier et le ZIP des STL](https://github.com/tienou/reachy-mini-diy/releases)** · [Statut des biellettes Pollen](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md)
 
 Dans **Réglages de l’Atelier → Rotules des six biellettes**, sélectionnez **Pollen** ou **AliExpress K · M3** pour comparer les montages en 3D. L’application mémorise ce choix. La géométrie des chapes AliExpress utilise des cotes estimées. [Résultats sur l’empilage commun et limites pour l’impression](impression-mm/communes/empilage/).
 
-**Six biellettes Pollen et MG90S.** Imprimer six fois le bras commun corrigé de 40 mm et une jupe à languettes courtes. Le kit inclut la visserie par branche et les jeux mesurés. [Montage Pollen pour le pied rehaussé de 21 mm](impression-mm/biellettes-pollen/empilage/).
+**[Biellettes Pollen sur MG90S — montage non fonctionnel](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Ne commandez pas les six biellettes et n’imprimez pas leurs bras. La variante reste visible en simulation. Les chapes AliExpress K M3 demandent encore un essai unitaire.
 
 **Antennes MG90S.** Les deux pastilles utilisent désormais le palonnier court fourni avec le servo. [STL, visserie et montage du premier exemplaire](impression-mm/communes/montage-moyeux-MG90S.md).
 
@@ -18,9 +18,9 @@ Dans **Réglages de l’Atelier → Rotules des six biellettes**, sélectionnez 
 
 | Système | Version disponible | Installation |
 | --- | --- | --- |
-| Windows x64 | [Bêta 34](https://github.com/tienou/reachy-mini-diy/releases/tag/v0.1.0-beta.34) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
-| Linux x86-64 | [Bêta 34 · AppImage](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.35/Atelier-Reachy-0.1.0-beta.35-linux-x86_64.AppImage) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
-| macOS | [Bêta 34 · Apple Silicon](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.35/Atelier-Reachy-0.1.0-beta.35-mac-arm64.dmg) · [Intel](https://github.com/tienou/reachy-mini-diy/releases/download/v0.1.0-beta.35/Atelier-Reachy-0.1.0-beta.35-mac-x64.dmg) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
+| Windows x64 | [Installateur EXE](https://github.com/tienou/reachy-mini-diy/releases) | Lancez le fichier EXE. Pour les versions suivantes, utilisez **Mises à jour** dans l’Atelier. |
+| Linux x86-64 | [AppImage](https://github.com/tienou/reachy-mini-diy/releases) | Rendez le fichier exécutable. Une session graphique avec OpenGL est nécessaire. Si FUSE 2 est indisponible, utilisez `--appimage-extract-and-run`. |
+| macOS | [DMG Apple Silicon et Intel](https://github.com/tienou/reachy-mini-diy/releases) | Ouvrez le DMG puis glissez l’application dans **Applications**. Cette bêta est distribuée sans notarisation Apple. |
 
 **Premier essai sous Windows.** Activez le micro et dites « Réveille-toi », puis « Fais dodo ». La tête se redresse au réveil et vient se poser sur le corps pour dormir. Activez la webcam pour essayer le suivi du visage. La souris permet de tourner autour du robot et la molette règle le zoom.
 

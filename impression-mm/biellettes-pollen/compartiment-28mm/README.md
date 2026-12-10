@@ -1,12 +1,14 @@
 # Six biellettes Pollen sur MG90S · compartiment de 28 mm
 
-Pour le montage avec le Henge dans le pied de 21 mm, prendre le [bras corrigé dans le dossier empilage](../empilage/).
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../../BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
+Pour le montage avec le Henge dans le pied de 21 mm, voir l’étude du [bras dans le dossier empilage](../empilage/).
 
 Utiliser six biellettes Reachy Mini de **85 mm de bille à bille**, avec les six adaptateurs de **40 mm d’entraxe**. Cette implantation garde le pied de 155 × 155 mm, la Servo 2040 centrale inclinée de 3° et le haut-parleur MakerMind 5 W à sa position relative dans le corps. Le Pi 4 et le Henge se logent ensemble sous le mécanisme. Les cotes sont nominales. Faire un montage à blanc avant de fixer le faisceau et les cartes.
 
 ## Pièces de cette variante
 
-**Pour le montage à six bras identiques, imprimer six exemplaires du [bras commun S1 à S6](bras-commun-S1-S6-40mm.stl).** Chaque branche reçoit un palonnier double court et un écrou M3 ordinaire. Monter une vis fraisée M3 × 14 sur S1, S2, S4, S5 et S6. Sur S3, utiliser une vis fraisée M3 × 18 et une entretoise métallique de 2,5 mm (Ø intérieur 3,2 mm, Ø extérieur 5 mm). [Cotes, montage et mesures du cycle](variante-S1-pollen/).
+**L’étude à six bras identiques utilise six exemplaires du [bras commun S1 à S6](bras-commun-S1-S6-40mm.stl).** Chaque branche reçoit un palonnier double court et un écrou M3 ordinaire. Monter une vis fraisée M3 × 14 sur S1, S2, S4, S5 et S6. Sur S3, utiliser une vis fraisée M3 × 18 et une entretoise métallique de 2,5 mm (Ø intérieur 3,2 mm, Ø extérieur 5 mm). [Cotes, montage et mesures du cycle](variante-S1-pollen/).
 
 Imprimer à 100 % en millimètres. Les deux pièces qui portent le nom de « corps inférieur » et de « couronne supérieure » forment ensemble le nouveau compartiment. La tablette annulaire et le couvercle ajouré sont intégrés aux demi-coques. Orienter le plan de séparation à plat et vérifier l’emboîtement à sec. Le centrage présente un recouvrement de 2 mm et un jeu radial nominal de 0,25 mm. Ce joint de centrage ne constitue pas un verrouillage. Utiliser la coque haute à poche intérieure de ce dossier au-dessus de la couronne. La tête et le pied proviennent des pièces communes.
 

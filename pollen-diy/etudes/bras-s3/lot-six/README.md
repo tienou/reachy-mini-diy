@@ -1,5 +1,7 @@
 # Six biellettes Pollen sur MG90S · prototype d’essai
 
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../../../../impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
 **Bêta 30.** Le [compartiment de 28 mm](../../../../impression-mm/biellettes-pollen/compartiment-28mm/) accueille les six biellettes Pollen, le Pi 4 et le Henge. Les mesures de la descente, du repos sans couple et du réveil accompagnent les STL.
 
 ## Montage antérieur sans le compartiment de 28 mm

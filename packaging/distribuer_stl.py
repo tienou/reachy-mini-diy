@@ -20,6 +20,7 @@ def construire(sortie):
     listing = subprocess.check_output(["git", "ls-files", "-z", "--", *RESSOURCES], cwd=ROOT)
     chemins = (Path(p.decode()) for p in listing.split(b"\0") if p)
     fichiers = {p: p for p in chemins if p.suffix != ".py"}
+    fichiers[Path("LIRE-AVANT-IMPRESSION.md")] = Path("impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md")
     for stl in ("Bride-HP-imprimer-3.stl", "Jupe-supports-Pi-Servo-HP.stl", "Plateau-guides-lacet.stl"):
         fichiers[EMPILAGE / stl] = PIECES / stl
     sortie.parent.mkdir(parents=True, exist_ok=True)

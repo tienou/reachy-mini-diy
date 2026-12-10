@@ -1,5 +1,7 @@
 # Orienter les 48 références dans AnycubicSlicerNext
 
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../../impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
 Importer le STL en millimètres à 100 % et réinitialiser sa rotation. « Tel quel » signifie poser le STL dans son orientation de fichier. Pour les rotations, utiliser les axes fixes du plateau, X puis Y, puis déposer la pièce sur le plateau. « Auto » correspond à la fonction d’orientation automatique d’AnycubicSlicerNext. Les valeurs sont pour **un exemplaire**. La colonne « Support » donne uniquement le PLA des supports normaux du tranchage retenu. Zéro indique que le trancheur n’en génère aucun. Le [CSV des mesures](tranchage-kobra-s1.csv) donne aussi la masse totale et le temps.
 
 ## Pièces communes et options

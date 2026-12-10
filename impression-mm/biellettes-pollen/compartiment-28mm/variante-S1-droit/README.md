@@ -1,6 +1,8 @@
 # Bras S1 droit pour la coque rehaussée de 28 mm
 
-Imprimer un [bras S1 droit](adaptateur-S1-droit-40mm.stl) en millimètres à 100 %. Il remplace le bras coudé S1 de la bêta 30. Les branches S2 à S6 gardent leurs pièces et leur visserie. Le MG90S et la biellette Pollen de 85 mm sont conservés.
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../../../BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
+La variante historique utilise un [bras S1 droit](adaptateur-S1-droit-40mm.stl) en millimètres à 100 %. Il remplace le bras coudé S1 de la bêta 30. Les branches S2 à S6 gardent leurs pièces et leur visserie. Le MG90S et la biellette Pollen de 85 mm sont conservés.
 
 ![Les deux bras S1 vus de dessus à la même échelle](comparaison-S1.png)
 

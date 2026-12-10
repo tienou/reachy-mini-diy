@@ -257,6 +257,7 @@ function afficher(s) {
   afficherChoixCables(s);
   element("rotules").disabled = !s.rotules;
   if (s.rotules) element("rotules").value = s.rotules;
+  element("statut-biellettes-pollen").hidden = s.rotules !== "POLLEN";
   element("rotules-estimees").hidden = s.rotules !== "ALIEXPRESS";
   if (s.couleurs) groupesCouleurs.forEach(groupe => afficherNuancier(groupe, s));
   element("electronique").checked = !!s.electronique;
