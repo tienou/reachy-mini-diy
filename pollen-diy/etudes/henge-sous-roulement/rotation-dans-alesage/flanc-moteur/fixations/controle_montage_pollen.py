@@ -177,9 +177,11 @@ def paires_controle(branches):
                 yield "empilage", a, b
 
 
-def tester(dossier, reference=False):
+def tester(dossier, reference=False, *, scene_preparee=None):
     dossier.mkdir(parents=True, exist_ok=True)
-    scene, tiges = construire_scene("pollen", 0) if reference else scene_six_entretoises()
+    if scene_preparee is None:
+        scene_preparee = construire_scene("pollen", 0) if reference else scene_six_entretoises()
+    scene, tiges = scene_preparee
     trajet, repos, cycle = [], [], {}
     m, eveil, _ = verifier(trajet, True, str(scene), cycle, repos, pose_video=True)
     d, r = cycle["debut_descente"], cycle["debut_reveil"]
@@ -200,13 +202,14 @@ def tester(dossier, reference=False):
     return scene, tiges
 
 
-def mesurer(scene, tiges, dossier):
+def mesurer(scene, tiges, dossier, *, paires=None):
     m = mj.MjModel.from_xml_path(str(scene))
     etat = mj.MjData(m)
-    attendues = list(paires_controle(tiges))
+    exiger_geometries = paires is not None or "montage-final" in scene.name
+    attendues = list(paires_controle(tiges)) if paires is None else list(paires)
     paires = [(g,a,b) for g,a,b in attendues
               if all(mj.mj_name2id(m, mj.mjtObj.mjOBJ_GEOM, s) >= 0 for s in (a,b))]
-    if "montage-final" in scene.name and len(paires) != len(attendues):
+    if exiger_geometries and len(paires) != len(attendues):
         raise ValueError("Géométrie manquante dans le contrôle des six branches")
     noms = sorted({n for _,a,b in paires for n in (a,b)})
     ids = [m.geom(n).id for n in noms]
