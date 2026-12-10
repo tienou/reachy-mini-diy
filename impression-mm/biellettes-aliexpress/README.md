@@ -1,5 +1,7 @@
 # Chapes AliExpress K sur coque Pollen
 
+**Montage expérimental.** [Analyse des trois bras, du dodo, du réveil et des émotions](analyse-empilage-et-emotions.md). Sur le bras d’essai, vérifier aussi les deux chapes supérieures S3 et S4 avant toute impression en série.
+
 **Bêta 34** · [Empilage commun et cycle vérifié](../communes/empilage/). Les cinq contacts mesurés avec le bras Pollen imposent un [essai sur une branche](essai-2mm/) avant impression en série. Les valeurs du cycle de la bêta 29 ci-dessous documentent l’ancienne implantation.
 
 Le dessin du vendeur pour la variante **K 3mm L15mm M3** donne un alésage de bille de **3 mm**, une **longueur totale de 15 mm** et un filetage femelle **M3**. La largeur de la bille entre les faces d’appui, la largeur et l’épaisseur de l’œil, l’angle de débattement et la profondeur utilisable du filetage restent à mesurer. [Fiche vendeur](https://fr.aliexpress.com/item/1005009843752666.html) · [Dessin coté de la variante K](https://ae-pic-a1.aliexpress-media.com/kf/S6290975ae9f1405bad2a6f43db8b92f2u.jpg)
