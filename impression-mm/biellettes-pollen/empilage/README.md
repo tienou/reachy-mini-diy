@@ -1,6 +1,8 @@
 # Six biellettes Pollen sur MG90S avec le Henge dans le pied
 
-Imprimer **six exemplaires du [bras commun de 40 mm](bras-commun-pollen-40mm.stl)** et **une jupe `Jupe-supports-Pi-Servo-HP.stl` du même ZIP**, dans `impression-mm/communes/empilage/`. Ce montage utilise six biellettes Pollen de 85 mm entre centres. Le Pi 4, la Servo 2040 et le haut-parleur horizontal gardent leur empilage.
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../../BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
+La simulation associe six exemplaires du [bras commun de 40 mm](bras-commun-pollen-40mm.stl), six biellettes Pollen de 85 mm et la jupe de l’empilage. Les cotes ci-dessous documentent cet essai.
 
 La nouvelle portée de rotule recule de 1,25 mm sur une rampe de 11 mm. Chaque coupe transversale du bras conserve sa section de matière. Le raccord du moyeu reste à 3,2 mm. Deux languettes intérieures de la jupe sont raccourcies de 3 mm à leur extrémité libre. La plus proche des trois fixations électroniques est à 11,49 mm de la matière retirée.
 

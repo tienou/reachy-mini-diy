@@ -1,5 +1,7 @@
 # Reachy sur la mécanique de Pollen
 
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
 **Derniers essais MG90S.** Antennes entières repliées, retour au neutre et amplitudes réellement atteintes sur les trois axes de la tête. [Voir les poses et les mesures](repli-dodo.md).
 
 **Prototype numérique du 5 décembre 2026. La recette de montage échoue avec les neuf MG90S.** La bêta Windows 0.1.0-beta.10 propose le cycle du prototype Pollen sous **Modèle 3D → Dodo Pollen · prototype**. Les STL de ce dossier servent à étudier les pièces et à vérifier leur encombrement avant impression.

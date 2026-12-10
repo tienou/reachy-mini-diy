@@ -1,6 +1,6 @@
 # Empilage avec le Henge dans le pied
 
-**Six biellettes Pollen.** Utiliser la jupe de ce ZIP et les [bras, cales et vis du montage corrigé](../../biellettes-pollen/empilage/). La jupe garde sa forme extérieure et ses trois supports électroniques.
+**[Biellettes Pollen sur MG90S — montage non fonctionnel](../../BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** La jupe et ses trois supports électroniques sont des pièces communes aux deux variantes.
 
 | Fichier du ZIP | Quantité | Utilisation |
 | --- | ---: | --- |

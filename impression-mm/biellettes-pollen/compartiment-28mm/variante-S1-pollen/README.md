@@ -1,6 +1,8 @@
 # Un bras commun aux six MG90S
 
-Imprimer **six exemplaires identiques** du [bras commun S1 à S6, entraxe 40 mm](../bras-commun-S1-S6-40mm.stl) en millimètres, à 100 %. Cette variante utilise le compartiment de 28 mm et les six biellettes Pollen de 85 mm entre centres.
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../../../BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
+L’étude utilisait **six exemplaires identiques** du [bras commun S1 à S6, entraxe 40 mm](../bras-commun-S1-S6-40mm.stl) en millimètres, à 100 %. Cette variante utilise le compartiment de 28 mm et les six biellettes Pollen de 85 mm entre centres.
 
 ![Bras Pollen et bras DIY à la même échelle](comparaison-pollen-S1.png)
 

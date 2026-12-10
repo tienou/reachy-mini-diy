@@ -163,6 +163,6 @@ jobs:
           fi
           shopt -s nullglob
           test -s ../impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S6-40mm.stl
-          notes="$notes L’empilage des deux montages, le pied rehaussé, ses supports et les contrôles du dodo et du réveil se trouvent dans impression-mm/communes/empilage. Le bras Pollen corrigé et son guide sont dans impression-mm/biellettes-pollen/empilage. Les chapes AliExpress restent un montage expérimental."
+          notes="$notes L’empilage des deux montages, le pied rehaussé, ses supports et les contrôles du dodo et du réveil se trouvent dans impression-mm/communes/empilage. Biellettes Pollen sur MG90S : montage non fonctionnel. Les bras sont archivés pour la simulation et ne doivent pas être imprimés pour assembler le robot. Les chapes AliExpress restent un montage expérimental."
           sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
           gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "$notes"

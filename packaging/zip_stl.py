@@ -44,7 +44,8 @@ def construire(sortie):
     sortie.parent.mkdir(parents=True, exist_ok=True)
     temporaire = sortie.with_suffix(".tmp")
     with ZipFile(temporaire, "w", ZIP_DEFLATED) as archive:
-        archive.write(CAD / "montage-fixations.md", "LIRE-AVANT-IMPRESSION.md")
+        archive.write(ROOT / "impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md", "LIRE-AVANT-IMPRESSION.md")
+        archive.write(CAD / "montage-fixations.md", "montage-fixations.md")
         archive.write(ROOT / "docs/filament-impression.md", "filament-impression.md")
         archive.write(CAD / "schema-cablage.svg", "schema-cablage.svg")
         archive.write(CAD / "plan-passages.svg", "plan-passages.svg")

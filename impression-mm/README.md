@@ -1,6 +1,6 @@
 # Imprimer le prototype à coque Pollen
 
-**Montage Pollen actuel.** Pour le Henge dans le pied, utiliser le [bras corrigé et le plan de montage des six branches](biellettes-pollen/empilage/).
+**[Biellettes Pollen sur MG90S — montage non fonctionnel](BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Le dossier spécifique conserve les STL à titre d’archive. Ne pas lancer leur impression pour assembler le robot.
 
 **Bêta 34.** [Comparer les deux montages avec le même empilage](communes/empilage/). Le bras AliExpress à recul de 2 mm est une pièce d’essai unitaire.
 
@@ -30,6 +30,6 @@ Le [gabarit de 85 mm](biellettes-aliexpress/gabarit-entraxe-85mm.stl) se partage
 | --- | --- | --- |
 | Liaison entre les deux axes | Biellette d’origine de longueur fixe | Deux chapes et une tige M3 à régler sur le gabarit |
 | Montage côté MG90S | Adaptateur S3 de 40 mm, écrou logé et vis fraisée M3 × 18 | Portée de bille, entretoises et vis à choisir après mesure de la chape |
-| Avant un montage des six branches | Essayer d’abord l’adaptateur S3 sur le palonnier livré | Contrôler le débattement des deux yeux ainsi que le passage du fil près de S4 |
+| Statut du montage réel | **Non fonctionnel** · archive d’étude | Expérimental · contrôler le débattement des deux yeux et le fil près de S4 |
 
 Les licences et attributions accompagnent la distribution. Les pièces matérielles dérivées de Pollen sont sous CC BY-NC-SA 4.0.

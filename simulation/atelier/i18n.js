@@ -1,6 +1,8 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Pollen · montage non fonctionnel":["Pollen · non-functional assembly","Pollen · Aufbau nicht funktionsfähig","Pollen · montaje no funcional","Pollen · montaggio non funzionante","Pollen · montagem não funcional","Pollen · montage werkt niet"],
+"Biellettes Pollen sur MG90S · montage non fonctionnel. Simulation uniquement.":["Pollen rods on MG90S servos · non-functional assembly. Simulation only.","Pollen-Stangen an MG90S-Servos · Aufbau nicht funktionsfähig. Nur zur Simulation.","Bielas Pollen con MG90S · montaje no funcional. Solo para simulación.","Bielle Pollen su MG90S · montaggio non funzionante. Solo per simulazione.","Bielas Pollen em MG90S · montagem não funcional. Apenas para simulação.","Pollen-stangen op MG90S-servo’s · montage werkt niet. Alleen voor simulatie."],
 "Guide JR du plateau":["Turntable JR cable guide","JR-Kabelführung am Drehteller","Guía JR del plato","Guida JR del piatto","Guia JR da plataforma","JR-kabelgeleider van het draaiplateau"],
 "Rotation du corps":["Body rotation","Körperdrehung","Rotación del cuerpo","Rotazione del corpo","Rotação do corpo","Rotatie van het lichaam"],
 "Rotules des six biellettes":["Ball joints on the six rods","Kugelgelenke der sechs Stangen","Rótulas de las seis bielas","Snodi delle sei bielle","Rótulas das seis bielas","Kogelgewrichten van de zes stangen"],

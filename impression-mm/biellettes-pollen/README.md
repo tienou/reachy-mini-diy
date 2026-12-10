@@ -1,6 +1,8 @@
 # Biellettes Pollen
 
-**Avec le Henge dans le pied**, choisir [le bras corrigé à imprimer six fois et sa visserie](empilage/). Les fichiers du compartiment de 28 mm documentent la variante antérieure.
+> **[Biellettes Pollen sur MG90S — montage non fonctionnel](../BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Les pièces spécifiques sont réservées à l’étude. Ne pas les commander ni les imprimer pour assembler le robot.
+
+Le [dossier empilage](empilage/) conserve les bras et la visserie étudiés avec le Henge dans le pied. Le compartiment de 28 mm appartient à une étude antérieure.
 
 **Bêta 30.** Le [compartiment de 28 mm](compartiment-28mm/) accueille les six biellettes Pollen, le Pi 4 et le Henge. Les mesures de la descente, du repos sans couple et du réveil accompagnent les STL.
 
