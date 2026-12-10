@@ -6,7 +6,7 @@ Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer
 
 Dans **Réglages de l’Atelier → Rotules des six biellettes**, sélectionnez **Pollen** ou **AliExpress K · M3** pour comparer les montages en 3D. L’application mémorise ce choix. La géométrie des chapes AliExpress utilise des cotes estimées. [Résultats sur l’empilage commun et limites pour l’impression](impression-mm/communes/empilage/).
 
-**[Biellettes Pollen sur MG90S — montage non fonctionnel](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Ne commandez pas les six biellettes et n’imprimez pas leurs bras. La variante reste visible en simulation. Les chapes AliExpress K M3 demandent encore un essai unitaire.
+**[Biellettes Pollen sur MG90S — montage non fonctionnel](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Ne commandez pas les six biellettes et n’imprimez pas leurs bras. La variante reste visible en simulation. Pour les [chapes AliExpress K M3, le bras corrigé et le témoin S3/S4](impression-mm/biellettes-aliexpress/prototype-chapes-K/) permettent de vérifier une articulation avant d’imprimer le robot.
 
 **Antennes MG90S.** Les deux pastilles utilisent désormais le palonnier court fourni avec le servo. [STL, visserie et montage du premier exemplaire](impression-mm/communes/montage-moyeux-MG90S.md).
 

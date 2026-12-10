@@ -41,7 +41,8 @@ def volumes_cartes(m, d):
     return volumes
 
 
-def mesurer(m, poses, libre=None, cartes=False, enregistrer_courbe=None):
+def mesurer(m, poses, libre=None, cartes=False, enregistrer_courbe=None, *, surfaces=None,
+            reprise_corps=None, direction_boucle=None, points_boucle=None):
     """La flèche d'un arc latéral règle la longueur entre deux reprises fixes."""
     d=mj.MjData(m)
     mj.mj_forward(m,d)
@@ -62,15 +63,23 @@ def mesurer(m, poses, libre=None, cartes=False, enregistrer_courbe=None):
         amplitudes=np.array([[1.],[.52710]])
         # Cote le long de la gaine Ø9, du repère bas au centre de la bride.
         longueur_par_defaut=165.
+    if reprise_corps is not None:
+        guides=np.asarray(reprise_corps)
+    if direction_boucle is not None:
+        direction=np.asarray(direction_boucle)
+    if points_boucle is not None:
+        premier, second, amplitude = points_boucle
+        fractions=np.array([premier,second])
+        amplitudes=np.array([[1.],[amplitude]])
     if libre is None:
         libre=longueur_par_defaut
     borne=0.
     rayon_min=np.inf
     jeu_biellettes=np.inf
     impossibles=0
-    volumes=volumes_cartes(m,d) if cartes else []
+    volumes=volumes_cartes(m,d) if cartes and surfaces is None else []
     jeux={nom:np.inf for nom,*_ in volumes}
-    passage=ControlePassage(m) if cartes else None
+    passage=surfaces if surfaces is not None else (ControlePassage(m) if cartes else None)
     nb_parois=0
     # Une base de splines fixe fait varier la course sans déplacer les guides.
     noeuds=np.array([0,8.5,19,51,83,104,111,118,125,132,139])
