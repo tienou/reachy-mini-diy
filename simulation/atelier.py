@@ -195,9 +195,8 @@ class Atelier:
         if session:
             self.micro = Listening(self.lang, session)
 
-    def animer(self, pret):
-        apercu = ApercuPollen()
-        apercu.choisir_rotules(self.rotules)
+    def charger_montage(self):
+        apercu = ApercuPollen(rotules=self.rotules)
         neutre = mj.MjData(apercu.modele)
         neutre.qpos[:] = apercu.levee[-1]
         mj.mj_kinematics(apercu.modele, neutre)
@@ -211,15 +210,18 @@ class Atelier:
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
         self.choix_cables = {"CABLE_" + ident for ident in (*cablage.catalogue, "TOUS", "AUCUN", "GUIDE_JR")}
+        for zone, couleur in self.couleurs.items():
+            teinter_piece(apercu.modele, zone, couleur)
+        return apercu, pilote, cablage, VueElectronique(apercu.modele)
+
+    def animer(self, pret):
+        apercu, pilote, cablage, implantation = self.charger_montage()
         inspection = False
         guide = None
         vue_robot = None
         selection = set()
         electronique = False
-        implantation = VueElectronique(apercu.modele)
         m, d = apercu.modele, apercu.donnees
-        for zone, couleur in self.couleurs.items():
-            teinter_piece(m, zone, couleur)
         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
         camera(cam)
@@ -258,8 +260,16 @@ class Atelier:
                     else:
                         selection.discard(ident)
                 elif demande in ("ROTULES_ALIEXPRESS","ROTULES_POLLEN"):
-                    self.rotules = demande.removeprefix("ROTULES_")
-                    apercu.choisir_rotules(self.rotules)
+                    choix = demande.removeprefix("ROTULES_")
+                    if choix != self.rotules:
+                        intention = pilote.intention
+                        self.rotules = choix
+                        apercu, pilote, cablage, implantation = self.charger_montage()
+                        m, d = apercu.modele, apercu.donnees
+                        if intention == "REVEIL":
+                            apercu.avancer("REVEIL", 0.)
+                            apercu.avancer(None, apercu.durees_cycle[1])
+                            pilote.intention, pilote.alimente = "REVEIL", True
                     try:
                         self.fichier_rotules.parent.mkdir(parents=True,exist_ok=True)
                         tmp = self.fichier_rotules.with_suffix(f".{os.getpid()}.tmp")
@@ -546,17 +556,20 @@ def main():
             if not lettre.isascii():
                 assert bytes(fonte.getmask(lettre)) != glyphe_absent, f"Glyphe manquant : {lettre}"
         for choix in ("ALIEXPRESS", "POLLEN"):
-            apercu.choisir_rotules(choix)
+            apercu = ApercuPollen(rotules=choix)
+            assert len(VueElectronique(apercu.modele).reperes) == 30
             for numero in range(1, 7):
-                branche = "stewart_link_rod" + (f"_{numero}" if numero > 1 else "")
-                for prefixe in ("chapes_k_", "tige_m3_"):
-                    assert apercu.modele.geom(prefixe + branche).group.item() == (2 if choix == "ALIEXPRESS" else 5)
-            pollen = ((apercu.modele.geom_type == mj.mjtGeom.mjGEOM_MESH)
-                      & (apercu.modele.geom_dataid == apercu.modele.mesh("stewart_link_rod").id))
-            assert pollen.sum() == 6 and np.all(apercu.modele.geom_group[pollen] == (2 if choix == "POLLEN" else 5))
+                existe = mj.mj_name2id(apercu.modele, mj.mjtObj.mjOBJ_GEOM, f"S{numero}_adaptateur") >= 0
+                assert existe == (choix == "ALIEXPRESS")
             apercu.avancer("REVEIL", 0.)
             apercu.avancer(None, 5.)
             assert apercu.etat == "éveillé"
+            for cmd, profil in apercu.expressions.items():
+                apercu.avancer(cmd, 0.)
+                apercu.avancer(None, profil["duration"] / (2 * profil["cycles"]))
+                assert np.linalg.norm(apercu.donnees.qpos - apercu.levee[-1]) > .001
+                apercu.avancer(None, profil["duration"])
+                assert apercu.etat == "éveillé"
             apercu.avancer("DODO", 6.)
             apercu.avancer(None, 11.)
             assert apercu.etat == "endormi"

@@ -59,7 +59,12 @@ class VueElectronique:
         self.reperes = []
         self.couleurs = {}
         self.sol = modele.geom("floor").id
-        for famille, composants in enumerate((MODULES, OPTIONS, SERVOS)):
+        modules = MODULES
+        if mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "pi-axial") >= 0:
+            groupes = {"Raspberry Pi 4": "pi-axial", "Servo 2040": "servo2040_cablee",
+                       "MakerMind 5 W": "makermind"}
+            modules = [(nom, groupes.get(nom, pieces)) for nom, pieces in MODULES]
+        for famille, composants in enumerate((modules, OPTIONS, SERVOS)):
             couleur = COULEURS[famille]
             rgb = [int(couleur[i:i+2],16)/255 for i in (1,3,5)]
             for nom, pieces in composants:
