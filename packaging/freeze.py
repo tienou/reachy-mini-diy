@@ -28,10 +28,11 @@ from guide_jr import ASSETS as GUIDE_JR, PLATEAU
 assets.update((GUIDE_JR, PLATEAU))
 assets.update(inventaire(pollen))
 assets.update((scene, robot, pollen/"passages-branches.json", sim/"cycle_pollen.npz"))
-assets.update((pollen/"scene-chapes-k.xml", pollen/"robot-chapes-k.xml",
-               pollen/"pieces/atelier-k/mouvements.npz"))
+assets.update((pollen/"scene-compact-k.xml", pollen/"robot-compact-k.xml",
+               pollen/"pieces/atelier-k/mouvements-compact.npz", pollen/"pieces/atelier-k/trajets-connecteurs.json",
+               pollen/"pieces/atelier-k/terminaisons-mobiles.json"))
 assets.add(root/"impression-mm"/"passage-dht22"/"fil-dht22.json")
-for fichier in (robot, pollen/"robot-chapes-k.xml"):
+for fichier in (robot, pollen/"robot-compact-k.xml"):
     for asset in ET.parse(fichier).findall("asset/*[@file]"):
         assets.add((pollen/asset.get("file")).resolve())
 for asset in sorted(assets):

@@ -11,10 +11,12 @@
   const toggle = document.querySelector("#ouvrir-pieces");
   const instances = [];
   let gl, program, locations, loading, drag, selected, isolated = false;
+  let varianteChargee;
   let yaw = -.82, tilt = .34, zoom = 1;
 
   // Déplacements en mm depuis la pose montée. Les paires suivent leur propre côté.
   const offsets = {
+    "jupe-supports-K":[65,-105,8], "bague-inferieure-HP-K":[65,45,95],
     body_foot:[0,0,-85], body_turning:[0,-48,-44], body_down:[-30,-147,-5],
     body_top:[-25,197,38], platine_henge:[0,-28,12], contreplaque:[0,25,48],
     head_back:[-95,45,75], head_front:[98,-8,83], head_mic:[0,0,145],
@@ -34,6 +36,8 @@
     return {nom, rgb:[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)};
   }
   const names = {
+    "jupe-supports-K":"Jupe raccourcie de 1,25 mm", "bague-inferieure-HP-K":"Bague du haut-parleur",
+    "support-antenne-gauche":"Support ouvert gauche · JR15", "support-antenne-droit":"Support ouvert droit · JR17",
     antenna_holder_l:"Support d’antenne G", antenna_holder_r:"Support d’antenne D", antenna_interface:"Interface d’antenne",
     body_down:"Coque inférieure", body_foot:"Pied", body_top:"Coque supérieure", body_turning:"Plateau tournant",
     "bride-cartouche":"Bride USB-C", "cartouche-usbc":"Cartouche USB-C", cassette:"Cassette NFC",
@@ -200,7 +204,7 @@
     const response=await fetch("/pieces.json");if(!response.ok) throw Error("STL");
     const items=await response.json(); let side=0;
     for(const [i,item] of items.entries()){
-      await loadItem(item,i,item.poses.length?0:side++);
+      await loadItem(item,item.indexSTL ?? i,item.poses.length?0:side++);
       status.textContent=(i+1)+" / "+items.length+" STL";
     }
     fillOptions();
@@ -249,6 +253,12 @@
   const close=()=>{panel.hidden=true;toggle.checked=false;toggle.setAttribute("aria-expanded","false");toggle.focus();};
   toggle.onchange=async()=>{
     if(!toggle.checked){close();return;}
+    if(varianteChargee!==etat?.rotules){
+      if(loading) await loading;
+      for(const part of instances) gl.deleteBuffer(part.buffer);
+      instances.length=0;selected=null;isolated=false;loading=null;
+      varianteChargee=etat?.rotules;
+    }
     panel.hidden=false;toggle.setAttribute("aria-expanded","true");panel.scrollIntoView({block:"nearest"});canvas.focus();
     if(!loading) loading=load().catch(error=>{
       for(const p of instances) gl.deleteBuffer(p.buffer); instances.length=0;loading=null;

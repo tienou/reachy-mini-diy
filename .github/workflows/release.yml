@@ -154,7 +154,7 @@ jobs:
           if [[ "${{ inputs.windows_only }}" == "true" ]]; then
             test -s Atelier-Reachy-*-windows-x64.exe
             test -s Atelier-Reachy-*-windows-x64.exe.blockmap
-            notes="Windows x64. Dans l’Atelier, choisir AliExpress K · M3 pour voir les six bras corrigés de 40 mm, les biellettes de 85 mm et les trajectoires mesurées du dodo, du réveil et des émotions."
+            notes="Windows x64. Choisir le montage AliExpress K puis « Antennes · JR15, JR17 et nappe reSpeaker » dans le menu des câbles. Les deux supports ouverts correspondants figurent dans le ZIP, sous coque-prototype."
           else
             test -s "$channel-linux.yml"
             test -s Atelier-Reachy-*-mac-arm64.dmg

@@ -82,13 +82,17 @@ lacetJR.oninput = () => {
   element("angle-jr").value = lacetJR.value + "°";
   envoyerVue("JR_" + lacetJR.value, "lacet-jr");
 };
-let langueCables;
+let menuCables;
 function afficherChoixCables(etat) {
   const catalogue = etat.catalogueCables;
   if (!catalogue) return;
-  if (langueCables !== activeLanguage) {
+  const menu = activeLanguage + ":" + etat.rotules;
+  if (menuCables !== menu) {
     choixCables.replaceChildren(new Option(t("Aucun câble"), "AUCUN"), new Option(t("Tous les câbles"), "TOUS"));
     choixCables.add(new Option(t("Guide JR du plateau"), "GUIDE_JR"));
+    if (Object.values(catalogue).some(c => c.complet)) choixCables.add(new Option("Servo 2040 · 9 JR + USB jusqu’aux connecteurs", "CORDONS_SERVO"));
+    if (Object.values(catalogue).some(c => c.complet)) choixCables.add(new Option("Antennes · JR15, JR17 et nappe reSpeaker", "ANTENNES_FPC"));
+    if (catalogue.ENTREE_USB) choixCables.add(new Option("Servo 2040 · JR + USB (32 mm)", "ENTREES_SERVO"));
     for (const [id, cable] of Object.entries(catalogue)) {
       const nom = cable.nom ? t(cable.nom) : t(cable.de) + " → " + t(cable.vers);
       choixCables.add(new Option(nom + (cable.option ? " (" + t("option") + ")" : ""), id));
@@ -96,7 +100,7 @@ function afficherChoixCables(etat) {
     const multiple = new Option(t("Sélection multiple"), "MULTIPLE");
     multiple.disabled = multiple.hidden = true;
     choixCables.add(multiple);
-    langueCables = activeLanguage;
+    menuCables = menu;
     choixCables.disabled = false;
   }
   const actifs = etat.cables;
@@ -106,7 +110,10 @@ function afficherChoixCables(etat) {
     element("angle-jr").value = etat.lacetJR + "°";
   }
   choixCables.value = etat.guideJR ? "GUIDE_JR" : !actifs.length ? "AUCUN" : actifs.length === 1 ? actifs[0] :
-    actifs.length === Object.keys(catalogue).length ? "TOUS" : "MULTIPLE";
+    actifs.length === Object.keys(catalogue).length ? "TOUS" :
+    actifs.length === 3 && actifs.includes("FPC") && actifs.filter(id=>catalogue[id]?.complet && /JR(15|17)$/.test(catalogue[id].de)).length === 2 ? "ANTENNES_FPC" :
+    actifs.length === 10 && actifs.every(id=>catalogue[id]?.complet) ? "CORDONS_SERVO" :
+    actifs.length === 10 && actifs.every(id=>id.startsWith("ENTREE_")) ? "ENTREES_SERVO" : "MULTIPLE";
 }
 element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
 const cibleVue = element("robot");

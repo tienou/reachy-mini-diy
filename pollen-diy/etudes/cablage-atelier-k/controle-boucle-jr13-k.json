@@ -1,0 +1,22 @@
+{
+  "poses": 5581,
+  "angle_deg": [
+    -9.842491040229342,
+    9.837374932491729
+  ],
+  "pas_deg": 0.25,
+  "rayon_mm": 1.4,
+  "minimum_echantillonne": [
+    3.633481064887021,
+    "bearing_6012zz",
+    -9.842491040229342
+  ],
+  "borne_verticale_mecanisme_mm": 21.392784156582657,
+  "controle": [
+    "bearing_6012zz",
+    "body_down_3dprint/body_down_3dprint",
+    "pi-axial",
+    "palonnier_rotation",
+    "support_rotation_essai"
+  ]
+}

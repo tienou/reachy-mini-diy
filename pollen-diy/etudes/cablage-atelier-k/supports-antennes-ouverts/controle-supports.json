@@ -1,0 +1,110 @@
+{
+  "JR15": {
+    "volume_initial_mm3": 4438.171316090099,
+    "volume_final_mm3": 3778.7247199470166,
+    "jeu_fil_passage_mm": 0.7527988162057464,
+    "jeu_support_nappe_mm": 3.0889012593201204,
+    "solides": 1,
+    "etanche": true,
+    "volume_initial_plots_mm3": [
+      76.30267428001353,
+      78.6742533859384
+    ],
+    "perte_plots_mm3": [
+      4.116405250251664e-06,
+      4.213904369557534e-06
+    ],
+    "interface_coque_initiale_mm3": 132.4721921931976,
+    "perte_interface_mm3": 1.9626549312813208e-05,
+    "continuite_avant": {
+      "0.4": [
+        true,
+        true
+      ],
+      "0.6": [
+        true,
+        true
+      ],
+      "0.8": [
+        true,
+        true
+      ],
+      "1.0": [
+        true,
+        true
+      ]
+    },
+    "continuite_apres": {
+      "0.4": [
+        true,
+        true
+      ],
+      "0.6": [
+        true,
+        true
+      ],
+      "0.8": [
+        true,
+        true
+      ],
+      "1.0": [
+        true,
+        true
+      ]
+    }
+  },
+  "JR17": {
+    "volume_initial_mm3": 4438.173247496858,
+    "volume_final_mm3": 3530.9710515423562,
+    "jeu_fil_passage_mm": 0.7528014418075363,
+    "jeu_support_nappe_mm": 3.0922013029368487,
+    "solides": 1,
+    "etanche": true,
+    "volume_initial_plots_mm3": [
+      76.30257121922037,
+      78.67414640900168
+    ],
+    "perte_plots_mm3": [
+      2.2350606262533858e-06,
+      1.017543437729287e-06
+    ],
+    "interface_coque_initiale_mm3": 127.30161866192636,
+    "perte_interface_mm3": 0.0004168822699988999,
+    "continuite_avant": {
+      "0.4": [
+        true,
+        true
+      ],
+      "0.6": [
+        true,
+        true
+      ],
+      "0.8": [
+        true,
+        true
+      ],
+      "1.0": [
+        true,
+        true
+      ]
+    },
+    "continuite_apres": {
+      "0.4": [
+        true,
+        true
+      ],
+      "0.6": [
+        true,
+        true
+      ],
+      "0.8": [
+        true,
+        true
+      ],
+      "1.0": [
+        true,
+        true
+      ]
+    }
+  }
+}

@@ -66,8 +66,8 @@ class ApercuPollen:
             raise ValueError("Version de rotule inconnue")
         variante_k = rotules == "ALIEXPRESS"
         cad = HERE.parent / "pollen-diy"
-        scene = "scene-chapes-k.xml" if variante_k else "scene-fixations-options.xml"
-        mouvements_k = cad / "pieces/atelier-k/mouvements.npz"
+        scene = "scene-compact-k.xml" if variante_k else "scene-fixations-options.xml"
+        mouvements_k = cad / "pieces/atelier-k/mouvements-compact.npz"
         self.durees_cycle = durees_cycle
         self.modele = modele_atelier(cad / scene)
         self.donnees = mj.MjData(self.modele)

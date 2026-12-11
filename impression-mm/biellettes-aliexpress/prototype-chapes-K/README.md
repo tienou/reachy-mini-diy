@@ -4,6 +4,10 @@
 
 ## Montage
 
+Pour la coque AliExpress K raccourcie de **1,25 mm**, imprimer une [jupe avec les onze ancrages](coque-prototype/jupe-supports-K.stl) et une [bague inférieure du MakerMind](coque-prototype/bague-inferieure-HP-K.stl) à 100 %, en millimètres. Utiliser cette jupe à la place de la jupe commune. Sur la bague, orienter le dégagement de 1,2 mm vers la Servo 2040 et celui de 1,6 mm vers le fil du DHT22.
+
+Sur les 5 581 poses simulées du dodo, du réveil et des gestes, le jeu minimal avec les pièces mobiles atteint **3,40 mm pour la jupe**, **3,63 mm pour les cordons JR** et **3,23 mm pour le câble USB**. À la sortie de la Servo 2040, le montage admet **2,70 mm entre un cordon JR et la fiche fixe voisine**, pour un cordon plat modélisé à 2,00 mm d’épaisseur. Les mesures sur les cordons concernent les 32 premiers millimètres après les fiches. [Mesures de la jupe et des cordons](controle-jupe-cordons-125.json)
+
 Le principe de Varshil est de fixer une bille creuse au bras du servo, de monter une chape à chaque bout d’une tige filetée M3, puis de régler les six tiges à la même longueur entre centres. Ici, l’entraxe des biellettes est de **85 mm** et celui du bras est de **40 mm**. Le même bras se monte sur les six MG90S. Les douze chapes sont du type **K 3 mm L15 mm M3**. [Guide d’assemblage de Varshil, étapes 2.3, 2.4 et 4.1](https://github.com/vjg28/diy-reachy-mini/blob/e7bf22fddf20b0f9c679d15e6afb067a741e6447/4-assembly/ASSEMBLY.md)
 
 | Pièce du prototype | Modification |
@@ -24,7 +28,7 @@ Le principe de Varshil est de fixer une bille creuse au bras du servo, de monter
 
 Le cylindre utilisé pour la chape englobe aussi la bille et son alésage. Il recoupe la tête de sa propre vis dans la simulation. Les cotes du vendeur ne permettent pas de départager une interférence réelle avec le plastique et le volume vide autour de la bille. Raccourcir une vis côté écrou conserve la position de sa tête.
 
-### Résultats sur l’empilage Pi 4, Servo 2040 et MakerMind
+### Résultats de référence avant le raccourcissement de la jupe
 
 | Contrôle | Minimum relevé avec marge numérique |
 |---|---:|
@@ -41,3 +45,7 @@ La simulation couvre 5 581 poses, dont 1 527 poses distinctes des 20 émotions e
 Le calcul emploie les inerties et frottements du modèle de référence. Les commandes des expressions gardent leurs amplitudes d’origine. Le recalage du zéro mécanique des six bras figure dans le champ `calage` du relevé. À partir de la bêta 37, le choix **AliExpress K · M3** dans l’Atelier affiche cette géométrie avec le cycle et les émotions mesurés. Le rayon minimal de la ligne centrale du faisceau Ø9 atteint 6,02 mm avec le réglage de 167 mm. Vérifier ce coude avec les câbles réels. La résistance du PLA, les tolérances des pièces imprimées et le débattement du lot de chapes demandent aussi un essai réel.
 
 [Mesures du prototype](mesures.json) · [Étude des premiers bras](../analyse-empilage-et-emotions.md)
+
+### Supports des antennes
+
+Pour JR15 et JR17, imprimer [le support gauche](coque-prototype/support-antenne-gauche.stl) et [le support droit](coque-prototype/support-antenne-droit.stl) à la place des deux supports communs. Poser les fils dans les passages ouverts avant de visser les moteurs. [Cotes et contrôle des mouvements](../../../pollen-diy/etudes/cablage-atelier-k/supports-antennes-ouverts/README.md).

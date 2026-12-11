@@ -1,0 +1,184 @@
+{
+  "fixes": {
+    "JR15": [
+      [
+        0.0,
+        "antenna_holder_l_3dprint"
+      ],
+      [
+        2.928,
+        "head_back_3dprint"
+      ],
+      [
+        3.014,
+        "flex_xiao"
+      ]
+    ],
+    "JR17": [
+      [
+        0.0,
+        "antenna_holder_r_3dprint"
+      ],
+      [
+        1.602,
+        "head_back_3dprint"
+      ],
+      [
+        1.733,
+        "nappe_flex"
+      ]
+    ]
+  },
+  "phases": {
+    "descente": {
+      "poses": 396,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "repos": {
+      "poses": 121,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "reveil": {
+      "poses": 1989,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "oui+": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "oui-": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "curiosite+": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "curiosite-": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "non+": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "non-": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "expressions_atelier": {
+      "poses": 1527,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    }
+  },
+  "entre_cordons": {
+    "JR15/JR17": 0.368
+  },
+  "essai_non_adopte": true,
+  "details_tete_mm": {
+    "JR15": {
+      "antenna_holder_l_3dprint": 0.0,
+      "head_back_3dprint": 2.9281,
+      "nappe_flex": 3.8763,
+      "flex_xiao": 3.0137,
+      "flex_circular4": 3.6555
+    },
+    "JR17": {
+      "antenna_holder_r_3dprint": 0.0,
+      "head_back_3dprint": 1.6025,
+      "nappe_flex": 1.7332,
+      "flex_xiao": 2.2447,
+      "flex_circular4": 3.7232
+    }
+  }
+}

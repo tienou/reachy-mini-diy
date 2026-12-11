@@ -20,6 +20,9 @@ def construire(sortie):
     listing = subprocess.check_output(["git", "ls-files", "-z", "--", *RESSOURCES], cwd=ROOT)
     chemins = (Path(p.decode()) for p in listing.split(b"\0") if p)
     fichiers = {p: p for p in chemins if p.suffix != ".py"}
+    kit_k = Path("impression-mm/biellettes-aliexpress/prototype-chapes-K")
+    for nom in ("coque-prototype/support-antenne-gauche.stl", "coque-prototype/support-antenne-droit.stl", "coque-prototype/jupe-supports-K.stl", "coque-prototype/bague-inferieure-HP-K.stl", "controle-jupe-cordons-125.json"):
+        fichiers[kit_k / nom] = kit_k / nom
     fichiers[Path("LIRE-AVANT-IMPRESSION.md")] = Path("impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md")
     for stl in ("Bride-HP-imprimer-3.stl", "Jupe-supports-Pi-Servo-HP.stl", "Plateau-guides-lacet.stl"):
         fichiers[EMPILAGE / stl] = PIECES / stl

@@ -1,0 +1,155 @@
+{
+  "jeu_entre_cordons_mm": 1.529570028219636,
+  "fixes_mm": {
+    "JR15": {
+      "nappe_flex": 3.1998,
+      "flex_xiao": 1.8232,
+      "flex_circular4": 2.0588,
+      "head_back_3dprint": 2.2225,
+      "head_front_3dprint": 30.075
+    },
+    "JR17": {
+      "nappe_flex": 3.2298,
+      "flex_xiao": 1.4035,
+      "flex_circular4": 2.1504,
+      "head_back_3dprint": 1.9635,
+      "head_front_3dprint": 29.9497
+    }
+  },
+  "phases": {
+    "descente": {
+      "poses": 396,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "repos": {
+      "poses": 121,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "reveil": {
+      "poses": 1989,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "oui+": {
+      "poses": 258,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "oui-": {
+      "poses": 258,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "curiosite+": {
+      "poses": 258,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "curiosite-": {
+      "poses": 258,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "non+": {
+      "poses": 258,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "non-": {
+      "poses": 258,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "expressions_atelier": {
+      "poses": 1527,
+      "jeux_mobiles_mm_bornes_a_8": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    }
+  },
+  "support_nappe_mm": {
+    "JR15": 3.0889,
+    "JR17": 3.0922
+  }
+}

@@ -43,6 +43,30 @@ def sommets_visuels(points):
     return sorted(garder)
 
 
+def voie_du_cou(faisceau, entree, sortie):
+    """Transporter le plat du cordon dans le Ø9 et raccorder ses deux ancrages."""
+    t = np.gradient(faisceau,axis=0)
+    t /= np.linalg.norm(t,axis=1)[:,None]
+    depart = entree-faisceau[0]
+    arrivee = sortie-faisceau[-1]
+    normal = depart-t[0]*(depart@t[0])
+    normales = []
+    for axe in t:
+        normal = normal-axe*(normal@axe)
+        normal /= np.linalg.norm(normal)
+        normales.append(normal)
+    normales = np.array(normales)
+    angle = np.arctan2(np.cross(normales[-1],arrivee)@t[-1],normales[-1]@arrivee)
+    arc = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(faisceau,axis=0),axis=1))]
+    phase = angle*arc[:,None]/arc[-1]
+    n = np.cos(phase)*normales + np.sin(phase)*np.cross(t,normales)
+    # Centres à ±1,17 mm. Avec le ruban à plat, son coin extérieur
+    # reste à hypot(3,625 ; 1,025+1,17) = 4,24 mm de l'axe de la gaine.
+    points = faisceau+.00117*n
+    points[0],points[-1] = entree,sortie
+    return points
+
+
 class Passage:
     def __init__(self, trace, neutre):
         debut, fin = trace["sorties_prises_mm"]
@@ -83,6 +107,21 @@ class Cablage:
         self.passages = {}
         self.catalogue = {}
         self.maillages = {}
+        self.sorties_carte = {}
+        self.complets = {}
+        self.amorces = {}
+        kit = HERE.parent/"pollen-diy/pieces/atelier-k"
+        compact = mj.mj_name2id(modele,mj.mjtObj.mjOBJ_GEOM,"suite_USB") >= 0
+        if compact:
+            suites = json.loads((kit/"trajets-connecteurs.json").read_bytes())
+            bouts = json.loads((kit/"terminaisons-mobiles.json").read_bytes())
+            with np.load(HERE/"guide-jr/lacet.npz") as archive:
+                self.boucle = archive["points_mm"].astype(float)/1000
+                self.rayon_boucle = float(archive["rayon_mm"])/1000
+        def local(points, nom):
+            b = neutre.body(nom)
+            return (np.asarray(points)/1000-b.xpos) @ b.xmat.reshape(3,3)
+        self.entree_par_liaison = {}
         self.sol = modele.geom("floor").id
         for i, trace in enumerate(routes):
             a, b = trace["de"], trace["vers"]
@@ -93,12 +132,41 @@ class Cablage:
                 trace = dict(de=a, vers=b, points_mm=points[1:-1],
                              sorties_prises_mm=[points[0], points[-1]],
                              rayon_enveloppe_mm=cordon["rayon_enveloppe_mm"])
+            if compact and a == "jonction tête" and b in ("antenne G","antenne D"):
+                continue
             ident = {("JR 5", "S3"): "S3", ("LED", "Henge"): "VOYANT"}.get((a, b), f"R{i+1}")
-            self.passages[ident] = Passage(trace, neutre)
             rgb = colorsys.hsv_to_rgb((i*.618034 + .04) % 1, .77, 1.)
             rgb = {"S3": (.04,.81,.89), "VOYANT": (1.,.76,.12)}.get(ident, rgb)
             self.catalogue[ident] = dict(de=a, vers=b, couleur=rgb,
                                          option=a in GROUPES_OPTIONS or b in GROUPES_OPTIONS)
+            prise = a.replace(" ", "") if a.startswith("JR ") else "USB" if b == "USB Servo" else None
+            if prise and mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "cordon_" + prise) >= 0:
+                local_id = "ENTREE_" + prise
+                sites = [modele.site(prise+"_"+s).id for s in ("debut","milieu","fin")]
+                geom = modele.geom("cordon_"+prise).id
+                self.maillages[geom] = ident
+                self.amorces[geom] = local_id
+                self.entree_par_liaison[ident] = local_id
+                self.sorties_carte[local_id] = sites
+                self.catalogue[local_id] = dict(nom=f"Servo 2040 · {prise} · 32 mm", de=f"Servo 2040 · {prise}",
+                                               vers="32 mm", couleur=rgb, option=False)
+                if compact:
+                    points = suites[prise]
+                    self.maillages[modele.geom("suite_"+prise).id] = ident
+                    fin = None
+                    if prise in bouts:
+                        support = PIED if prise=="JR13" else TETE
+                        fin = local(bouts[prise],support)
+                        if support==TETE:
+                            self.maillages[modele.geom("terminaison_"+prise).id] = ident
+                    self.complets[ident] = (prise,local(points,TORSE),fin)
+                    cible = {"USB":"Pi 4 · USB-A","JR13":"MG90S de lacet",
+                             "JR15":"MG90S antenne gauche","JR17":"MG90S antenne droite"}.get(prise,"MG90S "+b)
+                    self.catalogue[ident].update(nom=f"{prise} → {cible}",de=f"Servo 2040 · {prise}",vers=cible,complet=True)
+                    if prise in ("JR15","JR17"):
+                        self.catalogue[ident]["nom"] += " · support ouvert · sortie de 4,5 à 6 mm"
+                    continue
+            self.passages[ident] = Passage(trace, neutre)
             if b == "NFC":
                 self.maillages[modele.geom("liaison_grove_nfc").id] = ident
         for ident, nom, couleur, geom, de, vers in (
@@ -118,6 +186,9 @@ class Cablage:
             if geom.objtype != mj.mjtObj.mjOBJ_GEOM or geom.objid == self.sol:
                 continue
             ident = self.maillages.get(geom.objid)
+            entree = self.amorces.get(geom.objid)
+            if entree in selection and ident not in selection:
+                ident = entree
             if ident in selection:
                 geom.segid = self.indices[ident]
                 geom.rgba[:] = (*self.catalogue[ident]["couleur"], 1.)
@@ -130,8 +201,38 @@ class Cablage:
         for ident in self.catalogue:
             if ident not in selection:
                 continue
-            if ident == "FAISCEAU":
+            if ident in self.complets:
+                prise,local,fin = self.complets[ident]
+                torse = donnees.body(TORSE)
+                ligne = local @ torse.xmat.reshape(3,3).T + torse.xpos
+                debut = donnees.site_xpos[self.sorties_carte["ENTREE_"+prise][0]]
+                cible = ligne[-1]
+                mobile = None
+                if prise in ("JR15","JR17"):
+                    tete = donnees.body(TETE)
+                    cible = fin[-1] @ tete.xmat.reshape(3,3).T + tete.xpos
+                    # Les deux conducteurs empruntent la même gaine du cou.
+                    haut = fin[0] @ tete.xmat.reshape(3,3).T + tete.xpos
+                    mobile = voie_du_cou(faisceau,ligne[-1],haut)
+                    rayon = .001025
+                elif prise=="JR13":
+                    angle = np.clip(np.rad2deg(donnees.joint("yaw_body").qpos.item())+90,0,180)
+                    i = min(int(angle),179)
+                    alpha = angle-i
+                    boucle = (1-alpha)*self.boucle[i]+alpha*self.boucle[i+1]
+                    pied = donnees.body(PIED)
+                    fin_monde = fin @ pied.xmat.reshape(3,3).T + pied.xpos
+                    cible = fin_monde[-1]
+                    mobile,rayon = np.vstack([boucle[::-1],fin_monde[1:]]),self.rayon_boucle
+                reperes[ident] = (debut,ligne[len(ligne)//2],cible)
+                if mobile is None:
+                    continue
+                points = mobile
+            elif ident == "FAISCEAU":
                 points, rayon = faisceau, .0045
+            elif ident in self.sorties_carte:
+                reperes[ident] = donnees.site_xpos[self.sorties_carte[ident]].copy()
+                continue
             elif ident in self.passages:
                 passage = self.passages[ident]
                 points, rayon = passage.courbe(donnees), passage.rayon
@@ -139,9 +240,10 @@ class Cablage:
                 tete = donnees.site("head")
                 reperes[ident] = np.asarray(REPERES_TETE[ident]) @ tete.xmat.reshape(3,3).T / 1000 + tete.xpos
                 continue
-            arc = np.r_[0., np.linalg.norm(np.diff(points, axis=0), axis=1).cumsum()]
-            milieu = np.array([np.interp(arc[-1]/2, arc, axe) for axe in points.T])
-            reperes[ident] = (points[0], milieu, points[-1])
+            if ident not in self.complets:
+                arc = np.r_[0., np.linalg.norm(np.diff(points, axis=0), axis=1).cumsum()]
+                milieu = np.array([np.interp(arc[-1]/2, arc, axe) for axe in points.T])
+                reperes[ident] = (points[0], milieu, points[-1])
             couleur = np.array([*self.catalogue[ident]["couleur"], 1.], dtype=np.float32)
             for debut, fin in zip(points, points[1:]):
                 geom = scene.geoms[scene.ngeom]

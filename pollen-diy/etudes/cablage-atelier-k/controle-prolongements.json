@@ -1,0 +1,878 @@
+{
+  "fixes": {
+    "USB": [
+      [
+        1.441,
+        "body_down_3dprint/body_down_3dprint"
+      ],
+      [
+        1.657,
+        "fil_option_dht22"
+      ],
+      [
+        2.15,
+        "jupe_K_125"
+      ]
+    ],
+    "JR11": [
+      [
+        1.241,
+        "jupe_K_125"
+      ],
+      [
+        1.951,
+        "servo2040_cablee"
+      ],
+      [
+        3.03,
+        "cordon_JR9"
+      ]
+    ],
+    "JR9": [
+      [
+        0.595,
+        "servo2040_cablee"
+      ],
+      [
+        1.647,
+        "mg90s_stewart_6"
+      ],
+      [
+        2.026,
+        "jupe_K_125"
+      ]
+    ],
+    "JR7": [
+      [
+        0.983,
+        "cordon_USB"
+      ],
+      [
+        2.363,
+        "fil_option_dht22"
+      ],
+      [
+        2.37,
+        "makermind"
+      ]
+    ],
+    "JR5": [
+      [
+        1.03,
+        "servo2040_cablee"
+      ],
+      [
+        1.109,
+        "cordon_JR3"
+      ],
+      [
+        1.832,
+        "mg90s_stewart_4"
+      ]
+    ],
+    "JR3": [
+      [
+        0.374,
+        "bague_HP_K"
+      ],
+      [
+        0.374,
+        "makermind"
+      ],
+      [
+        1.535,
+        "jupe_K_125"
+      ]
+    ],
+    "JR1": [
+      [
+        1.155,
+        "jupe_K_125"
+      ],
+      [
+        1.595,
+        "pi-axial"
+      ],
+      [
+        3.03,
+        "cordon_JR3"
+      ]
+    ],
+    "JR13": [
+      [
+        1.586,
+        "jupe_K_125"
+      ],
+      [
+        3.18,
+        "fil_option_dht22"
+      ],
+      [
+        4.305,
+        "makermind"
+      ]
+    ],
+    "JR17": [
+      [
+        0.0,
+        "servo2040_cablee"
+      ],
+      [
+        2.316,
+        "mg90s_stewart_1"
+      ],
+      [
+        3.03,
+        "cordon_JR15"
+      ]
+    ],
+    "JR15": [
+      [
+        0.0,
+        "servo2040_cablee"
+      ],
+      [
+        2.176,
+        "cordon_JR5"
+      ],
+      [
+        2.345,
+        "mg90s_stewart_2"
+      ]
+    ]
+  },
+  "phases": {
+    "descente": {
+      "poses": 396,
+      "jeux": {
+        "USB": [
+          3.6595,
+          [
+            "S3_adaptateur",
+            53
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          4.8099,
+          [
+            "S5_adaptateur",
+            395
+          ]
+        ],
+        "JR7": [
+          3.4494,
+          [
+            "S3_adaptateur",
+            52
+          ]
+        ],
+        "JR5": [
+          5.6814,
+          [
+            "S4_fixations_m2",
+            0
+          ]
+        ],
+        "JR3": [
+          5.2983,
+          [
+            "S4_adaptateur",
+            53
+          ]
+        ],
+        "JR1": [
+          5.0595,
+          [
+            "S1_adaptateur",
+            233
+          ]
+        ],
+        "JR13": [
+          5.0272,
+          [
+            "bielle_4_bas",
+            228
+          ]
+        ],
+        "JR17": [
+          3.6345,
+          [
+            "bielle_6_tige",
+            395
+          ]
+        ],
+        "JR15": [
+          5.5442,
+          [
+            "S2_adaptateur",
+            395
+          ]
+        ]
+      }
+    },
+    "repos": {
+      "poses": 121,
+      "jeux": {
+        "USB": [
+          5.5996,
+          [
+            "S3_adaptateur",
+            0
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          4.8099,
+          [
+            "S5_adaptateur",
+            0
+          ]
+        ],
+        "JR7": [
+          4.5397,
+          [
+            "S3_adaptateur",
+            0
+          ]
+        ],
+        "JR5": [
+          6.8128,
+          [
+            "S4_fixations_m2",
+            1
+          ]
+        ],
+        "JR3": [
+          5.4969,
+          [
+            "S4_adaptateur",
+            94
+          ]
+        ],
+        "JR1": [
+          6.1807,
+          [
+            "S1_adaptateur",
+            60
+          ]
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            60
+          ]
+        ],
+        "JR17": [
+          3.6345,
+          [
+            "bielle_6_tige",
+            0
+          ]
+        ],
+        "JR15": [
+          5.5442,
+          [
+            "S2_adaptateur",
+            0
+          ]
+        ]
+      }
+    },
+    "reveil": {
+      "poses": 1989,
+      "jeux": {
+        "USB": [
+          3.6595,
+          [
+            "S3_adaptateur",
+            446
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          4.84,
+          [
+            "S5_adaptateur",
+            6
+          ]
+        ],
+        "JR7": [
+          3.4494,
+          [
+            "S3_adaptateur",
+            447
+          ]
+        ],
+        "JR5": [
+          5.6804,
+          [
+            "S4_fixations_m2",
+            592
+          ]
+        ],
+        "JR3": [
+          5.2983,
+          [
+            "S4_adaptateur",
+            416
+          ]
+        ],
+        "JR1": [
+          6.1839,
+          [
+            "S1_adaptateur",
+            6
+          ]
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            314
+          ]
+        ],
+        "JR17": [
+          3.6442,
+          [
+            "bielle_6_tige",
+            19
+          ]
+        ],
+        "JR15": [
+          5.5752,
+          [
+            "S2_adaptateur",
+            6
+          ]
+        ]
+      }
+    },
+    "oui+": {
+      "poses": 258,
+      "jeux": {
+        "USB": [
+          3.7193,
+          [
+            "S3_adaptateur",
+            2
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          8.0,
+          null
+        ],
+        "JR7": [
+          3.4891,
+          [
+            "S3_adaptateur",
+            2
+          ]
+        ],
+        "JR5": [
+          5.6804,
+          [
+            "S4_fixations_m2",
+            80
+          ]
+        ],
+        "JR3": [
+          5.3024,
+          [
+            "S4_adaptateur",
+            2
+          ]
+        ],
+        "JR1": [
+          8.0,
+          null
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            46
+          ]
+        ],
+        "JR17": [
+          7.4052,
+          [
+            "S1_adaptateur",
+            0
+          ]
+        ],
+        "JR15": [
+          7.2225,
+          [
+            "S1_adaptateur",
+            0
+          ]
+        ]
+      }
+    },
+    "oui-": {
+      "poses": 258,
+      "jeux": {
+        "USB": [
+          3.6595,
+          [
+            "S3_adaptateur",
+            100
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          8.0,
+          null
+        ],
+        "JR7": [
+          3.4494,
+          [
+            "S3_adaptateur",
+            97
+          ]
+        ],
+        "JR5": [
+          5.6897,
+          [
+            "S4_fixations_m2",
+            0
+          ]
+        ],
+        "JR3": [
+          5.2983,
+          [
+            "S4_adaptateur",
+            171
+          ]
+        ],
+        "JR1": [
+          8.0,
+          null
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            194
+          ]
+        ],
+        "JR17": [
+          6.6503,
+          [
+            "S1_adaptateur",
+            151
+          ]
+        ],
+        "JR15": [
+          6.6491,
+          [
+            "bielle_1_bas",
+            151
+          ]
+        ]
+      }
+    },
+    "curiosite+": {
+      "poses": 258,
+      "jeux": {
+        "USB": [
+          3.6947,
+          [
+            "S3_adaptateur",
+            239
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          8.0,
+          null
+        ],
+        "JR7": [
+          3.4697,
+          [
+            "S3_adaptateur",
+            239
+          ]
+        ],
+        "JR5": [
+          5.6822,
+          [
+            "S4_fixations_m2",
+            245
+          ]
+        ],
+        "JR3": [
+          5.2993,
+          [
+            "S4_adaptateur",
+            112
+          ]
+        ],
+        "JR1": [
+          8.0,
+          null
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            129
+          ]
+        ],
+        "JR17": [
+          7.1185,
+          [
+            "S1_adaptateur",
+            223
+          ]
+        ],
+        "JR15": [
+          7.0848,
+          [
+            "S1_adaptateur",
+            222
+          ]
+        ]
+      }
+    },
+    "curiosite-": {
+      "poses": 258,
+      "jeux": {
+        "USB": [
+          3.6665,
+          [
+            "S3_adaptateur",
+            116
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          8.0,
+          null
+        ],
+        "JR7": [
+          3.453,
+          [
+            "S3_adaptateur",
+            116
+          ]
+        ],
+        "JR5": [
+          5.6804,
+          [
+            "S4_fixations_m2",
+            61
+          ]
+        ],
+        "JR3": [
+          5.3007,
+          [
+            "S4_adaptateur",
+            240
+          ]
+        ],
+        "JR1": [
+          8.0,
+          null
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            129
+          ]
+        ],
+        "JR17": [
+          7.4052,
+          [
+            "S1_adaptateur",
+            0
+          ]
+        ],
+        "JR15": [
+          7.2225,
+          [
+            "S1_adaptateur",
+            0
+          ]
+        ]
+      }
+    },
+    "non+": {
+      "poses": 258,
+      "jeux": {
+        "USB": [
+          3.6987,
+          [
+            "S3_adaptateur",
+            251
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          8.0,
+          null
+        ],
+        "JR7": [
+          3.4719,
+          [
+            "S3_adaptateur",
+            250
+          ]
+        ],
+        "JR5": [
+          5.6846,
+          [
+            "S4_fixations_m2",
+            257
+          ]
+        ],
+        "JR3": [
+          5.3,
+          [
+            "S4_adaptateur",
+            138
+          ]
+        ],
+        "JR1": [
+          8.0,
+          null
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            49
+          ]
+        ],
+        "JR17": [
+          7.1537,
+          [
+            "S1_adaptateur",
+            182
+          ]
+        ],
+        "JR15": [
+          7.0999,
+          [
+            "S1_adaptateur",
+            182
+          ]
+        ]
+      }
+    },
+    "non-": {
+      "poses": 258,
+      "jeux": {
+        "USB": [
+          3.6736,
+          [
+            "S3_adaptateur",
+            127
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          8.0,
+          null
+        ],
+        "JR7": [
+          3.4578,
+          [
+            "S3_adaptateur",
+            127
+          ]
+        ],
+        "JR5": [
+          5.6804,
+          [
+            "S4_fixations_m2",
+            174
+          ]
+        ],
+        "JR3": [
+          5.3017,
+          [
+            "S4_adaptateur",
+            257
+          ]
+        ],
+        "JR1": [
+          7.8224,
+          [
+            "mg90s_yaw",
+            129
+          ]
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            39
+          ]
+        ],
+        "JR17": [
+          7.4052,
+          [
+            "S1_adaptateur",
+            0
+          ]
+        ],
+        "JR15": [
+          7.2225,
+          [
+            "S1_adaptateur",
+            0
+          ]
+        ]
+      }
+    },
+    "expressions_atelier": {
+      "poses": 1527,
+      "jeux": {
+        "USB": [
+          3.6595,
+          [
+            "S3_adaptateur",
+            940
+          ]
+        ],
+        "JR11": [
+          8.0,
+          null
+        ],
+        "JR9": [
+          8.0,
+          null
+        ],
+        "JR7": [
+          3.4494,
+          [
+            "S3_adaptateur",
+            938
+          ]
+        ],
+        "JR5": [
+          5.6804,
+          [
+            "S4_fixations_m2",
+            147
+          ]
+        ],
+        "JR3": [
+          5.2989,
+          [
+            "S4_adaptateur",
+            942
+          ]
+        ],
+        "JR1": [
+          7.8381,
+          [
+            "mg90s_yaw",
+            1383
+          ]
+        ],
+        "JR13": [
+          5.0467,
+          [
+            "plateau_rotation_modifie",
+            598
+          ]
+        ],
+        "JR17": [
+          6.8922,
+          [
+            "S1_adaptateur",
+            942
+          ]
+        ],
+        "JR15": [
+          6.9879,
+          [
+            "S1_adaptateur",
+            942
+          ]
+        ]
+      }
+    }
+  },
+  "entre_cordons": {
+    "USB/JR11": 0.656,
+    "USB/JR9": 0.574,
+    "USB/JR7": 0.8,
+    "USB/JR5": 1.998,
+    "USB/JR3": 0.636,
+    "USB/JR1": 3.846,
+    "USB/JR13": 2.56,
+    "USB/JR17": 44.772,
+    "USB/JR15": 42.636,
+    "JR11/JR9": 0.352,
+    "JR11/JR7": 8.11,
+    "JR11/JR5": 15.35,
+    "JR11/JR3": 1.788,
+    "JR11/JR1": 20.784,
+    "JR11/JR13": 0.826,
+    "JR11/JR17": 29.807,
+    "JR11/JR15": 27.531,
+    "JR9/JR7": 0.688,
+    "JR9/JR5": 4.457,
+    "JR9/JR3": 1.73,
+    "JR9/JR1": 1.094,
+    "JR9/JR13": 10.27,
+    "JR9/JR17": 24.524,
+    "JR9/JR15": 27.431,
+    "JR7/JR5": 0.927,
+    "JR7/JR3": 0.235,
+    "JR7/JR1": 0.407,
+    "JR7/JR13": 15.35,
+    "JR7/JR17": 36.105,
+    "JR7/JR15": 32.708,
+    "JR5/JR3": 0.952,
+    "JR5/JR1": 0.441,
+    "JR5/JR13": 14.951,
+    "JR5/JR17": 40.419,
+    "JR5/JR15": 33.409,
+    "JR3/JR1": 0.44,
+    "JR3/JR13": 5.131,
+    "JR3/JR17": 0.573,
+    "JR3/JR15": 1.011,
+    "JR1/JR13": 2.689,
+    "JR1/JR17": 1.508,
+    "JR1/JR15": 10.833,
+    "JR13/JR17": 26.807,
+    "JR13/JR15": 25.723,
+    "JR17/JR15": 1.304
+  },
+  "jeu_JR1_carte_mm": 3.2919
+}
