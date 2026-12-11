@@ -16,8 +16,9 @@ MESURES = ROOT / "build/analyse-chapes-K" / TAG
 SORTIE = CAD / "pieces/atelier-k"
 
 
-def scene():
-    robot = ET.parse(SOURCE / (TAG + "-robot.xml"))
+def scene(robot=None, source=SOURCE, suffixe="chapes-k"):
+    if robot is None:
+        robot = ET.parse(SOURCE / (TAG + "-robot.xml"))
     assets = robot.find("asset")
     utilises = {g.get("mesh") for g in robot.iter("geom")}
     SORTIE.mkdir(parents=True, exist_ok=True)
@@ -29,9 +30,11 @@ def scene():
         if a.tag == "mesh" and a.get("name") not in utilises:
             assets.remove(a)
         elif a.get("file"):
-            fichier = (SOURCE / a.get("file")).resolve()
+            fichier = (source / a.get("file")).resolve()
             cle = hashlib.sha256(fichier.read_bytes()).digest()
             cible = connus.get(cle)
+            if fichier.is_relative_to(CAD) and not fichier.is_relative_to(CAD / "etudes"):
+                cible = fichier
             if cible is None:
                 cible = SORTIE / (cle.hex()[:12] + "-" + fichier.name)
                 shutil.copyfile(fichier, cible)
@@ -48,16 +51,16 @@ def scene():
         elif nom == "couvercle_etage":
             g.set("material", "body_down_3dprint_material")
     decor = ET.parse(CAD / "scene-fixations-options.xml")
-    decor.find("include").set("file", "robot-chapes-k.xml")
-    decor.write(CAD / "scene-chapes-k.xml", encoding="utf-8", xml_declaration=True)
-    robot.write(CAD / "robot-chapes-k.xml", encoding="utf-8", xml_declaration=True)
+    decor.find("include").set("file", f"robot-{suffixe}.xml")
+    decor.write(CAD / f"scene-{suffixe}.xml", encoding="utf-8", xml_declaration=True)
+    robot.write(CAD / f"robot-{suffixe}.xml", encoding="utf-8", xml_declaration=True)
 
 
-def mouvements():
+def mouvements(source=SOURCE / (TAG + ".xml"), mesures=MESURES, nom_fichier="mouvements.npz"):
     sys.path.insert(0, str(CAD))
     from faisceau import mesurer
 
-    modele = mj.MjModel.from_xml_path(str(SOURCE / (TAG + ".xml")))
+    modele = mj.MjModel.from_xml_path(str(source))
     donnees = mj.MjData(modele)
     mj.mj_forward(modele, donnees)
     guides = np.array([[46.15,35.94,106.65], [45.15,42.14,113.35], [44.40,49.37,121.89]])
@@ -72,11 +75,11 @@ def mouvements():
         def resultat(self):
             return {}
 
-    with np.load(MESURES / "poses.npz") as poses:
+    with np.load(mesures / "poses.npz") as poses:
         traces = {"descente": np.vstack((poses["descente"], poses["repos"][-1])),
                   "levee": poses["reveil"]}
         for nom in ("oui+", "oui-", "non+", "non-", "curiosite+", "curiosite-"):
-            with np.load(MESURES / (nom + ".npz")) as archive:
+            with np.load(mesures / (nom + ".npz")) as archive:
                 traces[nom] = archive["poses"][:105:2]
     for nom, poses in list(traces.items()):
         courbes = []
@@ -86,7 +89,7 @@ def mouvements():
         if bilan["poses_impossibles"] or len(courbes) != len(poses):
             raise ValueError(f"Faisceau incomplet pendant {nom}")
         traces["cable_" + nom] = np.asarray(courbes, dtype=np.float32)
-    np.savez_compressed(SORTIE / "mouvements.npz", **traces)
+    np.savez_compressed(SORTIE / nom_fichier, **traces)
 
 
 if __name__ == "__main__":

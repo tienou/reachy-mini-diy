@@ -1,0 +1,167 @@
+{
+  "fixes": {
+    "JR15": [
+      [
+        0.0,
+        "antenna_holder_l_3dprint"
+      ],
+      [
+        3.466,
+        "head_back_3dprint"
+      ],
+      [
+        3.635,
+        "nappe_flex"
+      ]
+    ],
+    "JR17": [
+      [
+        0.0,
+        "antenna_holder_r_3dprint"
+      ],
+      [
+        2.497,
+        "head_back_3dprint"
+      ],
+      [
+        2.843,
+        "nappe_flex"
+      ]
+    ]
+  },
+  "phases": {
+    "descente": {
+      "poses": 396,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "repos": {
+      "poses": 121,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "reveil": {
+      "poses": 1989,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "oui+": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "oui-": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "curiosite+": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "curiosite-": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "non+": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "non-": {
+      "poses": 258,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    },
+    "expressions_atelier": {
+      "poses": 1527,
+      "jeux": {
+        "JR15": [
+          8.0,
+          null
+        ],
+        "JR17": [
+          8.0,
+          null
+        ]
+      }
+    }
+  },
+  "entre_cordons": {
+    "JR15/JR17": 0.998
+  }
+}

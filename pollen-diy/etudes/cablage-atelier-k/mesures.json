@@ -1,0 +1,61 @@
+{
+  "unites": "mm",
+  "type": "minima observés aux poses enregistrées",
+  "scene": "pollen-diy/scene-chapes-k.xml",
+  "nombre_poses": 5581,
+  "cosses_et_departs_vers_bras_et_bielles": [
+    4.4188642086910415,
+    "S2_adaptateur",
+    "reveil",
+    387
+  ],
+  "hp_et_bague_vers_bras_et_bielles": [
+    3.061725397916763,
+    "bielle_1_haut",
+    "descente",
+    395
+  ],
+  "abaissement_mecanisme_face_couronne_S1": {
+    "0": [
+      3.0616939179956026,
+      "bielle_1_haut",
+      "descente",
+      395
+    ],
+    "1": [
+      2.0617987886931988,
+      "bielle_1_haut",
+      "descente",
+      395
+    ],
+    "2": [
+      1.0619036593908076,
+      "bielle_1_haut",
+      "descente",
+      395
+    ],
+    "3": [
+      0.06200853008839616,
+      "bielle_1_haut",
+      "descente",
+      395
+    ],
+    "5": [
+      0.0,
+      "bielle_1_haut",
+      "descente",
+      328
+    ]
+  },
+  "deplacement_hp_vers_carte": {
+    "0": 3.162,
+    "1": 2.299,
+    "2": 1.436,
+    "3": 0.573,
+    "5": 0.0
+  },
+  "deplacement_carte_vers_support_pi": {
+    "0": 3.077,
+    "1": 2.257
+  }
+}

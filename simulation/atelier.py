@@ -27,7 +27,7 @@ from apercu_pollen import ApercuPollen
 from guide_jr import GuideJR
 from pilote_local import PiloteLocal
 from vue_electronique import VueElectronique
-from pieces_impression import inventaire, montage
+from pieces_impression import inventaire, montage, pieces_compactes
 from conversation import repliquer, ErreurVoix
 from coffre_voix import coffre
 
@@ -121,6 +121,7 @@ class Atelier:
         self.commandes = queue.Queue(maxsize=32)
         self.choix_cables = set()
         self.pieces = sorted(inventaire(HERE.parent/"pollen-diy").items(), key=lambda item: item[0].name)
+        self.pieces_k = pieces_compactes(HERE.parent/"pollen-diy")
         self.image = b""
         self.trame_interactive = b""
         self.etat = b"{}"
@@ -206,10 +207,24 @@ class Atelier:
             mesure = mesures.get(fichier.name)
             if mesure and mesure["mm"] == echelle and mesure["sha256"] == hashlib.sha256(fichier.read_bytes()).hexdigest():
                 piece["grammesPLA"] = mesure["g"]
+        if self.rotules == "ALIEXPRESS":
+            compactes = montage(HERE.parent/"pollen-diy", self.pieces_k, apercu.modele, neutre, "robot-compact-k.xml")
+            for piece, nom in zip(compactes, ("jupe-supports-K.stl", "bague-inferieure-HP-K.stl",
+                                          "support-antenne-gauche.stl", "support-antenne-droit.stl"), strict=True):
+                piece["nom"] = nom
+            catalogue.extend(compactes)
+            for i, piece in enumerate(catalogue):
+                piece["indexSTL"] = i
+            catalogue = [p for p in catalogue if p["nom"] not in (
+                "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
         self.choix_cables = {"CABLE_" + ident for ident in (*cablage.catalogue, "TOUS", "AUCUN", "GUIDE_JR")}
+        if cablage.sorties_carte:
+            self.choix_cables.add("CABLE_ENTREES_SERVO")
+        if cablage.complets:
+            self.choix_cables.update(("CABLE_CORDONS_SERVO", "CABLE_ANTENNES_FPC"))
         for zone, couleur in self.couleurs.items():
             teinter_piece(apercu.modele, zone, couleur)
         return apercu, pilote, cablage, VueElectronique(apercu.modele)
@@ -252,6 +267,12 @@ class Atelier:
                         self.point_de_vue, self.zoom = vue_robot
                     inspection = choix == "GUIDE_JR"
                     selection = set(cablage.catalogue) if choix == "TOUS" else {choix}
+                    if choix == "ENTREES_SERVO":
+                        selection = set(cablage.sorties_carte)
+                    if choix == "CORDONS_SERVO":
+                        selection = set(cablage.complets)
+                    if choix == "ANTENNES_FPC":
+                        selection = {"FPC"} | {i for i, (prise, _, _) in cablage.complets.items() if prise in ("JR15", "JR17")}
                     selection.difference_update(("AUCUN", "GUIDE_JR"))
                 elif demande in ("FAISCEAU_ON", "FAISCEAU_OFF", "S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"):
                     ident, mode = demande.split("_")
@@ -265,6 +286,7 @@ class Atelier:
                         intention = pilote.intention
                         self.rotules = choix
                         apercu, pilote, cablage, implantation = self.charger_montage()
+                        selection.intersection_update(cablage.catalogue)
                         m, d = apercu.modele, apercu.donnees
                         if intention == "REVEIL":
                             apercu.avancer("REVEIL", 0.)
@@ -377,7 +399,7 @@ class Atelier:
 
 def gestionnaire(atelier):
     parole = threading.Lock()
-    pieces = atelier.pieces
+    pieces = atelier.pieces + atelier.pieces_k
     class Page(BaseHTTPRequestHandler):
         def repondre(self, code, contenu=b"", type_mime="text/plain"):
             self.send_response(code)

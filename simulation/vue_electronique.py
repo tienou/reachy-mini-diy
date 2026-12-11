@@ -72,6 +72,11 @@ class VueElectronique:
                 self.reperes.append((nom, ids[0], famille))
                 for identifiant in ids:
                     self.couleurs[identifiant] = rgb
+        if mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "bague_HP_K") >= 0:
+            self.couleurs[modele.geom("bague_HP_K").id] = [.48, .55, .62]
+            for prise in ["USB", *(f"JR{i}" for i in range(1,18,2))]:
+                identifiant = modele.geom("cordon_" + prise).id
+                self.couleurs[identifiant] = modele.geom_rgba[identifiant, :3].copy()
 
     def eclairer(self, scene):
         for geom in scene.geoms[:scene.ngeom]:

@@ -1,0 +1,71 @@
+﻿ligne;côté;liaison;référence;écart mm;x mm;y mm;z mm
+R1;de;PD;surface du gabarit cartouche-usbc-pd;3.16;-27.0;15.0;7.0
+R1;vers;F1;surface du gabarit porte-fusible-lame-reserve;45.17;-20.0;17.4;8.35
+R2;de;F1 sortie;surface du gabarit porte-fusible-lame-reserve;44.25;-19.0;11.3;8.5
+R2;vers;Q1;surface du gabarit coupure-generale-2814;64.82;-28.0;-45.0;42.0
+R3;de;Q1;surface du gabarit coupure-generale-2814;64.82;-28.0;-45.0;42.0
+R3;vers;Henge entrée;surface du gabarit henge_connectique;69.18;-0.0;-37.0;73.0
+R4;de;Henge;surface du gabarit henge_connectique;69.18;-0.0;37.0;73.0
+R4;vers;F2;surface du gabarit porte-fusible-servos-reserve;58.38;-16.0;-16.8;19.4
+R5;de;F2 sortie;surface du gabarit porte-fusible-servos-reserve;48.52;-5.0;-12.0;19.4
+R5;vers;Q2;surface du gabarit coupure-servos-2815;25.51;45.0;14.0;38.0
+R6;de;Q2;surface du gabarit coupure-servos-2815;25.51;45.0;14.0;38.0
+R6;vers;bornier;surface du gabarit servo2040_cablee;7.78;-23.64;37.71;73.03
+R7;de;Henge;surface du gabarit henge_connectique;69.18;-0.0;37.0;73.0
+R7;vers;Pi 5 V;surface du gabarit pi-axial;18.3;-29.0;55.0;44.0
+R8;de;bascule;surface du gabarit bascule-volume-reserve;0.15;-32.0;-21.0;6.0
+R8;vers;Q1;surface du gabarit coupure-generale-2814;64.82;-28.0;-45.0;42.0
+VOYANT;de;LED;surface du gabarit voyant-3mm-reserve;0.0;-32.0;-31.0;10.0
+VOYANT;vers;Henge;surface du gabarit henge_connectique;69.18;-0.0;37.0;73.0
+R10;de;jack;surface du gabarit jack-audio-volume-reserve;0.0;-29.0;-8.0;7.0
+R10;vers;Pi audio;surface du gabarit pi-axial;10.82;11.0;37.0;48.0
+R11;de;GPIO;surface du gabarit pi-axial;22.65;-50.0;-18.0;45.0
+R11;vers;Q2;surface du gabarit coupure-servos-2815;25.51;45.0;14.0;38.0
+R12;de;Pi USB;surface du gabarit pi-axial;24.41;51.0;-19.0;47.0
+R12;vers;USB Servo;surface du gabarit servo2040_cablee;21.13;-25.21;-38.07;81.38
+R13;de;Pi USB;surface du gabarit pi-axial;24.41;51.0;-19.0;47.0
+R13;vers;reprise cou;repère du faisceau;28.0;46.15;35.94;106.65
+R14;de;GPIO;surface du gabarit pi-axial;22.65;-50.0;-18.0;45.0
+R14;vers;reprise cou;repère du faisceau;28.0;46.15;35.94;106.65
+R15;de;HP;sortie de fil modélisée la plus proche;55.22;5.0;-26.0;100.0
+R15;vers;reprise cou;repère du faisceau;28.0;46.15;35.94;106.65
+R16;de;JR 15;surface du gabarit servo2040_cablee;4.8;-4.17;14.97;82.1
+R16;vers;reprise cou;repère du faisceau;28.0;46.15;35.94;106.65
+R17;de;GPIO;surface du gabarit pi-axial;22.65;-50.0;-18.0;45.0
+R17;vers;DHT22;surface du gabarit DHT22;20.49;33.93;-58.79;110.0
+R18;de;GPIO;surface du gabarit pi-axial;22.65;-50.0;-18.0;45.0
+R18;vers;LTR303;surface du gabarit LTR-303;22.32;-38.0;-51.0;137.0
+R19;de;GPIO;surface du gabarit pi-axial;22.65;-50.0;-18.0;45.0
+R19;vers;radar;surface du gabarit prise_radar;26.4;52.0;30.0;140.0
+R20;de;JR 1;surface du gabarit servo2040_cablee;4.43;-2.84;-24.79;84.85
+R20;vers;S1;surface du gabarit mg90s_stewart_1;28.16;40.0;45.0;56.0
+R21;de;JR 3;surface du gabarit servo2040_cablee;4.78;-3.01;-19.73;84.5
+R21;vers;S2;surface du gabarit mg90s_stewart_2;28.09;20.0;55.0;56.0
+S3;de;JR 5;surface du gabarit servo2040_cablee;5.13;-3.18;-14.66;84.15
+S3;vers;S3;surface du gabarit mg90s_stewart_3;28.1;-58.0;10.0;56.0
+R23;de;JR 7;surface du gabarit servo2040_cablee;5.64;-3.42;-7.45;83.65
+R23;vers;S4;surface du gabarit mg90s_stewart_4;28.1;-58.0;-10.0;56.0
+R24;de;JR 9;surface du gabarit servo2040_cablee;5.99;-3.59;-2.38;83.3
+R24;vers;S5;surface du gabarit mg90s_stewart_5;28.09;20.0;-55.0;56.0
+R25;de;JR 11;surface du gabarit servo2040_cablee;5.66;-3.76;2.69;82.95
+R25;vers;S6;surface du gabarit mg90s_stewart_6;28.16;40.0;-45.0;56.0
+R26;de;JR 13;surface du gabarit servo2040_cablee;5.16;-4.0;9.9;82.45
+R26;vers;lacet;surface du gabarit mg90s_yaw;14.46;20.0;0.0;9.0
+R27;de;JR 17;surface du gabarit servo2040_cablee;4.45;-4.34;20.03;81.75
+R27;vers;reprise cou;repère du faisceau;28.0;46.15;35.94;106.65
+R28;de;Pi USB caméra;surface du gabarit pi-axial;24.12;51.0;-24.0;47.0
+R28;vers;reprise cou;repère du faisceau;28.0;46.15;35.94;106.65
+R29;de;jonction tête;repère du faisceau;9.6;-20.0;-1.0;218.0
+R29;vers;Flex;surface du gabarit flex_xiao;20.84;-35.0;3.0;216.0
+R30;de;jonction tête;repère du faisceau;9.6;-20.0;-1.0;218.0
+R30;vers;caméra;surface du gabarit ov4689_camera;18.15;32.0;-33.0;205.0
+R31;de;jonction tête;repère du faisceau;9.6;-20.0;-1.0;218.0
+R31;vers;GY521;surface du gabarit prise_gy521;26.57;-9.0;-17.0;182.0
+R32;de;jonction tête;repère du faisceau;9.6;-20.0;-1.0;218.0
+R32;vers;NFC;surface du gabarit lecteur_pn532;24.57;10.0;-36.0;182.0
+R33;de;jonction tête;repère du faisceau;9.6;-20.0;-1.0;218.0
+R33;vers;antenne G;surface du gabarit mg90s_antenna_left;27.59;-21.0;45.0;200.0
+R34;de;jonction tête;repère du faisceau;9.6;-20.0;-1.0;218.0
+R34;vers;antenne D;surface du gabarit mg90s_antenna_right;27.77;-21.0;-45.0;200.0
+R35;de;jonction tête;repère du faisceau;9.6;-20.0;-1.0;218.0
+R35;vers;Flex SPK;surface du gabarit flex_xiao;23.87;-32.0;9.0;214.0

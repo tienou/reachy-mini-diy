@@ -1,0 +1,724 @@
+{
+  "geometrie": {
+    "gain_mm": 1.25,
+    "translation_carte_mm": [
+      1.219,
+      -0.638,
+      -0.378
+    ],
+    "angles_xyz_deg": [
+      0.691,
+      -0.468,
+      -1.805
+    ],
+    "retrait_bague_mm3": 122.547,
+    "jeux_fixes_mm": {
+      "HP / carte": 3.1555,
+      "HP / DHT22": 3.2646,
+      "audio / DHT22": 58.2014,
+      "audio / carte": 8.9952,
+      "carte / Pi": 12.6329,
+      "carte / support_Pi": 3.7991,
+      "carte / DHT22": 5.7981,
+      "support_carte / DHT22": 13.2729,
+      "carte / HP-vis": 24.6893,
+      "audio / HP-vis": 34.5957,
+      "DHT22 / HP-vis": 25.0188,
+      "carte / HP-clips": 27.5324,
+      "audio / HP-clips": 34.9625,
+      "DHT22 / HP-clips": 26.9745,
+      "carte / HP-support": 3.1551,
+      "audio / HP-support": 31.8164,
+      "DHT22 / HP-support": 3.3168,
+      "carte / couvercle_etage": 3.1544,
+      "audio / couvercle_etage": 32.358,
+      "DHT22 / couvercle_etage": 3.5957
+    },
+    "phases": {
+      "descente": {
+        "nombre": 396,
+        "jeux_mm": {
+          "carte": [
+            3.128,
+            [
+              "bielle_2_bas",
+              384
+            ]
+          ],
+          "vis_carte": [
+            6.7615,
+            [
+              "bielle_5_bas",
+              395
+            ]
+          ],
+          "support_carte": [
+            4.413,
+            [
+              "K_5_bas_tete",
+              395
+            ]
+          ],
+          "Pi": [
+            3.1037,
+            [
+              "bielle_5_bas",
+              395
+            ]
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            5.8463,
+            [
+              "S5_adaptateur",
+              0
+            ]
+          ],
+          "HP": [
+            3.0617,
+            [
+              "bielle_1_haut",
+              395
+            ]
+          ],
+          "audio": [
+            3.45,
+            [
+              "S1_adaptateur",
+              0
+            ]
+          ]
+        }
+      },
+      "repos": {
+        "nombre": 121,
+        "jeux_mm": {
+          "carte": [
+            3.1547,
+            [
+              "bielle_2_bas",
+              0
+            ]
+          ],
+          "vis_carte": [
+            6.7335,
+            [
+              "bielle_5_bas",
+              102
+            ]
+          ],
+          "support_carte": [
+            4.413,
+            [
+              "K_5_bas_tete",
+              0
+            ]
+          ],
+          "Pi": [
+            3.1037,
+            [
+              "bielle_5_bas",
+              0
+            ]
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            6.4228,
+            [
+              "mg90s_stewart_3",
+              60
+            ]
+          ],
+          "HP": [
+            3.0617,
+            [
+              "bielle_1_haut",
+              0
+            ]
+          ],
+          "audio": [
+            3.503,
+            [
+              "S1_adaptateur",
+              0
+            ]
+          ]
+        }
+      },
+      "reveil": {
+        "nombre": 1989,
+        "jeux_mm": {
+          "carte": [
+            3.1547,
+            [
+              "S6_adaptateur",
+              6
+            ]
+          ],
+          "vis_carte": [
+            6.733,
+            [
+              "bielle_5_bas",
+              4
+            ]
+          ],
+          "support_carte": [
+            4.4415,
+            [
+              "K_5_bas_tete",
+              6
+            ]
+          ],
+          "Pi": [
+            3.123,
+            [
+              "bielle_5_bas",
+              6
+            ]
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            6.1782,
+            [
+              "S5_adaptateur",
+              1612
+            ]
+          ],
+          "HP": [
+            3.1282,
+            [
+              "S3_adaptateur",
+              565
+            ]
+          ],
+          "audio": [
+            3.4207,
+            [
+              "S1_adaptateur",
+              550
+            ]
+          ]
+        }
+      },
+      "oui+": {
+        "nombre": 258,
+        "jeux_mm": {
+          "carte": [
+            4.9803,
+            [
+              "mg90s_stewart_3",
+              129
+            ]
+          ],
+          "vis_carte": [
+            8.0,
+            null
+          ],
+          "support_carte": [
+            8.0,
+            null
+          ],
+          "Pi": [
+            8.0,
+            null
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            6.4043,
+            [
+              "S5_adaptateur",
+              22
+            ]
+          ],
+          "HP": [
+            3.0695,
+            [
+              "S3_adaptateur",
+              192
+            ]
+          ],
+          "audio": [
+            3.4756,
+            [
+              "S1_adaptateur",
+              0
+            ]
+          ]
+        }
+      },
+      "oui-": {
+        "nombre": 258,
+        "jeux_mm": {
+          "carte": [
+            4.9803,
+            [
+              "mg90s_stewart_3",
+              129
+            ]
+          ],
+          "vis_carte": [
+            8.0,
+            null
+          ],
+          "support_carte": [
+            8.0,
+            null
+          ],
+          "Pi": [
+            8.0,
+            null
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            5.9589,
+            [
+              "S5_adaptateur",
+              237
+            ]
+          ],
+          "HP": [
+            3.1807,
+            [
+              "S3_adaptateur",
+              0
+            ]
+          ],
+          "audio": [
+            3.0866,
+            [
+              "S1_adaptateur",
+              151
+            ]
+          ]
+        }
+      },
+      "curiosite+": {
+        "nombre": 258,
+        "jeux_mm": {
+          "carte": [
+            4.9803,
+            [
+              "mg90s_stewart_3",
+              129
+            ]
+          ],
+          "vis_carte": [
+            8.0,
+            null
+          ],
+          "support_carte": [
+            8.0,
+            null
+          ],
+          "Pi": [
+            8.0,
+            null
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            6.4173,
+            [
+              "S5_adaptateur",
+              0
+            ]
+          ],
+          "HP": [
+            3.1068,
+            [
+              "S3_adaptateur",
+              129
+            ]
+          ],
+          "audio": [
+            3.3924,
+            [
+              "S1_adaptateur",
+              222
+            ]
+          ]
+        }
+      },
+      "curiosite-": {
+        "nombre": 258,
+        "jeux_mm": {
+          "carte": [
+            4.9803,
+            [
+              "mg90s_stewart_3",
+              129
+            ]
+          ],
+          "vis_carte": [
+            8.0,
+            null
+          ],
+          "support_carte": [
+            8.0,
+            null
+          ],
+          "Pi": [
+            8.0,
+            null
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            5.1463,
+            [
+              "S5_adaptateur",
+              165
+            ]
+          ],
+          "HP": [
+            3.1647,
+            [
+              "S3_adaptateur",
+              246
+            ]
+          ],
+          "audio": [
+            3.4756,
+            [
+              "S1_adaptateur",
+              0
+            ]
+          ]
+        }
+      },
+      "non+": {
+        "nombre": 258,
+        "jeux_mm": {
+          "carte": [
+            4.9803,
+            [
+              "mg90s_stewart_3",
+              129
+            ]
+          ],
+          "vis_carte": [
+            8.0,
+            null
+          ],
+          "support_carte": [
+            8.0,
+            null
+          ],
+          "Pi": [
+            8.0,
+            null
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            6.0211,
+            [
+              "S5_adaptateur",
+              139
+            ]
+          ],
+          "HP": [
+            3.1242,
+            [
+              "S3_adaptateur",
+              129
+            ]
+          ],
+          "audio": [
+            3.4069,
+            [
+              "S1_adaptateur",
+              182
+            ]
+          ]
+        }
+      },
+      "non-": {
+        "nombre": 258,
+        "jeux_mm": {
+          "carte": [
+            4.9803,
+            [
+              "mg90s_stewart_3",
+              129
+            ]
+          ],
+          "vis_carte": [
+            8.0,
+            null
+          ],
+          "support_carte": [
+            8.0,
+            null
+          ],
+          "Pi": [
+            8.0,
+            null
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            6.3573,
+            [
+              "S5_adaptateur",
+              257
+            ]
+          ],
+          "HP": [
+            3.1663,
+            [
+              "S3_adaptateur",
+              250
+            ]
+          ],
+          "audio": [
+            3.4756,
+            [
+              "S1_adaptateur",
+              0
+            ]
+          ]
+        }
+      },
+      "expressions_atelier": {
+        "nombre": 1527,
+        "jeux_mm": {
+          "carte": [
+            4.9803,
+            [
+              "mg90s_stewart_3",
+              763
+            ]
+          ],
+          "vis_carte": [
+            8.0,
+            null
+          ],
+          "support_carte": [
+            8.0,
+            null
+          ],
+          "Pi": [
+            8.0,
+            null
+          ],
+          "support_Pi": [
+            8.0,
+            null
+          ],
+          "DHT22": [
+            5.6469,
+            [
+              "S5_adaptateur",
+              1426
+            ]
+          ],
+          "HP": [
+            3.1107,
+            [
+              "S3_adaptateur",
+              496
+            ]
+          ],
+          "audio": [
+            3.2594,
+            [
+              "S1_adaptateur",
+              942
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "cycle_et_amplitudes": {
+    "cycle": {
+      "debut_descente": 660,
+      "debut_reveil": 1176,
+      "reveil_corrige": {
+        "translation_mm": 0.071,
+        "orientation_deg": 0.119,
+        "maintien_conforme_s": 1.01,
+        "temps_s": 31.81,
+        "levee_verticale_mm": [
+          0.04,
+          -0.063,
+          12.141
+        ]
+      },
+      "derive_premiers_5mm": 0.46,
+      "emprise_mm": [
+        200.69,
+        155.0,
+        274.36
+      ],
+      "zones_min": 4,
+      "retour_mm": 0.07,
+      "avertissements": 0,
+      "repos_sans_couple": {
+        "releves_a_1_hz": 120,
+        "releves_avec_contact": 120,
+        "releves_avec_quatre_zones": 120,
+        "zones_au_dernier_releve": 4
+      }
+    },
+    "gestes": {
+      "oui+": {
+        "consigne_deg": 24,
+        "atteint_deg": 13.68,
+        "cou_seul_deg": 13.68
+      },
+      "oui-": {
+        "consigne_deg": -24,
+        "atteint_deg": -16.83,
+        "cou_seul_deg": -16.83
+      },
+      "curiosite+": {
+        "consigne_deg": 24,
+        "atteint_deg": 17.45,
+        "cou_seul_deg": 17.45
+      },
+      "curiosite-": {
+        "consigne_deg": -24,
+        "atteint_deg": -17.2,
+        "cou_seul_deg": -17.2
+      },
+      "non+": {
+        "consigne_deg": 22,
+        "atteint_deg": 23.65,
+        "cou_seul_deg": 13.9
+      },
+      "non-": {
+        "consigne_deg": -22,
+        "atteint_deg": -24.19,
+        "cou_seul_deg": -14.44
+      }
+    }
+  },
+  "faisceau_cou": {
+    "longueur_testee_mm": 203.82,
+    "minimum_geometrique_mm": 180.94,
+    "poses_impossibles": 0,
+    "poses": 5581,
+    "rayon_mini_mm": 6.02,
+    "jeu_tiges_mm": 7.84,
+    "longueur_a_la_bride_mm": 167.0,
+    "branche_fixe_mm": 36.82,
+    "reserve_boucle_mini_mm": 14.02,
+    "jeux_cartes_mm": {},
+    "poses_parois": 5581,
+    "jeux_parois_borne_inferieure_mm": {
+      "head_front_3dprint": 7.01,
+      "head_back_3dprint": 4.5
+    },
+    "jeux_liaisons_borne_inferieure_mm": {
+      "bielle_1_haut": 10.0,
+      "bielle_1_bas": 10.0,
+      "bielle_1_tige": 10.0,
+      "bielle_2_haut": 6.02,
+      "bielle_2_bas": 10.0,
+      "bielle_2_tige": 7.71,
+      "bielle_3_haut": 10.0,
+      "bielle_3_bas": 10.0,
+      "bielle_3_tige": 10.0,
+      "bielle_4_haut": 10.0,
+      "bielle_4_bas": 10.0,
+      "bielle_4_tige": 10.0,
+      "bielle_5_haut": 10.0,
+      "bielle_5_bas": 10.0,
+      "bielle_5_tige": 10.0,
+      "bielle_6_haut": 10.0,
+      "bielle_6_bas": 10.0,
+      "bielle_6_tige": 10.0,
+      "S1_adaptateur": 7.4,
+      "S2_adaptateur": 10.0,
+      "S3_adaptateur": 10.0,
+      "S4_adaptateur": 10.0,
+      "S5_adaptateur": 10.0,
+      "S6_adaptateur": 10.0,
+      "K_1_bas_tete": 10.0,
+      "K_1_bas_cale": 10.0,
+      "K_1_bas_rondelle": 10.0,
+      "K_1_bas_ecrou": 10.0,
+      "K_2_bas_tete": 10.0,
+      "K_2_bas_cale": 10.0,
+      "K_2_bas_rondelle": 10.0,
+      "K_2_bas_ecrou": 10.0,
+      "K_3_bas_tete": 10.0,
+      "K_3_bas_cale": 10.0,
+      "K_3_bas_rondelle": 10.0,
+      "K_3_bas_ecrou": 10.0,
+      "K_4_bas_tete": 10.0,
+      "K_4_bas_cale": 10.0,
+      "K_4_bas_rondelle": 10.0,
+      "K_4_bas_ecrou": 10.0,
+      "K_5_bas_tete": 10.0,
+      "K_5_bas_cale": 10.0,
+      "K_5_bas_rondelle": 10.0,
+      "K_5_bas_ecrou": 10.0,
+      "K_6_bas_tete": 10.0,
+      "K_6_bas_cale": 10.0,
+      "K_6_bas_rondelle": 10.0,
+      "K_6_bas_ecrou": 10.0,
+      "K_1_haut_tete": 10.0,
+      "K_1_haut_cale": 10.0,
+      "K_1_haut_rondelle": 10.0,
+      "K_1_haut_ecrou": 10.0,
+      "K_2_haut_tete": 10.0,
+      "K_2_haut_cale": 9.59,
+      "K_2_haut_rondelle": 10.0,
+      "K_2_haut_ecrou": 8.83,
+      "K_3_haut_tete": 10.0,
+      "K_3_haut_cale": 8.36,
+      "K_3_haut_rondelle": 10.0,
+      "K_3_haut_ecrou": 6.51,
+      "K_4_haut_tete": 10.0,
+      "K_4_haut_cale": 10.0,
+      "K_4_haut_rondelle": 10.0,
+      "K_4_haut_ecrou": 10.0,
+      "K_5_haut_tete": 10.0,
+      "K_5_haut_cale": 10.0,
+      "K_5_haut_rondelle": 10.0,
+      "K_5_haut_ecrou": 10.0,
+      "K_6_haut_tete": 10.0,
+      "K_6_haut_cale": 10.0,
+      "K_6_haut_rondelle": 10.0,
+      "K_6_haut_ecrou": 10.0,
+      "cou_chapes": 3.92,
+      "couvercle_etage": 10.0,
+      "makermind": 10.0,
+      "servo2040_cablee": 10.0,
+      "pi-axial": 10.0,
+      "HP-support": 10.0,
+      "Pi-support": 10.0,
+      "Servo-support": 10.0
+    },
+    "jeux_tete_borne_inferieure_mm": {},
+    "angle_jonction_grove_max_deg": 0.001
+  },
+  "hauteur_reveillee_reference_mm": 467.30245,
+  "hauteur_reveillee_essai_mm": 466.05245
+}
