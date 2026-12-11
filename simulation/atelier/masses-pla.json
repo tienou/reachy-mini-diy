@@ -14,6 +14,11 @@
     "mm": 1.0,
     "sha256": "0d0ac9e1a14d67a2a7ade457fa498bee31f1402aa48e8da9fb3a0493280b1137"
   },
+  "bague-collage-45-K.stl": {
+    "g": 1.09,
+    "mm": 1.0,
+    "sha256": "fd4d41d22f89ce4de982f4292794a924653746446322ad69a595595382ba6b49"
+  },
   "body_down_3dprint-equipe.stl": {
     "g": 121.6,
     "mm": 1.0,
@@ -99,6 +104,11 @@
     "mm": 1,
     "sha256": "991bde987014f8f93bc17baf0cb7a3fa06d364060367c41ac41f96b77716e881"
   },
+  "jupe-collage-K.stl": {
+    "g": 107.93,
+    "mm": 1.0,
+    "sha256": "9de0a7fa61efef2496f79a87e553697fa0707d2d760b494d31124e024a158246"
+  },
   "lens_cap_d30_3dprint.stl": {
     "g": 2.41,
     "mm": 1000.0,
@@ -143,6 +153,11 @@
     "g": 0.07,
     "mm": 1.0,
     "sha256": "281dfddc8456b4faed716006e481b4167636c9700d9d8428b23dbaad4ad795c2"
+  },
+  "pied-galbe-19mm.stl": {
+    "g": 64.54,
+    "mm": 1.0,
+    "sha256": "c9137502aa87d4d8a358b9450b237f175b4a59ce01e7eb46c47b4af267a457cd"
   },
   "pied-galbe-21mm.stl": {
     "g": 66.45,

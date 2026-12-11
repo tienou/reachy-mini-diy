@@ -62,7 +62,15 @@ def exporter():
         for suffixe, point in zip(("debut", "milieu", "fin"), (ligne[0], ligne[len(ligne)//2], ligne[-1])):
             ET.SubElement(corps, "site", name=f"{nom}_{suffixe}", pos=vecteur(local(point)/1000),
                           size=".0001", rgba="0 0 0 0", group="5")
+    from makermind_colle import configurer, produire
+    from fusibles_precables import configurer as configurer_fusibles, produire as produire_fusibles
+    produire()
+    produire_fusibles()
     scene(robot, SOURCE, "compact-k")
+    installe = ET.parse(CAD / "robot-compact-k.xml")
+    configurer(installe)
+    configurer_fusibles(installe)
+    installe.write(CAD / "robot-compact-k.xml", encoding="utf-8", xml_declaration=True)
     from exporter_cordons_connecteurs import exporter_cordons
     exporter_cordons()
     mouvements(SOURCE / "scene.xml", SOURCE, "mouvements-compact.npz")

@@ -116,6 +116,7 @@ function afficherChoixCables(etat) {
     actifs.length === 10 && actifs.every(id=>id.startsWith("ENTREE_")) ? "ENTREES_SERVO" : "MULTIPLE";
 }
 element("electronique").onchange = e => commander(e.target.checked ? "ELECTRONIQUE_ON" : "ELECTRONIQUE_OFF");
+element("interieur").onchange = e => commander(e.target.checked ? "INTERIEUR_ON" : "INTERIEUR_OFF");
 const cibleVue = element("robot");
 let anglesVue = [145,-12,0], gesteVue, envoiVue;
 const attentesVue = new Map();
@@ -268,6 +269,8 @@ function afficher(s) {
   element("rotules-estimees").hidden = s.rotules !== "ALIEXPRESS";
   if (s.couleurs) groupesCouleurs.forEach(groupe => afficherNuancier(groupe, s));
   element("electronique").checked = !!s.electronique;
+  element("interieur").checked = !!s.interieur;
+  element("interieur").disabled = !!s.guideJR;
   actions[0].disabled = s.mode !== "éveillé";
   actions[1].disabled = s.mode !== "éveillé";
   actions[2].disabled = s.mode !== "endormi";

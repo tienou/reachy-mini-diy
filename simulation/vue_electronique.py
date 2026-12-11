@@ -56,6 +56,15 @@ def police(taille):
 
 class VueElectronique:
     def __init__(self, modele):
+        peaux = {"body_foot_3dprint", "essai_8", "body_top_3dprint", "body_down_3dprint",
+                 "logement_body_down_3dprint", "jupe_K_125", "head_front_3dprint",
+                 "head_back_3dprint", "head_mic_3dprint", "big_lens_d40", "small_lens_d30",
+                 "lens_cap_d30_3dprint", "lens_cap_d40_3dprint", "glasses_dolder_3dprint"}
+        self.parois = [i for i in range(modele.ngeom)
+                       if modele.geom_type[i] == mj.mjtGeom.mjGEOM_MESH
+                       and modele.mesh(modele.geom_dataid[i]).name in peaux]
+        self.option_interieur = mj.MjvOption()
+        self.option_interieur.geomgroup[5] = 1  # Sections des supports moulés dans les parois.
         self.reperes = []
         self.couleurs = {}
         self.sol = modele.geom("floor").id
@@ -64,6 +73,8 @@ class VueElectronique:
             groupes = {"Raspberry Pi 4": "pi-axial", "Servo 2040": "servo2040_cablee",
                        "MakerMind 5 W": "makermind"}
             modules = [(nom, groupes.get(nom, pieces)) for nom, pieces in MODULES]
+        if mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "paire_hp_colle") >= 0:
+            modules = [(nom.replace("PF5", "5 × 20 mm"), pieces) for nom, pieces in modules]
         for famille, composants in enumerate((modules, OPTIONS, SERVOS)):
             couleur = COULEURS[famille]
             rgb = [int(couleur[i:i+2],16)/255 for i in (1,3,5)]
@@ -77,6 +88,14 @@ class VueElectronique:
             for prise in ["USB", *(f"JR{i}" for i in range(1,18,2))]:
                 identifiant = modele.geom("cordon_" + prise).id
                 self.couleurs[identifiant] = modele.geom_rgba[identifiant, :3].copy()
+
+    def rendre_interieur(self, rendu, modele, donnees, camera):
+        groupes = modele.geom_group[self.parois].copy()
+        try:
+            modele.geom_group[self.parois] = 4
+            rendu.update_scene(donnees, camera=camera, scene_option=self.option_interieur)
+        finally:
+            modele.geom_group[self.parois] = groupes
 
     def eclairer(self, scene):
         for geom in scene.geoms[:scene.ngeom]:

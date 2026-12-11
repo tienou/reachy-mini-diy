@@ -4,7 +4,13 @@
 
 ## Montage
 
-Pour la coque AliExpress K raccourcie de **1,25 mm**, imprimer une [jupe avec les onze ancrages](coque-prototype/jupe-supports-K.stl) et une [bague inférieure du MakerMind](coque-prototype/bague-inferieure-HP-K.stl) à 100 %, en millimètres. Utiliser cette jupe à la place de la jupe commune. Sur la bague, orienter le dégagement de 1,2 mm vers la Servo 2040 et celui de 1,6 mm vers le fil du DHT22.
+Les porte-fusibles précâblés F1 et F2 sont modélisés à Ø10,30 × 47,24 mm, avec 7 mm de fil dans le prolongement de chaque extrémité. Dans le pied fixe, les corps sont distants de 3,70 mm. Le départ de fil le plus proche de la paroi conserve 3,35 mm.
+
+Le [pied du montage K raccourci de 2 mm](coque-prototype/Pied-rehausse-19mm.stl) remplace le pied commun à l’impression. Le fond conserve 2 mm d’épaisseur. Dans cette variante, la connectique fixe du Henge conserve 1,05 mm sous elle, et le Henge lui-même 1,55 mm. Les hauteurs calculées passent à 464,05 mm au réveil et 272,36 mm en dodo. Vérifier la marge sous la fiche réelle avant de fermer le pied.
+
+La simulation du montage collé donne 3,07 mm entre le haut-parleur et la chape supérieure S1 en dodo et 3,12 mm entre le fil du haut-parleur et le bras S1 pendant le « oui ». L'emplacement des soudures à l’intérieur du Ø45 et leur orientation restent à confirmer sur le haut-parleur câblé.
+
+Pour le MakerMind 5 W à coller, imprimer une [jupe K à trois plots](coque-prototype/jupe-collage-K.stl) et une [bague de collage Ø45 mm](coque-prototype/bague-collage-45-K.stl), à plat et à 100 %. Utiliser la jupe K à la place de la jupe commune. Fixer la bague aux plots avec les trois vis M2 × 5. Passer les fils soudés et l’arrière du haut-parleur par l’ouverture, puis coller uniquement le rebord rigide Ø50 sur la portée. Laisser la membrane et sa suspension libres. Le haut-parleur dépasse de 3 mm et descend de 17 mm sous la portée. Les trois brides de serrage du montage antérieur sont inutiles pour cette variante.
 
 Sur les 5 581 poses simulées du dodo, du réveil et des gestes, le jeu minimal avec les pièces mobiles atteint **3,40 mm pour la jupe**, **3,63 mm pour les cordons JR** et **3,23 mm pour le câble USB**. À la sortie de la Servo 2040, le montage admet **2,70 mm entre un cordon JR et la fiche fixe voisine**, pour un cordon plat modélisé à 2,00 mm d’épaisseur. Les mesures sur les cordons concernent les 32 premiers millimètres après les fiches. [Mesures de la jupe et des cordons](controle-jupe-cordons-125.json)
 

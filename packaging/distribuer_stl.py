@@ -21,7 +21,11 @@ def construire(sortie):
     chemins = (Path(p.decode()) for p in listing.split(b"\0") if p)
     fichiers = {p: p for p in chemins if p.suffix != ".py"}
     kit_k = Path("impression-mm/biellettes-aliexpress/prototype-chapes-K")
-    for nom in ("coque-prototype/support-antenne-gauche.stl", "coque-prototype/support-antenne-droit.stl", "coque-prototype/jupe-supports-K.stl", "coque-prototype/bague-inferieure-HP-K.stl", "controle-jupe-cordons-125.json"):
+    for ancien in ("jupe-supports-K.stl", "bague-inferieure-HP-K.stl"):
+        fichiers.pop(kit_k / "coque-prototype" / ancien, None)
+    for nom in ("coque-prototype/support-antenne-gauche.stl", "coque-prototype/support-antenne-droit.stl",
+                "coque-prototype/jupe-collage-K.stl", "coque-prototype/bague-collage-45-K.stl",
+                "coque-prototype/Pied-rehausse-19mm.stl", "controle-jupe-cordons-125.json"):
         fichiers[kit_k / nom] = kit_k / nom
     fichiers[Path("LIRE-AVANT-IMPRESSION.md")] = Path("impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md")
     for stl in ("Bride-HP-imprimer-3.stl", "Jupe-supports-Pi-Servo-HP.stl", "Plateau-guides-lacet.stl"):

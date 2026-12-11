@@ -9,7 +9,7 @@
 | `Bride-cartouche-PD-pied.stl` | 1 | Bride de la prise d’alimentation du pied rehaussé. |
 | `Plateau-guides-lacet.stl` | 1 | Plateau fixe qui guide le JR du servo de rotation et les deux fils d’alimentation. |
 | `Jupe-supports-Pi-Servo-HP.stl` | 1 | Fixation du Raspberry Pi 4, de la Servo 2040 et du haut-parleur horizontal. |
-| `Bride-HP-imprimer-3.stl` | 3 | Maintien du rebord du haut-parleur MakerMind. |
+| `Bride-HP-imprimer-3.stl` | 3 | Montage antérieur à brides. Omettre ces trois brides pour le montage AliExpress K à bague collée. |
 
 Les fichiers sont en millimètres. Les deux montages utilisent le Henge et le MG90S de rotation dans le pied, puis le Pi 4, la Servo 2040 et le haut-parleur horizontal. Les pièces ci-dessus sont communs. Dans l’Atelier, ouvrez **Réglages → Câbles en vue 3D → Guide JR du plateau** pour observer la boucle pendant la rotation.
 

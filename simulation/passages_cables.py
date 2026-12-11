@@ -107,6 +107,7 @@ class Cablage:
         self.passages = {}
         self.catalogue = {}
         self.maillages = {}
+        self.reperes_audio = {}
         self.sorties_carte = {}
         self.complets = {}
         self.amorces = {}
@@ -139,6 +140,10 @@ class Cablage:
             rgb = {"S3": (.04,.81,.89), "VOYANT": (1.,.76,.12)}.get(ident, rgb)
             self.catalogue[ident] = dict(de=a, vers=b, couleur=rgb,
                                          option=a in GROUPES_OPTIONS or b in GROUPES_OPTIONS)
+            if (a, b) == ("HP", "reprise cou") and mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "paire_hp_colle") >= 0:
+                self.maillages[modele.geom("paire_hp_colle").id] = ident
+                self.reperes_audio[ident] = [modele.site("audio_colle_"+p).id for p in ("debut","milieu","fin")]
+                continue
             prise = a.replace(" ", "") if a.startswith("JR ") else "USB" if b == "USB Servo" else None
             if prise and mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "cordon_" + prise) >= 0:
                 local_id = "ENTREE_" + prise
@@ -230,6 +235,9 @@ class Cablage:
                 points = mobile
             elif ident == "FAISCEAU":
                 points, rayon = faisceau, .0045
+            elif ident in self.reperes_audio:
+                reperes[ident] = donnees.site_xpos[self.reperes_audio[ident]].copy()
+                continue
             elif ident in self.sorties_carte:
                 reperes[ident] = donnees.site_xpos[self.sorties_carte[ident]].copy()
                 continue

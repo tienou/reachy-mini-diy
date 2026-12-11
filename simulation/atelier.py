@@ -86,6 +86,7 @@ ACTIONS.update("LANG_" + lang for lang in COMMANDS)
 ACTIONS.update(("FAISCEAU_ON", "FAISCEAU_OFF"))
 ACTIONS.update(("S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"))
 ACTIONS.update(("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"))
+ACTIONS.update(("INTERIEUR_ON", "INTERIEUR_OFF"))
 ACTIONS.update(("ROTULES_POLLEN", "ROTULES_ALIEXPRESS"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
@@ -141,10 +142,11 @@ class Atelier:
         dossier = self.preferences.parent if self.preferences else Path(os.getenv("APPDATA") or os.getenv("XDG_CONFIG_HOME") or Path.home()/".config")/"atelier-reachy"
         self.fichier_couleur = dossier/"couleurs-pieces.json"
         self.fichier_rotules = dossier/"rotules.txt"
-        self.rotules = "POLLEN"
+        self.rotules = "ALIEXPRESS"
         try:
-            if self.fichier_rotules.read_text(encoding="utf-8").strip()=="ALIEXPRESS":
-                self.rotules = "ALIEXPRESS"
+            choix = self.fichier_rotules.read_text(encoding="utf-8").strip()
+            if choix in ("POLLEN", "ALIEXPRESS"):
+                self.rotules = choix
         except FileNotFoundError:
             pass
         except (OSError, UnicodeError) as exc:
@@ -215,14 +217,14 @@ class Atelier:
         if self.rotules == "ALIEXPRESS":
             compactes = montage(HERE.parent/"pollen-diy", self.pieces_k, apercu.modele, neutre, "robot-compact-k.xml")
             ajouter_masses(compactes, self.pieces_k)
-            for piece, nom in zip(compactes, ("jupe-supports-K.stl", "bague-inferieure-HP-K.stl",
+            for piece, nom in zip(compactes, ("jupe-collage-K.stl", "bague-collage-45-K.stl",
                                           "support-antenne-gauche.stl", "support-antenne-droit.stl",
-                                          "corps-inferieur-28mm-tablette-integree.stl", "Pied-rehausse-21mm.stl"), strict=True):
+                                          "corps-inferieur-28mm-tablette-integree.stl", "Pied-rehausse-19mm.stl"), strict=True):
                 piece["nom"] = nom
             catalogue.extend(compactes)
             for i, piece in enumerate(catalogue):
                 piece["indexSTL"] = i
-            catalogue = [p for p in catalogue if p["nom"] not in (
+            catalogue = [p for p in catalogue if not p["nom"].startswith("patte-hp-") and p["nom"] not in (
                 "body_foot_3dprint-equipe.stl", "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
@@ -243,6 +245,7 @@ class Atelier:
         vue_robot = None
         selection = set()
         electronique = False
+        interieur = False
         m, d = apercu.modele, apercu.donnees
         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
@@ -321,6 +324,8 @@ class Atelier:
                         print(f"Sauvegarde de la couleur de coque impossible : {exc}", file=sys.stderr)
                 elif demande in ("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"):
                     electronique = demande == "ELECTRONIQUE_ON"
+                elif demande in ("INTERIEUR_ON", "INTERIEUR_OFF"):
+                    interieur = demande == "INTERIEUR_ON"
                 elif demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
                     width, height = w, h
@@ -368,7 +373,10 @@ class Atelier:
                         rendu.update_scene(guide.donnees, camera=cam)
                         guide.afficher(rendu.scene)
                     else:
-                        rendu.update_scene(d, camera=cam)
+                        if interieur:
+                            implantation.rendre_interieur(rendu, m, d, cam)
+                        else:
+                            rendu.update_scene(d, camera=cam)
                         if electronique:
                             implantation.eclairer(rendu.scene)
                         if selection:
@@ -388,7 +396,7 @@ class Atelier:
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
                         rotules=self.rotules, couleur=self.couleurs["CORPS"], couleurs=self.couleurs, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
-                        guideJR=inspection, lacetJR=self.lacet_jr, cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, mode=mode,
+                        guideJR=inspection, lacetJR=self.lacet_jr, cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, interieur=interieur, mode=mode,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
