@@ -26,7 +26,7 @@ def inventaire(cad):
 def pieces_compactes(cad):
     assets = ET.parse(cad / "robot-compact-k.xml").getroot().find("asset")
     return [(cad / assets.find(f"mesh[@name='{nom}']").get("file"), 1.)
-            for nom in ("jupe_K_125", "bague_HP_K", "antenna_holder_l_3dprint", "antenna_holder_r_3dprint")]
+            for nom in ("jupe_K_125", "bague_HP_K", "antenna_holder_l_3dprint", "antenna_holder_r_3dprint", "logement_body_down_3dprint")]
 
 
 def montage(cad, pieces, modele, donnees, scene="reachy_pollen_fixations-options.xml"):
@@ -55,7 +55,9 @@ def montage(cad, pieces, modele, donnees, scene="reachy_pollen_fixations-options
             mesh = geom.get("mesh")
             if mesh in ("head_back_3dprint", "head_front_3dprint", "head_mic_3dprint"):
                 pose["zone"] = "TETE"
-            elif mesh in ("body_top_3dprint", "body_down_3dprint", "jupe_K_125"):
+            elif mesh in ("body_down_3dprint", "logement_body_down_3dprint", "jupe_K_125"):
+                pose["zone"] = "CORPS_BAS"
+            elif mesh == "body_top_3dprint":
                 pose["zone"] = "CORPS"
             elif mesh == "antenna_body_3dprint":
                 pose["zone"] = {"left_antenna": "MOYEU_G", "right_antenna": "MOYEU_D"}[body.find("joint").get("name")]

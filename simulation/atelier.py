@@ -45,13 +45,13 @@ COULEURS_COQUE = {
     "BLANC": ("Blanc", "#ffffff"),
 }
 
-ZONES_COULEUR = ("TETE", "CORPS", "MOYEU_G", "MOYEU_D")
+ZONES_COULEUR = ("TETE", "CORPS", "CORPS_BAS", "MOYEU_G", "MOYEU_D")
 
 
 def teinter_piece(modele, zone, couleur):
     rgb = np.frombuffer(bytes.fromhex(COULEURS_COQUE[couleur][1][1:]), dtype=np.uint8) / 255.
-    if zone in ("TETE", "CORPS"):
-        pieces = ("head_front", "head_back", "head_mic") if zone == "TETE" else ("body_top", "body_down")
+    if zone in ("TETE", "CORPS", "CORPS_BAS"):
+        pieces = ("head_front", "head_back", "head_mic") if zone == "TETE" else (("body_top",) if zone == "CORPS" else ("body_down",))
         for piece in pieces:
             modele.material(piece + "_3dprint_material").rgba[:3] = rgb
     else:
@@ -154,13 +154,14 @@ class Atelier:
             if self.fichier_couleur.exists():
                 choix = json.loads(self.fichier_couleur.read_text(encoding="utf-8"))
                 if isinstance(choix, dict):
+                    choix.setdefault("CORPS_BAS", choix.get("CORPS"))
                     for zone in ZONES_COULEUR:
                         if isinstance(choix.get(zone), str) and choix[zone] in COULEURS_COQUE:
                             self.couleurs[zone] = choix[zone]
             else:
                 ancienne = (dossier/"couleur-coque.txt").read_text(encoding="utf-8").strip()
                 if ancienne in COULEURS_COQUE:
-                    self.couleurs.update(TETE=ancienne, CORPS=ancienne)
+                    self.couleurs.update(TETE=ancienne, CORPS=ancienne, CORPS_BAS=ancienne)
         except FileNotFoundError:
             pass
         except (OSError, ValueError) as exc:
@@ -211,13 +212,14 @@ class Atelier:
         if self.rotules == "ALIEXPRESS":
             compactes = montage(HERE.parent/"pollen-diy", self.pieces_k, apercu.modele, neutre, "robot-compact-k.xml")
             for piece, nom in zip(compactes, ("jupe-supports-K.stl", "bague-inferieure-HP-K.stl",
-                                          "support-antenne-gauche.stl", "support-antenne-droit.stl"), strict=True):
+                                          "support-antenne-gauche.stl", "support-antenne-droit.stl",
+                                          "corps-inferieur-28mm-tablette-integree.stl"), strict=True):
                 piece["nom"] = nom
             catalogue.extend(compactes)
             for i, piece in enumerate(catalogue):
                 piece["indexSTL"] = i
             catalogue = [p for p in catalogue if p["nom"] not in (
-                "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
+                "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
@@ -302,7 +304,7 @@ class Atelier:
                         print(f"Sauvegarde du choix des rotules impossible : {exc}", file=sys.stderr)
                 elif demande and demande.startswith(("COQUE_", "TEINTE_")):
                     cible, couleur = demande.rsplit("_", 1)
-                    zones = ("TETE", "CORPS") if cible == "COQUE" else (cible.removeprefix("TEINTE_"),)
+                    zones = ("TETE", "CORPS", "CORPS_BAS") if cible == "COQUE" else (cible.removeprefix("TEINTE_"),)
                     for zone in zones:
                         self.couleurs[zone] = couleur
                         teinter_piece(m, zone, couleur)
