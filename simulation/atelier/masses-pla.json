@@ -144,6 +144,11 @@
     "mm": 1.0,
     "sha256": "281dfddc8456b4faed716006e481b4167636c9700d9d8428b23dbaad4ad795c2"
   },
+  "pied-galbe-21mm.stl": {
+    "g": 66.45,
+    "mm": 1.0,
+    "sha256": "5c90f2d18e2082fde85e4ac77338e21f506462592904150c3ddaba7389694851"
+  },
   "platine-amovible-fusible-F1.stl": {
     "g": 1.4,
     "mm": 1.0,

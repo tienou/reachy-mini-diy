@@ -35,7 +35,7 @@ from coffre_voix import coffre
 VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
 
 
-# Teintes de coque inspirées de la photo de référence dans docs/.
+# Teintes de coque inspirÃ©es de la photo de rÃ©fÃ©rence dans docs/.
 COULEURS_COQUE = {
     "BLEU": ("Bleu glacier", "#92cecf"),
     "MARINE": ("Bleu marine mat ELEGOO", "#2d3f6f"),
@@ -55,8 +55,8 @@ def teinter_piece(modele, zone, couleur):
         for piece in pieces:
             modele.material(piece + "_3dprint_material").rgba[:3] = rgb
     else:
-        # Les deux pastilles partagent un matériau. Teinter seulement la géométrie
-        # de la pastille portée par l'articulation choisie.
+        # Les deux pastilles partagent un matÃ©riau. Teinter seulement la gÃ©omÃ©trie
+        # de la pastille portÃ©e par l'articulation choisie.
         joint = modele.joint("left_antenna" if zone == "MOYEU_G" else "right_antenna")
         pastille = modele.mesh("antenna_body_3dprint").id
         (ident,) = np.flatnonzero((modele.geom_bodyid == joint.bodyid[0]) &
@@ -66,14 +66,14 @@ def teinter_piece(modele, zone, couleur):
 
 
 def orienter_scene(scene, centre, angles):
-    """Orbite autour de la cible, y compris au-delà des pôles et en roulis."""
+    """Orbite autour de la cible, y compris au-delÃ  des pÃ´les et en roulis."""
     az, el, roulis = np.radians(angles)
     avant = np.array([np.cos(az)*np.cos(el), np.sin(az)*np.cos(el), np.sin(el)])
     droite = np.array([np.sin(az), -np.cos(az), 0.])
     haut = np.cross(droite, avant)*np.cos(roulis) + droite*np.sin(roulis)
     droite = np.cross(avant, haut)
     for oeil in scene.camera:
-        # Conserver la distance et l'écart interoculaire calculés par MuJoCo.
+        # Conserver la distance et l'Ã©cart interoculaire calculÃ©s par MuJoCo.
         original = np.cross(oeil.forward, oeil.up)
         delta = oeil.pos - centre
         oeil.pos[:] = centre + avant*np.dot(delta, oeil.forward) + droite*np.dot(delta, original)
@@ -205,21 +205,25 @@ class Atelier:
         mj.mj_kinematics(apercu.modele, neutre)
         catalogue = montage(HERE.parent/"pollen-diy", self.pieces, apercu.modele, neutre)
         mesures = json.loads((HERE/"atelier"/"masses-pla.json").read_text(encoding="utf-8"))
-        for piece, (fichier, echelle) in zip(catalogue, self.pieces, strict=True):
-            mesure = mesures.get(fichier.name)
-            if mesure and mesure["mm"] == echelle and mesure["sha256"] == hashlib.sha256(fichier.read_bytes()).hexdigest():
-                piece["grammesPLA"] = mesure["g"]
+        def ajouter_masses(catalogue, pieces):
+            for piece, (fichier, echelle) in zip(catalogue, pieces, strict=True):
+                mesure = mesures.get(fichier.name)
+                if mesure and mesure["mm"] == echelle and mesure["sha256"] == hashlib.sha256(fichier.read_bytes()).hexdigest():
+                    piece["grammesPLA"] = mesure["g"]
+
+        ajouter_masses(catalogue, self.pieces)
         if self.rotules == "ALIEXPRESS":
             compactes = montage(HERE.parent/"pollen-diy", self.pieces_k, apercu.modele, neutre, "robot-compact-k.xml")
+            ajouter_masses(compactes, self.pieces_k)
             for piece, nom in zip(compactes, ("jupe-supports-K.stl", "bague-inferieure-HP-K.stl",
                                           "support-antenne-gauche.stl", "support-antenne-droit.stl",
-                                          "corps-inferieur-28mm-tablette-integree.stl"), strict=True):
+                                          "corps-inferieur-28mm-tablette-integree.stl", "Pied-rehausse-21mm.stl"), strict=True):
                 piece["nom"] = nom
             catalogue.extend(compactes)
             for i, piece in enumerate(catalogue):
                 piece["indexSTL"] = i
             catalogue = [p for p in catalogue if p["nom"] not in (
-                "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
+                "body_foot_3dprint-equipe.stl", "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
@@ -344,7 +348,7 @@ class Atelier:
                         pilote.vers_visage(*self.visage,self.dernier_visage,time.monotonic(),camera_seule=True)
                 pilote.avancer(demande)
                 mode = apercu.etat
-                self.autoriser_suivi(mode == "éveillé" and pilote.intention == "REVEIL")
+                self.autoriser_suivi(mode == "Ã©veillÃ©" and pilote.intention == "REVEIL")
                 if time.monotonic() >= prochain_rendu:
                     vue, angles = self.point_de_vue
                     zoom = self.zoom
@@ -459,7 +463,7 @@ def gestionnaire(atelier):
                 if not longueur.isdecimal() or not 1 <= int(longueur) <= 3_400_000:
                     return self.repondre(413)
                 if not parole.acquire(blocking=False):
-                    return self.repondre(429, "Une réponse est déjà en cours.".encode())
+                    return self.repondre(429, "Une rÃ©ponse est dÃ©jÃ  en cours.".encode())
                 try:
                     params = json.loads(self.rfile.read(int(longueur)))
                     if not isinstance(params, dict):
@@ -559,7 +563,7 @@ def main():
         if sys.platform == "win32":
             from keyring.backends.Windows import WinVaultKeyring
             from uuid import uuid4
-            # Lire une entrée aléatoire pour tester les bibliothèques du binaire figé.
+            # Lire une entrÃ©e alÃ©atoire pour tester les bibliothÃ¨ques du binaire figÃ©.
             assert WinVaultKeyring().get_password("Atelier Reachy test " + uuid4().hex, "probe") is None
         guide_jr = GuideJR()
         inspection = mj.MjvScene(guide_jr.modele, maxgeom=400)
@@ -577,7 +581,7 @@ def main():
         fonte = police(16)
         glyphe_absent = bytes(fonte.getmask("\u0378"))
         textes = [mot for table in (FONCTIONS, TRADUCTIONS) for ligne in table.values() for mot in ligne]
-        for lettre in set("".join(textes) + "·"):
+        for lettre in set("".join(textes) + "Â·"):
             if not lettre.isascii():
                 assert bytes(fonte.getmask(lettre)) != glyphe_absent, f"Glyphe manquant : {lettre}"
         for choix in ("ALIEXPRESS", "POLLEN"):
@@ -588,13 +592,13 @@ def main():
                 assert existe == (choix == "ALIEXPRESS")
             apercu.avancer("REVEIL", 0.)
             apercu.avancer(None, 5.)
-            assert apercu.etat == "éveillé"
+            assert apercu.etat == "Ã©veillÃ©"
             for cmd, profil in apercu.expressions.items():
                 apercu.avancer(cmd, 0.)
                 apercu.avancer(None, profil["duration"] / (2 * profil["cycles"]))
                 assert np.linalg.norm(apercu.donnees.qpos - apercu.levee[-1]) > .001
                 apercu.avancer(None, profil["duration"])
-                assert apercu.etat == "éveillé"
+                assert apercu.etat == "Ã©veillÃ©"
             apercu.avancer("DODO", 6.)
             apercu.avancer(None, 11.)
             assert apercu.etat == "endormi"

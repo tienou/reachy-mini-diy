@@ -26,7 +26,7 @@ def inventaire(cad):
 def pieces_compactes(cad):
     assets = ET.parse(cad / "robot-compact-k.xml").getroot().find("asset")
     return [(cad / assets.find(f"mesh[@name='{nom}']").get("file"), 1.)
-            for nom in ("jupe_K_125", "bague_HP_K", "antenna_holder_l_3dprint", "antenna_holder_r_3dprint", "logement_body_down_3dprint")]
+            for nom in ("jupe_K_125", "bague_HP_K", "antenna_holder_l_3dprint", "antenna_holder_r_3dprint", "logement_body_down_3dprint", "essai_8")]
 
 
 def montage(cad, pieces, modele, donnees, scene="reachy_pollen_fixations-options.xml"):
