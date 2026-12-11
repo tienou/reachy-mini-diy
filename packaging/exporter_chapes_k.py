@@ -52,6 +52,9 @@ def scene(robot=None, source=SOURCE, suffixe="chapes-k"):
             g.set("material", "body_down_3dprint_material")
     decor = ET.parse(CAD / "scene-fixations-options.xml")
     if suffixe == "compact-k":
+        assets.find("mesh[@name='essai_8']").set("file", "pieces/atelier-k/pied-galbe-21mm.stl")
+        ET.SubElement(assets, "material", name="pied_noir_fixe", rgba=".11 .115 .12 1")
+        robot.find(".//geom[@name='pied_etude']").set("material", "pied_noir_fixe")
         # Le dessous du pied K rehaussé est à −21,2 mm dans le repère du mécanisme.
         decor.find("worldbody/geom[@name='floor']").set("pos", "0 0 -0.0212")
     decor.find("include").set("file", f"robot-{suffixe}.xml")

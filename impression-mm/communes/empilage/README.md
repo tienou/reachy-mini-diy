@@ -4,7 +4,7 @@
 
 | Fichier du ZIP | Quantité | Utilisation |
 | --- | ---: | --- |
-| `Pied-rehausse-21mm.stl` | 1 | Pied de l’étude avec le Henge sous le roulement et la rehausse de 21 mm. |
+| `Pied-rehausse-21mm.stl` | 1 | Pied fixe noir galbé avec une rehausse de 21 mm. Il accueille le Henge sous le roulement. La coque colorée tourne au-dessus. |
 | `Support-rotation-etude.stl` | 1 | Support associé au mécanisme de rotation de cette étude. |
 | `Bride-cartouche-PD-pied.stl` | 1 | Bride de la prise d’alimentation du pied rehaussé. |
 | `Plateau-guides-lacet.stl` | 1 | Plateau fixe qui guide le JR du servo de rotation et les deux fils d’alimentation. |

@@ -205,21 +205,25 @@ class Atelier:
         mj.mj_kinematics(apercu.modele, neutre)
         catalogue = montage(HERE.parent/"pollen-diy", self.pieces, apercu.modele, neutre)
         mesures = json.loads((HERE/"atelier"/"masses-pla.json").read_text(encoding="utf-8"))
-        for piece, (fichier, echelle) in zip(catalogue, self.pieces, strict=True):
-            mesure = mesures.get(fichier.name)
-            if mesure and mesure["mm"] == echelle and mesure["sha256"] == hashlib.sha256(fichier.read_bytes()).hexdigest():
-                piece["grammesPLA"] = mesure["g"]
+        def ajouter_masses(catalogue, pieces):
+            for piece, (fichier, echelle) in zip(catalogue, pieces, strict=True):
+                mesure = mesures.get(fichier.name)
+                if mesure and mesure["mm"] == echelle and mesure["sha256"] == hashlib.sha256(fichier.read_bytes()).hexdigest():
+                    piece["grammesPLA"] = mesure["g"]
+
+        ajouter_masses(catalogue, self.pieces)
         if self.rotules == "ALIEXPRESS":
             compactes = montage(HERE.parent/"pollen-diy", self.pieces_k, apercu.modele, neutre, "robot-compact-k.xml")
+            ajouter_masses(compactes, self.pieces_k)
             for piece, nom in zip(compactes, ("jupe-supports-K.stl", "bague-inferieure-HP-K.stl",
                                           "support-antenne-gauche.stl", "support-antenne-droit.stl",
-                                          "corps-inferieur-28mm-tablette-integree.stl"), strict=True):
+                                          "corps-inferieur-28mm-tablette-integree.stl", "Pied-rehausse-21mm.stl"), strict=True):
                 piece["nom"] = nom
             catalogue.extend(compactes)
             for i, piece in enumerate(catalogue):
                 piece["indexSTL"] = i
             catalogue = [p for p in catalogue if p["nom"] not in (
-                "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
+                "body_foot_3dprint-equipe.stl", "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
