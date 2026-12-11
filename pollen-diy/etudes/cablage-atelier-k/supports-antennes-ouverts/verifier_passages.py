@@ -53,6 +53,11 @@ def verifier():
     for nom, obj in objets.items():
         bilan["fixes_mm"][nom] = {k: round(ecart(obj, fixes[k]), 4)
             for k in ("nappe_flex", "flex_xiao", "flex_circular4", "head_back_3dprint", "head_front_3dprint")}
+    # JR17 contourne la XIAO par son bord. Contrôler les distances non arrondies.
+    for obstacle, seuil in (("flex_xiao", 3.0), ("nappe_flex", 3.22975)):
+        jeu = ecart(objets["JR17"], fixes[obstacle])
+        if jeu < seuil:
+            raise ValueError(f"JR17 trop près de {obstacle} : {jeu:.5f} mm (minimum {seuil} mm)")
     bilan["support_nappe_mm"] = {}
     for nom, lettre in (("JR15", "l"), ("JR17", "r")):
         support = fixes["antenna_holder_" + lettre + "_3dprint"]
