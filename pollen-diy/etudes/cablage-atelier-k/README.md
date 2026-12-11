@@ -55,3 +55,11 @@ Les passages serrés S3 sont entre les pièces de leur articulation. Le meilleur
 Depuis la racine du dépôt, exécuter `python pollen-diy/etudes/cablage-atelier-k/inventaire.py` dans l’environnement des études MuJoCo avec python-fcl, NumPy et SciPy. L’inventaire utilise la scène K exportée, les trajectoires livrées avec l’Atelier et les mêmes lignes que la vue 3D.
 
 La [variante raccourcie de 1,25 mm](compactage-125.md) combine deux dégagements de bague et une légère réorientation de la Servo 2040. Elle a été rejouée avec les six biellettes AliExpress K.
+
+## MakerMind collé sur la bague Ø45 mm
+
+Le haut-parleur mesure Ø50 × 20 mm. La saillie arrière centrale mesure Ø22 × 6,74 mm. Le rebord Ø50 repose sur une ouverture de Ø45 mm, soit 2,5 mm de portée radiale nominale. La face avant dépasse de 3 mm et l’arrière descend de 17 mm sous la portée. Les fils soudés traversent l’ouverture. Leur azimut, leur diamètre et leur courbure à la soudure restent à relever sur la pièce. Les 3 mm décrivent la hauteur frontale totale au-dessus de la bague. Le profil de la membrane et l’épaisseur de la tôle restent approximés dans l’enveloppe.
+
+La bague est imprimable à plat et fixée à la jupe par trois vis M2 × 5. Le bord du HP est collé sur cette bague. Les clips et l’ancienne bague basse sont supprimés pour le montage K. Le plan de collage est à Z = 130,10 mm en position de référence et la face avant à 133,10 mm.
+
+Sur les 5 581 poses archivées, le minimum HP–biellettes est de 3,07 mm en dodo. La bague conserve au moins 4,45 mm au mécanisme sur la descente. Un abaissement supplémentaire de 0,1 mm du mécanisme par rapport au Pi fixe ramène le jeu Pi–chape basse S5 de 3,104 à 3,004 mm. À 1 mm il reste 2,104 mm. En descendant aussi le Pi de 2 mm, l’essai statique laisse 3,26 mm entre Pi et coque inférieure et 4,02 mm avec le support de rotation. À 3 mm, la coque ne laisse que 2,26 mm. Une variante plus courte demande une reprise des ancrages et du câblage, notamment aux fiches et à la traversée du plateau. Les hauteurs de référence sont conservées.

@@ -1,5 +1,7 @@
 # Imprimer le prototype à coque Pollen
 
+**Pour les chapes AliExpress K**, la [notice du montage raccourci de 1,25 mm](biellettes-aliexpress/prototype-chapes-K/README.md) indique la jupe et la bague de haut-parleur à utiliser ensemble.
+
 **[Biellettes Pollen sur MG90S — montage non fonctionnel](BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Le dossier spécifique conserve les STL à titre d’archive. Ne pas lancer leur impression pour assembler le robot.
 
 **Bêta 34.** [Comparer les deux montages avec le même empilage](communes/empilage/). Le bras AliExpress à recul de 2 mm est une pièce d’essai unitaire.

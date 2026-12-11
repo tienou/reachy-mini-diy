@@ -4,6 +4,10 @@ Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer
 
 **[Télécharger l’Atelier et le ZIP des STL](https://github.com/tienou/reachy-mini-diy/releases)** · [Statut des biellettes Pollen](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md)
 
+**[Projets d’impression Kobra S1](docs/impression-kobra-s1/)** · 9 plateaux pour le montage AliExpress K et 3 plateaux optionnels. Le premier essai utilise 13 g de PLA gris. Le pied et les lunettes sont noirs, le corps et la tête blancs.
+
+Le montage AliExpress K s’ouvre par défaut lors d’une première installation. Dans les réglages de la vue 3D, cochez **Masquer les parois extérieures** pour observer les biellettes et les câbles pendant les mouvements. Son [pied noir de 19 mm](impression-mm/biellettes-aliexpress/prototype-chapes-K/coque-prototype/Pied-rehausse-19mm.stl) réduit la hauteur du robot de 2 mm.
+
 Dans **Réglages de l’Atelier → Rotules des six biellettes**, sélectionnez **Pollen** ou **AliExpress K · M3** pour comparer les montages en 3D. L’application mémorise ce choix. La géométrie des chapes AliExpress utilise des cotes estimées. [Résultats sur l’empilage commun et limites pour l’impression](impression-mm/communes/empilage/).
 
 **[Biellettes Pollen sur MG90S — montage non fonctionnel](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Ne commandez pas les six biellettes et n’imprimez pas leurs bras. La variante reste visible en simulation. Pour les [chapes AliExpress K M3, le bras corrigé et le témoin S3/S4](impression-mm/biellettes-aliexpress/prototype-chapes-K/) permettent de vérifier une articulation avant d’imprimer le robot.
