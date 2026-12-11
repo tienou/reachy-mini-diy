@@ -18,6 +18,7 @@ const messages = {
 "Moyeu gauche":["Left antenna hub","Linke Antennennabe","Buje izquierdo de la antena","Mozzo sinistro dell’antenna","Cubo esquerdo da antena","Linker antennenaaf"],
 "Moyeu droit":["Right antenna hub","Rechte Antennennabe","Buje derecho de la antena","Mozzo destro dell’antenna","Cubo direito da antena","Rechter antennenaaf"],
 "Bleu glacier":["Glacier blue","Gletscherblau","Azul glaciar","Blu ghiaccio","Azul glacial","Gletsjerblauw"],
+"Bleu marine mat ELEGOO":["ELEGOO matte navy blue","ELEGOO Marineblau matt","Azul marino mate ELEGOO","Blu navy opaco ELEGOO","Azul-marinho fosco ELEGOO","ELEGOO mat marineblauw"],
 "Vert pomme":["Apple green","Apfelgrün","Verde manzana","Verde mela","Verde-maçã","Appelgroen"],
 "Jaune soleil":["Sunshine yellow","Sonnengelb","Amarillo sol","Giallo sole","Amarelo-sol","Zonnegeel"],
 "Rouge corail":["Coral red","Korallenrot","Rojo coral","Rosso corallo","Vermelho-coral","Koraalrood"],

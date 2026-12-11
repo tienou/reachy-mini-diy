@@ -28,7 +28,7 @@ Le simulateur et les commandes vocales de mouvement fonctionnent hors ligne. Les
 
 ## Préparer une impression
 
-1. Dans **Réglages de l’Atelier → Couleurs des pièces**, choisissez la couleur de la tête, du corps et de chacun des deux moyeux d’antenne. Cinq teintes sont proposées et la combinaison est mémorisée.
+1. Dans **Réglages de l’Atelier → Couleurs des pièces**, choisissez la couleur de la tête, du corps et de chacun des deux moyeux d’antenne. La palette comprend le bleu glacier et le bleu marine mat ELEGOO. La combinaison est mémorisée.
 2. Cochez **Pièces à imprimer**. Écartez les pièces, puis cliquez sur celle qui vous intéresse pour lire le nom du STL, ses dimensions et sa masse de PLA. **Isoler** permet de l’examiner seule.
 3. Ouvrez **PLA par couleur** pour préparer les bobines. Les pièces sont regroupées par filament, même lorsque les deux moyeux issus du même STL sont de couleurs différentes.
 

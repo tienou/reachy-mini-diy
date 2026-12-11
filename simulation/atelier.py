@@ -38,6 +38,7 @@ VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
 # Teintes de coque inspirées de la photo de référence dans docs/.
 COULEURS_COQUE = {
     "BLEU": ("Bleu glacier", "#92cecf"),
+    "MARINE": ("Bleu marine mat ELEGOO", "#2d3f6f"),
     "VERT": ("Vert pomme", "#b4cc4b"),
     "JAUNE": ("Jaune soleil", "#f7bf36"),
     "ROUGE": ("Rouge corail", "#e66042"),
