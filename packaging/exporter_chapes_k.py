@@ -48,9 +48,12 @@ def scene(robot=None, source=SOURCE, suffixe="chapes-k"):
             g.set("rgba", ".54 .56 .58 1")
         elif nom.endswith("_adaptateur"):
             g.set("rgba", ".20 .23 .25 1")
-        elif nom == "couvercle_etage":
+        elif nom == "couvercle_etage" or g.get("mesh") == "logement_body_down_3dprint":
             g.set("material", "body_down_3dprint_material")
     decor = ET.parse(CAD / "scene-fixations-options.xml")
+    if suffixe == "compact-k":
+        # Le dessous du pied K rehaussé est à −21,2 mm dans le repère du mécanisme.
+        decor.find("worldbody/geom[@name='floor']").set("pos", "0 0 -0.0212")
     decor.find("include").set("file", f"robot-{suffixe}.xml")
     decor.write(CAD / f"scene-{suffixe}.xml", encoding="utf-8", xml_declaration=True)
     robot.write(CAD / f"robot-{suffixe}.xml", encoding="utf-8", xml_declaration=True)

@@ -14,6 +14,8 @@ const messages = {
 "Noir":["Black","Schwarz","Negro","Nero","Preto","Zwart"],
 "Couleurs des pièces":["Part colours","Bauteilfarben","Colores de las piezas","Colori dei pezzi","Cores das peças","Kleuren van onderdelen"],
 "Tête":["Head","Kopf","Cabeza","Testa","Cabeça","Hoofd"],
+"Haut du corps":["Upper body","Oberer Rumpf","Parte superior del cuerpo","Parte superiore del corpo","Parte superior do corpo","Bovenkant romp"],
+"Bas du corps":["Lower body","Unterer Rumpf","Parte inferior del cuerpo","Parte inferiore del corpo","Parte inferior do corpo","Onderkant romp"],
 "Corps":["Body","Körper","Cuerpo","Corpo","Corpo","Romp"],
 "Moyeu gauche":["Left antenna hub","Linke Antennennabe","Buje izquierdo de la antena","Mozzo sinistro dell’antenna","Cubo esquerdo da antena","Linker antennenaaf"],
 "Moyeu droit":["Right antenna hub","Rechte Antennennabe","Buje derecho de la antena","Mozzo destro dell’antenna","Cubo direito da antena","Rechter antennenaaf"],
