@@ -154,7 +154,7 @@ cibleVue.addEventListener("wheel", e => {
   reglerZoom(zoomVue * Math.exp(-e.deltaY * unite * .002));
 }, {passive:false});
 vues.forEach(b => b.onclick = () => {
-  anglesVue = [{face:180, "trois-quarts":145, profil:95}[b.dataset.vue], -12, 0];
+  anglesVue = [{face:180, "trois-quarts":145, profil:95, visage:180}[b.dataset.vue], b.dataset.vue==="visage" ? -3 : -12, 0];
   envoyerVue(b.dataset.vue);
 });
 function tournerVue(dx, dy, roulis) {
@@ -296,7 +296,7 @@ async function actualiser() {
     const r = await fetch("/etat");
     if (!r.ok) throw Error();
     const prochain = await r.json();
-    if ((!etat || etat.guideJR !== prochain.guideJR) && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
+    if ((!etat || etat.guideJR !== prochain.guideJR || etat.vue !== prochain.vue) && !gesteVue && Array.isArray(prochain.anglesVue)) anglesVue = [...prochain.anglesVue];
     if ((!etat || etat.guideJR !== prochain.guideJR) && Number.isFinite(prochain.zoom)) afficherZoom(prochain.zoom);
     const teintesChangees = prochain.couleurs && Object.keys(prochain.couleurs).some(zone =>
       prochain.couleurs[zone] !== etat?.couleurs?.[zone]);

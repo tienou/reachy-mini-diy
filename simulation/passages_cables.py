@@ -15,6 +15,12 @@ TORSE = "body_down_3dprint"
 TETE = "xl_330"
 PRISES_PIED = {"PD", "F1", "F1 sortie", "F2", "F2 sortie", "bascule", "LED", "jack", "lacet"}
 GROUPES_OPTIONS = {"LED", "jack", "DHT22", "LTR303", "radar", "GY521", "NFC"}
+SEGMENTS_COMMUNS = {
+    ("Pi USB", "reprise cou"): "mic", ("GPIO", "reprise cou"): "imu",
+    ("GPIO", "LTR303"): "lumiere", ("GPIO", "radar"): "radar",
+    ("Pi USB caméra", "reprise cou"): "cam", ("jonction tête", "Flex"): "flex",
+    ("jonction tête", "GY521"): "gy", ("jonction tête", "Flex SPK"): "spk",
+}
 # Extrémités et point de repère sur les deux maillages, en mm dans le site head.
 # FPC : centres des faces terminales du ruban. NFC : prises U.FL de cablage_nfc.py.
 REPERES_TETE = {
@@ -108,6 +114,7 @@ class PaireAlimentation:
 
     def __init__(self, traces, nom, sortie, neutre, rayon):
         self.rayon = rayon / 1000
+        self.angles = np.rad2deg(traces["angles_rad"]) if "angles_rad" in traces else np.linspace(-10,10,81)
         bas = traces[nom + "-bas"] / 1000
         self.bas = bas[sommets_visuels(bas)]
         self.brins = []
@@ -120,7 +127,7 @@ class PaireAlimentation:
 
     def courbes(self, donnees):
         angle = np.degrees(donnees.joint("yaw_body").qpos.item())
-        position = np.clip((angle + 10) * 4, 0, 80)
+        position = np.interp(angle, self.angles, np.arange(len(self.angles)))
         index = min(int(position), 79)
         fraction = position - index
         corps = donnees.body(TORSE)
@@ -145,9 +152,13 @@ class Cablage:
         self.amorces = {}
         kit = HERE.parent/"pollen-diy/pieces/atelier-k"
         compact = mj.mj_name2id(modele,mj.mjtObj.mjOBJ_GEOM,"suite_USB") >= 0
+        commun = mj.mj_name2id(modele,mj.mjtObj.mjOBJ_GEOM,"duo_Y") >= 0
         if compact:
-            with np.load(kit/"k9/alimentation.npz") as archive:
+            dossier = HERE.parent/"pollen-diy/atelier-commun"
+            with np.load(dossier/"puissance.npz" if commun else kit/"k9/alimentation.npz") as archive:
                 traces = dict(archive)
+            if commun:
+                segments = json.loads((dossier/"segments.json").read_bytes())
             fixes = {
                 ("PD", "F1"): "PD-F1", ("F1 sortie", "Q1"): "F1-Q1",
                 ("Q1", "Henge entrée"): "Q1-H", ("Henge", "F2"): "H-F2",
@@ -169,7 +180,13 @@ class Cablage:
             self.oeil = local(fil["corps"], TORSE), np.asarray(fil["tete"]) / 1000
             self.catalogue["OEIL"] = dict(nom="Q2 → USB-C · ESP32-C3", de="Q2", vers="ESP32-C3",
                                           couleur=(.30, .82, 1.), option=True)
-            self.maillages[modele.geom("fiche_c3").id] = "OEIL"
+            if commun:
+                self.catalogue["OEIL"].update(nom="Q2 → Y · 2 × ESP32-C3", vers="2 × ESP32-C3")
+                for nom in ("duo_Y", "duo_prise-1", "duo_prise1", "duo_USB-1", "duo_USB1", "duo_jonction"):
+                    self.maillages[modele.geom(nom).id] = "OEIL"
+                self.oeil = local(traces["Q2-duo"], TORSE), np.array([[0., 0., .0325], [-.005, .0003, .032], [-.00974, .00157, .028]])
+            else:
+                self.maillages[modele.geom("fiche_c3").id] = "OEIL"
         for i, trace in enumerate(routes):
             a, b = trace["de"], trace["vers"]
             if (a, b) == ("GPIO", "DHT22"):
@@ -186,6 +203,19 @@ class Cablage:
             rgb = {"S3": (.04,.81,.89), "VOYANT": (1.,.76,.12)}.get(ident, rgb)
             self.catalogue[ident] = dict(de=a, vers=b, couleur=rgb,
                                          option=a in GROUPES_OPTIONS or b in GROUPES_OPTIONS)
+            if commun and (a, b) == ("jonction tête", "caméra"):
+                self.maillages[modele.geom("duo_video").id] = ident
+                self.reperes_audio[ident] = None
+                continue
+            if commun and (a, b) in SEGMENTS_COMMUNS:
+                points, rayon = segments[SEGMENTS_COMMUNS[a, b]]
+                points = np.asarray(points)
+                if a == "jonction tête":
+                    tete = neutre.site("head")
+                    points = points @ tete.xmat.reshape(3,3).T + 1000*tete.xpos
+                self.passages[ident] = Passage(dict(de=a,vers=b,points_mm=points[1:-1],
+                    sorties_prises_mm=[points[0],points[-1]],rayon_enveloppe_mm=rayon), neutre)
+                continue
             if compact and (a, b) in fixes:
                 points = traces[fixes[a, b]]
                 support = TORSE if b in ("bornier", "Q2") else PIED
@@ -330,7 +360,12 @@ class Cablage:
             elif ident == "FAISCEAU":
                 points, rayon = faisceau, .0045
             elif ident in self.reperes_audio:
-                reperes[ident] = donnees.site_xpos[self.reperes_audio[ident]].copy()
+                sites = self.reperes_audio[ident]
+                if sites is None:
+                    tete = donnees.site("head")
+                    reperes[ident] = np.array([[-12.92,-1.07,37.91],[5,0,37],[22.999,0,35.5]]) @ tete.xmat.reshape(3,3).T / 1000 + tete.xpos
+                else:
+                    reperes[ident] = donnees.site_xpos[sites].copy()
                 continue
             elif ident in self.sorties_carte:
                 reperes[ident] = donnees.site_xpos[self.sorties_carte[ident]].copy()

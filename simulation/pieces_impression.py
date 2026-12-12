@@ -38,7 +38,8 @@ def montage(cad, pieces, modele, donnees, scene="reachy_pollen_fixations-options
     fichiers = {a.get("name"): (cad/a.get("file")).resolve()
                 for a in xml.findall("asset/mesh[@file]")}
     # Le STL imprimé réunit le cou et la selle que MuJoCo représente séparément.
-    fichiers["neck_reference_3dprint"] = cad/"pieces/platine/cou_avec_selle.stl"
+    if scene == "reachy_pollen_fixations-options.xml":
+        fichiers["neck_reference_3dprint"] = cad/"pieces/platine/cou_avec_selle.stl"
     poses = {p: [] for p, _ in pieces}
     for body in xml.findall(".//worldbody//body"):
         for geom in body.findall("geom[@mesh]"):
@@ -64,3 +65,52 @@ def montage(cad, pieces, modele, donnees, scene="reachy_pollen_fixations-options
             poses[fichier].append(pose)
     return [{"nom": p.name, "mm": echelle, "poses": poses[p],
              "quantite": max(1,len(poses[p]))} for p,echelle in pieces]
+
+
+def fichiers_communs(cad):
+    """Indices stables, même si le montage change pendant le chargement des STL."""
+    annexes = ("antenna_interface", "pastille_", "cassette_", "insert-jack-",
+               "obturateur-", "cartouche-", "bride-cartouche-", "platine-amovible-")
+    pieces = [(p, mm) for p, mm in inventaire(cad).items() if p.name.startswith(annexes)]
+    pieces += [(p.resolve(), 1.) for p in (cad/"atelier-commun").glob("0[123]*/*.stl")]
+    return sorted(pieces, key=lambda ligne: ligne[0].name)
+
+
+def catalogue_commun(cad, pieces, apercu, neutre):
+    import numpy as np
+
+    dossier = cad / "atelier-commun"
+    version = apercu.version
+    lot = "02-AliExpress-K" if version == "AliExpress" else "03-Pollen-etude"
+    donnees = montage(dossier, pieces, apercu.modele, neutre, version + ".xml")
+    anciens = montage(cad, pieces, apercu.modele, neutre)
+    tete = neutre.site("head")
+    axes = tete.xmat.reshape(3,3)
+    def pose(rep, centre):
+        return dict(rotation=(axes @ rep).tolist(),
+                    position=(tete.xpos*1000 + axes @ centre).tolist())
+
+    # Les berceaux sont orientés pour le tranchage. Les remettre dans le repère
+    # des dalles, avec le connecteur incliné de 30° vers le centre.
+    retournement = np.diag([1., -1., -1.])
+    face = np.eye(3)[[2,0,1]]
+    optique = {"Pont-x2.stl": [], "Platine-camera.stl":
+               [pose(face @ retournement, [34.4,0.,52.5])]}
+    for sens, nom in ((-1,"Grand-oeil.stl"), (1,"Petit-oeil.stl")):
+        angle = -sens*np.pi/6
+        c, s = np.cos(angle), np.sin(angle)
+        rotation = face @ np.array([[c,-s,0],[s,c,0],[0,0,1]])
+        optique[nom] = [pose(rotation @ retournement, [39.,32.5*sens,52.5])]
+        optique["Pont-x2.stl"].append(pose(rotation, [18.49,32.5*sens,52.5]))
+
+    resultat = []
+    for i, (fichier, _) in enumerate(pieces):
+        if fichier.parent.name.startswith(("02-", "03-")) and fichier.parent.name != lot:
+            continue
+        piece = donnees[i] if fichier.parent.parent == dossier else anciens[i]
+        if piece["nom"] in optique:
+            piece["poses"] = optique[piece["nom"]]
+            piece["quantite"] = len(piece["poses"])
+        piece["indexSTL"] = i
+        resultat.append(piece)
+    return resultat

@@ -1,0 +1,20 @@
+{
+ "body_top_3dprint / head_front_3dprint": [
+  0.0,
+  1195,
+  [
+   28.77,
+   64.17,
+   193.37
+  ]
+ ],
+ "body_top_3dprint / head_back_3dprint": [
+  0.0,
+  1255,
+  [
+   -36.72,
+   -41.63,
+   193.71
+  ]
+ ]
+}

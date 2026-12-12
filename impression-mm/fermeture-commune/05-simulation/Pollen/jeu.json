@@ -1,0 +1,356 @@
+{
+  "coque-haute": {
+    "mobiles": [
+      [
+        4.662,
+        [
+          "S1_adaptateur",
+          289
+        ]
+      ],
+      [
+        6.8638,
+        [
+          "bielle_1",
+          3724
+        ]
+      ],
+      [
+        5.5494,
+        [
+          "S2_adaptateur",
+          285
+        ]
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        7.4282,
+        [
+          "S3_adaptateur",
+          1280
+        ]
+      ],
+      [
+        7.2193,
+        [
+          "bielle_3",
+          1759
+        ]
+      ],
+      [
+        7.4283,
+        [
+          "S4_adaptateur",
+          992
+        ]
+      ],
+      [
+        6.3448,
+        [
+          "bielle_4",
+          1760
+        ]
+      ],
+      [
+        5.543,
+        [
+          "S5_adaptateur",
+          2074
+        ]
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        4.662,
+        [
+          "S6_adaptateur",
+          285
+        ]
+      ],
+      [
+        7.1463,
+        [
+          "bielle_6",
+          3724
+        ]
+      ]
+    ],
+    "fixes": {
+      "mg90s_stewart_1": 6.902,
+      "mg90s_stewart_2": 3.6578,
+      "mg90s_stewart_3": 2.4742,
+      "mg90s_stewart_4": 2.4737,
+      "mg90s_stewart_5": 3.6727,
+      "mg90s_stewart_6": 6.9046,
+      "LD2450": 0.3091,
+      "prise_radar": 0.4,
+      "LTR-303": 0.0,
+      "prise_LTR": 1.4691,
+      "DHT22": 0.1,
+      "couvercle_DHT": 0.0,
+      "coupure-servos-2815": 28.9808,
+      "servo2040_cablee": 22.2424,
+      "makermind": 35.5732,
+      "fil_option_dht22": 3.4261,
+      "pi-axial": 37.6986,
+      "palonnier_rotation": 72.8753,
+      "support_rotation_essai": 42.3578,
+      "Pi-vis": 40.1039,
+      "Servo-vis": 27.7217,
+      "HP-vis": 36.8862,
+      "cordon_JR1": 39.8835,
+      "cordon_JR3": 42.1571,
+      "cordon_JR5": 40.9021,
+      "cordon_JR7": 40.0954,
+      "cordon_JR9": 40.1158,
+      "cordon_JR11": 40.6258,
+      "cordon_JR13": 39.3023,
+      "cordon_JR15": 30.0217,
+      "cordon_JR17": 26.6915,
+      "cordon_USB": 22.8481,
+      "bague_HP_K": 36.3773,
+      "suite_USB": 28.2598,
+      "suite_JR11": 11.0164,
+      "suite_JR9": 8.8579,
+      "suite_JR7": 7.647,
+      "suite_JR5": 5.4453,
+      "suite_JR3": 9.7092,
+      "suite_JR1": 11.9641,
+      "suite_JR13": 22.6819,
+      "suite_JR17": 8.0404,
+      "suite_JR15": 7.7426,
+      "paire_hp_colle": 17.1512
+    }
+  },
+  "jupe": {
+    "mobiles": [
+      [
+        6.4193,
+        [
+          "S1_adaptateur",
+          1432
+        ]
+      ],
+      [
+        5.7488,
+        [
+          "bielle_1",
+          1462
+        ]
+      ],
+      [
+        3.7397,
+        [
+          "S2_adaptateur",
+          1038
+        ]
+      ],
+      [
+        6.1158,
+        [
+          "bielle_2",
+          1037
+        ]
+      ],
+      [
+        5.9491,
+        [
+          "S3_adaptateur",
+          1071
+        ]
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        4.1108,
+        [
+          "S4_adaptateur",
+          1253
+        ]
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        2.9368,
+        [
+          "S5_vis_m3x14_5",
+          1041
+        ]
+      ],
+      [
+        3.4339,
+        [
+          "bielle_5",
+          1227
+        ]
+      ],
+      [
+        5.7337,
+        [
+          "S6_adaptateur",
+          1067
+        ]
+      ],
+      [
+        3.4638,
+        [
+          "bielle_6",
+          1227
+        ]
+      ]
+    ],
+    "fixes": {
+      "mg90s_stewart_1": 7.5687,
+      "mg90s_stewart_2": 4.334,
+      "mg90s_stewart_3": 3.7055,
+      "mg90s_stewart_4": 3.6875,
+      "mg90s_stewart_5": 4.3331,
+      "mg90s_stewart_6": 6.0333,
+      "LD2450": 42.6891,
+      "prise_radar": 53.0863,
+      "LTR-303": 35.5165,
+      "prise_LTR": 41.0096,
+      "DHT22": 35.0914,
+      "couvercle_DHT": 29.7516,
+      "coupure-servos-2815": 6.6344,
+      "servo2040_cablee": 0.0,
+      "makermind": 2.2597,
+      "fil_option_dht22": 3.3154,
+      "pi-axial": 0.0,
+      "palonnier_rotation": 21.1744,
+      "support_rotation_essai": 10.06,
+      "Pi-vis": 0.0,
+      "Servo-vis": 0.0,
+      "HP-vis": 0.0,
+      "cordon_JR1": 8.5863,
+      "cordon_JR3": 13.6663,
+      "cordon_JR5": 18.7463,
+      "cordon_JR7": 22.4671,
+      "cordon_JR9": 17.4841,
+      "cordon_JR11": 12.4041,
+      "cordon_JR13": 5.1641,
+      "cordon_JR15": 14.8739,
+      "cordon_JR17": 14.7382,
+      "cordon_USB": 6.1162,
+      "bague_HP_K": 0.0,
+      "suite_USB": 1.236,
+      "suite_JR11": 1.2412,
+      "suite_JR9": 2.0263,
+      "suite_JR7": 4.8974,
+      "suite_JR5": 2.8993,
+      "suite_JR3": 1.5353,
+      "suite_JR1": 1.1547,
+      "suite_JR13": 1.5865,
+      "suite_JR17": 4.1784,
+      "suite_JR15": 5.532,
+      "paire_hp_colle": 18.8866
+    }
+  },
+  "corps-bas-Q2": {
+    "mobiles": [
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ],
+      [
+        8.0,
+        null
+      ]
+    ],
+    "fixes": {
+      "mg90s_stewart_1": 22.1567,
+      "mg90s_stewart_2": 21.2373,
+      "mg90s_stewart_3": 21.1266,
+      "mg90s_stewart_4": 21.1266,
+      "mg90s_stewart_5": 21.2373,
+      "mg90s_stewart_6": 22.1557,
+      "LD2450": 89.34,
+      "prise_radar": 99.2517,
+      "LTR-303": 91.7463,
+      "prise_LTR": 97.31,
+      "DHT22": 64.0919,
+      "couvercle_DHT": 60.4552,
+      "coupure-servos-2815": 1.0,
+      "servo2040_cablee": 26.8056,
+      "makermind": 68.8963,
+      "fil_option_dht22": 13.4326,
+      "pi-axial": 1.4621,
+      "palonnier_rotation": 40.9479,
+      "support_rotation_essai": 0.0,
+      "Pi-vis": 14.4349,
+      "Servo-vis": 31.4926,
+      "HP-vis": 72.5479,
+      "cordon_JR1": 51.4094,
+      "cordon_JR3": 49.3057,
+      "cordon_JR5": 47.6376,
+      "cordon_JR7": 45.5332,
+      "cordon_JR9": 44.1454,
+      "cordon_JR11": 42.9959,
+      "cordon_JR13": 42.3563,
+      "cordon_JR15": 42.3942,
+      "cordon_JR17": 38.9483,
+      "cordon_USB": 35.0603,
+      "bague_HP_K": 74.6075,
+      "suite_USB": 5.6256,
+      "suite_JR11": 14.5452,
+      "suite_JR9": 13.701,
+      "suite_JR7": 13.0762,
+      "suite_JR5": 14.6532,
+      "suite_JR3": 12.427,
+      "suite_JR1": 11.4923,
+      "suite_JR13": 9.5264,
+      "suite_JR17": 21.2031,
+      "suite_JR15": 16.3755,
+      "paire_hp_colle": 57.9486
+    }
+  }
+}

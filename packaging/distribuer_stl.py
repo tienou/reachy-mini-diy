@@ -1,48 +1,50 @@
-"""Assembler le ZIP public en conservant les chemins des STL des versions précédentes."""
-from pathlib import Path
+"""Assembler le kit de la version courante sans les anciens prototypes."""
 import argparse
+import hashlib
+import json
 import os
 import subprocess
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-PIECES = Path("pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces")
-EMPILAGE = Path("impression-mm/communes/empilage")
-RESSOURCES = (
-    "impression-mm", "docs/imprimabilite", "NOTICE", "LICENSE",
-    "licenses/CC-BY-NC-SA-4.0.txt", "licenses/Varshil.md",
-    "pollen-diy/etudes/bras-s3/montage-S3-60deg.png",
-)
+LOT = Path("impression-mm/fermeture-commune")
+
 
 def construire(sortie):
-    # Ne pas distribuer les caches ni les essais locaux du trancheur.
-    listing = subprocess.check_output(["git", "ls-files", "-z", "--", *RESSOURCES], cwd=ROOT)
-    chemins = (Path(p.decode()) for p in listing.split(b"\0") if p)
-    fichiers = {p: p for p in chemins if p.suffix != ".py"}
-    kit_k = Path("impression-mm/biellettes-aliexpress/prototype-chapes-K")
-    for ancien in ("jupe-supports-K.stl", "bague-inferieure-HP-K.stl"):
-        fichiers.pop(kit_k / "coque-prototype" / ancien, None)
-    for nom in ("coque-prototype/support-antenne-gauche.stl", "coque-prototype/support-antenne-droit.stl",
-                "coque-prototype/jupe-collage-K.stl", "coque-prototype/bague-collage-45-K.stl",
-                "coque-prototype/Pied-rehausse-19mm.stl", "controle-jupe-cordons-125.json"):
-        fichiers[kit_k / nom] = kit_k / nom
-    fichiers[Path("LIRE-AVANT-IMPRESSION.md")] = Path("impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md")
-    for stl in ("Bride-HP-imprimer-3.stl", "Jupe-supports-Pi-Servo-HP.stl", "Plateau-guides-lacet.stl"):
-        fichiers[EMPILAGE / stl] = PIECES / stl
+    manifeste = json.loads((ROOT / LOT / "STL.json").read_bytes())
+    listing = subprocess.check_output(["git", "ls-files", "-z", "--", str(LOT)], cwd=ROOT)
+    fichiers = {}
+    for nom in listing.split(bytes(1)):
+        if not nom:
+            continue
+        source = Path(nom.decode("utf-8"))
+        chemin = source.relative_to(LOT)
+        if chemin.parts[0] == "05-simulation":
+            if chemin.suffix != ".json":
+                continue
+            chemin = Path("05-mesures", *chemin.parts[1:])
+        fichiers[chemin.as_posix()] = ROOT / source
+    if not manifeste or {n for n in fichiers if n.endswith(".stl")} != set(manifeste):
+        raise ValueError("Liste de STL différente du manifeste")
     sortie.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=sortie.parent, suffix=".zip", delete=False) as fichier:
         temporaire = Path(fichier.name)
     try:
         with ZipFile(temporaire, "w", ZIP_DEFLATED) as archive:
             for chemin, source in sorted(fichiers.items()):
-                archive.write(ROOT / source, chemin.as_posix())
+                archive.write(source, chemin)
         with ZipFile(temporaire) as archive:
             if archive.testzip() is not None:
                 raise ValueError("Échec du contrôle du ZIP des STL")
+            for nom, sha in manifeste.items():
+                if hashlib.sha256(archive.read(nom)).hexdigest() != sha:
+                    raise ValueError(f"STL incorrect dans le ZIP {nom}")
         os.replace(temporaire, sortie)
     finally:
         temporaire.unlink(missing_ok=True)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1,0 +1,33 @@
+{
+  "contact": {
+    "0": [
+      120,
+      0.0
+    ],
+    "1": [
+      120,
+      0.0
+    ],
+    "2": [
+      120,
+      0.0
+    ],
+    "3": [
+      120,
+      0.0
+    ]
+  },
+  "trajets_identiques": true,
+  "poses": {
+    "descente": 1100,
+    "repos": 121,
+    "reveil": 2074,
+    "oui+": 362,
+    "oui-": 258,
+    "curiosite+": 258,
+    "curiosite-": 258,
+    "non+": 258,
+    "non-": 258,
+    "expressions_atelier": 1527
+  }
+}

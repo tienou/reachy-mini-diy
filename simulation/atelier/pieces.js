@@ -16,6 +16,13 @@
 
   // Déplacements en mm depuis la pose montée. Les paires suivent leur propre côté.
   const offsets = {
+    "coque-haute":[-25,197,38], "jupe.stl":[65,-105,8], "bague-HP":[65,45,95],
+    "pied-Q1":[0,0,-85], "corps-bas-Q2":[-30,-147,-5], "plateau-rotation":[0,-48,-44],
+    "dos-tete":[-95,45,75], "facade-centrale":[98,-8,83], "toit-micros":[0,0,145],
+    "Grand-oeil":[120,-95,12], "Petit-oeil":[120,95,12], "Pont-x2":[62,90,25],
+    "Platine-camera":[140,0,55], "bras-":[0,80,40], "cale-":[0,105,30],
+    "support-antenne-":[-25,58,98], "cou-":[-28,-5,50], "selle-K":[-55,-50,60],
+    "bague-S3":[-40,83,32], "option-couvercle":[-48,91,36],
     "Support-oeil-C3":[120,95,12], "Pont-oeil-C3":[62,90,25],
     "Jupe-K-EXT":[65,-105,8], "bague-collage-45-K":[65,45,95],
     "Pied-14mm-Q1":[0,0,-85], body_foot:[0,0,-85], body_turning:[0,-48,-44], "Corps-bas-Q2":[-30,-147,-5], body_down:[-30,-147,-5],
@@ -27,16 +34,23 @@
     "patte-hp":[24,43,47], "platine-amovible":[-40,60,-52],
     cartouche:[-75,22,-74], "bride-cartouche":[-72,30,-55], "insert-jack":[-80,-42,-60]
   };
-  const bilateral = /^(antenna_|pastille|lens_cap|platine-amovible|patte-hp)/;
+  const bilateral = /^(antenna_|pastille|lens_cap|platine-amovible|patte-hp|Pont-x2|support-antenne-|bras-|cale-)/;
   const libre = {nom:"Filament au choix", rgb:[.66,.68,.69]};
   const noir = {nom:"Noir", rgb:[.12,.12,.12]};
   function filament(part) {
     const teinte = etat?.palette?.[etat.couleurs?.[part.zone]];
-    if (!teinte) return /^(monture|Pied-14mm-Q1|Support-oeil-C3|Pont-oeil-C3)/.test(part.item.nom) ? noir : libre;
+    if (!teinte) return /^(monture|pied-Q1|Grand-oeil|Petit-oeil|Pont-x2|Platine-camera|Pied-14mm-Q1|Support-oeil-C3|Pont-oeil-C3)/.test(part.item.nom) ? noir : libre;
     const [nom, hex] = teinte;
     return {nom, rgb:[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)};
   }
   const names = {
+    "coque-haute":"Coque supérieure", "jupe.stl":"Jupe · passage du bornier EXT",
+    "corps-bas-Q2":"Corps inférieur · support Pololu Q2", "pied-Q1":"Pied 14 mm · support Pololu Q1",
+    "plateau-rotation":"Plateau tournant", "dos-tete":"Arrière de tête", "facade-centrale":"Avant de tête",
+    "toit-micros":"Toit des micros", "bague-HP":"Bague de collage du haut-parleur",
+    "Petit-oeil":"Support du petit écran", "Pont-x2":"Pont de fixation de l’écran",
+    "Grand-oeil":"Support du grand écran", "Platine-camera":"Platine caméra",
+    "option-couvercle":"Couvercle DHT22", "bras-K-x6":"Bras AliExpress K",
     "Support-oeil-C3":"Support du petit écran", "Pont-oeil-C3":"Pont de fixation de l’écran",
     "Jupe-K-EXT":"Jupe · passage du bornier EXT", "bague-collage-45-K":"Bague de collage du haut-parleur",
     "support-antenne-gauche":"Support ouvert gauche · JR15", "support-antenne-droit":"Support ouvert droit · JR17",

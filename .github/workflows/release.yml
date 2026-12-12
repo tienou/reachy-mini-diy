@@ -32,6 +32,8 @@ jobs:
       - run: node --check desktop/main.cjs
       - run: node --check simulation/atelier/atelier.js
       - run: python -m pip install "scipy>=1.13,<1.17" manifold3d==3.5.5
+      - run: python packaging/distribuer_stl.py "$RUNNER_TEMP/kit.zip"
+      - run: python packaging/exporter_fermeture.py
       - run: python pollen-diy/verifier_moyeux_mg90s.py
       - run: python simulation/verifier-fermeture.py --trace "$RUNNER_TEMP/cycle.npz"
       - run: python corps-interieur/verifier_fermeture.py "$RUNNER_TEMP/cycle.npz"
@@ -80,25 +82,17 @@ jobs:
         run: npx --no-install electron-builder --${{ matrix.target.platform }} --${{ matrix.target.arch }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - name: Vérifier les deux variantes et l’empilage embarqués
+      - name: Vérifier les pièces communes et les deux montages installés
         shell: pwsh
         run: |
-          $pieces = 'pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces'
-          $dossiers = @(Get-ChildItem dist -Directory -Recurse -Filter 'impression-mm' | Where-Object { Test-Path (Join-Path $_.FullName 'communes/empilage') })
-          if ($dossiers.Count -ne 1) { throw "Dossier STL introuvable ou ambigu dans le paquet" }
-          $installes = Join-Path $dossiers[0].FullName 'communes/empilage'
-          foreach ($nom in @('Plateau-guides-lacet.stl', 'Jupe-supports-Pi-Servo-HP.stl', 'Bride-HP-imprimer-3.stl')) {
-            if ((Get-FileHash -LiteralPath "$installes/$nom" -ErrorAction Stop).Hash -ne (Get-FileHash -LiteralPath "$pieces/$nom" -ErrorAction Stop).Hash) {
-              throw "STL embarqué différent de la source : $nom"
-            }
+          $lots = @(Get-ChildItem dist -Directory -Recurse -Filter 'fermeture-commune' | Where-Object { $_.Parent.Name -eq 'impression-mm' })
+          if ($lots.Count -ne 1) { throw "Kit d’impression absent ou ambigu" }
+          $lot = $lots[0].FullName
+          $refs = Get-Content -Raw 'impression-mm/fermeture-commune/STL.json' | ConvertFrom-Json -AsHashtable
+          foreach ($nom in $refs.Keys) {
+            if ((Get-FileHash -LiteralPath (Join-Path $lot $nom) -ErrorAction Stop).Hash -ne $refs[$nom]) { throw "Pièce incorrecte $nom" }
           }
-          foreach ($nom in @('controle-pollen.json','controle-aliexpress.json','Pied-rehausse-21mm.stl','Support-rotation-etude.stl','Bride-cartouche-PD-pied.stl','README.md')) {
-            if (-not (Test-Path -LiteralPath "$installes/$nom" -PathType Leaf)) { throw "Contrôle d’empilage manquant : $nom" }
-          }
-          foreach ($nom in @('biellettes-pollen/empilage/bras-commun-pollen-40mm.stl','biellettes-pollen/empilage/verification.json','biellettes-aliexpress/gabarit-entraxe-85mm.stl')) {
-            if (-not (Test-Path -LiteralPath (Join-Path $dossiers[0].FullName $nom))) { throw "Pièce de variante manquante : $nom" }
-          }
-          if (-not (Test-Path -LiteralPath (Join-Path $dossiers[0].Parent.FullName 'docs/imprimabilite/README.md'))) { throw "Guide d’impression manquant" }
+          if ((Get-ChildItem -LiteralPath $lot -Recurse -Filter '*.stl').Count -ne $refs.Count) { throw "STL inattendus" }
       - name: Test the macOS disk image and its embedded engine
         if: runner.os == 'macOS'
         run: |
@@ -108,7 +102,7 @@ jobs:
           hdiutil attach -readonly -nobrowse -mountpoint "$mount" dist/*.dmg
           trap 'hdiutil detach "$mount"' EXIT
           app="$mount/Atelier Reachy.app"
-          test -s "$app/Contents/Resources/impression-mm/biellettes-aliexpress/gabarit-entraxe-85mm.stl"
+          test -s "$app/Contents/Resources/impression-mm/fermeture-commune/01-commun/monture.stl"
           test -x "$app/Contents/MacOS/Atelier Reachy"
           REACHY_MODELS="$app/Contents/Resources/models" "$app/Contents/Resources/runtime/reachy-engine" --self-test
       - uses: actions/upload-artifact@v4
@@ -142,7 +136,7 @@ jobs:
         run: |
           version=v$(jq -r .version package.json)
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "$version" = "$GITHUB_REF_NAME"; fi
-          python3 packaging/distribuer_stl.py "assets/Reachy-Pollen-prototype-$version.zip"
+          python3 packaging/distribuer_stl.py "assets/Reachy-STL-$version.zip"
           cd assets
           flags=()
           channel=latest
@@ -154,15 +148,15 @@ jobs:
           if [[ "${{ inputs.windows_only }}" == "true" ]]; then
             test -s Atelier-Reachy-*-windows-x64.exe
             test -s Atelier-Reachy-*-windows-x64.exe.blockmap
-            notes="Windows x64. Choisir le montage AliExpress K puis « Antennes · JR15, JR17 et nappe reSpeaker » dans le menu des câbles. Les deux supports ouverts correspondants figurent dans le ZIP, sous coque-prototype."
+            notes="Windows x64."
           else
             test -s "$channel-linux.yml"
+            test -s Atelier-Reachy-*-linux-x64.AppImage
             test -s Atelier-Reachy-*-mac-arm64.dmg
             test -s Atelier-Reachy-*-mac-x64.dmg
-            notes="Windows x64, Linux x86-64 et macOS Intel et Apple Silicon. Le bouton STL ouvre les pièces communes et les variantes de biellettes. Bêta macOS non notariée."
+            notes="Windows x64, Linux x86-64 et macOS Intel et Apple Silicon. Bêta macOS non notariée."
           fi
           shopt -s nullglob
-          test -s ../impression-mm/biellettes-pollen/compartiment-28mm/adaptateur-S6-40mm.stl
-          notes="$notes L’empilage des deux montages, le pied rehaussé, ses supports et les contrôles du dodo et du réveil se trouvent dans impression-mm/communes/empilage. Biellettes Pollen sur MG90S : montage non fonctionnel. Les bras sont archivés pour la simulation et ne doivent pas être imprimés pour assembler le robot. Les chapes AliExpress restent un montage expérimental."
+          notes="$notes Vue Visage, deux iris et caméra centrale. Le ZIP contient 36 STL distincts pour le corps de 160 mm. Remplacer ensemble facade-centrale.stl, monture.stl et Platine-camera.stl. Contrôler le montage de la caméra avant collage. Pollen sur MG90S reste réservé à la simulation. Les chapes AliExpress K restent expérimentales."
           sha256sum *.AppImage *.exe *.dmg *.zip > SHA256SUMS.txt
           gh release create "$version" ./* "${flags[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Atelier Reachy ${version}" --notes "$notes"

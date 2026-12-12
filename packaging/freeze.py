@@ -20,6 +20,7 @@ elif sys.platform == "linux":
     args.extend(["--add-binary","/usr/lib/x86_64-linux-gnu/libportaudio.so.2:."])
 assets = {sim/"atelier"}
 pollen = root/"pollen-diy"
+assets.add(pollen / "atelier-commun")
 scene = pollen/"scene-fixations-options.xml"
 robot = pollen/ET.parse(scene).find("include").get("file")
 sys.path.insert(0,str(sim))

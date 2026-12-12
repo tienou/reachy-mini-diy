@@ -69,7 +69,7 @@ async function launch() {
   const update = onUpdateClick(autoUpdater, status);
   ipcMain.handle("open-print-files", async e => {
     if (e.senderFrame !== window3d.webContents.mainFrame) return;
-    const message = await shell.openPath(path.join(process.resourcesPath, "impression-mm"));
+    const message = await shell.openPath(path.join(process.resourcesPath, "impression-mm", "fermeture-commune"));
     if (message) dialog.showErrorBox("STL", message);
   });
   ipcMain.handle("update", e => {
