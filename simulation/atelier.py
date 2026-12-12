@@ -27,6 +27,7 @@ from apercu_pollen import ApercuPollen
 from guide_jr import GuideJR
 from pilote_local import PiloteLocal
 from vue_electronique import VueElectronique
+from oeil_c3 import DOSSIER, SUPPORTS, afficher_yeux, pieces_oeil
 from pieces_impression import inventaire, montage, pieces_compactes
 from conversation import repliquer, ErreurVoix
 from coffre_voix import coffre
@@ -87,6 +88,7 @@ ACTIONS.update(("FAISCEAU_ON", "FAISCEAU_OFF"))
 ACTIONS.update(("S3_ON", "S3_OFF", "VOYANT_ON", "VOYANT_OFF"))
 ACTIONS.update(("ELECTRONIQUE_ON", "ELECTRONIQUE_OFF"))
 ACTIONS.update(("INTERIEUR_ON", "INTERIEUR_OFF"))
+ACTIONS.update(("IRIS_0", "IRIS_1", "IRIS_2"))
 ACTIONS.update(("ROTULES_POLLEN", "ROTULES_ALIEXPRESS"))
 FICHIERS = {"/": ("index.html", "text/html; charset=utf-8"),
             "/atelier.css": ("atelier.css", "text/css"), "/atelier.js": ("atelier.js", "text/javascript"),
@@ -217,15 +219,20 @@ class Atelier:
         if self.rotules == "ALIEXPRESS":
             compactes = montage(HERE.parent/"pollen-diy", self.pieces_k, apercu.modele, neutre, "robot-compact-k.xml")
             ajouter_masses(compactes, self.pieces_k)
-            for piece, nom in zip(compactes, ("jupe-collage-K.stl", "bague-collage-45-K.stl",
+            for piece, nom in zip(compactes, ("Jupe-K-EXT.stl", "bague-collage-45-K.stl",
                                           "support-antenne-gauche.stl", "support-antenne-droit.stl",
-                                          "corps-inferieur-28mm-tablette-integree.stl", "Pied-rehausse-19mm.stl"), strict=True):
+                                          "Corps-bas-Q2.stl", "Pied-14mm-Q1.stl"), strict=True):
                 piece["nom"] = nom
             catalogue.extend(compactes)
-            for i, piece in enumerate(catalogue):
-                piece["indexSTL"] = i
+        for i, piece in enumerate(catalogue):
+            piece["indexSTL"] = i
+        catalogue = [p for p in catalogue if not p["nom"].startswith("lens_cap_d30")]
+        if self.rotules == "ALIEXPRESS":
             catalogue = [p for p in catalogue if not p["nom"].startswith("patte-hp-") and p["nom"] not in (
                 "body_foot_3dprint-equipe.stl", "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
+        for i, piece in enumerate(pieces_oeil(apercu.modele, neutre)):
+            piece["indexSTL"] = len(self.pieces) + len(self.pieces_k) + i
+            catalogue.append(piece)
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
@@ -246,6 +253,7 @@ class Atelier:
         selection = set()
         electronique = False
         interieur = False
+        iris = 1
         m, d = apercu.modele, apercu.donnees
         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
@@ -326,6 +334,8 @@ class Atelier:
                     electronique = demande == "ELECTRONIQUE_ON"
                 elif demande in ("INTERIEUR_ON", "INTERIEUR_OFF"):
                     interieur = demande == "INTERIEUR_ON"
+                elif demande in ("IRIS_0", "IRIS_1", "IRIS_2"):
+                    iris = int(demande[-1])
                 elif demande and demande.startswith("VIEW_"):
                     w, h = map(int, demande[5:].split("x"))
                     width, height = w, h
@@ -362,7 +372,7 @@ class Atelier:
                     if format_rendu != format_voulu:
                         graphics.close()
                         modele.vis.global_.offwidth, modele.vis.global_.offheight = width, height
-                        rendu = graphics.enter_context(mj.Renderer(modele, height=height, width=width))
+                        rendu = graphics.enter_context(mj.Renderer(modele, height=height, width=width, max_geom=6000))
                         format_rendu = format_voulu
                     cam.lookat[:] = (0, 0, .03 if inspection else .16)
                     cam.distance = (.165 if inspection else .64) * 100 / zoom
@@ -379,6 +389,8 @@ class Atelier:
                             rendu.update_scene(d, camera=cam)
                         if electronique:
                             implantation.eclairer(rendu.scene)
+                        elif not selection and not interieur:
+                            afficher_yeux(rendu.scene, m, d, mode, time.monotonic(), iris)
                         if selection:
                             reperes = cablage.afficher(rendu.scene, d, selection, apercu.cable, electronique)
                     orienter_scene(rendu.scene, cam.lookat, angles)
@@ -396,7 +408,7 @@ class Atelier:
                     mesures = dict.fromkeys(("pose", "contacts", "chargesAppuisN", "couple", "actifs"))
                     self.etat = json.dumps(dict(
                         rotules=self.rotules, couleur=self.couleurs["CORPS"], couleurs=self.couleurs, palette=COULEURS_COQUE, pollen=True, faisceau="FAISCEAU" in selection, s3="S3" in selection, voyant="VOYANT" in selection,
-                        guideJR=inspection, lacetJR=self.lacet_jr, cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, interieur=interieur, mode=mode,
+                        guideJR=inspection, lacetJR=self.lacet_jr, cables=sorted(selection), catalogueCables=cablage.catalogue, electronique=electronique, interieur=interieur, mode=mode, iris=iris,
                         tempsEmotion=round(apercu.temps_expression, 2) if mode in EMOTIONS else None,
                         **mesures, vue=vue, anglesVue=angles, zoom=zoom,
                         lang=self.lang, micro=bool(self.micro and self.micro.ready), microStarting=bool(self.micro and not self.micro.ready),
@@ -414,7 +426,7 @@ class Atelier:
 
 def gestionnaire(atelier):
     parole = threading.Lock()
-    pieces = atelier.pieces + atelier.pieces_k
+    pieces = atelier.pieces + atelier.pieces_k + [(DOSSIER / nom, 1.) for nom in SUPPORTS]
     class Page(BaseHTTPRequestHandler):
         def repondre(self, code, contenu=b"", type_mime="text/plain"):
             self.send_response(code)
@@ -584,7 +596,7 @@ def main():
         assert np.linalg.norm(guide_jr.courbes[0, -1] - guide_jr.courbes[-1, -1]) > .05
         apercu = ApercuPollen()
         implantation = VueElectronique(apercu.modele)
-        assert len(implantation.reperes) == 30
+        assert len(implantation.reperes) == 31
         from vue_electronique import FONCTIONS, TRADUCTIONS, police
         fonte = police(16)
         glyphe_absent = bytes(fonte.getmask("\u0378"))
@@ -594,7 +606,7 @@ def main():
                 assert bytes(fonte.getmask(lettre)) != glyphe_absent, f"Glyphe manquant : {lettre}"
         for choix in ("ALIEXPRESS", "POLLEN"):
             apercu = ApercuPollen(rotules=choix)
-            assert len(VueElectronique(apercu.modele).reperes) == 30
+            assert len(VueElectronique(apercu.modele).reperes) == 31
             for numero in range(1, 7):
                 existe = mj.mj_name2id(apercu.modele, mj.mjtObj.mjOBJ_GEOM, f"S{numero}_adaptateur") >= 0
                 assert existe == (choix == "ALIEXPRESS")

@@ -71,7 +71,8 @@ def mouvements(source=SOURCE / (TAG + ".xml"), mesures=MESURES, nom_fichier="mou
     mj.mj_forward(modele, donnees)
     guides = np.array([[46.15,35.94,106.65], [45.15,42.14,113.35], [44.40,49.37,121.89]])
     guides += 1000 * donnees.body("body_down_3dprint").xpos - [-.000245997, 0, 34.8]
-    az, el = np.deg2rad([140, -16])
+    compact = nom_fichier == "mouvements-compact.npz"
+    az, el = np.deg2rad([149.392, -13.883] if compact else [140, -16])
     direction = [np.cos(az)*np.cos(el), np.sin(az)*np.cos(el), np.sin(el)]
 
     class TracesSeules:
@@ -89,9 +90,10 @@ def mouvements(source=SOURCE / (TAG + ".xml"), mesures=MESURES, nom_fichier="mou
                 traces[nom] = archive["poses"][:105:2]
     for nom, poses in list(traces.items()):
         courbes = []
-        bilan = mesurer(modele, poses, libre=167, cartes=True, surfaces=TracesSeules(),
+        bilan = mesurer(modele, poses, libre=153.2 if compact else 167, cartes=True, surfaces=TracesSeules(),
                         reprise_corps=guides, direction_boucle=direction,
-                        points_boucle=(.352,.801,.791), enregistrer_courbe=courbes.append)
+                        points_boucle=(.259,.694,.862) if compact else (.352,.801,.791),
+                        enregistrer_courbe=courbes.append)
         if bilan["poses_impossibles"] or len(courbes) != len(poses):
             raise ValueError(f"Faisceau incomplet pendant {nom}")
         traces["cable_" + nom] = np.asarray(courbes, dtype=np.float32)

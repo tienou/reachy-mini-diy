@@ -1,5 +1,7 @@
 # Chapes AliExpress K sur la coque Pollen — essai unitaire
 
+**Pour le montage raccourci de 9 mm avec les deux Pololu**, utiliser ensemble les [trois STL et le plan de câblage de la variante compacte](compact-9mm/README.md). Les cotes de pied et de jupe ci-dessous décrivent la bêta 45 qui sert de référence.
+
 **Imprimez d’abord un seul bras et le témoin supérieur S3/S4.** Ils reproduisent les attaches du prototype à leur taille réelle. Le jeu entre chaque chape achetée et la tête de sa propre vis reste à vérifier sur la pièce. Le dossier `coque-prototype` contient les grandes pièces pour la suite de l’essai.
 
 ## Montage

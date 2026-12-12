@@ -7,12 +7,14 @@ import numpy as np
 from gestes import HERE
 from emotions import CATALOGUE
 from passages_cables import Cablage
+from oeil_c3 import ajouter_module
 
 GESTE_OUI = dict(command='OUI', label='Oui', direction='oui+', amplitude=.92, duration=1.6, cycles=1)
 
 
 def modele_atelier(scene):
     spec = mj.MjSpec.from_file(str(scene))
+    ajouter_module(spec)
     coque = spec.mesh("head_back_3dprint")
     # Avec des UV, le moteur OpenGL respecte les normales fournies plutôt que
     # de remplacer certains sommets par la normale plate du triangle.

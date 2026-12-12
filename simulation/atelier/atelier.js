@@ -53,6 +53,7 @@ async function commander(action) {
 actions.forEach(b => b.onclick = () => commander(b.dataset.act));
 const groupesCouleurs = document.querySelectorAll("#couleurs-pieces fieldset");
 element("rotules").onchange = e => commander("ROTULES_" + e.target.value);
+element("iris").onchange = e => commander("IRIS_" + e.target.value);
 function afficherNuancier(groupe, s) {
   const zone = groupe.dataset.zone;
   const nuancier = groupe.querySelector(".nuancier");
@@ -264,6 +265,9 @@ function afficher(s) {
   emotionSound(emotion,s);
   afficherChoixCables(s);
   element("rotules").disabled = !s.rotules;
+  const regard = element("iris");
+  regard.disabled = !!(s.guideJR || s.electronique || s.interieur || s.cables?.length);
+  if (s.iris !== undefined && document.activeElement !== regard) regard.value = String(s.iris);
   if (s.rotules) element("rotules").value = s.rotules;
   element("statut-biellettes-pollen").hidden = s.rotules !== "POLLEN";
   element("rotules-estimees").hidden = s.rotules !== "ALIEXPRESS";

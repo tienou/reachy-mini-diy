@@ -1,5 +1,7 @@
 # Imprimer le prototype à coque Pollen
 
+**Bêta 47** · Pour reproduire la vue AliExpress K, prenez le [jeu de trois pièces raccourcies de 9 mm](biellettes-aliexpress/prototype-chapes-K/compact-9mm/) et les [deux pièces du petit œil](communes/oeil-c3/). L’aperçu à deux écrans est une étude visuelle. Les anciens plateaux de tranchage comportent encore les pièces de la bêta 45.
+
 **Pour les chapes AliExpress K**, la [notice du montage raccourci de 1,25 mm](biellettes-aliexpress/prototype-chapes-K/README.md) indique la jupe et la bague de haut-parleur à utiliser ensemble.
 
 **[Biellettes Pollen sur MG90S — montage non fonctionnel](BIELLETTES-POLLEN-NON-FONCTIONNEL.md).** Le dossier spécifique conserve les STL à titre d’archive. Ne pas lancer leur impression pour assembler le robot.

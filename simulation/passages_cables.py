@@ -68,7 +68,7 @@ def voie_du_cou(faisceau, entree, sortie):
 
 
 class Passage:
-    def __init__(self, trace, neutre):
+    def __init__(self, trace, neutre, support=None):
         debut, fin = trace["sorties_prises_mm"]
         raccord = trace.get("raccord_ext_mm", []) + trace.get("raccord_usb_mm", [])
         points = np.asarray([debut, *trace["points_mm"], *raccord, fin]) / 1000
@@ -80,6 +80,8 @@ class Passage:
         self.arrivee = PIED if b in PRISES_PIED else TORSE
         if a == "jonction tête":
             self.depart = self.arrivee = TETE
+        if support:
+            self.depart = self.arrivee = support
 
         def projeter(nom):
             corps = neutre.body(nom)
@@ -101,10 +103,40 @@ class Passage:
         return points
 
 
+class PaireAlimentation:
+    """Un tronçon fixe, un U de longueur quasi constante et deux fils sur le torse."""
+
+    def __init__(self, traces, nom, sortie, neutre, rayon):
+        self.rayon = rayon / 1000
+        bas = traces[nom + "-bas"] / 1000
+        self.bas = bas[sommets_visuels(bas)]
+        self.brins = []
+        corps = neutre.body(TORSE)
+        for fil in ("0", "1"):
+            boucles = traces[nom + fil] / 1000
+            haut = traces[sortie + fil] / 1000
+            local = (haut[sommets_visuels(haut)] - corps.xpos) @ corps.xmat.reshape(3, 3)
+            self.brins.append((boucles, local))
+
+    def courbes(self, donnees):
+        angle = np.degrees(donnees.joint("yaw_body").qpos.item())
+        position = np.clip((angle + 10) * 4, 0, 80)
+        index = min(int(position), 79)
+        fraction = position - index
+        corps = donnees.body(TORSE)
+        yield self.bas, 2 * self.rayon
+        for boucles, local in self.brins:
+            boucle = (1 - fraction) * boucles[index] + fraction * boucles[index + 1]
+            haut = local @ corps.xmat.reshape(3, 3).T + corps.xpos
+            yield np.vstack((boucle, haut[1:])), self.rayon
+
+
 class Cablage:
     def __init__(self, modele, neutre):
         routes = json.loads((HERE.parent/"pollen-diy"/"passages-branches.json").read_text("utf-8"))
         self.passages = {}
+        self.oeil = None
+        self.alimentations = {}
         self.catalogue = {}
         self.maillages = {}
         self.reperes_audio = {}
@@ -114,6 +146,14 @@ class Cablage:
         kit = HERE.parent/"pollen-diy/pieces/atelier-k"
         compact = mj.mj_name2id(modele,mj.mjtObj.mjOBJ_GEOM,"suite_USB") >= 0
         if compact:
+            with np.load(kit/"k9/alimentation.npz") as archive:
+                traces = dict(archive)
+            fixes = {
+                ("PD", "F1"): "PD-F1", ("F1 sortie", "Q1"): "F1-Q1",
+                ("Q1", "Henge entrée"): "Q1-H", ("Henge", "F2"): "H-F2",
+                ("bascule", "Q1"): "cmd", ("LED", "Henge"): "led",
+                ("Q2", "bornier"): "Q2-EXT", ("GPIO", "Q2"): "commande",
+            }
             suites = json.loads((kit/"trajets-connecteurs.json").read_bytes())
             bouts = json.loads((kit/"terminaisons-mobiles.json").read_bytes())
             with np.load(HERE/"guide-jr/lacet.npz") as archive:
@@ -124,6 +164,12 @@ class Cablage:
             return (np.asarray(points)/1000-b.xpos) @ b.xmat.reshape(3,3)
         self.entree_par_liaison = {}
         self.sol = modele.geom("floor").id
+        if compact:
+            fil = json.loads((HERE / "atelier/oeil/cable.json").read_bytes())
+            self.oeil = local(fil["corps"], TORSE), np.asarray(fil["tete"]) / 1000
+            self.catalogue["OEIL"] = dict(nom="Q2 → USB-C · ESP32-C3", de="Q2", vers="ESP32-C3",
+                                          couleur=(.30, .82, 1.), option=True)
+            self.maillages[modele.geom("fiche_c3").id] = "OEIL"
         for i, trace in enumerate(routes):
             a, b = trace["de"], trace["vers"]
             if (a, b) == ("GPIO", "DHT22"):
@@ -140,6 +186,23 @@ class Cablage:
             rgb = {"S3": (.04,.81,.89), "VOYANT": (1.,.76,.12)}.get(ident, rgb)
             self.catalogue[ident] = dict(de=a, vers=b, couleur=rgb,
                                          option=a in GROUPES_OPTIONS or b in GROUPES_OPTIONS)
+            if compact and (a, b) in fixes:
+                points = traces[fixes[a, b]]
+                support = TORSE if b in ("bornier", "Q2") else PIED
+                nouveau = dict(de=a, vers=b, points_mm=points[1:-1],
+                               sorties_prises_mm=[points[0], points[-1]],
+                               rayon_enveloppe_mm=trace["rayon_enveloppe_mm"])
+                self.passages[ident] = Passage(nouveau, neutre, support)
+                continue
+            if compact and (a, b) in (("F2 sortie", "Q2"), ("Henge", "Pi 5 V")):
+                nom, sortie, rayon = ("F2", "F2-Q2", 1.4) if b == "Q2" else ("Pi", "Pi-5V", 1.2)
+                self.alimentations[ident] = PaireAlimentation(traces, nom, sortie, neutre, rayon)
+                self.catalogue[ident]["nom"] = f"{a} → {b} · deux fils à plat"
+                continue
+            if compact and b == "DHT22":
+                self.maillages[modele.geom("fil_option_dht22").id] = ident
+                self.sonde = ident
+                continue
             if (a, b) == ("HP", "reprise cou") and mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "paire_hp_colle") >= 0:
                 self.maillages[modele.geom("paire_hp_colle").id] = ident
                 self.reperes_audio[ident] = [modele.site("audio_colle_"+p).id for p in ("debut","milieu","fin")]
@@ -203,8 +266,39 @@ class Cablage:
             elif geom.rgba[3] >= .99:
                 geom.segid = 255  # Composant opaque : canal rouge nul dans la carte de sélection.
         axes, taille = np.eye(3).ravel(), np.zeros(3)
+        def dessiner(ident, points, rayon):
+            couleur = np.array([*self.catalogue[ident]["couleur"], 1.], dtype=np.float32)
+            for debut, fin in zip(points, points[1:]):
+                geom = scene.geoms[scene.ngeom]
+                mj.mjv_initGeom(geom, mj.mjtGeom.mjGEOM_CAPSULE, taille, debut, axes, couleur)
+                mj.mjv_connector(geom, mj.mjtGeom.mjGEOM_CAPSULE, rayon, debut, fin)
+                geom.emission = .35
+                geom.segid = self.indices[ident]
+                scene.ngeom += 1
+
         for ident in self.catalogue:
             if ident not in selection:
+                continue
+            if ident == "OEIL":
+                bas, haut = self.oeil
+                corps, tete = donnees.body(TORSE), donnees.site("head")
+                debut = bas @ corps.xmat.reshape(3, 3).T + corps.xpos
+                fin = haut @ tete.xmat.reshape(3, 3).T + tete.xpos
+                # La paire rejoint la gaine au deuxième guide et en sort après la bride.
+                ligne = np.vstack((debut, faisceau[3:-6], fin[::-1]))
+                dessiner(ident, ligne, .00125)
+                reperes[ident] = (debut[0], faisceau[len(faisceau)//2], fin[0])
+                continue
+            if ident in self.alimentations:
+                courbes = list(self.alimentations[ident].courbes(donnees))
+                for points, rayon in courbes:
+                    dessiner(ident, points, rayon)
+                ligne = courbes[1][0]
+                reperes[ident] = (courbes[0][0][0], ligne[len(ligne)//2], ligne[-1])
+                continue
+            if ident == getattr(self, "sonde", None):
+                reperes[ident] = (donnees.geom("pi-axial").xpos,
+                                   donnees.geom("fil_option_dht22").xpos, donnees.geom("DHT22").xpos)
                 continue
             if ident in self.complets:
                 prise,local,fin = self.complets[ident]
@@ -252,14 +346,7 @@ class Cablage:
                 arc = np.r_[0., np.linalg.norm(np.diff(points, axis=0), axis=1).cumsum()]
                 milieu = np.array([np.interp(arc[-1]/2, arc, axe) for axe in points.T])
                 reperes[ident] = (points[0], milieu, points[-1])
-            couleur = np.array([*self.catalogue[ident]["couleur"], 1.], dtype=np.float32)
-            for debut, fin in zip(points, points[1:]):
-                geom = scene.geoms[scene.ngeom]
-                mj.mjv_initGeom(geom, mj.mjtGeom.mjGEOM_CAPSULE, taille, debut, axes, couleur)
-                mj.mjv_connector(geom, mj.mjtGeom.mjGEOM_CAPSULE, rayon, debut, fin)
-                geom.emission = .35
-                geom.segid = self.indices[ident]
-                scene.ngeom += 1
+            dessiner(ident, points, rayon)
         return reperes
 
     def carte_selection(self, rendu, reperes, largeur, hauteur):

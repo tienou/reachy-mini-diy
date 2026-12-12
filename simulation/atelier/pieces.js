@@ -16,8 +16,9 @@
 
   // Déplacements en mm depuis la pose montée. Les paires suivent leur propre côté.
   const offsets = {
-    "jupe-collage-K":[65,-105,8], "bague-collage-45-K":[65,45,95],
-    "Pied-rehausse":[0,0,-85], body_foot:[0,0,-85], body_turning:[0,-48,-44], "corps-inferieur-28mm":[-30,-147,-5], body_down:[-30,-147,-5],
+    "Support-oeil-C3":[120,95,12], "Pont-oeil-C3":[62,90,25],
+    "Jupe-K-EXT":[65,-105,8], "bague-collage-45-K":[65,45,95],
+    "Pied-14mm-Q1":[0,0,-85], body_foot:[0,0,-85], body_turning:[0,-48,-44], "Corps-bas-Q2":[-30,-147,-5], body_down:[-30,-147,-5],
     body_top:[-25,197,38], platine_henge:[0,-28,12], contreplaque:[0,25,48],
     head_back:[-95,45,75], head_front:[98,-8,83], head_mic:[0,0,145],
     monture:[165,-8,83], lens_cap:[200,35,95], antenna_holder:[-25,58,98],
@@ -31,15 +32,16 @@
   const noir = {nom:"Noir", rgb:[.12,.12,.12]};
   function filament(part) {
     const teinte = etat?.palette?.[etat.couleurs?.[part.zone]];
-    if (!teinte) return /^(monture|Pied-rehausse)/.test(part.item.nom) ? noir : libre;
+    if (!teinte) return /^(monture|Pied-14mm-Q1|Support-oeil-C3|Pont-oeil-C3)/.test(part.item.nom) ? noir : libre;
     const [nom, hex] = teinte;
     return {nom, rgb:[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)};
   }
   const names = {
-    "jupe-collage-K":"Jupe raccourcie de 1,25 mm", "bague-collage-45-K":"Bague de collage du haut-parleur",
+    "Support-oeil-C3":"Support du petit écran", "Pont-oeil-C3":"Pont de fixation de l’écran",
+    "Jupe-K-EXT":"Jupe · passage du bornier EXT", "bague-collage-45-K":"Bague de collage du haut-parleur",
     "support-antenne-gauche":"Support ouvert gauche · JR15", "support-antenne-droit":"Support ouvert droit · JR17",
     antenna_holder_l:"Support d’antenne G", antenna_holder_r:"Support d’antenne D", antenna_interface:"Interface d’antenne",
-    "corps-inferieur-28mm":"Coque inférieure", body_down:"Coque inférieure", "Pied-rehausse":"Pied fixe galbé", body_foot:"Pied", body_top:"Coque supérieure", body_turning:"Plateau tournant",
+    "Corps-bas-Q2":"Corps inférieur · support Pololu Q2", body_down:"Coque inférieure", "Pied-14mm-Q1":"Pied 14 mm · support Pololu Q1", body_foot:"Pied", body_top:"Coque supérieure", body_turning:"Plateau tournant",
     "bride-cartouche":"Bride USB-C", "cartouche-usbc":"Cartouche USB-C", cassette:"Cassette NFC",
     chapeau:"Chapeau de bride", contreplaque:"Contre-plaque Henge / Servo", cou_avec:"Cou et selle de faisceau",
     couvercle:"Couvercle DHT22", essai:"Gabarit de façade", head_back:"Arrière de tête", head_front:"Avant de tête",

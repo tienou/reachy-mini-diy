@@ -1,0 +1,401 @@
+{
+  "Support-oeil-C3.stl": {
+    "volume_mm3": 3667.000009965478,
+    "bornes": [
+      -16.0,
+      -16.0,
+      0.0,
+      16.0,
+      16.0,
+      17.90999984741211
+    ]
+  },
+  "Pont-oeil-C3.stl": {
+    "volume_mm3": 324.16271140907963,
+    "bornes": [
+      -14.399999618530273,
+      3.2565999031066895,
+      0.0,
+      14.399999618530273,
+      8.356599807739258,
+      2.5999999046325684
+    ]
+  },
+  "Support-et-carte": [
+    [
+      0.35,
+      27
+    ],
+    [
+      0.4702,
+      28
+    ],
+    [
+      0.4977,
+      0
+    ],
+    [
+      1.8071,
+      22
+    ]
+  ],
+  "Pont-et-carte": [
+    [
+      0.0,
+      22
+    ],
+    [
+      0.0,
+      23
+    ],
+    [
+      1.9668,
+      25
+    ],
+    [
+      1.9668,
+      26
+    ]
+  ],
+  "branchement-tete": {
+    "rayon_min": 5.124424117148474,
+    "longueur": 51.898652069105204,
+    "jeux": {
+      "nappe_flex": 7.099,
+      "head_back_3dprint": 7.549,
+      "glasses_dolder_3dprint": 7.584,
+      "ov4689_camera": 7.837,
+      "lens_cap_d40_3dprint": 8.004,
+      "chapeau_bride": 8.706,
+      "prise_gy521": 8.879,
+      "head_front_3dprint": 9.47,
+      "selle_bride": 9.569,
+      "vis_bride": 11.399,
+      "gy521": 12.453,
+      "terminaison_JR15": 12.994,
+      "terminaison_JR17": 13.811,
+      "big_lens_d40": 13.961,
+      "cou_chapes": 17.651,
+      "flex_xiao": 18.48,
+      "antenna_holder_r_3dprint": 30.836,
+      "antenna_holder_l_3dprint": 31.273,
+      "mg90s_antenna_right": 31.42,
+      "mg90s_antenna_left": 35.269,
+      "flex_circular4": 38.018,
+      "head_mic_3dprint": 41.36
+    }
+  },
+  "branchement-Q2": {
+    "points": [
+      [
+        52,
+        24.16,
+        59
+      ],
+      [
+        48.8,
+        24.2,
+        60.8
+      ],
+      [
+        46.8,
+        23.1,
+        65.2
+      ],
+      [
+        45.7,
+        23.1,
+        70
+      ],
+      [
+        42,
+        25,
+        74.6
+      ],
+      [
+        40,
+        29.3,
+        77.9
+      ],
+      [
+        41.3,
+        32.2,
+        82
+      ],
+      [
+        41.8,
+        32,
+        86.8
+      ],
+      [
+        42.7,
+        30.7,
+        91.6
+      ],
+      [
+        46.5,
+        29.5,
+        96.4
+      ],
+      [
+        49.5,
+        29.4,
+        101.2
+      ],
+      [
+        50.3,
+        29.5,
+        106
+      ],
+      [
+        51.6,
+        30.1,
+        110.8
+      ],
+      [
+        52.9,
+        31.2,
+        115.6
+      ],
+      [
+        53,
+        32.3,
+        120.4
+      ],
+      [
+        52.3,
+        33.2,
+        125.2
+      ],
+      [
+        51.8,
+        36,
+        130
+      ],
+      [
+        48.5,
+        39.6,
+        133.7
+      ],
+      [
+        45.15,
+        42.14,
+        136.1
+      ]
+    ],
+    "longueur": 94.61353525573085,
+    "voisins_fixes": [
+      [
+        0.0,
+        "coupure-servos-2815",
+        [
+          47.7,
+          24.1,
+          60.2
+        ]
+      ],
+      [
+        0.804,
+        "suite_JR17",
+        [
+          50.6,
+          36.3,
+          129.6
+        ]
+      ],
+      [
+        1.099,
+        "suite_JR15",
+        [
+          50.7,
+          35.3,
+          129.9
+        ]
+      ],
+      [
+        1.25,
+        "paire_hp_colle",
+        [
+          50.4,
+          36.0,
+          130.8
+        ]
+      ],
+      [
+        2.325,
+        "suite_JR1",
+        [
+          40.9,
+          27.3,
+          74.9
+        ]
+      ],
+      [
+        2.617,
+        "mg90s_stewart_1",
+        [
+          40.8,
+          33.4,
+          83.5
+        ]
+      ]
+    ],
+    "K": [
+      2.6841,
+      [
+        "S1_adaptateur",
+        233
+      ]
+    ],
+    "P": [
+      4.0855,
+      [
+        "S1_adaptateur",
+        175
+      ]
+    ]
+  },
+  "K": {
+    "longueur_testee_mm": 190.02,
+    "minimum_geometrique_mm": 180.94,
+    "poses_impossibles": 0,
+    "poses": 5581,
+    "rayon_mini_mm": 5.95,
+    "jeu_tiges_mm": 2.85,
+    "longueur_a_la_bride_mm": 153.2,
+    "branche_fixe_mm": 36.82,
+    "reserve_boucle_mini_mm": 1.09,
+    "jeux_cartes_mm": {},
+    "poses_parois": 5581,
+    "jeux_parois_borne_inferieure_mm": {},
+    "jeux_liaisons_borne_inferieure_mm": {},
+    "jeux_tete_borne_inferieure_mm": {},
+    "angle_jonction_grove_max_deg": 0.001,
+    "controles": {
+      "body_top_3dprint": [
+        3.683,
+        3384,
+        18.1,
+        2.6,
+        4.086
+      ],
+      "bielle_2_tige": [
+        2.792,
+        1072,
+        25.5,
+        0.99,
+        2.868
+      ],
+      "bielle_2_haut": [
+        5.103,
+        1067,
+        27.0,
+        1.17,
+        5.182
+      ],
+      "cou_chapes": [
+        3.45,
+        3195,
+        37.0,
+        3.42,
+        4.159
+      ],
+      "head_back_3dprint": [
+        4.329,
+        3191,
+        44.6,
+        2.51,
+        4.686
+      ],
+      "flex_xiao": [
+        4.604,
+        2562,
+        45.0,
+        1.89,
+        4.8
+      ],
+      "nappe_flex": [
+        3.621,
+        870,
+        43.4,
+        1.67,
+        3.793
+      ],
+      "vis_bride": [
+        2.057,
+        121,
+        37.8,
+        1.03,
+        2.145
+      ]
+    }
+  },
+  "P": {
+    "longueur_testee_mm": 190.02,
+    "minimum_geometrique_mm": 180.32,
+    "poses_impossibles": 0,
+    "poses": 5450,
+    "rayon_mini_mm": 5.97,
+    "jeu_tiges_mm": 3.95,
+    "longueur_a_la_bride_mm": 153.2,
+    "branche_fixe_mm": 36.82,
+    "reserve_boucle_mini_mm": 1.65,
+    "jeux_cartes_mm": {},
+    "poses_parois": 5450,
+    "jeux_parois_borne_inferieure_mm": {},
+    "jeux_liaisons_borne_inferieure_mm": {},
+    "jeux_tete_borne_inferieure_mm": {},
+    "angle_jonction_grove_max_deg": 0.001,
+    "controles": {
+      "body_top_3dprint": [
+        3.205,
+        3257,
+        20.0,
+        2.6,
+        3.634
+      ],
+      "bielle_2": [
+        2.844,
+        3550,
+        22.4,
+        1.18,
+        2.946
+      ],
+      "neck_reference_3dprint": [
+        -0.641,
+        3798,
+        37.5,
+        2.07,
+        -0.109
+      ],
+      "head_back_3dprint": [
+        4.329,
+        3054,
+        44.6,
+        2.51,
+        4.686
+      ],
+      "flex_xiao": [
+        4.604,
+        2765,
+        45.0,
+        1.89,
+        4.8
+      ],
+      "nappe_flex": [
+        3.621,
+        453,
+        43.4,
+        1.67,
+        3.793
+      ],
+      "vis_bride": [
+        2.058,
+        3800,
+        37.8,
+        1.03,
+        2.145
+      ]
+    }
+  }
+}
