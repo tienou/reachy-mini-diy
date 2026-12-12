@@ -63,16 +63,17 @@ class VueElectronique:
         self.parois = [i for i in range(modele.ngeom)
                        if modele.geom_type[i] == mj.mjtGeom.mjGEOM_MESH
                        and modele.mesh(modele.geom_dataid[i]).name in peaux]
+        self.parois.append(modele.geom("verre_c3").id)
         self.option_interieur = mj.MjvOption()
         self.option_interieur.geomgroup[5] = 1  # Sections des supports moulés dans les parois.
         self.reperes = []
         self.couleurs = {}
         self.sol = modele.geom("floor").id
-        modules = MODULES
+        modules = (*MODULES, ("LCD · ESP32-C3", "lcd_c3 carte_c3 fiche_c3"))
         if mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "pi-axial") >= 0:
             groupes = {"Raspberry Pi 4": "pi-axial", "Servo 2040": "servo2040_cablee",
                        "MakerMind 5 W": "makermind"}
-            modules = [(nom, groupes.get(nom, pieces)) for nom, pieces in MODULES]
+            modules = [(nom, groupes.get(nom, pieces)) for nom, pieces in modules]
         if mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "paire_hp_colle") >= 0:
             modules = [(nom.replace("PF5", "5 × 20 mm"), pieces) for nom, pieces in modules]
         for famille, composants in enumerate((modules, OPTIONS, SERVOS)):

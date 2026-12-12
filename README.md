@@ -1,5 +1,7 @@
 # Atelier Reachy · Reachy Mini DIY
 
+**Windows bêta 47** · Ouvrez **Réglages de l’Atelier → Regard** pour comparer les yeux noirs, l’iris bleu glacier et l’aperçu à deux iris avec caméra centrale. La [fixation de l’écran Waveshare](impression-mm/communes/oeil-c3/) utilise le petit œil et le verre de 29,5 mm. Le modèle AliExpress K utilise le [corps raccourci de 9 mm](impression-mm/biellettes-aliexpress/prototype-chapes-K/compact-9mm/).
+
 Atelier Reachy permet d’essayer un petit robot de bureau avant de l’imprimer. Faites-lui dire oui, parlez-lui ou demandez-lui de dormir. Vous pouvez ensuite ouvrir le robot en 3D, suivre un câble et voir quelle bobine de PLA utiliser pour chaque pièce. Ce projet familial indépendant s’inspire du Reachy Mini de Pollen Robotics et du montage DIY de Varshil Gandhi.
 
 **[Télécharger l’Atelier et le ZIP des STL](https://github.com/tienou/reachy-mini-diy/releases)** · [Statut des biellettes Pollen](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md)

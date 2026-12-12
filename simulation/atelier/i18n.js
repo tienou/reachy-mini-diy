@@ -1,6 +1,12 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Regard":["Eyes","Blick","Mirada","Sguardo","Olhar","Ogen"],
+"Yeux noirs":["Black eyes","Schwarze Augen","Ojos negros","Occhi neri","Olhos pretos","Zwarte ogen"],
+"Un iris glacier":["One ice-blue iris","Eine eisblaue Iris","Un iris azul hielo","Un’iride azzurro ghiaccio","Uma íris azul-gelo","Eén ijsblauwe iris"],
+"Deux iris · aperçu":["Two irises · preview","Zwei Irisblenden · Vorschau","Dos iris · vista previa","Due iridi · anteprima","Duas íris · prévia","Twee irissen · voorbeeld"],
+"Support du petit écran":["Small display holder","Displayhalter","Soporte de la pantalla","Supporto display","Suporte do ecrã","Schermhouder"],
+"Pont de fixation de l’écran":["Display retaining bridge","Haltebügel des Displays","Puente de la pantalla","Staffa display","Ponte de fixação do ecrã","Schermbeugel"],
 "Pollen · montage non fonctionnel":["Pollen · non-functional assembly","Pollen · Aufbau nicht funktionsfähig","Pollen · montaje no funcional","Pollen · montaggio non funzionante","Pollen · montagem não funcional","Pollen · montage werkt niet"],
 "Biellettes Pollen sur MG90S · montage non fonctionnel. Simulation uniquement.":["Pollen rods on MG90S servos · non-functional assembly. Simulation only.","Pollen-Stangen an MG90S-Servos · Aufbau nicht funktionsfähig. Nur zur Simulation.","Bielas Pollen con MG90S · montaje no funcional. Solo para simulación.","Bielle Pollen su MG90S · montaggio non funzionante. Solo per simulazione.","Bielas Pollen em MG90S · montagem não funcional. Apenas para simulação.","Pollen-stangen op MG90S-servo’s · montage werkt niet. Alleen voor simulatie."],
 "Guide JR du plateau":["Turntable JR cable guide","JR-Kabelführung am Drehteller","Guía JR del plato","Guida JR del piatto","Guia JR da plataforma","JR-kabelgeleider van het draaiplateau"],

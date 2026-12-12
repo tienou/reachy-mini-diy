@@ -29,9 +29,11 @@ assets.update((GUIDE_JR, PLATEAU))
 assets.update(inventaire(pollen))
 assets.update((scene, robot, pollen/"passages-branches.json", sim/"cycle_pollen.npz"))
 assets.update((pollen/"scene-compact-k.xml", pollen/"robot-compact-k.xml",
+               pollen/"pieces/atelier-k/k9/alimentation.npz",
                pollen/"pieces/atelier-k/mouvements-compact.npz", pollen/"pieces/atelier-k/trajets-connecteurs.json",
                pollen/"pieces/atelier-k/terminaisons-mobiles.json"))
 assets.add(root/"impression-mm"/"passage-dht22"/"fil-dht22.json")
+assets.add(root/"impression-mm"/"communes"/"oeil-c3")
 for fichier in (robot, pollen/"robot-compact-k.xml"):
     for asset in ET.parse(fichier).findall("asset/*[@file]"):
         assets.add((pollen/asset.get("file")).resolve())
