@@ -12,6 +12,10 @@ on:
         description: Build only the Windows x64 update
         type: boolean
         default: false
+      retry_run:
+        description: Optional run ID to retry publication after a workflow-only fix on main
+        type: string
+        required: false
   push:
     tags: ['v*']
 permissions:
@@ -44,7 +48,7 @@ jobs:
       - run: python simulation/verifier-suivi.py
       - run: python simulation/verifier-emotions.py
   build:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !inputs.retry_run
     strategy:
       fail-fast: false
       matrix:
@@ -119,14 +123,39 @@ jobs:
             !dist/*-mac.yml
   publish:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v') || (inputs.publish && github.ref == 'refs/heads/main')
+    if: >-
+      !cancelled() &&
+      ((needs.build.result == 'success' && !inputs.retry_run) ||
+       (needs.build.result == 'skipped' && inputs.retry_run && !inputs.windows_only)) &&
+      (startsWith(github.ref, 'refs/tags/v') || (inputs.publish && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Vérifier la provenance des paquets avant une reprise
+        if: inputs.retry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.retry_run }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          api="repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
+          gh api "$api" | jq -e --arg sha "$(git rev-parse HEAD^)" '
+            .path == ".github/workflows/release.yml" and .event == "workflow_dispatch"
+            and .head_branch == "main" and .head_sha == $sha and .conclusion == "failure"'
+          git diff --exit-code HEAD^ HEAD -- . ':!.github/workflows/release.yml'
+          gh api "$api/jobs" | jq -e '
+            [.jobs[] | select(.name | startswith("build ("))] |
+            length == 4 and all(.conclusion == "success")'
       - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.retry_run || github.run_id }}
           pattern: release-*
           merge-multiple: true
           path: assets
@@ -151,7 +180,9 @@ jobs:
             notes="Windows x64."
           else
             test -s "$channel-linux.yml"
-            test -s Atelier-Reachy-*-linux-x64.AppImage
+            test -s "Atelier-Reachy-${version#v}-linux-x86_64.AppImage"
+            test -s "Atelier-Reachy-${version#v}-windows-x64.exe"
+            test -s "Atelier-Reachy-${version#v}-windows-x64.exe.blockmap"
             test -s Atelier-Reachy-*-mac-arm64.dmg
             test -s Atelier-Reachy-*-mac-x64.dmg
             notes="Windows x64, Linux x86-64 et macOS Intel et Apple Silicon. Bêta macOS non notariée."
