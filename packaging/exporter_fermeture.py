@@ -14,9 +14,9 @@ LOT = RACINE / "impression-mm/fermeture-commune"
 SORTIE = CAD / "atelier-commun"
 
 
-def parcours(source, variante, cible):
+def parcours(source, cible):
     with np.load(source / "poses.npz") as phases, np.load(
-            RACINE / "build/k9/assise" / variante / "courbes.npz") as cables:
+            source / "courbes.npz") as cables:
         if not np.array_equal(np.concatenate(list(phases.values())), cables["poses"]):
             raise ValueError("Les trajectoires de la gaine et de la tête diffèrent")
         donnees = {}
@@ -97,7 +97,7 @@ def exporter(version, variante):
     scene = ET.parse(dossier / "scene.xml")
     scene.find("include").set("file", f"{version}.xml")
     scene.write(SORTIE / f"scene-{version}.xml", encoding="utf-8")
-    parcours(dossier, variante, SORTIE / f"{version}.npz")
+    parcours(dossier, SORTIE / f"{version}.npz")
     mesures = json.loads((dossier / "cycle.json").read_bytes())["cycle"]
     assert mesures["repos_sans_couple"]["releves_avec_quatre_zones"] == 120
     return mesures
