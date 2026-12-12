@@ -1,0 +1,85 @@
+{
+  "AliExpress": {
+    "debut_descente": 660,
+    "debut_reveil": 1880,
+    "reveil_corrige": {
+      "translation_mm": 0.068,
+      "orientation_deg": 0.114,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 33.17,
+      "levee_verticale_mm": [
+        0.037,
+        -0.081,
+        12.141
+      ]
+    },
+    "derive_premiers_5mm": 0.5,
+    "emprise_mm": [
+      203.91,
+      160.0,
+      263.39
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.07,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4,
+      "charges_minimales_N": [
+        1.3148,
+        2.1933,
+        1.3636,
+        2.1087
+      ]
+    }
+  },
+  "Pollen": {
+    "debut_descente": 660,
+    "debut_reveil": 1880,
+    "reveil_corrige": {
+      "translation_mm": 0.061,
+      "orientation_deg": 0.109,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 30.13,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.048,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.4,
+    "emprise_mm": [
+      202.61,
+      160.0,
+      263.44
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4,
+      "charges_minimales_N": [
+        1.2077,
+        2.3655,
+        1.2343,
+        2.6755
+      ]
+    }
+  },
+  "galbe": {
+    "coque-haute.stl": "77acbcf6b1f2a7f230b7982720e3b0246bdda249f8a9eaaa4cf6d3d7f14b8a97",
+    "jupe.stl": "56410fb9982c9cc11be57ae53a77cc72b3f909ed51445d706843576ad2d60aff",
+    "corps-bas-Q2.stl": "9d1b2ef0c70e62a9eac76f9fd5bf535e28fde9af574c69d7ff976037d33fd222"
+  },
+  "coque": "77acbcf6b1f2a7f230b7982720e3b0246bdda249f8a9eaaa4cf6d3d7f14b8a97",
+  "pont": {
+    "facade-centrale.stl": "1abba1fa49ef296ed636a25cace66592a6aef717181d8e5e0cba99cbeda8b959",
+    "monture.stl": "426e9490d7cef5d0068b53cebc3552abb60e8cd96af29af82cbad4845e917bb4",
+    "Platine-camera.stl": "c1425e1b4a7873cd0a08901e339f52a6466fd1623833d2c389af1a4be50d2be1"
+  }
+}

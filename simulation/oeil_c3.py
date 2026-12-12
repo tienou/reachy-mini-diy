@@ -66,7 +66,29 @@ def pieces_oeil(modele, donnees):
 
 
 def afficher_yeux(scene, modele, donnees, mode, temps, nombre):
-    """La variante à deux iris est uniquement une prévisualisation de façade."""
+    """Aperçu du regard. Les deux dalles ont la même surface active."""
+    if mj.mj_name2id(modele, mj.mjtObj.mjOBJ_GEOM, "duo_cam") >= 0:
+        # Le maillage mécanique décrit le barillet. Distinguer sa lentille
+        # derrière le pont noir sans ajouter une vitre au-dessus du capteur.
+        tete = donnees.site("head")
+        repere = tete.xmat.reshape(3, 3)
+        for rayon, profondeur, couleur in (
+            (5.25, 40.749, (.055, .084, .11)),
+            (1.98, 40.849, (.105, .135, .156)),
+            (1.48, 40.909, (.018, .027, .039)),
+        ):
+            geom = scene.geoms[scene.ngeom]
+            taille = np.array([.12, rayon, rayon]) / 1000
+            pos = tete.xpos + repere @ [profondeur, 0., 52.5] / 1000
+            mj.mjv_initGeom(geom, mj.mjtGeom.mjGEOM_ELLIPSOID, taille, pos,
+                            repere.ravel(), np.array([*couleur, 1.], np.float32))
+            scene.ngeom += 1
+        if nombre == 2:
+            dessiner_iris(scene, donnees, mode, temps, -32.5, diametre=17.)
+        if nombre:
+            diametre = 17. * 29.5 / 39. if nombre == 2 else 15.4
+            dessiner_iris(scene, donnees, mode, temps, 32.5, diametre=diametre)
+        return
     if nombre == 2:
         for geom in scene.geoms[:scene.ngeom]:
             if geom.objtype != mj.mjtObj.mjOBJ_GEOM:
@@ -80,8 +102,9 @@ def afficher_yeux(scene, modele, donnees, mode, temps, nombre):
         repere = tete.xmat.reshape(3, 3)
         axes = (repere @ FACE).ravel()
         for x, y, rayon, profondeur, couleur in (
-            (37.8, -32.5, 20., .6, (.084, .096, .115)),
-            (41.45, 0, 4.2, .30, (.025, .031, .042)),
+            (27.35, -32.5, 19.7, 1.15, (.009, .014, .022)),
+            (37.95, 0, 9.55, 3.55, (.038, .044, .055)),
+            (41.64, 0, 7., .16, (.025, .031, .042)),
             (41.80, 0, 2.8, .14, (.07, .14, .18)),
             (41.96, -.8, .64, .06, (.39, .60, .70)),
         ):
@@ -91,12 +114,13 @@ def afficher_yeux(scene, modele, donnees, mode, temps, nombre):
             mj.mjv_initGeom(geom, mj.mjtGeom.mjGEOM_CYLINDER, taille, pos, axes,
                             np.array([*couleur, 1.], np.float32))
             scene.ngeom += 1
-        dessiner_iris(scene, donnees, mode, temps, -32.5, 38.45)
-    if nombre:
+        dessiner_iris(scene, donnees, mode, temps, -32.5, diametre=17.)
+        dessiner_iris(scene, donnees, mode, temps, 32.5, diametre=17. * 29.5 / 39.)
+    elif nombre:
         dessiner_iris(scene, donnees, mode, temps, 32.5)
 
 
-def dessiner_iris(scene, donnees, mode, temps, lateral, profondeur=28.54):
+def dessiner_iris(scene, donnees, mode, temps, lateral, profondeur=28.54, *, diametre=15.4):
     """Dessiner sur le plan de la dalle afin de respecter les occultations en 3D."""
     if mode == "endormi":
         return
@@ -108,15 +132,18 @@ def dessiner_iris(scene, donnees, mode, temps, lateral, profondeur=28.54):
     ouverture = 1 - .93 * math.exp(-((phase - 4.9) / .094)**2)
     if mode in ("CALME", "TRISTESSE", "endormissement"):
         ouverture *= .64
-    x = .62 * math.sin(temps * 1.52)
-    y = .32 * math.sin(temps * 2.24)
+    echelle = diametre / 15.4
+    # L'iris de 17 mm doit rester dans la zone active de 18 mm.
+    course = min(1., (9. - diametre / 2 - .08) / math.hypot(.62, .32))
+    x = course * .62 * math.sin(temps * 1.52)
+    y = course * .32 * math.sin(temps * 2.24)
 
     def point(u, v, profondeur):
-        return centre + repere @ [profondeur, x+u, (y+v)*ouverture] / 1000
+        return centre + repere @ [profondeur, x+u*echelle, (y+v*echelle)*ouverture] / 1000
 
     def disque(u, v, rayon, couleur, profondeur):
         geom = scene.geoms[scene.ngeom]
-        taille = np.array([rayon, rayon*ouverture, .015]) / 1000
+        taille = np.array([rayon*echelle, rayon*echelle*ouverture, .015]) / 1000
         mj.mjv_initGeom(geom, mj.mjtGeom.mjGEOM_ELLIPSOID, taille,
                         point(u, v, profondeur), axes, np.array([*couleur, 1.], np.float32))
         geom.emission = .85

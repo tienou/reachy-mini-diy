@@ -1,6 +1,7 @@
 "use strict";
 const languageCodes = ["fr", "en", "de", "es", "it", "pt", "nl"];
 const messages = {
+"Visage":["Close-up","Nahansicht","Primer plano","Primo piano","Rosto","Gezicht"],
 "Regard":["Eyes","Blick","Mirada","Sguardo","Olhar","Ogen"],
 "Yeux noirs":["Black eyes","Schwarze Augen","Ojos negros","Occhi neri","Olhos pretos","Zwarte ogen"],
 "Un iris glacier":["One ice-blue iris","Eine eisblaue Iris","Un iris azul hielo","Un’iride azzurro ghiaccio","Uma íris azul-gelo","Eén ijsblauwe iris"],

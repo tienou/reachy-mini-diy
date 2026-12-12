@@ -27,13 +27,13 @@ from apercu_pollen import ApercuPollen
 from guide_jr import GuideJR
 from pilote_local import PiloteLocal
 from vue_electronique import VueElectronique
-from oeil_c3 import DOSSIER, SUPPORTS, afficher_yeux, pieces_oeil
-from pieces_impression import inventaire, montage, pieces_compactes
+from oeil_c3 import afficher_yeux
+from pieces_impression import fichiers_communs, catalogue_commun
 from conversation import repliquer, ErreurVoix
 from coffre_voix import coffre
 
 
-VUES = {"face": 180, "trois-quarts": 145, "profil": 95}
+VUES = {"face": 180, "trois-quarts": 145, "profil": 95, "visage": 180}
 
 
 # Teintes de coque inspirées de la photo de référence dans docs/.
@@ -124,8 +124,7 @@ class Atelier:
     def __init__(self):
         self.commandes = queue.Queue(maxsize=32)
         self.choix_cables = set()
-        self.pieces = sorted(inventaire(HERE.parent/"pollen-diy").items(), key=lambda item: item[0].name)
-        self.pieces_k = pieces_compactes(HERE.parent/"pollen-diy")
+        self.pieces = fichiers_communs(HERE.parent/"pollen-diy")
         self.image = b""
         self.trame_interactive = b""
         self.etat = b"{}"
@@ -207,32 +206,14 @@ class Atelier:
         neutre = mj.MjData(apercu.modele)
         neutre.qpos[:] = apercu.levee[-1]
         mj.mj_kinematics(apercu.modele, neutre)
-        catalogue = montage(HERE.parent/"pollen-diy", self.pieces, apercu.modele, neutre)
+        catalogue = catalogue_commun(HERE.parent/"pollen-diy", self.pieces, apercu, neutre)
         mesures = json.loads((HERE/"atelier"/"masses-pla.json").read_text(encoding="utf-8"))
-        def ajouter_masses(catalogue, pieces):
-            for piece, (fichier, echelle) in zip(catalogue, pieces, strict=True):
-                mesure = mesures.get(fichier.name)
-                if mesure and mesure["mm"] == echelle and mesure["sha256"] == hashlib.sha256(fichier.read_bytes()).hexdigest():
-                    piece["grammesPLA"] = mesure["g"]
-
-        ajouter_masses(catalogue, self.pieces)
-        if self.rotules == "ALIEXPRESS":
-            compactes = montage(HERE.parent/"pollen-diy", self.pieces_k, apercu.modele, neutre, "robot-compact-k.xml")
-            ajouter_masses(compactes, self.pieces_k)
-            for piece, nom in zip(compactes, ("Jupe-K-EXT.stl", "bague-collage-45-K.stl",
-                                          "support-antenne-gauche.stl", "support-antenne-droit.stl",
-                                          "Corps-bas-Q2.stl", "Pied-14mm-Q1.stl"), strict=True):
-                piece["nom"] = nom
-            catalogue.extend(compactes)
-        for i, piece in enumerate(catalogue):
-            piece["indexSTL"] = i
-        catalogue = [p for p in catalogue if not p["nom"].startswith("lens_cap_d30")]
-        if self.rotules == "ALIEXPRESS":
-            catalogue = [p for p in catalogue if not p["nom"].startswith("patte-hp-") and p["nom"] not in (
-                "body_foot_3dprint-equipe.stl", "body_down_3dprint-equipe.stl", "antenna_holder_l_3dprint-equipe.stl", "antenna_holder_r_3dprint-equipe.stl")]
-        for i, piece in enumerate(pieces_oeil(apercu.modele, neutre)):
-            piece["indexSTL"] = len(self.pieces) + len(self.pieces_k) + i
-            catalogue.append(piece)
+        par_empreinte = {(v["sha256"], v["mm"]): v["g"] for v in mesures.values()}
+        for piece in catalogue:
+            fichier, echelle = self.pieces[piece["indexSTL"]]
+            masse = par_empreinte.get((hashlib.sha256(fichier.read_bytes()).hexdigest(), echelle))
+            if masse is not None:
+                piece["grammesPLA"] = masse
         self.catalogue = json.dumps(catalogue).encode()
         pilote = PiloteLocal(apercu)
         cablage = apercu.cablage
@@ -253,7 +234,7 @@ class Atelier:
         selection = set()
         electronique = False
         interieur = False
-        iris = 1
+        iris = 2
         m, d = apercu.modele, apercu.donnees
         self.point_de_vue = ("face", (VUES["face"], 0., 0.))
         cam = mj.MjvCamera()
@@ -376,6 +357,10 @@ class Atelier:
                         format_rendu = format_voulu
                     cam.lookat[:] = (0, 0, .03 if inspection else .16)
                     cam.distance = (.165 if inspection else .64) * 100 / zoom
+                    if vue == "visage" and not inspection:
+                        tete = d.site("head")
+                        cam.lookat[:] = tete.xpos + tete.xmat.reshape(3, 3) @ [0., 0., .0525]
+                        cam.distance = .245 * max(1., height / width) * 100 / zoom
                     cam.azimuth = VUES["trois-quarts"]
                     reperes = {}
                     if inspection:
@@ -426,7 +411,7 @@ class Atelier:
 
 def gestionnaire(atelier):
     parole = threading.Lock()
-    pieces = atelier.pieces + atelier.pieces_k + [(DOSSIER / nom, 1.) for nom in SUPPORTS]
+    pieces = atelier.pieces
     class Page(BaseHTTPRequestHandler):
         def repondre(self, code, contenu=b"", type_mime="text/plain"):
             self.send_response(code)
@@ -540,11 +525,12 @@ def gestionnaire(atelier):
                 atelier.zoom = int(zoom[1])
                 return self.repondre(204)
             if action in VUES:
-                atelier.point_de_vue = (action, (VUES[action], -12., 0.))
+                atelier.point_de_vue = (action, (VUES[action], -3. if action == "visage" else -12., 0.))
                 return self.repondre(204)
             orbite = re.fullmatch(r"ORB_(-?\d{1,3}),(-?\d{1,3}),(-?\d{1,3})", action)
             if orbite and all(abs(int(n)) <= 360 for n in orbite.groups()):
-                atelier.point_de_vue = ("libre", tuple(map(int, orbite.groups())))
+                cible = "visage" if atelier.point_de_vue[0] == "visage" else "libre"
+                atelier.point_de_vue = (cible, tuple(map(int, orbite.groups())))
                 return self.repondre(204)
             size = re.fullmatch(r"VIEW_(\d{2,4})x(\d{2,4})", action)
             viewport = size and 128 <= int(size[1]) <= 2048 and 128 <= int(size[2]) <= 1440 and int(size[1])*int(size[2]) <= 2400000
@@ -596,7 +582,7 @@ def main():
         assert np.linalg.norm(guide_jr.courbes[0, -1] - guide_jr.courbes[-1, -1]) > .05
         apercu = ApercuPollen()
         implantation = VueElectronique(apercu.modele)
-        assert len(implantation.reperes) == 31
+        assert len(implantation.reperes) == 32
         from vue_electronique import FONCTIONS, TRADUCTIONS, police
         fonte = police(16)
         glyphe_absent = bytes(fonte.getmask("\u0378"))
@@ -606,10 +592,10 @@ def main():
                 assert bytes(fonte.getmask(lettre)) != glyphe_absent, f"Glyphe manquant : {lettre}"
         for choix in ("ALIEXPRESS", "POLLEN"):
             apercu = ApercuPollen(rotules=choix)
-            assert len(VueElectronique(apercu.modele).reperes) == 31
+            assert len(VueElectronique(apercu.modele).reperes) == 32
             for numero in range(1, 7):
                 existe = mj.mj_name2id(apercu.modele, mj.mjtObj.mjOBJ_GEOM, f"S{numero}_adaptateur") >= 0
-                assert existe == (choix == "ALIEXPRESS")
+                assert existe
             apercu.avancer("REVEIL", 0.)
             apercu.avancer(None, 5.)
             assert apercu.etat == "éveillé"
@@ -622,35 +608,37 @@ def main():
             apercu.avancer("DODO", 6.)
             apercu.avancer(None, 11.)
             assert apercu.etat == "endormi"
-        scene = mj.MjvScene(apercu.modele, maxgeom=10000)
-        cablage = apercu.cablage
-        dht, = [k for k, v in cablage.catalogue.items() if v["de"] == "GPIO" and v["vers"] == "DHT22"]
-        for poses in (apercu.levee, apercu.descente):
-            for index in (0, len(poses)//2, -1):
-                pose = poses[index]
-                apercu.appliquer(pose)
-                terminaison = cablage.passages[dht].courbe(apercu.donnees)[-1]
-                assert np.linalg.norm(terminaison - apercu.donnees.geom("DHT22").xpos) < .017
-                faisceau = apercu.faisceaux["levee" if poses is apercu.levee else "descente"][index]
-                for selection in ({"S3"}, {"VOYANT"}, {dht}, set(cablage.catalogue)):
-                    scene.ngeom = 0
-                    cablage.afficher(scene, apercu.donnees, selection, faisceau)
-                    n = sum(len(p.local)-1 for k,p in cablage.passages.items() if k in selection)
-                    if "FAISCEAU" in selection:
-                        n += len(faisceau)-1
-                    assert scene.ngeom == n and n > 0
-                    assert np.isfinite(scene.geoms[n-1].pos).all()
+            assert np.array_equal(apercu.descente[-1], apercu.levee[0])
+            assert np.array_equal(apercu.faisceaux["descente"][-1], apercu.faisceaux["levee"][0])
+            scene = mj.MjvScene(apercu.modele, maxgeom=10000)
+            cablage = apercu.cablage
+            for phase, poses in (("levee", apercu.levee), ("descente", apercu.descente)):
+                for index in (0, len(poses)//2, -1):
+                    apercu.appliquer(poses[index])
+                    for selection in ({"S3"}, {"VOYANT"}, {"OEIL"}, set(cablage.catalogue)):
+                        scene.ngeom = 0
+                        reperes = cablage.afficher(scene, apercu.donnees, selection, apercu.faisceaux[phase][index])
+                        assert selection == set(reperes) and all(np.isfinite(p).all() for p in reperes.values())
+            assert apercu.modele.nu == 9
+            cad = HERE.parent/"pollen-diy"
+            pieces = fichiers_communs(cad)
+            catalogue = catalogue_commun(cad, pieces, apercu, apercu.donnees)
+            references = {p["nom"]: p for p in catalogue}
+            mesures = json.loads((cad/"atelier-commun/mesures.json").read_bytes())
+            for fichier, empreinte in {**mesures["galbe"], **mesures["pont"]}.items():
+                piece = references[fichier]
+                assert len(piece["poses"]) == 1
+                chemin = pieces[piece["indexSTL"]][0]
+                assert hashlib.sha256(chemin.read_bytes()).hexdigest() == empreinte
+            assert abs(mesures[apercu.version]["emprise_mm"][1] - 160) < .1
+            assert mesures[apercu.version]["repos_sans_couple"]["releves_avec_quatre_zones"] == 120
+            assert len(references["Pont-x2.stl"]["poses"]) == 2
+            assert ("cou-K.stl" in references) == (choix == "ALIEXPRESS")
+            assert ("cou-S4-M3x18.stl" in references) == (choix == "POLLEN")
+            assert sum(len(p["poses"]) for p in catalogue if p["nom"].startswith("bras-")) == 6
         import vosk
         import sounddevice
         from speech_languages import interpret
-        assert apercu.modele.nu == 9
-        pieces = inventaire(HERE.parent/"pollen-diy")
-        assert len(pieces) == 31 and all(path.stat().st_size > 84 for path in pieces)
-        catalogue = montage(HERE.parent/"pollen-diy", list(pieces.items()), apercu.modele, apercu.donnees)
-        assert sum(len(piece["poses"]) for piece in catalogue) == 30
-        assert {piece["nom"] for piece in catalogue if not piece["poses"]} == {
-            "obturateur-jack-35.stl", "obturateur-voyant.stl", "essai-facade-arriere.stl"
-        }
         for language, words in COMMANDS.items():
             assert [interpret(group[0], language) for group in words] == ["OUI", "DODO", "REVEIL"]
             rec = vosk.KaldiRecognizer(vosk.Model(str(model_path(language))),16000)

@@ -55,6 +55,10 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1f
 .views { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 3px; white-space: nowrap }
 .views button { border: 0; border-radius: 22px; background: transparent; color: white; padding: 8px 13px; font-size: 13px; font-weight: 600 }
 .views button[aria-pressed=true] { color: var(--ink); background: white }
+@media (max-width: 760px) {
+  .views { max-width: 98%; overflow-x: auto }
+  .views button { padding: 8px 7px; font-size: 12px }
+}
 #retour-camera { position: absolute; top: 59px; right: 12px; width: clamp(94px,20%,185px); margin: 0; overflow: hidden; border: 2px solid white; border-radius: 12px; background: var(--ink); color: white }
 #video { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; transform: scaleX(-1) }
 figcaption { font: 11px var(--mono); padding: 4px 8px }

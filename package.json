@@ -1,6 +1,6 @@
 {
   "name": "reachy-mini-diy",
-  "version": "0.1.0-beta.47",
+  "version": "0.1.0-beta.52",
   "description": "Offline Reachy Mini DIY simulator and voice workshop",
   "author": "tienou",
   "license": "Apache-2.0",
@@ -24,7 +24,7 @@
       "package.json"
     ],
     "extraResources": [
-      {"from": "impression-mm", "to": "impression-mm"},
+      {"from": "impression-mm", "to": "impression-mm", "filter": ["**/*", "!**/*.zip", "!**/05-simulation/**", "!**/__pycache__/**"]},
       {"from": "pollen-diy/etudes/henge-sous-roulement/rotation-dans-alesage/flanc-moteur/fixations/pieces", "to": "impression-mm/communes/empilage", "filter": ["*.stl"]},
       {"from": "docs/imprimabilite", "to": "docs/imprimabilite", "filter": ["**/*", "!**/*.py", "!**/__pycache__/**"]},
       {

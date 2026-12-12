@@ -1,0 +1,70 @@
+{
+  "cycle": {
+    "debut_descente": 660,
+    "debut_reveil": 1880,
+    "reveil_corrige": {
+      "translation_mm": 0.061,
+      "orientation_deg": 0.109,
+      "maintien_conforme_s": 1.01,
+      "temps_s": 30.13,
+      "levee_verticale_mm": [
+        -0.009,
+        -0.048,
+        12.133
+      ]
+    },
+    "derive_premiers_5mm": 0.4,
+    "emprise_mm": [
+      202.61,
+      160.0,
+      263.44
+    ],
+    "zones_min": 4,
+    "retour_mm": 0.06,
+    "avertissements": 0,
+    "repos_sans_couple": {
+      "releves_a_1_hz": 120,
+      "releves_avec_contact": 120,
+      "releves_avec_quatre_zones": 120,
+      "zones_au_dernier_releve": 4,
+      "charges_minimales_N": [
+        1.2077,
+        2.3655,
+        1.2343,
+        2.6755
+      ]
+    }
+  },
+  "gestes": {
+    "oui+": {
+      "consigne_deg": 24,
+      "atteint_deg": 17.17,
+      "cou_seul_deg": 17.17
+    },
+    "oui-": {
+      "consigne_deg": -24,
+      "atteint_deg": -16.93,
+      "cou_seul_deg": -16.93
+    },
+    "curiosite+": {
+      "consigne_deg": 24,
+      "atteint_deg": 17.94,
+      "cou_seul_deg": 17.94
+    },
+    "curiosite-": {
+      "consigne_deg": -24,
+      "atteint_deg": -17.87,
+      "cou_seul_deg": -17.87
+    },
+    "non+": {
+      "consigne_deg": 22,
+      "atteint_deg": 23.55,
+      "cou_seul_deg": 13.77
+    },
+    "non-": {
+      "consigne_deg": -22,
+      "atteint_deg": -24.18,
+      "cou_seul_deg": -14.4
+    }
+  }
+}

@@ -7,14 +7,12 @@ import numpy as np
 from gestes import HERE
 from emotions import CATALOGUE
 from passages_cables import Cablage
-from oeil_c3 import ajouter_module
 
 GESTE_OUI = dict(command='OUI', label='Oui', direction='oui+', amplitude=.92, duration=1.6, cycles=1)
 
 
 def modele_atelier(scene):
     spec = mj.MjSpec.from_file(str(scene))
-    ajouter_module(spec)
     coque = spec.mesh("head_back_3dprint")
     # Avec des UV, le moteur OpenGL respecte les normales fournies plutôt que
     # de remplacer certains sommets par la normale plate du triangle.
@@ -66,17 +64,16 @@ class ApercuPollen:
     def __init__(self, durees_cycle=(5.,5.), rotules="POLLEN"):
         if rotules not in ("POLLEN", "ALIEXPRESS"):
             raise ValueError("Version de rotule inconnue")
-        variante_k = rotules == "ALIEXPRESS"
-        cad = HERE.parent / "pollen-diy"
-        scene = "scene-compact-k.xml" if variante_k else "scene-fixations-options.xml"
-        mouvements_k = cad / "pieces/atelier-k/mouvements-compact.npz"
+        cad = HERE.parent / "pollen-diy" / "atelier-commun"
+        self.version = "AliExpress" if rotules == "ALIEXPRESS" else "Pollen"
+        scene = f"scene-{self.version}.xml"
         self.durees_cycle = durees_cycle
         self.modele = modele_atelier(cad / scene)
         self.donnees = mj.MjData(self.modele)
         mj.mj_kinematics(self.modele, self.donnees)
         lisser_autour_des_moyeux(self.modele, self.donnees)
         self.cablage = Cablage(self.modele, self.donnees)
-        with np.load(mouvements_k if variante_k else HERE/'cycle_pollen.npz', allow_pickle=False) as archive:
+        with np.load(cad / f"{self.version}.npz", allow_pickle=False) as archive:
             self.descente = archive['descente']
             self.levee = archive['levee']
             self.faisceaux = {nom: archive['cable_' + nom] for nom in ('descente', 'levee')}
@@ -90,7 +87,7 @@ class ApercuPollen:
         self.sol = self.modele.geom('floor').id
         self.expressions = {row['command']:row for row in CATALOGUE}
         self.expressions['OUI'] = GESTE_OUI
-        with np.load(mouvements_k if variante_k else HERE/'atelier/emotions/mouvements-pollen.npz', allow_pickle=False) as archive:
+        with np.load(cad / f"{self.version}.npz", allow_pickle=False) as archive:
             directions = {p["direction"] for p in self.expressions.values()}
             self.gestes = {k: archive[k] for nom in directions for k in (nom, "cable_" + nom)}
         self.expression = None

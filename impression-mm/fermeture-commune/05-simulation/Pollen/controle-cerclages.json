@@ -1,0 +1,91 @@
+{
+  "poses": 6284,
+  "mesures_mm": {
+    "monture": [
+      2.1384,
+      [
+        "body_top_3dprint",
+        966
+      ]
+    ],
+    "duo_verre-grand": [
+      2.5727,
+      [
+        "body_top_3dprint",
+        965
+      ]
+    ],
+    "duo_verre-petit": [
+      3.2345,
+      [
+        "body_top_3dprint",
+        735
+      ]
+    ],
+    "duo_platine-camera": [
+      8.0,
+      null
+    ],
+    "duo_video": [
+      8.0,
+      null
+    ],
+    "duo_cam": [
+      7.9068,
+      [
+        "body_top_3dprint",
+        1539
+      ]
+    ],
+    "duo_SH1": [
+      8.0,
+      null
+    ],
+    "duo_vis-camera--1--1": [
+      8.0,
+      null
+    ],
+    "duo_vis-camera--1-1": [
+      8.0,
+      null
+    ],
+    "duo_vis-camera-1--1": [
+      8.0,
+      null
+    ],
+    "duo_vis-camera-1-1": [
+      8.0,
+      null
+    ],
+    "glasses_dolder_3dprint": [
+      2.1384,
+      [
+        "body_top_3dprint",
+        966
+      ]
+    ],
+    "levre_interieure": [
+      5.3904,
+      [
+        "body_top_3dprint",
+        733
+      ]
+    ]
+  },
+  "fixes": {
+    "verres": {
+      "grand": {
+        "inclinaison_deg": -4.4,
+        "affleurement_max_mm": 3.0995063990957306e-06,
+        "volume_intersection_max_mm3": 2.9583022392106623e-05
+      },
+      "petit": {
+        "inclinaison_deg": 3.55,
+        "affleurement_max_mm": 3.132652476978137e-06,
+        "volume_intersection_max_mm3": 2.771077615730656e-05
+      }
+    }
+  },
+  "monture_sha256": "426e9490d7cef5d0068b53cebc3552abb60e8cd96af29af82cbad4845e917bb4",
+  "commentaire": "Portées inchangées. Galbe de la bêta 50, évidement intérieur de 0,45 mm, avance du module vidéo de 0,75 mm. Voir controle-pont-10mm.json pour les jeux statiques."
+}
