@@ -2,7 +2,7 @@
 
 Faites un signe de tête à Reachy, essayez ses expressions et observez comment il se replie pour dormir. Le simulateur fonctionne sans robot. Il permet aussi de démonter virtuellement la tête, de suivre les câbles et de préparer les pièces à imprimer.
 
-**[Télécharger l’Atelier et les STL](https://github.com/tienou/reachy-mini-diy/releases)** · [Guide du montage actuel](impression-mm/fermeture-commune/) · [Démarrer sur Raspberry Pi 4](pi4/)
+**[Télécharger l’Atelier et les STL](https://github.com/tienou/reachy-mini-diy/releases)** · [15 plateaux Kobra S1](docs/impression-kobra-s1/) · [Guide du montage actuel](impression-mm/fermeture-commune/) · [Démarrer sur Raspberry Pi 4](pi4/)
 
 ![Vue Visage dans le simulateur avec les deux iris et la caméra au centre du pont noir](docs/visage-52.png)
 
@@ -32,7 +32,7 @@ Le simulateur et les commandes vocales de mouvement fonctionnent hors ligne. Les
 2. Cochez **Pièces à imprimer**. Écartez les pièces, puis cliquez sur celle qui vous intéresse pour lire le nom du STL, ses dimensions et sa masse de PLA. **Isoler** permet de l’examiner seule.
 3. Ouvrez **PLA par couleur** pour préparer les bobines. Les pièces sont regroupées par filament, même lorsque les deux moyeux issus du même STL sont de couleurs différentes.
 
-4. Pour la bêta 52, utilisez ensemble `facade-centrale.stl`, `monture.stl` et `Platine-camera.stl` du même ZIP. Les anciens plateaux Kobra S1 ne contiennent pas cette façade.
+4. Pour la bêta 52, utilisez ensemble `facade-centrale.stl`, `monture.stl` et `Platine-camera.stl` du même ZIP. Les [15 projets Anycubic Kobra S1 pour AliExpress K](docs/impression-kobra-s1/) incluent cette façade. Commencez par le plateau 01 avant de lancer la tête.
 
 [Voir la coupe du logement](impression-mm/fermeture-commune/coupe-camera.png) · La paroi mesure 0,40 mm au bord de l’ouverture. Le jeu théorique avec le barillet est de 0,30 mm. Vérifiez la liberté de la lentille et les quatre coins de l’image avant collage. Le champ réel de 92° reste à mesurer.
 
