@@ -1,0 +1,881 @@
+[
+  {
+    "name": "00A-blanc-essai-support-S3-S4",
+    "color": "blanc",
+    "classe": "essai",
+    "description": "Gabarit du support double des MG90S. Vérifier les gravures avant la jupe.",
+    "sha256_3mf": "4a0ba011cf046cd4c4370eb4887911db2fceb973ffece967a48d043e3aac8cd3",
+    "items": [
+      {
+        "name": "Gabarit-S3-S4",
+        "source": "essai-S3-S4.stl",
+        "sha256": "82d86638ca7ac88fe52aea35d552f636ad4135f96d3c9f1e23fa943ca80cb5e4",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 6e-05,
+        "taille_mm": [
+          32.0,
+          22.0,
+          46.12
+        ],
+        "erreur_max_mm": 1e-06
+      }
+    ],
+    "id": "00A",
+    "g": 7.76,
+    "time": "33m 47s",
+    "couches": 380,
+    "bord_mm": 109.0,
+    "entre_pieces_mm": null,
+    "fichier": "../Gabarits/00A-blanc-essai-support-S3-S4.3mf"
+  },
+  {
+    "name": "00B-gris-essai-SEN-21336",
+    "color": "gris",
+    "classe": "essai",
+    "description": "Gabarit du logement SparkFun. Contrôler les guides, le serrage et la fiche.",
+    "sha256_3mf": "2d7af1a261515044b58b8b144bbf245f01beb4ba588cd2c0bc2c276b7c2451eb",
+    "items": [
+      {
+        "name": "Essai-SEN-21336",
+        "source": "Essai-SEN-21336.stl",
+        "sha256": "e3a0421417d7b6c9397619f0110454d1ddc2dd35457df230e51d8befc1c00f5e",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          9.2,
+          19.75,
+          24.61
+        ],
+        "erreur_max_mm": 1e-06
+      }
+    ],
+    "id": "00B",
+    "g": 3.0,
+    "time": "17m 36s",
+    "couches": 201,
+    "bord_mm": 115.12,
+    "entre_pieces_mm": null,
+    "fichier": "../Gabarits/00B-gris-essai-SEN-21336.3mf"
+  },
+  {
+    "name": "P1-gris-essai-S1",
+    "color": "gris",
+    "classe": "Pollen",
+    "description": "Bras monobloc S1. Vérifier le palonnier et la rotule, puis garder ce bras.",
+    "sha256_3mf": "f692513f457b35bc18ea0bd9cdeaac607efdc1c042536a45c1623d8fd2ac34eb",
+    "items": [
+      {
+        "name": "Bras-S1",
+        "source": "bras-S1.stl",
+        "sha256": "53a266df91f0b800a53719638e835eff7832976c5025a819b26a734150f79056",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 3e-05,
+        "taille_mm": [
+          50.08,
+          16.0,
+          10.99
+        ],
+        "erreur_max_mm": 2e-06
+      }
+    ],
+    "id": "P1",
+    "g": 2.24,
+    "time": "9m 2s",
+    "couches": 89,
+    "bord_mm": 99.96,
+    "entre_pieces_mm": null,
+    "fichier": "Biellettes/P1-gris-essai-S1.3mf"
+  },
+  {
+    "name": "10A-noir-DualEye-essai-grand-bas",
+    "color": "noir",
+    "classe": "commun",
+    "description": "Patte inférieure du grand œil. Essayer seule et conserver pour le montage.",
+    "sha256_3mf": "1172d60ef7b7c130ca9114d6eae29989807467c1f74ad86181f567d23fcad224",
+    "items": [
+      {
+        "name": "Patte-grand-bas",
+        "source": "Patte-grand-bas.stl",
+        "sha256": "7a68828859d5046edf95a934548965aa9d89401f2dfc67165bc496e9560130c1",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          11.09,
+          5.21,
+          13.4
+        ],
+        "erreur_max_mm": 0.0
+      }
+    ],
+    "id": "10A",
+    "g": 0.59,
+    "time": "5m 13s",
+    "couches": 96,
+    "bord_mm": 119.34,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/10A-noir-DualEye-essai-grand-bas.3mf"
+  },
+  {
+    "name": "02A-noir-pied-L7",
+    "color": "noir",
+    "classe": "commun",
+    "description": "Pied principal seul, avec les deux berceaux de fusibles et trois ancrages borgnes.",
+    "sha256_3mf": "bbe7ccdff44dc6f35cf3a38a9073675721f741303335c46fe1af0a4bc9f49262",
+    "items": [
+      {
+        "name": "Pied-principal-sans-batterie",
+        "source": "pied-Q1.stl",
+        "sha256": "674e3909801605887113a8009a2af5be9e3f51b27de6b3520b5004fe3106bb08",
+        "delta_triangles": -30,
+        "delta_volume_mm3": 0.00417,
+        "taille_mm": [
+          125.88,
+          113.94,
+          27.85
+        ],
+        "erreur_max_mm": 6e-06
+      }
+    ],
+    "id": "02A",
+    "g": 63.57,
+    "time": "1h 57m 26s",
+    "couches": 174,
+    "bord_mm": 62.06,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/02A-noir-pied-L7.3mf"
+  },
+  {
+    "name": "02B-noir-monture-DualEye",
+    "color": "noir",
+    "classe": "commun",
+    "description": "Monture avec pont et verres de 39 et 29,5 mm pour la caméra centrale.",
+    "sha256_3mf": "25502a3f65d48718f4fcc5318d30c476a73e49c6c6fc005b78eda7ce03ed7aaf",
+    "items": [
+      {
+        "name": "Monture-DualEye",
+        "source": "monture.stl",
+        "sha256": "51bdf04bc5d5bb60652976ad630ddb82a11157ffa4f0192aa4bacd7eed59378c",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.00038,
+        "taille_mm": [
+          50.3,
+          106.66,
+          13.23
+        ],
+        "erreur_max_mm": 4e-06
+      }
+    ],
+    "id": "02B",
+    "g": 18.95,
+    "time": "46m 33s",
+    "couches": 111,
+    "bord_mm": 71.67,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/02B-noir-monture-DualEye.3mf"
+  },
+  {
+    "name": "03-gris-mecanique",
+    "color": "gris",
+    "classe": "commun",
+    "description": "Plateau de rotation, six retenues, bague du haut-parleur et deux supports d’antenne.",
+    "sha256_3mf": "d83777d058ab6a536e7b1b2b63b54aa065ef076288910605260b4e3e152fe61a",
+    "items": [
+      {
+        "name": "Plateau-rotation",
+        "source": "plateau-rotation.stl",
+        "sha256": "c0f0e03ed07cf2a4f296bad27a8b55883437db008a7962c0d34d7764a36a4998",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.00198,
+        "taille_mm": [
+          103.02,
+          79.9,
+          22.07
+        ],
+        "erreur_max_mm": 6e-06
+      },
+      {
+        "name": "Bague-HP",
+        "source": "bague-HP.stl",
+        "sha256": "fd4d41d22f89ce4de982f4292794a924653746446322ad69a595595382ba6b49",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 8e-05,
+        "taille_mm": [
+          49.99,
+          56.18,
+          2.0
+        ],
+        "erreur_max_mm": 3e-06
+      },
+      {
+        "name": "Support-antenne-gauche-JR15",
+        "source": "support-antenne-gauche.stl",
+        "sha256": "1998cd95182f36537931bfbcf318da39cc603a59f61375b4a670cdee2532fe85",
+        "delta_triangles": -12,
+        "delta_volume_mm3": 1e-05,
+        "taille_mm": [
+          45.53,
+          46.7,
+          21.03
+        ],
+        "erreur_max_mm": 3e-06
+      },
+      {
+        "name": "Support-antenne-droit-JR17",
+        "source": "support-antenne-droit.stl",
+        "sha256": "b96e8585ff6b846c945de89d363f87c026f5517e507a0be576ce24fd66ffc777",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.00022,
+        "taille_mm": [
+          45.53,
+          45.08,
+          21.03
+        ],
+        "erreur_max_mm": 3e-06
+      },
+      {
+        "name": "Retenue-interne-1",
+        "source": "retenue-interne-x3.stl",
+        "sha256": "0f214cc154211953159e5e873a6dde2e9244548c80ae20c2b27f91e5baccc98e",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          6.6,
+          10.2,
+          1.8
+        ],
+        "erreur_max_mm": 0.0
+      },
+      {
+        "name": "Retenue-interne-2",
+        "source": "retenue-interne-x3.stl",
+        "sha256": "0f214cc154211953159e5e873a6dde2e9244548c80ae20c2b27f91e5baccc98e",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          11.88,
+          11.88,
+          1.8
+        ],
+        "erreur_max_mm": 0.0
+      },
+      {
+        "name": "Retenue-interne-3",
+        "source": "retenue-interne-x3.stl",
+        "sha256": "0f214cc154211953159e5e873a6dde2e9244548c80ae20c2b27f91e5baccc98e",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          11.88,
+          11.88,
+          1.8
+        ],
+        "erreur_max_mm": 0.0
+      },
+      {
+        "name": "Retenue-externe-1",
+        "source": "retenue-externe-x3.stl",
+        "sha256": "cd9ba35ab7081192a9b8e741455bac0ea1134d6a3d5284cc67f8e42e1fcfb096",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 1e-05,
+        "taille_mm": [
+          10.85,
+          6.6,
+          5.94
+        ],
+        "erreur_max_mm": 0.0
+      },
+      {
+        "name": "Retenue-externe-2",
+        "source": "retenue-externe-x3.stl",
+        "sha256": "cd9ba35ab7081192a9b8e741455bac0ea1134d6a3d5284cc67f8e42e1fcfb096",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 1e-05,
+        "taille_mm": [
+          6.6,
+          10.85,
+          5.94
+        ],
+        "erreur_max_mm": 0.0
+      },
+      {
+        "name": "Retenue-externe-3",
+        "source": "retenue-externe-x3.stl",
+        "sha256": "cd9ba35ab7081192a9b8e741455bac0ea1134d6a3d5284cc67f8e42e1fcfb096",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 1e-05,
+        "taille_mm": [
+          10.85,
+          6.6,
+          5.94
+        ],
+        "erreur_max_mm": 0.0
+      }
+    ],
+    "id": "03",
+    "g": 51.3,
+    "time": "1h 59m 24s",
+    "couches": 257,
+    "bord_mm": 42.49,
+    "entre_pieces_mm": 12.0,
+    "fichier": "../Commun/03-gris-mecanique.3mf"
+  },
+  {
+    "name": "P2-gris-bras-S2-S6-graves",
+    "color": "gris",
+    "classe": "Pollen",
+    "description": "Cinq bras monoblocs gravés de S2 à S6.",
+    "sha256_3mf": "37c85de68b66e35aa071d81d8b8ada623f182e78a9871abe65e60343a9f77b7a",
+    "items": [
+      {
+        "name": "Bras-S2",
+        "source": "bras-S2.stl",
+        "sha256": "ae82e0eee341ee1e3e2c138688da4de7ddb968bffba3f5e3a0bd09fded7a0c9f",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          53.26,
+          16.0,
+          10.05
+        ],
+        "erreur_max_mm": 2e-06
+      },
+      {
+        "name": "Bras-S3",
+        "source": "bras-S3.stl",
+        "sha256": "71003539656f7e2be6af116969fc87917b5f9782e91b68250d30436d657e02d8",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          42.47,
+          36.23,
+          9.99
+        ],
+        "erreur_max_mm": 2e-06
+      },
+      {
+        "name": "Bras-S4",
+        "source": "bras-S4.stl",
+        "sha256": "8c65ef55a92073076123e3f16e5707d774387a0166fd7a5b821fb255a714af84",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 1e-05,
+        "taille_mm": [
+          42.89,
+          35.72,
+          9.99
+        ],
+        "erreur_max_mm": 2e-06
+      },
+      {
+        "name": "Bras-S5",
+        "source": "bras-S5.stl",
+        "sha256": "3d9079c22660169895cea6160a5f899d49c1d4e3fc43ee6d5939178d8d38f34c",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          50.08,
+          16.0,
+          9.99
+        ],
+        "erreur_max_mm": 2e-06
+      },
+      {
+        "name": "Bras-S6",
+        "source": "bras-S6.stl",
+        "sha256": "be5391520821eec8a94c145bf8b4abd068c8005b62097e654e9d100e9f604d6e",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 3e-05,
+        "taille_mm": [
+          53.4,
+          16.0,
+          11.05
+        ],
+        "erreur_max_mm": 2e-06
+      }
+    ],
+    "id": "P2",
+    "g": 11.14,
+    "time": "36m 40s",
+    "couches": 88,
+    "bord_mm": 65.67,
+    "entre_pieces_mm": 12.05,
+    "fichier": "Biellettes/P2-gris-bras-S2-S6-graves.3mf"
+  },
+  {
+    "name": "P3-blanc-cou-Pollen-et-bride",
+    "color": "blanc",
+    "classe": "Pollen",
+    "description": "Cou Pollen à selle intégrée et chapeau de bride blancs.",
+    "sha256_3mf": "edb34fa42405aa1541ce39cd12dd9aa50493ae2d0d8c646ab73f69ff99a2dd23",
+    "items": [
+      {
+        "name": "Cou-Pollen",
+        "source": "cou-Pollen.stl",
+        "sha256": "fb0e6b0e46929c78f72ce1cc6e324edd7d1a606447609a3687dad1a690a1e21d",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.00074,
+        "taille_mm": [
+          103.37,
+          52.34,
+          30.71
+        ],
+        "erreur_max_mm": 4e-06
+      },
+      {
+        "name": "Chapeau-bride",
+        "source": "chapeau-bride.stl",
+        "sha256": "667cc5ec332dcb26a874fadeb41565d3b5687a4bd5eaed8158022d184359780f",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          23.06,
+          8.59,
+          6.4
+        ],
+        "erreur_max_mm": 1e-06
+      }
+    ],
+    "id": "P3",
+    "g": 37.54,
+    "time": "1h 39m 27s",
+    "couches": 299,
+    "bord_mm": 73.32,
+    "entre_pieces_mm": 12.02,
+    "fichier": "Biellettes/P3-blanc-cou-Pollen-et-bride.3mf"
+  },
+  {
+    "name": "05-blanc-bas-du-corps",
+    "color": "blanc",
+    "classe": "commun",
+    "description": "Partie tournante du corps, logement Q2.",
+    "sha256_3mf": "b3f72b757a9f91cb6dc3e41b2df9488fc5c8e740123eb438f5414cc36483acee",
+    "items": [
+      {
+        "name": "Corps-bas-Q2",
+        "source": "corps-bas-Q2.stl",
+        "sha256": "baeffdeb1e9442f710e66ed83480ad1b574b1989157baacd65c33e1a78712fed",
+        "delta_triangles": -8,
+        "delta_volume_mm3": 0.00348,
+        "taille_mm": [
+          156.78,
+          156.84,
+          47.0
+        ],
+        "erreur_max_mm": 1.1e-05
+      }
+    ],
+    "id": "05",
+    "g": 159.93,
+    "time": "4h 45m 27s",
+    "couches": 349,
+    "bord_mm": 46.58,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/05-blanc-bas-du-corps.3mf"
+  },
+  {
+    "name": "06-blanc-jupe-S1-S6",
+    "color": "blanc",
+    "classe": "commun",
+    "description": "Jupe de 160 mm avec repères légers S1 à S6 sur les supports.",
+    "sha256_3mf": "d4366a8e830a4f6bf962064fc2dc0a2e5907d487e6fb7a6621de2e4c2d8bc4f7",
+    "items": [
+      {
+        "name": "Jupe-160",
+        "source": "jupe.stl",
+        "sha256": "5d5b30a48148850a69ed4f221a50e18c549f03c52a0e2f06ca1df43ee8ab2451",
+        "delta_triangles": -6,
+        "delta_volume_mm3": 0.00449,
+        "taille_mm": [
+          160.03,
+          159.97,
+          67.44
+        ],
+        "erreur_max_mm": 1.1e-05
+      }
+    ],
+    "id": "06",
+    "g": 136.54,
+    "time": "4h 43m 9s",
+    "couches": 569,
+    "bord_mm": 44.99,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/06-blanc-jupe-S1-S6.3mf"
+  },
+  {
+    "name": "07-blanc-coque-haute",
+    "color": "blanc",
+    "classe": "commun",
+    "description": "Coque haute avec les appuis du LTR-303.",
+    "sha256_3mf": "836b3c01c3118646623761a8f6ffd874faa891aa32ce2d0c99acf08ce8349627",
+    "items": [
+      {
+        "name": "Coque-haute-160",
+        "source": "coque-haute.stl",
+        "sha256": "202a673d3c39215ac055442b8d22bdefa121c141768c39446e4583ac0b2d6f0e",
+        "delta_triangles": -6,
+        "delta_volume_mm3": 5e-05,
+        "taille_mm": [
+          159.97,
+          159.98,
+          119.85
+        ],
+        "erreur_max_mm": 1.1e-05
+      }
+    ],
+    "id": "07",
+    "g": 183.45,
+    "time": "4h 13m 10s",
+    "couches": 863,
+    "bord_mm": 45.01,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/07-blanc-coque-haute.3mf"
+  },
+  {
+    "name": "08A-blanc-facade",
+    "color": "blanc",
+    "classe": "commun",
+    "description": "Façade blanche, ouverture centrale pour la caméra.",
+    "sha256_3mf": "54bb401d062fe2edd8f6bfcfbb397ff021721524fb76f0328009c478afc63603",
+    "items": [
+      {
+        "name": "Facade-centrale",
+        "source": "facade-centrale.stl",
+        "sha256": "1abba1fa49ef296ed636a25cace66592a6aef717181d8e5e0cba99cbeda8b959",
+        "delta_triangles": -26,
+        "delta_volume_mm3": 0.0006,
+        "taille_mm": [
+          93.5,
+          147.7,
+          37.5
+        ],
+        "erreur_max_mm": 9e-06
+      }
+    ],
+    "id": "08A",
+    "g": 100.54,
+    "time": "3h 13m 8s",
+    "couches": 332,
+    "bord_mm": 51.17,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/08A-blanc-facade.3mf"
+  },
+  {
+    "name": "08B-blanc-dos-SEN-21336",
+    "color": "blanc",
+    "classe": "commun",
+    "description": "Dos de tête avec support SparkFun intégré.",
+    "sha256_3mf": "140d06236196ecd3047fbe61371e0543baf02971498df643dcae15849ec4abe9",
+    "items": [
+      {
+        "name": "Dos-tete-SEN-21336",
+        "source": "dos-tete.stl",
+        "sha256": "e31538cadf4598ecb1f9ee464ac11eb1c76f1ec078f9e6e64dff2098b3f133b3",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.00323,
+        "taille_mm": [
+          147.7,
+          88.0,
+          69.57
+        ],
+        "erreur_max_mm": 9e-06
+      }
+    ],
+    "id": "08B",
+    "g": 99.37,
+    "time": "4h 6m 15s",
+    "couches": 587,
+    "bord_mm": 51.15,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/08B-blanc-dos-SEN-21336.3mf"
+  },
+  {
+    "name": "09-blanc-toit-micros",
+    "color": "blanc",
+    "classe": "commun",
+    "description": "Toit pour la reSpeaker Circular-4.",
+    "sha256_3mf": "3ec03d81501cf810629d0658ba4fedfa914275611de9cb7933da4eae272746e8",
+    "items": [
+      {
+        "name": "Toit-micros",
+        "source": "toit-micros.stl",
+        "sha256": "e824ac25c663d2f03345f4929e55a92f4b4008400e8fd6a44186cd72830f4d85",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.00025,
+        "taille_mm": [
+          118.11,
+          59.97,
+          14.03
+        ],
+        "erreur_max_mm": 4e-06
+      }
+    ],
+    "id": "09",
+    "g": 24.25,
+    "time": "1h 4m 14s",
+    "couches": 123,
+    "bord_mm": 65.81,
+    "entre_pieces_mm": null,
+    "fichier": "../Commun/09-blanc-toit-micros.3mf"
+  },
+  {
+    "name": "10B-noir-DualEye-3-pattes",
+    "color": "noir",
+    "classe": "commun",
+    "description": "Les trois autres pattes du DualEye à deux écrans.",
+    "sha256_3mf": "f6e414f9e02b6e7a4010e4c46a4f2f5d18dd88e02261aa7c2fede3e209a1563a",
+    "items": [
+      {
+        "name": "Patte-grand-haut",
+        "source": "Patte-grand-haut.stl",
+        "sha256": "c506c10fdd1ad7d5a7663a743844d131d6174b3e64f265e54fb85f998ace7f52",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          5.46,
+          15.89,
+          5.2
+        ],
+        "erreur_max_mm": 0.0
+      },
+      {
+        "name": "Patte-petit-haut",
+        "source": "Patte-petit-haut.stl",
+        "sha256": "8189d359b8edee3f2260c76b4d029e5f0b6d170a2153d1b02822556f0fe8420a",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          15.92,
+          5.46,
+          5.2
+        ],
+        "erreur_max_mm": 0.0
+      },
+      {
+        "name": "Patte-petit-bas",
+        "source": "Patte-petit-bas.stl",
+        "sha256": "24ab3bc00c61cb629e67354d62b2619556ff557cf78f3382f9079ead41e511df",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          10.79,
+          5.18,
+          5.2
+        ],
+        "erreur_max_mm": 0.0
+      }
+    ],
+    "id": "10B",
+    "g": 0.56,
+    "time": "3m 16s",
+    "couches": 26,
+    "bord_mm": 108.07,
+    "entre_pieces_mm": 12.23,
+    "fichier": "../Commun/10B-noir-DualEye-3-pattes.3mf"
+  },
+  {
+    "name": "11-gris-camera-accessoires",
+    "color": "gris",
+    "classe": "commun",
+    "description": "Platine caméra, deux interfaces d’antenne, bride et cartouche USB-C.",
+    "sha256_3mf": "64f9ee7d19b044dfdb96d8ce4b66e593c44545bb9bdf51d4b4296e3aa4716e46",
+    "items": [
+      {
+        "name": "Platine-camera",
+        "source": "Platine-camera.stl",
+        "sha256": "c1425e1b4a7873cd0a08901e339f52a6466fd1623833d2c389af1a4be50d2be1",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 1e-05,
+        "taille_mm": [
+          25.84,
+          25.84,
+          9.6
+        ],
+        "erreur_max_mm": 1e-06
+      },
+      {
+        "name": "Interface-antenne-1",
+        "source": "antenna_interface_3dprint.stl",
+        "sha256": "0d0ac9e1a14d67a2a7ade457fa498bee31f1402aa48e8da9fb3a0493280b1137",
+        "delta_triangles": -24,
+        "delta_volume_mm3": 3e-05,
+        "taille_mm": [
+          16.5,
+          16.5,
+          4.95
+        ],
+        "erreur_max_mm": 1e-06
+      },
+      {
+        "name": "Interface-antenne-2",
+        "source": "antenna_interface_3dprint.stl",
+        "sha256": "0d0ac9e1a14d67a2a7ade457fa498bee31f1402aa48e8da9fb3a0493280b1137",
+        "delta_triangles": -24,
+        "delta_volume_mm3": 3e-05,
+        "taille_mm": [
+          16.5,
+          16.5,
+          4.95
+        ],
+        "erreur_max_mm": 1e-06
+      },
+      {
+        "name": "Bride-PD",
+        "source": "bride-cartouche-pd.stl",
+        "sha256": "d6d3ea2d3299379566508249656bd2ce849c92d9283a5a5aae0564f67d4f76b5",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          4.8,
+          20.6,
+          2.1
+        ],
+        "erreur_max_mm": 1e-06
+      },
+      {
+        "name": "Cartouche-USB-C",
+        "source": "cartouche-usbc-pd.stl",
+        "sha256": "6b9269af4771bdf3c870e3b9eaf18208127467d4a0a39ccf7245bb6dbcc573a7",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          24.5,
+          20.7,
+          7.15
+        ],
+        "erreur_max_mm": 0.0
+      }
+    ],
+    "id": "11",
+    "g": 4.81,
+    "time": "17m 40s",
+    "couches": 76,
+    "bord_mm": 91.29,
+    "entre_pieces_mm": 12.0,
+    "fichier": "../Commun/11-gris-camera-accessoires.3mf"
+  },
+  {
+    "name": "12-noir-prises",
+    "color": "noir",
+    "classe": "option",
+    "description": "Insert et obturateur du jack, obturateur du voyant. Sélectionner les pièces utiles.",
+    "sha256_3mf": "0dd2929e7593734b82315f89a316b07ffacda4a175890a6859cb1c0b232f05bd",
+    "items": [
+      {
+        "name": "Insert-jack",
+        "source": "insert-jack-35-m6.stl",
+        "sha256": "cab6e6a55a7c52ac673c2cc08e243448fd21147d009361333335bbc58a7d463c",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          10.79,
+          10.79,
+          1.56
+        ],
+        "erreur_max_mm": 1e-06
+      },
+      {
+        "name": "Obturateur-jack",
+        "source": "obturateur-jack-35.stl",
+        "sha256": "85603d03ba7a6ee0e386f0ca2223de1d9667ce58a2aa34e449319587ea75ee1e",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          10.79,
+          10.79,
+          1.56
+        ],
+        "erreur_max_mm": 1e-06
+      },
+      {
+        "name": "Obturateur-voyant",
+        "source": "obturateur-voyant.stl",
+        "sha256": "9fdcbfafe99e25debd15ea728abacb0cacbd5f03698dd9a18e314b9269e497d5",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 0.0,
+        "taille_mm": [
+          3.7,
+          3.7,
+          5.1
+        ],
+        "erreur_max_mm": 0.0
+      }
+    ],
+    "id": "12",
+    "g": 0.28,
+    "time": "1m 38s",
+    "couches": 25,
+    "bord_mm": 108.21,
+    "entre_pieces_mm": 12.01,
+    "fichier": "../Options/12-noir-prises.3mf"
+  },
+  {
+    "name": "13-blanc-pastilles",
+    "color": "blanc",
+    "classe": "option",
+    "description": "Deux pastilles à imprimer seulement si les moyeux achetés ne les remplacent pas.",
+    "sha256_3mf": "1e65dcafc6524da58f5f7a08d57fc27cb939ac3d9edc759294eda0f12322bb58",
+    "items": [
+      {
+        "name": "Pastille-antenne-1",
+        "source": "pastille_antenne_repli.stl",
+        "sha256": "675ec6c50902d2b39948b2c837df67b810a71e53fa18ccbe41f6bd386a457670",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 4e-05,
+        "taille_mm": [
+          22.29,
+          22.0,
+          13.15
+        ],
+        "erreur_max_mm": 1e-06
+      },
+      {
+        "name": "Pastille-antenne-2",
+        "source": "pastille_antenne_repli.stl",
+        "sha256": "675ec6c50902d2b39948b2c837df67b810a71e53fa18ccbe41f6bd386a457670",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 4e-05,
+        "taille_mm": [
+          22.09,
+          22.09,
+          13.15
+        ],
+        "erreur_max_mm": 1e-06
+      }
+    ],
+    "id": "13",
+    "g": 5.7,
+    "time": "16m 22s",
+    "couches": 98,
+    "bord_mm": 98.45,
+    "entre_pieces_mm": 12.5,
+    "fichier": "../Options/13-blanc-pastilles.3mf"
+  },
+  {
+    "name": "14-gris-DHT22",
+    "color": "gris",
+    "classe": "option",
+    "description": "Couvercle du DHT22.",
+    "sha256_3mf": "48ba176b226da251fdf4940a8349e96dfbb72e30334cec5dc09eeea9219028d1",
+    "items": [
+      {
+        "name": "Couvercle-DHT22",
+        "source": "option-couvercle-DHT22.stl",
+        "sha256": "706a96189f36fca7bad6f1d81fa73209d8c26cdd9e4fc0c28a63eb019954076d",
+        "delta_triangles": 0,
+        "delta_volume_mm3": 1e-05,
+        "taille_mm": [
+          36.88,
+          24.25,
+          2.0
+        ],
+        "erreur_max_mm": 2e-06
+      }
+    ],
+    "id": "14",
+    "g": 1.64,
+    "time": "3m 37s",
+    "couches": 10,
+    "bord_mm": 106.56,
+    "entre_pieces_mm": null,
+    "fichier": "../Options/14-gris-DHT22.3mf"
+  }
+]

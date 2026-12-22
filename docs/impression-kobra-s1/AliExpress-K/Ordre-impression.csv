@@ -1,0 +1,21 @@
+Ordre;Projet;Série;Filament;Objets;PLA (g);Temps;Contenu
+1;../Gabarits/00A-blanc-essai-support-S3-S4.3mf;essai;blanc;1;7,76;33m 47s;Gabarit du support double des MG90S. Vérifier les gravures avant la jupe.
+2;../Gabarits/00B-gris-essai-SEN-21336.3mf;essai;gris;1;3,00;17m 36s;Gabarit du logement SparkFun. Contrôler les guides, le serrage et la fiche.
+3;Biellettes/01-gris-essai-chapes.3mf;AliExpress;gris;3;9,33;29m 21s;Premier bras K, témoin et bague S3. Conserver le bras et la bague.
+4;../Commun/10A-noir-DualEye-essai-grand-bas.3mf;commun;noir;1;0,59;5m 13s;Patte inférieure du grand œil. Essayer seule et conserver pour le montage.
+5;../Commun/02A-noir-pied-L7.3mf;commun;noir;1;63,57;1h 57m 26s;Pied principal seul, avec les deux berceaux de fusibles et trois ancrages borgnes.
+6;../Commun/02B-noir-monture-DualEye.3mf;commun;noir;1;18,95;46m 33s;Monture avec pont et verres de 39 et 29,5 mm pour la caméra centrale.
+7;../Commun/03-gris-mecanique.3mf;commun;gris;10;51,30;1h 59m 24s;Plateau de rotation, six retenues, bague du haut-parleur et deux supports d’antenne.
+8;Biellettes/04A-gris-bras-K-2-6.3mf;AliExpress;gris;5;12,21;38m 25s;Cinq autres bras K à associer au premier bras du 01.
+9;Biellettes/04B-blanc-cou-K.3mf;AliExpress;blanc;3;35,58;1h 34m 22s;Cou K, selle et chapeau de bride blancs.
+10;../Commun/05-blanc-bas-du-corps.3mf;commun;blanc;1;159,93;4h 45m 27s;Partie tournante du corps, logement Q2.
+11;../Commun/06-blanc-jupe-S1-S6.3mf;commun;blanc;1;136,54;4h 43m 9s;Jupe de 160 mm avec repères légers S1 à S6 sur les supports.
+12;../Commun/07-blanc-coque-haute.3mf;commun;blanc;1;183,45;4h 13m 10s;Coque haute avec les appuis du LTR-303.
+13;../Commun/08A-blanc-facade.3mf;commun;blanc;1;100,54;3h 13m 8s;Façade blanche, ouverture centrale pour la caméra.
+14;../Commun/08B-blanc-dos-SEN-21336.3mf;commun;blanc;1;99,37;4h 6m 15s;Dos de tête avec support SparkFun intégré.
+15;../Commun/09-blanc-toit-micros.3mf;commun;blanc;1;24,25;1h 4m 14s;Toit pour la reSpeaker Circular-4.
+16;../Commun/10B-noir-DualEye-3-pattes.3mf;commun;noir;3;0,56;3m 16s;Les trois autres pattes du DualEye à deux écrans.
+17;../Commun/11-gris-camera-accessoires.3mf;commun;gris;5;4,81;17m 40s;Platine caméra, deux interfaces d’antenne, bride et cartouche USB-C.
+18;../Options/12-noir-prises.3mf;option;noir;3;0,28;1m 38s;Insert et obturateur du jack, obturateur du voyant. Sélectionner les pièces utiles.
+19;../Options/13-blanc-pastilles.3mf;option;blanc;2;5,70;16m 22s;Deux pastilles à imprimer seulement si les moyeux achetés ne les remplacent pas.
+20;../Options/14-gris-DHT22.3mf;option;gris;1;1,64;3m 37s;Couvercle du DHT22.
