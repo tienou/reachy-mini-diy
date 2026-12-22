@@ -2,17 +2,23 @@
 
 Faites un signe de tête à Reachy, essayez ses expressions et observez comment il se replie pour dormir. Le simulateur fonctionne sans robot. Il permet aussi de démonter virtuellement la tête, de suivre les câbles et de préparer les pièces à imprimer.
 
-**[Télécharger l’Atelier et les STL](https://github.com/tienou/reachy-mini-diy/releases)** · [15 plateaux Kobra S1](docs/impression-kobra-s1/) · [Guide du montage actuel](impression-mm/fermeture-commune/) · [Démarrer sur Raspberry Pi 4](pi4/)
+**[Télécharger l’Atelier et les STL](https://github.com/tienou/reachy-mini-diy/releases)** · [Kobra S1 52.6 · Pollen R2 et AliExpress K](docs/impression-kobra-s1/) · [Guide du montage actuel](impression-mm/fermeture-commune/) · [Démarrer sur Raspberry Pi 4](pi4/)
 
 ![Vue Visage dans le simulateur avec les deux iris et la caméra au centre du pont noir](docs/visage-52.png)
 
-## Bêta 52 · Deux iris et caméra centrale
+## Impression Kobra S1 · Édition 52.6
+
+[**ZIP Pollen R2**](https://github.com/tienou/reachy-mini-diy/releases/download/kobra-s1-52.6/Kobra-S1-Pollen-R2-52.6.zip) · [**ZIP AliExpress K**](https://github.com/tienou/reachy-mini-diy/releases/download/kobra-s1-52.6/Kobra-S1-AliExpress-K-52.6.zip) · [Comparer les montages et choisir les plateaux](docs/impression-kobra-s1/)
+
+Chaque montage comprend 20 projets 3MF, dont 17 communs. Cette édition intègre le pied L7 seul, la SparkFun Micro SEN-21336 et le DualEye 1,28″. Le cou est blanc et les bras sont gris. Commencez par les gabarits 00A et 00B. La traverse du palonnier de rotation reste à vérifier sur le matériel réel.
+
+## Atelier et STL de la bêta 52 · Deux iris et caméra centrale
 
 Cliquez sur **Visage**, puis faites glisser la souris pour examiner les cerclages. Les deux verres de montre affleurent leurs montures. Le pont noir droit mesure 10 mm de haut. La caméra avance de 0,75 mm grâce à un logement creusé dans la tête. Le galbe extérieur reste inchangé.
 
 - **Simulation** · Choisissez les rotules dans les réglages. Masquez les parois pour observer les neuf servos ou cliquez sur un câble pour en identifier les extrémités. Les deux variantes utilisent un corps de 160 mm de large.
 - **Impression** · Le ZIP de 36 références contient les [pièces communes](impression-mm/fermeture-commune/01-commun/), les deux variantes et les tracés de câblage. Les 36 références ne sont pas toutes nécessaires au même robot.
-- **Montage réel** · Les chapes AliExpress K restent expérimentales. Les [biellettes Pollen sur MG90S](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md) restent réservées à la simulation. Les essais numériques ne remplacent pas un montage à blanc.
+- **Montage réel de la bêta 52** · Les chapes AliExpress K restent expérimentales. Les [biellettes Pollen sur MG90S](impression-mm/BIELLETTES-POLLEN-NON-FONCTIONNEL.md) restent réservées à la simulation. Les essais numériques ne remplacent pas un montage à blanc.
 
 ## Installer et essayer
 
@@ -32,7 +38,7 @@ Le simulateur et les commandes vocales de mouvement fonctionnent hors ligne. Les
 2. Cochez **Pièces à imprimer**. Écartez les pièces, puis cliquez sur celle qui vous intéresse pour lire le nom du STL, ses dimensions et sa masse de PLA. **Isoler** permet de l’examiner seule.
 3. Ouvrez **PLA par couleur** pour préparer les bobines. Les pièces sont regroupées par filament, même lorsque les deux moyeux issus du même STL sont de couleurs différentes.
 
-4. Pour la bêta 52, utilisez ensemble `facade-centrale.stl`, `monture.stl` et `Platine-camera.stl` du même ZIP. Les [15 projets Anycubic Kobra S1 pour AliExpress K](docs/impression-kobra-s1/) incluent cette façade. Commencez par le plateau 01 avant de lancer la tête.
+4. Pour les [projets Kobra S1 52.6](docs/impression-kobra-s1/), utilisez le dos, la façade et la monture du même lot. Pour les STL de la bêta 52, conservez ensemble `facade-centrale.stl`, `monture.stl` et `Platine-camera.stl` de la bêta 52.
 
 [Voir la coupe du logement](impression-mm/fermeture-commune/coupe-camera.png) · La paroi mesure 0,40 mm au bord de l’ouverture. Le jeu théorique avec le barillet est de 0,30 mm. Vérifiez la liberté de la lentille et les quatre coins de l’image avant collage. Le champ réel de 92° reste à mesurer.
 
