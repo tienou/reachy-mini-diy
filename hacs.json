@@ -1,0 +1,7 @@
+{
+  "name": "Reachy Mini DIY",
+  "homeassistant": "2025.6.0",
+  "zip_release": true,
+  "filename": "reachy_mini.zip",
+  "render_readme": false
+}

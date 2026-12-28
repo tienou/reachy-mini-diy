@@ -1,0 +1,15 @@
+{
+  "domain": "reachy_mini",
+  "name": "Reachy Mini DIY",
+  "codeowners": [
+    "@tienou"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "mqtt"
+  ],
+  "documentation": "https://github.com/tienou/reachy-mini-diy/blob/main/docs/home-assistant.md",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/tienou/reachy-mini-diy/issues",
+  "version": "1.0.0"
+}

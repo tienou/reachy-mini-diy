@@ -1,0 +1,20 @@
+{
+  "title": "Reachy Mini DIY",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a Reachy Mini",
+        "description": "Use the MQTT identifier configured on the Pi. The robot can be offline during setup.",
+        "data": {
+          "prefix": "MQTT identifier"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This robot is already configured."
+    },
+    "error": {
+      "invalid_prefix": "Use 1–48 lowercase letters, digits or underscores."
+    }
+  }
+}

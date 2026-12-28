@@ -1,0 +1,20 @@
+{
+  "title": "Reachy Mini DIY",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connecter un Reachy Mini",
+        "description": "Reprendre l’identifiant MQTT configuré sur le Pi. Le robot peut être hors ligne pendant l’installation.",
+        "data": {
+          "prefix": "Identifiant MQTT"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ce robot est déjà configuré."
+    },
+    "error": {
+      "invalid_prefix": "Utiliser de 1 à 48 lettres minuscules sans accent, chiffres ou traits de soulignement."
+    }
+  }
+}
