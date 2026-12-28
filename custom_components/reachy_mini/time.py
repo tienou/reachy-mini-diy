@@ -2,6 +2,7 @@ import json
 from homeassistant.components.time import TimeEntity
 from homeassistant.const import EntityCategory
 from . import ReachyEntity
+from .settings import HEURES
 
 
 class QuietTime(ReachyEntity, TimeEntity):
@@ -9,7 +10,8 @@ class QuietTime(ReachyEntity, TimeEntity):
 
     @property
     def available(self):
-        return super().available and self.link.state.context("reglages") is True
+        return (super().available and self.link.state.context("reglages") is True
+                and self.native_value is not None)
 
     @property
     def native_value(self):
@@ -21,5 +23,4 @@ class QuietTime(ReachyEntity, TimeEntity):
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities([QuietTime(entry.runtime_data,"debut_calme","Début du mode calme"),
-                        QuietTime(entry.runtime_data,"fin_calme","Fin du mode calme")])
+    async_add_entities(QuietTime(entry.runtime_data, k, v) for k, v in HEURES.items())

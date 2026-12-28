@@ -3,6 +3,11 @@ from pathlib import Path
 import importlib.util
 import json
 import unittest
+from unittest.mock import patch, AsyncMock
+from types import SimpleNamespace
+import sys
+import time
+import importlib
 
 ROOT=Path(__file__).resolve().parents[1]
 FOLDER=ROOT/"custom_components"/"reachy_mini"
@@ -54,6 +59,73 @@ class TestIntegration(unittest.TestCase):
             self.assertTrue(json.loads(p.read_bytes()))
         for p in FOLDER.glob("*.py"):
             compile(p.read_bytes(),str(p),"exec")
+
+
+class TestControls(unittest.IsolatedAsyncioTestCase):
+    async def test_roundtrip(self):
+        # Minimal HA host. Exercise the real entities, MQTT Link and protocol together.
+        class Entity:
+            def __getattr__(self, key):
+                return object.__getattribute__(self,"_attr_"+key)
+        mqtt=SimpleNamespace(async_publish=AsyncMock())
+        host={
+            "homeassistant":SimpleNamespace(),
+            "homeassistant.components":SimpleNamespace(mqtt=mqtt),
+            "homeassistant.core":SimpleNamespace(callback=lambda f:f),
+            "homeassistant.exceptions":SimpleNamespace(ConfigEntryNotReady=Exception,HomeAssistantError=ValueError),
+            "homeassistant.const":SimpleNamespace(EntityCategory=SimpleNamespace(CONFIG="config",DIAGNOSTIC="diagnostic")),
+            "homeassistant.helpers.event":SimpleNamespace(async_track_time_interval=None),
+            "homeassistant.helpers.entity":SimpleNamespace(Entity=Entity),
+            "homeassistant.helpers.device_registry":SimpleNamespace(DeviceInfo=dict),
+        }
+        for platform in ["switch","number","select","time","sensor","binary_sensor","button"]:
+            name=platform.title().replace("_","")+"Entity"
+            host["homeassistant.components."+platform]=SimpleNamespace(**{name:type(name,(Entity,),{})},
+                NumberMode=SimpleNamespace(BOX="box",SLIDER="slider"),
+                SensorDeviceClass=SimpleNamespace(TEMPERATURE="temp",HUMIDITY="hum",DISTANCE="distance"),
+                BinarySensorDeviceClass=SimpleNamespace(OCCUPANCY="occupancy"))
+        with patch.dict(sys.modules,host),patch.object(sys,"path",[str(FOLDER.parent),*sys.path]):
+            component=importlib.import_module("reachy_mini")
+            link=component.Link(None,"reachy")
+            entities=[]
+            for name in component.PLATFORMS:
+                await importlib.import_module("reachy_mini."+name).async_setup_entry(
+                    None, SimpleNamespace(runtime_data=link),entities.extend)
+            self.assertEqual(len(entities),35)
+            self.assertEqual(len({e.key for e in entities}),35)
+            self.assertFalse(any(e.available for e in entities))
+            values={"reglages":True,"commandes":True}
+            settings=component.settings
+            values.update(dict.fromkeys(settings.HEURES,"08:00"))
+            values.update(dict.fromkeys(settings.INTERRUPTEURS,False))
+            values.update({k:v[1][0] for k,v in settings.CHOIX.items()})
+            values.update({k:v[1] for k,v in settings.NOMBRES.items()})
+            link.state.receive("disponible","online",time.monotonic())
+            link.state.receive("contexte",json.dumps(values),time.monotonic())
+            for e in entities:
+                if e.key not in values:
+                    continue
+                self.assertTrue(e.available,e.key)
+                if e.key in settings.HEURES:
+                    val="20:05"
+                    await e.async_set_value(module.time(20,5))
+                elif e.key in settings.CHOIX:
+                    val=e.options[-1]
+                    await e.async_select_option(val)
+                elif e.key in settings.INTERRUPTEURS:
+                    val=True
+                    await e.async_turn_on()
+                else:
+                    val=e.native_max_value
+                    await e.async_set_native_value(float(val))
+                args, kwargs=mqtt.async_publish.call_args
+                self.assertEqual(args[1],"reachy/reglages/set")
+                self.assertEqual(json.loads(args[2]),{e.key:val})
+                self.assertFalse(kwargs["retain"])
+                self.assertEqual(link.state.context(e.key),values[e.key])
+            self.assertEqual(mqtt.async_publish.await_count,19)
+            link.state.receive("contexte",'{"reglages":true,"debut_calme":"20:30","fin_calme":"08:00"}',time.monotonic())
+            self.assertEqual(sum(e.available for e in entities if e.key in values),2)
 
 
 if __name__=="__main__":
